@@ -103,13 +103,16 @@ function audioMode() {
 export function wakeAudio(): void {
   if (awake) return;
   awake = true;
-  try {
-    audioMode();
-    preload();
-    applyScene();
-  } catch {
-    // sound is never the child's problem
-  }
+  // the native work happens after the touch handler has returned
+  setTimeout(() => {
+    try {
+      audioMode();
+      preload();
+      applyScene();
+    } catch {
+      // sound is never the child's problem
+    }
+  }, 0);
 }
 
 let foreground = AppState.currentState !== 'background';
@@ -121,6 +124,7 @@ AppState.addEventListener('change', (s) => {
     try {
       if (!fg) d.player.pause();
       else if (d.target > 0) d.player.play();
+      d.playing = fg && d.target > 0;
     } catch {
       // gone
     }
@@ -129,55 +133,81 @@ AppState.addEventListener('change', (s) => {
 });
 
 // ── sound effects ───────────────────────────────────────────────────────────────────────────────────────────────
+// The hot path (`sfx()`, called from touch and drag handlers) is plain JS bookkeeping: it never creates a player,
+// never reads a native property and never waits. The native calls (rate, volume, seek, play) run in a macrotask
+// right after, so a drop decision is never held up by audio. All players are created up front, in small batches.
 
 interface Voice {
   player: AudioPlayer;
+  file: string;
   busyUntil: number;
+  /** rewound to 0 and ready for an instant play() (tracked in JS: no currentTime reads) */
+  ready: boolean;
   rewind?: ReturnType<typeof setTimeout>;
 }
 const pools = new Map<string, Voice[]>();
 const lastAt = new Map<string, number>();
+/** real lengths (ms), learned off the hot path the first time a file plays */
+const lengthMs = new Map<string, number>();
+const GUESS_MS = 2500;
 
-function newVoice(file: string): Voice | null {
-  const src = SFX_FILES[file];
-  if (src == null) return null;
-  const player = createAudioPlayer(src);
-  player.shouldCorrectPitch = false; // a playback-rate change is a pitch change (varispeed)
-  return { player, busyUntil: 0 };
-}
+/** players per file: total polyphony comes from the variants (tap-1…3) and from MAX_SFX_VOICES */
+const polyOf = (file: string) => (file.startsWith('tap-') ? 2 : 1);
 
 let preloaded = false;
-/** one player per sound file, created in small batches so the first frames stay smooth */
+/** every player of every pool (and the four music decks), created in batches between frames */
 function preload() {
   if (preloaded) return;
   preloaded = true;
-  const files = Object.keys(SFX_FILES);
-  let i = 0;
+  const jobs: (() => void)[] = [];
+  for (const file of Object.keys(SFX_FILES))
+    for (let k = 0; k < polyOf(file); k++)
+      jobs.push(() => {
+        const player = createAudioPlayer(SFX_FILES[file]!);
+        player.shouldCorrectPitch = false; // a playback-rate change is a pitch change (varispeed)
+        const pool = pools.get(file) ?? [];
+        pool.push({ player, file, busyUntil: 0, ready: true });
+        pools.set(file, pool);
+      });
+  for (const name of ['dusk', 'story', 'night', 'lullaby'] as const) jobs.push(() => void deckFor(name));
   const batch = () => {
-    for (let k = 0; k < 6 && i < files.length; k++, i++) {
-      const f = files[i]!;
-      if (pools.has(f)) continue;
+    for (let k = 0; k < 2 && jobs.length; k++) {
       try {
-        const v = newVoice(f);
-        if (v) pools.set(f, [v]);
+        jobs.shift()!();
       } catch {
         // skip this one
       }
     }
-    if (i < files.length) setTimeout(batch, 60);
+    if (jobs.length) setTimeout(batch, 40);
+    else if (awake) applyScene();
   };
-  batch();
-  // the music too, silent until a scene asks
-  for (const name of ['dusk', 'story', 'night', 'lullaby'] as const) setTimeout(() => deckFor(name), 400);
+  setTimeout(batch, 0);
 }
 // load the players shortly after start (silently: nothing plays before the first touch)
 setTimeout(preload, 1500);
 
-const durationMs = (p: AudioPlayer) => (p.duration > 0 ? p.duration * 1000 : 1800);
-
-function restart(p: AudioPlayer) {
-  if (p.currentTime > 0.01) p.seekTo(0).then(() => p.play(), () => p.play());
-  else p.play();
+/** native side of one sfx start, outside the caller's handler */
+function start(v: Voice, rate: number, volume: number) {
+  const p = v.player;
+  try {
+    p.setPlaybackRate(rate);
+    p.volume = volume;
+    if (v.ready) p.play();
+    else p.seekTo(0).then(() => p.play(), () => p.play()); // stolen while playing: rewind, then play
+    v.ready = false;
+    let len = lengthMs.get(v.file);
+    if (len == null && p.duration > 0) lengthMs.set(v.file, (len = p.duration * 1000));
+    const ms = (len ?? GUESS_MS) / rate + 40;
+    v.busyUntil = Date.now() + ms;
+    if (v.rewind) clearTimeout(v.rewind);
+    // rewind when done, so the next start is instant
+    v.rewind = setTimeout(() => {
+      if (Date.now() < v.busyUntil) return;
+      p.seekTo(0).then(() => (v.ready = Date.now() >= v.busyUntil), () => {});
+    }, ms + 30);
+  } catch {
+    // gone
+  }
 }
 
 export function sfx(name: SfxName, opts?: { n?: number; volume?: number }): void {
@@ -198,38 +228,28 @@ export function sfx(name: SfxName, opts?: { n?: number; volume?: number }): void
 
     let busy = 0;
     pools.forEach((vs) => vs.forEach((v) => (busy += v.busyUntil > now ? 1 : 0)));
-    if (busy >= MAX_SFX_VOICES && name !== 'goodnight' && name !== 'right') return;
+    const important = name === 'goodnight' || name === 'right';
+    if (busy >= MAX_SFX_VOICES && !important) return;
 
-    let pool = pools.get(file);
-    if (!pool) {
-      const v = newVoice(file);
-      if (!v) return;
-      pool = [v];
-      pools.set(file, pool);
-    }
+    // a free player of this file, else a free sibling variant (tap-2 for tap-1), else steal the one ending first
+    const pool = pools.get(file);
+    if (!pool?.length) return; // not loaded yet: skip, never create here
     let voice = pool.find((v) => v.busyUntil <= now);
-    if (!voice && pool.length < def.poly) {
-      voice = newVoice(file) ?? undefined;
-      if (voice) pool.push(voice);
+    if (!voice && /-\d+$/.test(file) && !/^(count|light|star)-/.test(file)) {
+      const base = file.replace(/-\d+$/, '-');
+      pools.forEach((vs, f) => {
+        if (!voice && f.startsWith(base)) voice = vs.find((v) => v.busyUntil <= now);
+      });
     }
-    // all busy: restart the one that ends first
     voice ??= pool.reduce((a, b) => (a.busyUntil < b.busyUntil ? a : b));
 
     const j = (x: number) => 1 + (Math.random() * 2 - 1) * x;
     const rate = def.pitch ? j(def.pitch) : 1;
-    const p = voice.player;
-    p.setPlaybackRate(rate);
-    p.volume = Math.min(1, SFX_VOLUME * def.vol * (opts?.volume ?? 1) * j(def.jitter));
-    restart(p);
-    const ms = durationMs(p) / rate + 40;
+    const volume = Math.min(1, SFX_VOLUME * def.vol * (opts?.volume ?? 1) * j(def.jitter));
     const v = voice;
-    v.busyUntil = now + ms;
-    if (v.rewind) clearTimeout(v.rewind);
-    // rewind when done, so the next start is instant
-    v.rewind = setTimeout(() => {
-      if (Date.now() >= v.busyUntil) p.seekTo(0).catch(() => {});
-    }, ms + 30);
-    if (name === 'goodnight') dip(ms);
+    v.busyUntil = now + (lengthMs.get(v.file) ?? GUESS_MS) / rate; // reserved now; start() refines it
+    setTimeout(() => start(v, rate, volume), 0);
+    if (name === 'goodnight') dip(lengthMs.get(v.file) ?? 20000);
   } catch {
     // fire-and-forget: never throws
   }
@@ -244,6 +264,9 @@ interface Deck {
   /** crossfade position 0..1 and where it is heading */
   mix: number;
   target: number;
+  /** what we last told the player (no native reads in the 50 ms tick) */
+  vol: number;
+  playing: boolean;
 }
 const decks: Deck[] = [];
 let wanted: MusicScene = 'off';
@@ -262,7 +285,7 @@ function deckFor(name: Piece): Deck | null {
     const player = createAudioPlayer(MUSIC_FILES[name]);
     player.loop = true; // the files are exact periods: a seamless native loop
     player.volume = 0;
-    d = { name, player, mix: 0, target: 0 };
+    d = { name, player, mix: 0, target: 0, vol: 0, playing: false };
     decks.push(d);
     return d;
   } catch {
@@ -275,14 +298,17 @@ function applyScene() {
   const on = getAudioSettings().music && wanted !== 'off';
   for (const d of decks) if (!(on && d.name === wanted)) d.target = 0;
   if (on) {
-    const d = deckFor(wanted as Piece);
+    // decks come from the preload; before it has made this one, the batch end calls applyScene again
+    const d = decks.find((x) => x.name === wanted);
     if (d && d.target !== 1) {
       d.target = 1;
       try {
-        d.player.volume = level * Math.sin((d.mix * Math.PI) / 2);
         // a scene that had faded out completely starts again from the top
-        if (d.mix <= 0.001) restart(d.player);
-        else d.player.play();
+        if (d.mix <= 0.001) {
+          const p = d.player;
+          p.seekTo(0).then(() => d.target > 0 && foreground && p.play(), () => {});
+        } else d.player.play();
+        d.playing = true;
       } catch {
         // gone
       }
@@ -321,8 +347,11 @@ function tick() {
     d.mix = d.target > d.mix ? Math.min(d.target, d.mix + step) : Math.max(d.target, d.mix - step);
     const v = level * Math.sin((d.mix * Math.PI) / 2); // equal-power crossfade
     try {
-      if (Math.abs(d.player.volume - v) > 0.0005) d.player.volume = v;
-      if (d.mix <= 0 && d.target === 0 && d.player.playing) d.player.pause();
+      if (Math.abs(d.vol - v) > 0.0005) d.player.volume = d.vol = v;
+      if (d.mix <= 0 && d.target === 0 && d.playing) {
+        d.player.pause();
+        d.playing = false;
+      }
     } catch {
       // gone
     }
@@ -385,7 +414,33 @@ if (__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocAudioTest')) {
     wakeAudio();
     music.scene('dusk');
     const names = Object.keys(SFX) as SfxName[];
-    names.forEach((n, i) => setTimeout(() => sfx(n, { n: (i % 8) + 1 }), 600 + i * 450));
+    const took: number[] = [];
+    const timed = (n: SfxName, k: number) => {
+      const t0 = performance.now();
+      sfx(n, { n: k });
+      took.push(performance.now() - t0);
+    };
+    names.forEach((n, i) => setTimeout(() => timed(n, (i % 8) + 1), 1500 + i * 400));
+    // a burst like a fast drag: pick + snap + tap within one frame, repeated
+    for (let r = 0; r < 10; r++) setTimeout(() => (timed('pick', 1), timed('snap', 1), timed('tap', 1), timed('drop', 1)), 9000 + r * 120);
+    // JS thread lag while the sounds fire (a late drop decision would show up here)
+    const lag = [0, 0]; // [while the players load (0–3 s), during the sound bursts (8.5–11 s)]
+    let prev = 0;
+    const t0 = performance.now();
+    const lagTimer = setInterval(() => {
+      const t = performance.now();
+      const w = t - t0 < 3000 ? 0 : t - t0 > 8500 ? 1 : -1;
+      if (prev && w >= 0) lag[w] = Math.max(lag[w]!, t - prev - 16);
+      prev = t;
+    }, 16);
+    setTimeout(() => {
+      clearInterval(lagTimer);
+      log(`JS thread worst extra delay: loading players ${lag[0]!.toFixed(1)} ms, sound bursts ${lag[1]!.toFixed(1)} ms`);
+    }, 11000);
+    setTimeout(() => {
+      const sorted = [...took].sort((x, y) => x - y);
+      log(`sfx() calls ${took.length}: median ${sorted[sorted.length >> 1]!.toFixed(3)} ms, max ${sorted[sorted.length - 1]!.toFixed(3)} ms`);
+    }, 11000);
     const state = () => decks.map((d) => `${d.name}:mix=${d.mix.toFixed(2)},vol=${d.player.volume.toFixed(3)},playing=${d.player.playing},t=${d.player.currentTime.toFixed(1)}/${d.player.duration.toFixed(1)}`).join(' | ');
     setTimeout(() => {
       const bad: string[] = [];
