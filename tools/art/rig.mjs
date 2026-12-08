@@ -139,6 +139,10 @@ function shape(tag, a) {
   return { s, box };
 }
 
+/** presentation attributes a <g> passes down to its shapes (SVG inheritance; `opacity` is not inherited) */
+const INHERITED = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'fill-opacity'];
+const inheritable = (a) => Object.fromEntries(INHERITED.filter((k) => a[k] != null).map((k) => [k, a[k]]));
+
 const union = (a, b) => (!a ? b : !b ? a : [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 const asBox = (b) => ({ x: r(b[0]), y: r(b[1]), width: r(b[2] - b[0]), height: r(b[3] - b[1]) });
 
@@ -205,7 +209,7 @@ function convert(svg) {
     if (!id || clips[id] == null) throw new Error(`clip ${cp} not found`);
     return clips[id];
   };
-  const root = { items: [], b: null };
+  const root = { items: [], b: null, inh: {} };
   const stack = [root];
   for (const m of body.matchAll(/<(\/?)(\w+)([^>]*?)(\/?)>/g)) {
     const [, close, tag, rest, self] = m;
@@ -219,7 +223,7 @@ function convert(svg) {
         continue;
       }
       const a = attrs(rest);
-      const node = { items: [], b: null };
+      const node = { items: [], b: null, inh: { ...top.inh, ...inheritable(a) } };
       if (a.transform) node.M = matrixOf(a.transform);
       const clip = clipOf(a);
       if (clip) node.clip = clip;
@@ -238,7 +242,7 @@ function convert(svg) {
       continue;
     }
     if (close) continue;
-    const a = attrs(rest);
+    const a = { ...top.inh, ...attrs(rest) };
     const clip = clipOf(a);
     delete a['clip-path'];
     let wrapM = null;
