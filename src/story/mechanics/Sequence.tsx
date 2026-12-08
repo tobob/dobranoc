@@ -98,20 +98,6 @@ export function Sequence({ step, api, onDone }: MechanicProps) {
     return s;
   });
 
-  // DEV autoplay keeps going even when a scripted drop came in at a bad moment: a quiet while after the last
-  // placement, the next picture drags itself into its slot
-  const placedKey = placed.join(',');
-  useEffect(() => {
-    if (!api.auto) return;
-    const id = setTimeout(() => {
-      const next = placedRef.current.findIndex((p) => !p);
-      if (next >= 0) drag(`c-${next}`, at(next), slots[next]!);
-    }, 9000);
-    return () => clearTimeout(id);
-    // re-armed on every placement
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placedKey]);
-
   return (
     <>
       {slots.map((p, i) => (

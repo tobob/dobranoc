@@ -38,6 +38,13 @@ export function edge(local: number, dur: number, e = 0.35): number {
   return smooth(0, 1, Math.min(local, dur - local) / w);
 }
 
+/** both ears by `deg` (positive droops outwards, negative perks up), `lag` = the right ear a beat later */
+function ears(s: Pose, degL: number, degR: number): void {
+  'worklet';
+  s.parts.earL = (s.parts.earL ?? 0) + degL;
+  s.parts.earR = (s.parts.earR ?? 0) + degR;
+}
+
 /** squash (q > 0) or stretch (q < 0) from the feet, keeping the volume */
 function squash(s: Pose, q: number): void {
   'worklet';
@@ -79,6 +86,7 @@ export function happyHop(s: Pose, local: number, rig: RigSet, k = 1): void {
     const c = smooth(0, C, local);
     q = 0.065 * c;
     head = 4 * c;
+    ears(s, -6 * c * k, -6 * c * k);
   } else if (local < L) {
     const v = (local - C) / (L - C);
     s.y -= h * 4 * v * (1 - v);
@@ -86,6 +94,9 @@ export function happyHop(s: Pose, local: number, rig: RigSet, k = 1): void {
     const out = 1 - smooth(0, 0.18, v);
     q = 0.065 * out * out - 0.04 * Math.sin(Math.PI * v) * (1 - out);
     head = 4 * (1 - smooth(0, 0.3, v)) - 5 * Math.sin(Math.PI * v);
+    // the ears lag behind the jump: down while going up, up while coming down
+    const e = 10 * Math.sin(Math.PI * v - 0.5) * k;
+    ears(s, e, e);
     if (rig.tail) s.parts.tail -= 12 * Math.sin(Math.PI * v) * k;
     if (rig.armL || rig.armR) {
       const a = 10 * Math.sin(Math.PI * v) * k;
@@ -97,6 +108,7 @@ export function happyHop(s: Pose, local: number, rig: RigSet, k = 1): void {
     // a soft landing: the squash comes in over 70 ms and settles with one damped swing
     q = 0.055 * smooth(0, 0.07, u) * Math.exp(-u / 0.22) * Math.cos(TAU * 1.1 * u);
     head = 6 * settle(u, 1.1, 0.25);
+    ears(s, 12 * settle(u, 1.4, 0.3) * k, 12 * settle(u - 0.06, 1.4, 0.3) * k);
   }
   squash(s, q * k);
   if (rig.head) s.parts.head += head * k;
@@ -123,6 +135,10 @@ export function curiousTilt(s: Pose, local: number, rig: RigSet, side: 1 | -1 = 
     s.rot -= deg * 0.18;
   } else s.rot -= deg * 0.4;
   s.parts.gazeY -= 0.15 * Math.max(0, v) * k;
+  // the ear on the high side perks up, the other one a little
+  const up = -10 * Math.max(0, v) * k;
+  if (side > 0) ears(s, up * 0.4, up);
+  else ears(s, up, up * 0.4);
   // a tiny lift: perked up
   s.sy *= 1 + 0.015 * Math.max(0, v) * k;
 }
@@ -144,6 +160,7 @@ export function thinkHmm(s: Pose, local: number, rig: RigSet, side: 1 | -1 = 1, 
   s.sx *= 1 - 0.008 * e * k;
   if (rig.head) s.parts.head += (6 * e + 2.5 * sway * e) * side * k;
   if (rig.tail) s.parts.tail += 6 * sway * e * k;
+  ears(s, 5 * e * k + 3 * sway * e * k, 5 * e * k - 3 * sway * e * k);
 }
 
 /** the timeline of falling asleep, seconds after it began */
@@ -184,6 +201,7 @@ export function fallAsleep(s: Pose, local: number, rig: RigSet, k = 1): number {
       v.armR += 14 * inhale * k;
     }
     if (rig.tail) v.tail -= 10 * inhale * k;
+    ears(s, 8 * inhale * k, 8 * inhale * k);
     const m = smooth(T.mouth, T.peak, local) * (1 - smooth(T.peak + 0.5, T.shut, local));
     if (m > 0) {
       v.mouth = Math.max(v.mouth, 0.95 * m);
@@ -198,8 +216,12 @@ export function fallAsleep(s: Pose, local: number, rig: RigSet, k = 1): number {
   // slow, heavy eyelids: droop, open a little once more, then close for good
   const lids =
     local < T.shut ? 0 : local < 4.3 ? 0.8 * smooth(T.shut, 4.3, local) : local < 4.9 ? 0.8 - 0.25 * smooth(4.3, 4.9, local) : 0.55 + 0.45 * smooth(4.9, T.closed, local);
+  // heavy lids flutter a little while they fight sleep (slow, 1.4 Hz, a few % of the eye)
+  const flutter = 0.07 * Math.sin(TAU * 1.4 * local) * smooth(T.shut, T.shut + 0.6, local) * (1 - smooth(5.4, T.closed - 0.2, local));
   v.sleepy = Math.max(v.sleepy, Math.min(1, lids * 1.6));
-  v.blink = Math.max(v.blink, lids);
+  v.blink = Math.max(v.blink, Math.min(1, lids + (lids > 0.05 ? flutter : 0)));
+  // the ears go back during the yawn and droop as sleep comes
+  ears(s, 16 * Math.min(1, lids * 1.4) * k, 16 * Math.min(1, lids * 1.4) * k);
   v.asleep = local >= T.closed ? 1 : 0;
   v.gazeY = v.gazeY * (1 - lids) + 0.3 * lids;
   // the head sinks, the body settles lower and leans a touch forward
@@ -317,11 +339,31 @@ export function travel(s: Pose, local: number, dur: number, dx: number, arrive: 
     } else squash(s, 0.05 * Math.sin((Math.PI * (u - 0.8)) / 0.2) * env);
     if (rig.tail) s.parts.tail += 8 * Math.sin(TAU * x) * env;
   } else {
-    // flying: a gentle arc down from the sky with a slow bob and the wings beating
+    // flying (Pan Sowa): bursts of three slow wing beats from the shoulder, then a short glide with the wings held
+    // out; the wing tips follow a beat later, the body bobs against the wings (down as they lift) and the whole
+    // trip is a gentle arc down from the sky (arrive) or up into it (leave)
     const lift = arrive ? 1 - p : p;
-    s.y -= s.size * 0.9 * lift * lift + Math.sin(TAU * 0.9 * local) * s.size * 0.025 * env;
-    s.rot += dir * 4 * env;
-    s.parts.flap = Math.max(s.parts.flap, (0.5 + 0.5 * Math.sin(TAU * 2.2 * local)) * env);
+    const HZ = 2.1;
+    const BEATS = 3 / HZ;
+    const CYCLE = BEATS + 0.75;
+    const u = local % CYCLE;
+    const ph = TAU * HZ * u;
+    // −1 wings down … 1 wings up; eased into the glide pose (slightly up) at the end of each burst
+    const burst = u < BEATS ? smooth(0, 0.12, u) * (1 - smooth(BEATS - 0.12, BEATS, u)) : 0;
+    const glide = u >= BEATS ? smooth(BEATS, BEATS + 0.2, u) * (1 - smooth(CYCLE - 0.2, CYCLE, u)) : 0;
+    const w = Math.sin(ph) * burst;
+    const wTip = Math.sin(ph - 0.9) * burst;
+    const up = (26 * w + 10 * glide) * env;
+    s.parts.armL += up;
+    s.parts.armR -= up;
+    s.parts.tipL = (s.parts.tipL ?? 0) + 18 * wTip * env;
+    s.parts.tipR = (s.parts.tipR ?? 0) - 18 * wTip * env;
+    // the wing reaches out on the downstroke and gathers on the upstroke
+    s.parts.flap = Math.max(s.parts.flap, (0.12 + 0.12 * Math.cos(ph)) * burst * env);
+    s.y -= s.size * 0.9 * lift * lift;
+    s.y += w * s.size * 0.028 * env - glide * s.size * 0.01 * env;
+    squash(s, -0.03 * w * env);
+    s.rot += dir * (3 + 2 * glide) * env;
   }
   return 1;
 }

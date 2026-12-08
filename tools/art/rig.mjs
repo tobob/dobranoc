@@ -37,8 +37,13 @@ const VERSIONS = join(SRC, 'versions.json');
 const SOURCES = existsSync(VERSIONS) ? JSON.parse(readFileSync(VERSIONS, 'utf8')) : { sheep: 2 };
 
 const PARTS = [
+  // wing tips (primaries) inside a `pk-arm-*` wing: they follow the wing beat a moment later (before `pk-arm-*`)
+  [/^pk-arm-l-tip/, 'tipL'], [/^pk-arm-r-tip/, 'tipR'],
   [/^pk-mouth/, 'mouth'], [/^pk-eye/, 'eyes'], [/^pk-leg-l/, 'legL'], [/^pk-leg-r/, 'legR'],
   [/^pk-arm-l/, 'armL'], [/^pk-arm-r/, 'armR'], [/^pk-head/, 'head'], [/^pk-tail/, 'tail'],
+  // 2026-12-08 (Bob): ears that move on their own, beaks that open in two halves
+  [/^pk-ear-l/, 'earL'], [/^pk-ear-r/, 'earR'],
+  [/^pk-beak-top/, 'beakTop'], [/^pk-beak-bottom/, 'beakBottom'], [/^pk-beak(?![\w-])|^pk-beak-\d/, 'beak'],
 ];
 
 const r = (n) => Math.round(n * 1000) / 1000;
@@ -232,7 +237,7 @@ function convert(svg) {
       const part = PARTS.find(([re]) => re.test(id));
       if (part) {
         node.part = part[1];
-        const side = /^pk-(?:eye|leg|arm)-([lr])/.exec(id);
+        const side = /^pk-(?:eye|leg|arm|ear)-([lr])/.exec(id);
         if (side) node.side = side[1];
       }
       if (id) node.id = id;

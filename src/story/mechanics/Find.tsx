@@ -6,7 +6,7 @@
  *   `memory` — played as "find the same one" (the prompt card on top) until a real memory game is built.
  * Tap an option, or drag it onto the animal. Two tries, then the answer glows; nothing is ever lost.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Card } from '../stage/Card';
 import { grid, trayRows } from '../stage/layout';
@@ -22,6 +22,16 @@ export function Find({ step, api, onDone }: MechanicProps) {
   const { pts, cell } = grid(opts.length, box, prompt ? Math.min(api.L.cell, rows.bottom.h) : api.L.cell, api.L.gap);
   const [found, setFound] = useState<number | null>(null);
   const ans = useAnswer(api, step);
+  // "who is hiding?" is always about the animal on the stage: it walks off to hide while the child guesses, and comes
+  // back when it is found; the cover is what the scene names (a stone unless it says a wave, a leaf or a bush)
+  const hidesItself = !!hidden && (hidden.slug === api.animal.pic || hidden.key === api.animal.id || hidden.animal === api.animal.id);
+  const said = step.intro.map((l) => `${l.pl} ${l.en}`).join(' ').toLowerCase();
+  const cover = /fal|wave/.test(said) ? 'fala' : /list|leaf/.test(said) ? 'leaf' : /krzak|bush/.test(said) ? 'krzak-z-czerwonymi-owocami' : 'kamien';
+  useEffect(() => {
+    if (hidesItself) api.verbs.leave();
+    // once per step
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const promptAt = { x: rows.top.x + rows.top.w / 2, y: rows.top.y + rows.top.h / 2 };
   const promptSize = Math.min(rows.top.h, api.L.cell * 1.15);
 
@@ -31,6 +41,7 @@ export function Find({ step, api, onDone }: MechanicProps) {
     api.verbs.lookAt(pts[i]!.x, pts[i]!.y);
     if (isAnswer(step, o)) {
       setFound(i);
+      if (hidesItself) api.verbs.enter();
       api.sparkle(pts[i]!.x, pts[i]!.y);
       ans.right(o).then(() => api.later(500, onDone));
     } else ans.wrong();
@@ -55,6 +66,7 @@ export function Find({ step, api, onDone }: MechanicProps) {
           clock={api.clock}
           lang={api.lang}
           peek={step.mechanic === 'hide' && found == null ? step.peek : undefined}
+          cover={cover}
           label={step.mechanic === 'hide' && found == null ? '' : undefined}
         />
       ) : null}

@@ -33,7 +33,6 @@ import { ACCENTS, FONT, INK, RADIUS, TOUCH_2CM } from '@/constants/ui';
 import type { Lang } from '@/i18n';
 
 import { hasDrawing, Picture } from '../art/Picture';
-import { Placeholder } from '../art/props';
 import { tx } from '../text';
 import type { Pic } from '../types';
 import type { Rect } from './layout';
@@ -82,6 +81,8 @@ export interface CardProps {
   shadow?: boolean;
   /** draw only a part peeking out (hide) */
   peek?: 'top' | 'side' | 'shadow';
+  /** what it hides behind (a library slug, default the stone) */
+  cover?: string;
   label?: string;
   /** a name written softly under the card (for grown-ups reading along; the child needs no text) */
   caption?: string;
@@ -283,7 +284,7 @@ export function Card(p: CardProps) {
   const pad = p.bare ? 4 : size * 0.1;
   const inner = size - 2 * pad;
   const label = p.label ?? (!hasDrawing(pic) ? tx(pic.label, p.lang) || pic.key.replace(/-/g, ' ') : undefined);
-  const clip = p.peek === 'top' ? { x: 0, y: 0, w: inner, h: inner * 0.42 } : p.peek === 'side' ? { x: inner * 0.5, y: 0, w: inner * 0.5, h: inner } : null;
+  const peeking = p.peek === 'top' || p.peek === 'side' ? p.peek : null;
 
   return (
     <Animated.View
@@ -297,8 +298,8 @@ export function Card(p: CardProps) {
       <GestureDetector gesture={gesture}>
         <Pressable accessibilityRole="button" accessibilityLabel={p.a11y ?? label ?? tx(pic.label, p.lang) ?? pic.key} style={[styles.fill, !p.bare && styles.frost, p.dim && styles.dim]}>
           <Canvas style={{ position: 'absolute', left: pad, top: pad, width: inner, height: inner }}>
-            {clip ? (
-              <PeekPicture pic={pic} inner={inner} clock={clock} clip={clip} />
+            {peeking ? (
+              <PeekPicture pic={pic} inner={inner} clock={clock} peek={peeking} cover={p.cover ?? 'kamien'} />
             ) : (
               <Picture pic={pic} x={0} y={0} size={inner} clock={clock} life={0.8} chosen={p.chosen} lit={p.lit} shadow={p.shadow || p.peek === 'shadow'} />
             )}
@@ -322,17 +323,24 @@ export function Card(p: CardProps) {
   );
 }
 
-/** a part of the picture peeking out over a soft cloud bush (the rest stays hidden) */
-function PeekPicture({ pic, inner, clock, clip }: { pic: Pic; inner: number; clock: SharedValue<number>; clip: { x: number; y: number; w: number; h: number } }) {
+/**
+ * "Who is hiding?": the picture tucked behind a cover from the library (a stone unless the scene says a wave, a leaf
+ * or a bush), so only the peeking part shows — the top (ears, horns, a comb) over the cover, or one side (a tail,
+ * claws, a shell) out from behind it. Everything stays inside the card. Both are library pictures, drawn as they are.
+ */
+function PeekPicture({ pic, inner, clock, peek, cover }: { pic: Pic; inner: number; clock: SharedValue<number>; peek: 'top' | 'side'; cover: string }) {
+  const top = peek === 'top';
+  const size = inner * 0.92;
+  // the answer: lowered (top) or pushed to the right (side) so most of it is behind the cover
+  const ax = top ? (inner - size) / 2 : inner * 0.5;
+  const ay = top ? inner * 0.36 : inner - size;
+  // the cover: wide and low (top), or a tall block on the left (side)
+  const c = top ? { x: -inner * 0.12, y: inner * 0.38, s: inner * 1.24 } : { x: -inner * 0.22, y: inner * 0.1, s: inner * 1.02 };
   return (
-    <>
-      <Group clip={{ x: clip.x, y: clip.y, width: clip.w, height: clip.h }}>
-        <Picture pic={pic} x={0} y={inner * 0.06} size={inner} clock={clock} life={0.8} />
-      </Group>
-      <Group transform={[{ translateY: inner * 0.32 }, { scale: inner / 100 }]}>
-        <Placeholder />
-      </Group>
-    </>
+    <Group clip={{ x: 0, y: 0, width: inner, height: inner }}>
+      <Picture pic={pic} x={ax} y={ay} size={size} clock={clock} life={0.8} />
+      <Picture pic={{ key: cover, slug: cover }} x={c.x} y={c.y} size={c.s} clock={clock} life={0} />
+    </Group>
   );
 }
 

@@ -185,7 +185,8 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
     >
       <Canvas style={StyleSheet.absoluteFill}>
         <DuskMeadow layout={L} t={clock} night={night} breathId={who.id} palette={palette} />
-        {who.home ? (
+        {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
+        {who.home && current?.step.mechanic !== 'hide' ? (
           <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />
         ) : null}
         <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />

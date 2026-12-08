@@ -1,6 +1,7 @@
 /**
  * The two calm endings (WORLD.md §2 step 6), alternating from evening to evening, built from the same mechanics:
- *   sheep — Edyta counts the sheep with the child (`count`, owieczki, 5 short / 10 long), then sleeps;
+ *   sheep — the lambs hop over a little fence one by one while Edyta and the child count them (`count` with
+ *           `mode: "fence"`, owieczki, 5 short / 10 long); each falls asleep on the far side, then Edyta sleeps;
  *   stars — Pan Sowa asks to touch the stars (`lights`, 7 stars light up one by one) and stays awake to watch.
  * The stars' lullaby notes (CONCEPT §6: one note per star) come with the music files; for now the stars only glow.
  */
@@ -23,7 +24,8 @@ export function endingPlan(which: Ending, long: boolean): EndingPlan {
       awake: false,
       variant: {
         learning: ['counting'],
-        steps: [{ mechanic: 'count', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: long ? 10 : 5, gender: 'f' }],
+        // the lambs hop one by one over a little fence beside Edyta and fall asleep on the far side (mechanics/FenceCount)
+        steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: long ? 10 : 5, gender: 'f' }],
         sleep: [{ id: 'edyta.goodnight', who: 'edyta', pl: 'Dobranoc…', en: 'Goodnight…' }],
       },
     };

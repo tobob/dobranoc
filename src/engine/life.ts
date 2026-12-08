@@ -13,7 +13,7 @@ import { rand, seedOf } from './seeded';
 
 const TAU = Math.PI * 2;
 
-export type PartName = 'mouth' | 'eyes' | 'legL' | 'legR' | 'armL' | 'armR' | 'head' | 'tail';
+export type PartName = 'mouth' | 'eyes' | 'legL' | 'legR' | 'armL' | 'armR' | 'head' | 'tail' | 'earL' | 'earR' | 'beakTop' | 'beakBottom' | 'beak' | 'tipL' | 'tipR';
 
 export interface Parts {
   mouth: number; // 0 closed … 1 wide open
@@ -41,6 +41,12 @@ export interface Parts {
   dizzyT?: number;
   /** app addition: fast asleep — the eyes are drawn as closed arcs ‿ (face.ts sleepArc) instead of a squashed blink */
   asleep?: number;
+  /** app addition (`pk-ear-*`): degrees, positive = drooping outwards, negative = perked up */
+  earL?: number;
+  earR?: number;
+  /** app addition (`pk-arm-*-tip`): wing tips, degrees, following the wing a moment later */
+  tipL?: number;
+  tipR?: number;
 }
 
 export interface Pose {
@@ -62,7 +68,7 @@ export function restParts(): Parts {
   'worklet';
   return {
     mouth: 0, blink: 0, legL: 0, legR: 0, armL: 0, armR: 0, head: 0, tail: 0, flap: 0, mouthW: 0.5,
-    gazeX: 0, gazeY: 0, joy: 0, wow: 0, think: 0, sleepy: 0, sad: 0, dizzy: 0, dizzyT: 0, asleep: 0,
+    gazeX: 0, gazeY: 0, joy: 0, wow: 0, think: 0, sleepy: 0, sad: 0, dizzy: 0, dizzyT: 0, asleep: 0, earL: 0, earR: 0, tipL: 0, tipR: 0,
   };
 }
 
@@ -75,19 +81,46 @@ export function restPose(x: number, y: number, size: number): Pose {
 export const WINGS: Record<string, 'buzz' | 'flutter' | 'flap'> = { bee: 'buzz', butterfly: 'flutter', owl: 'flap' };
 
 const BLINK_SLOT = 3.4;
-const BLINK_LEN = 0.17;
+/** app: a slower, softer blink for the eyelids — the lid comes down in 0.13 s (ease-in), rests 0.04 s, lifts in 0.2 s (ease-out) */
+const BLINK_DOWN = 0.13;
+const BLINK_HOLD = 0.04;
+const BLINK_UP = 0.2;
+const BLINK_LEN = BLINK_DOWN + BLINK_HOLD + BLINK_UP;
 
 /** Natural blinks at seeded pseudo-random moments (one per 3.4 s slot, now and then a double blink): 0…1 closed. */
 export function blinkAt(seed: number, t: number): number {
   'worklet';
-  const bump = (x: number) => (x >= 0 && x < BLINK_LEN ? Math.sin((Math.PI * x) / BLINK_LEN) : 0);
+  const bump = (x: number) => {
+    if (x < 0 || x >= BLINK_LEN) return 0;
+    if (x < BLINK_DOWN) {
+      const u = x / BLINK_DOWN;
+      return u * u * (3 - 2 * u);
+    }
+    if (x < BLINK_DOWN + BLINK_HOLD) return 1;
+    const u = 1 - (x - BLINK_DOWN - BLINK_HOLD) / BLINK_UP;
+    return u * u * (3 - 2 * u);
+  };
   const n = Math.floor(t / BLINK_SLOT);
   let v = 0;
   for (let m = n - 1; m <= n; m++) {
     if (m < 0) continue;
     const t0 = m * BLINK_SLOT + 0.4 + 2.3 * rand(seed, m, 7);
     v = Math.max(v, bump(t - t0));
-    if (rand(seed, m, 8) < 0.2) v = Math.max(v, bump(t - t0 - 0.34));
+    if (rand(seed, m, 8) < 0.2) v = Math.max(v, bump(t - t0 - 0.46));
+  }
+  return v;
+}
+
+/** App addition: now and then one ear flicks (a soft 0.45 s twitch), −1 … 1 per ear. */
+export function earTwitch(seed: number, t: number, side: number): number {
+  'worklet';
+  const SLOT = 4.7;
+  const n = Math.floor(t / SLOT);
+  let v = 0;
+  for (let m = Math.max(0, n - 1); m <= n; m++) {
+    if (rand(seed, m, 51 + side) > 0.32) continue;
+    const u = t - (m * SLOT + 0.5 + 3.4 * rand(seed, m, 53 + side));
+    if (u > 0 && u < 0.45) v = Math.sin((Math.PI * u) / 0.45) * (u < 0.15 ? 1 : 0.6 + 0.4 * Math.cos((Math.PI * (u - 0.15)) / 0.3));
   }
   return v;
 }
@@ -175,6 +208,11 @@ export function lifeIdle(s: Pose, l: Life, t: number, now?: LifeNow): void {
       s.sx *= 1 + 0.01 * life * bl;
     }
   }
+  // app: ears flick now and then and breathe a little; asleep they rest
+  if (l.rig.earL || l.rig.earR) {
+    s.parts.earL = (s.parts.earL ?? 0) - 9 * earTwitch(seed, t, 0) * awake * life + 1.2 * b * life;
+    s.parts.earR = (s.parts.earR ?? 0) - 9 * earTwitch(seed, t, 1) * awake * life + 1.2 * b * life;
+  }
   if (l.rig.eyes) {
     const gl = glanceAt(seed, t);
     const busy = s.parts.gazeX || s.parts.gazeY ? 0.4 : 1;
@@ -192,7 +230,8 @@ export function lifeIdle(s: Pose, l: Life, t: number, now?: LifeNow): void {
   if (wings && (l.rig.armL || l.rig.armR)) {
     const hz = wings === 'buzz' ? 6 : wings === 'flutter' ? 1.6 : 2.4;
     const sitting = wings === 'buzz' ? 0.5 : wings === 'flutter' ? 0.35 : 0;
-    const amt = (sitting * awake + (1 - sitting) * (1 - calm)) * Math.min(1, life);
+    // a bird's flight (`flap`) is driven by the trip (acting.ts travel); insects buzz when moving
+    const amt = (sitting * awake + (wings === 'flap' ? 0 : (1 - sitting) * (1 - calm))) * Math.min(1, life);
     if (amt > 0.01) s.parts.flap = Math.max(s.parts.flap, amt * (0.5 + 0.5 * Math.sin(TAU * hz * t + ph)));
     // app: a sitting bird ruffles its wings now and then (a slow half-beat, once per slot)
     if (wings === 'flap' && calm > 0.5) {

@@ -15,8 +15,15 @@ import { grid, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
+import { FenceCount } from './FenceCount';
 
-export function Count({ step, api, onDone }: MechanicProps) {
+export function Count(props: MechanicProps) {
+  // counting sheep over the fence (the sheep ending)
+  if (props.step.mode === 'fence') return <FenceCount {...props} />;
+  return <GatherCount {...props} />;
+}
+
+function GatherCount({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(10, step.n ?? 3));
   const item = step.item ?? { key: 'star', prop: 'star' as const };
   const { L } = api;

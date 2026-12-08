@@ -14,7 +14,7 @@
 <p align="center">
   <img src="docs/screenshots/mechanic-choose.png" width="200" alt="Edyta names the blanket colour" />
   <img src="docs/screenshots/mechanic-sequence.png" width="200" alt="Egg, hatching chick, chick: put them in order" />
-  <img src="docs/screenshots/mechanic-count.png" width="200" alt="Counting sheep with Edyta" />
+  <img src="docs/screenshots/ending-sheep.png" width="200" alt="Counting sheep with Edyta: lambs hop over a little fence" />
   <img src="docs/screenshots/grown-ups.png" width="200" alt="For grown-ups: what we learned tonight" />
 </p>
 <p align="center"><em>Simulator screenshots of the development build. Text bubbles stand in for the voices until they are recorded.</em></p>
@@ -39,7 +39,7 @@ The story engine plays the whole evening from data:
 - **A library of mini-game mechanics,** each one component driven only by its parameters: `say`, `tuck`, `choose`, `find`, `count`, `match`, `sort`, `sequence`, `hide`, `stroke`, `lights` (`sound` and `memory` are played as `find` for now). Every one works by tap and by drag, with targets of at least 2 × 2 cm, at most 4 choices, no losing: after two tries the right answer glows softly. A dragged card lifts with a soft shadow, follows the finger while the animal watches it, lights up the place under the finger, and snaps in with a damped spring or floats gently back. `sequence` is a drag-to-arrange game with numbered slots.
 - **Dolina Snów,** a map of the six lands: every animal the child helped sleeps there, the others wait in a light mist and can be met any time. No points, badges, counters or locks.
 - **For grown-ups** (behind the parental gate): "Czego dziś się dowiedzieliśmy" (tonight's facts and the skills practised), short or long evenings, and a reset. Everything is stored only on the device (`expo-sqlite/kv-store`).
-- **Living characters:** 210 library pictures are converted into rigs, so every animal walks (hops, flies) in, breathes, shifts its weight, blinks, looks at what the child holds, bounces happily, tilts its head, thinks, talks, yawns and slowly falls asleep. [Clip: drag to arrange](docs/media/sequence-drag.mp4), [clip: falling asleep](docs/media/falling-asleep.mp4).
+- **Living characters:** 210 library pictures are converted into rigs, so every animal walks (hops, flies) in, breathes, shifts its weight, blinks, looks at what the child holds, bounces happily, tilts its head, thinks, talks, yawns and slowly falls asleep, with real eyelids in its own face colour. Clips: [drag to arrange](docs/media/sequence-drag.mp4), [falling asleep](docs/media/falling-asleep.mp4), [counting sheep over the fence](docs/media/sheep-fence.mp4), [Pan Sowa flying in](docs/media/owl-flight.mp4).
 
 The look is "like being inside a cloud": milky translucent layers, drifting pastel gradients in each land's colours, soft glows and light motes, and an environment that breathes slowly in step with the characters (`src/feel/`).
 

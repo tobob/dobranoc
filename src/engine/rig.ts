@@ -94,6 +94,39 @@ export function eyeShift(rig: Rig): number {
 /** Where a wing joins the body, and how far a wing turns at most (scene.ts WING_BODY, WING_TURN). */
 const WING_BODY: [number, number] = [50, 60];
 const WING_TURN = 28;
+/** how far each half of a beak opens (degrees) at a fully open mouth */
+const BEAK_OPEN = 20;
+
+/**
+ * Where an ear, beak or wing tip turns (app addition), worked out once per part from the picture:
+ *   - an ear: at its root — the end nearest the head's middle — and it droops outwards (dir ±1 by side);
+ *   - a beak: at its base, the edge nearest the eyes; dir = which way it points (1 right or down, −1 left);
+ *   - a wing tip: where it joins its wing (the end nearest the body's middle).
+ */
+export function partPivot(part: PartName, b: Box, face: { x: number; y: number }): [number, number, number] | undefined {
+  const cx = b.x + b.width / 2;
+  const cy = b.y + b.height / 2;
+  const edge = (): [number, number] => {
+    const dx = face.x - cx;
+    const dy = face.y - cy;
+    if (Math.abs(dx) * b.height > Math.abs(dy) * b.width) return [dx > 0 ? b.x + b.width : b.x, cy];
+    return [cx, dy > 0 ? b.y + b.height : b.y];
+  };
+  if (part === 'earL' || part === 'earR') {
+    const [x, y] = edge();
+    return [x, y, cx < face.x ? -1 : 1];
+  }
+  if (part === 'beakTop' || part === 'beakBottom' || part === 'beak') {
+    const [x, y] = edge();
+    const horizontal = y === cy;
+    return [x, y, horizontal ? (cx > x ? 1 : -1) : 1];
+  }
+  if (part === 'tipL' || part === 'tipR') {
+    const [x, y] = edge();
+    return [x, y, 1];
+  }
+  return undefined;
+}
 
 /** scale (sx, sy) round (cx, cy) */
 function scaleAt(cx: number, cy: number, sx: number, sy: number): Transforms3d {
@@ -127,11 +160,45 @@ function wingBeat(b: Box, flap: number): Transforms3d {
  * `eyeK` = eyeShift(rig), `smile` = the mouth is a stroked curve (it opens as a drawn mouth, see Character.tsx),
  * `wing` = the box of a whole wing side (several `pk-arm-l*` parts), `winged` = a picture in WINGS.
  */
-export function partTransform(part: PartName, b: Box, v: Parts, face: number, eyeK: number, smile: boolean, wing?: Box, winged?: boolean): Transforms3d {
+export function partTransform(
+  part: PartName,
+  b: Box,
+  v: Parts,
+  face: number,
+  eyeK: number,
+  smile: boolean,
+  wing?: Box,
+  winged?: boolean,
+  /** app: the eyes have lids (Character draws them), so a blink no longer squashes the eye */
+  lids?: boolean,
+  /** app: a hinge [x, y, dir] for beaks (the base of the beak, dir 1 = it points right/down, −1 left) and ears */
+  pivot?: [number, number, number],
+): Transforms3d {
   'worklet';
   const cx = b.x + b.width / 2;
   const cy = b.y + b.height / 2;
   switch (part) {
+    case 'earL':
+    case 'earR': {
+      const a = v[part] ?? 0;
+      if (!a || !pivot) return [];
+      return rotateAt(a * pivot[2], pivot[0], pivot[1]);
+    }
+    case 'beakTop':
+    case 'beakBottom':
+    case 'beak': {
+      const open = Math.min(1, Math.max(0, v.mouth));
+      if (open < 0.01 || !pivot) return [];
+      if (part === 'beak') return scaleAt(pivot[0], pivot[1], 1 + 0.1 * open, 1 + 0.22 * open);
+      const deg = BEAK_OPEN * open * pivot[2];
+      return rotateAt(part === 'beakTop' ? -deg : deg, pivot[0], pivot[1]);
+    }
+    case 'tipL':
+    case 'tipR': {
+      const a = v[part] ?? 0;
+      if (!a || !pivot) return [];
+      return rotateAt(a, pivot[0], pivot[1]);
+    }
     case 'mouth':
       if (v.sad > 0 && smile) return scaleAt(cx, cy, 1, sadSmile(v.sad));
       return v.mouth && !smile ? scaleAt(cx, b.y, 1, 1 + 0.9 * v.mouth) : [];
@@ -141,7 +208,7 @@ export function partTransform(part: PartName, b: Box, v: Parts, face: number, ey
       const gy = v.gazeY * eyeK * 0.6;
       if (gx || gy) t.push({ translateX: gx }, { translateY: gy });
       if (v.wow > 0) t.push(...scaleAt(cx, cy, wowEyes(v.wow), wowEyes(v.wow)));
-      if (v.blink) t.push(...scaleAt(cx, cy, 1, Math.max(0.08, 1 - v.blink)));
+      if (v.blink && !lids) t.push(...scaleAt(cx, cy, 1, Math.max(0.08, 1 - v.blink)));
       return t;
     }
     case 'legL':

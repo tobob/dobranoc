@@ -19,7 +19,8 @@ import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { joyArc, joyArcs, MOUTH_INSIDE, MOUTH_LINE, mouthMix, openMouth, sleepArc, TONGUE } from './face';
 import type { Pose } from './life';
-import { eyeShift, isNode, partTransform, rigParts, unionBox, type Box, type Rig, type RigNode, type RigShape } from './rig';
+import { eyelidPath, rigLids, type Lid } from './lids';
+import { eyeShift, isNode, partNodes, partPivot, partTransform, rigParts, unionBox, type Box, type Rig, type RigNode, type RigShape } from './rig';
 
 const INK = '#4B4453';
 const pathCache = new Map<string, SkPath>();
@@ -32,7 +33,16 @@ function skPath(d: string): SkPath {
   return p;
 }
 
-type Ctx = { pose: SharedValue<Pose>; eyeK: number; winged: boolean };
+type Ctx = {
+  pose: SharedValue<Pose>;
+  eyeK: number;
+  winged: boolean;
+  /** eyelids by the node holding the eyes (null: the eyes squash on a blink, as in the channel) */
+  lids: Map<RigNode, Lid[]> | null;
+  /** the middle of the face (beak and ear hinges) and of the body (wing tips), picture units */
+  faceAt: { x: number; y: number };
+  bodyAt: { x: number; y: number };
+};
 
 function ShapeView({ s }: { s: RigShape }) {
   const p = skPath(s.d);
@@ -92,13 +102,15 @@ function NodeView({ node, ctx, beforeHead }: { node: RigNode; ctx: Ctx; beforeHe
 }
 
 function PartView({ node, ctx, children }: { node: RigNode; ctx: Ctx; children: ReactNode }) {
-  const { pose, eyeK, winged } = ctx;
+  const { pose, eyeK, winged, faceAt, bodyAt } = ctx;
   const part = node.part!;
   const box = node.box!;
   const side = node.side;
+  const lids = !!ctx.lids;
+  const pivot = useMemo(() => partPivot(part, box, part === 'tipL' || part === 'tipR' ? bodyAt : faceAt), [part, box, faceAt, bodyAt]);
   const transform = useDerivedValue(() => {
     const p = pose.value;
-    return partTransform(part, box, p.parts, p.face, eyeK, false, undefined, winged);
+    return partTransform(part, box, p.parts, p.face, eyeK, false, undefined, winged, lids, pivot);
   });
   // eyes give way to joy's arcs and to sleeping arcs
   const opacity = useDerivedValue(() => {
@@ -125,12 +137,51 @@ function EyeArcs({ node, ctx }: { node: RigNode; ctx: Ctx }) {
     return out;
   }, [node]);
   if (!sides.length) return null;
+  const lids = ctx.lids?.get(node) ?? [];
   return (
     <>
+      {lids.map((lid) => (
+        <EyeLid key={`lid-${lid.side}`} lid={lid} ctx={ctx} />
+      ))}
       {sides.map(({ side, box }) => (
         <EyeArc key={side} box={box} ctx={ctx} />
       ))}
     </>
+  );
+}
+
+/**
+ * An eyelid (lids.ts): the face/fur colour slides down over the eye, clipped to the eye, with a curved lower edge and
+ * the library ink line on it; the eye's own ring is drawn again on top. It follows the eyes' gaze shift and goes
+ * away when the closed arcs (joy ^, sleep ‿) take the eye's place.
+ */
+function EyeLid({ lid, ctx }: { lid: Lid; ctx: Ctx }) {
+  const { pose, eyeK } = ctx;
+  const pad = lid.sw;
+  const shape = useDerivedValue(() => {
+    const v = pose.value.parts;
+    if (joyArcs(v.joy) || (v.asleep ?? 0) >= 0.5) return null;
+    return eyelidPath(lid.box, v.blink, pad);
+  });
+  const fill = useDerivedValue(() => (shape.value ? (Skia.Path.MakeFromSVGString(shape.value.fill) ?? Skia.Path.Make()) : Skia.Path.Make()));
+  const edge = useDerivedValue(() => (shape.value?.edge ? (Skia.Path.MakeFromSVGString(shape.value.edge) ?? Skia.Path.Make()) : Skia.Path.Make()));
+  const on = useDerivedValue(() => (shape.value ? 1 : 0));
+  const transform = useDerivedValue(() => {
+    const p = pose.value;
+    const gx = p.parts.gazeX * eyeK * p.face;
+    const gy = p.parts.gazeY * eyeK * 0.6;
+    return [{ translateX: gx }, { translateY: gy }];
+  });
+  return (
+    <Group transform={transform} opacity={on}>
+      <Group matrix={lid.eye.m}>
+        <Group clip={lid.clip}>
+          <Path path={fill} color={lid.color} />
+        </Group>
+        {lid.ring ? <Path path={lid.ring.path} color={INK} style="stroke" strokeWidth={lid.ring.sw} /> : null}
+        <Path path={edge} color={INK} style="stroke" strokeWidth={lid.sw} strokeCap="round" />
+      </Group>
+    </Group>
   );
 }
 
@@ -193,7 +244,15 @@ export function Character({ rig, pose, beforeHead, winged = false }: { rig: Rig;
   const eyeK = useMemo(() => eyeShift(rig), [rig]);
   // a picture without a `pk-head` part gets `beforeHead` on top of everything (still inside its own box)
   const hasHead = useMemo(() => !!rigParts(rig).head, [rig]);
-  const ctx = useMemo(() => ({ pose, eyeK, winged }), [pose, eyeK, winged]);
+  const lids = useMemo(() => rigLids(rig), [rig]);
+  const { faceAt, bodyAt } = useMemo(() => {
+    const body = rig.root.box ?? { x: 0, y: 0, width: 100, height: 100 };
+    const eyes = unionBox(partNodes(rig, 'eyes').map((n) => n.box!).filter(Boolean));
+    const head = unionBox(partNodes(rig, 'head').map((n) => n.box!).filter(Boolean));
+    const f = eyes ?? head ?? body;
+    return { faceAt: { x: f.x + f.width / 2, y: f.y + f.height / 2 }, bodyAt: { x: body.x + body.width / 2, y: body.y + body.height / 2 } };
+  }, [rig]);
+  const ctx = useMemo(() => ({ pose, eyeK, winged, lids, faceAt, bodyAt }), [pose, eyeK, winged, lids, faceAt, bodyAt]);
   const transform = useDerivedValue(() => {
     const p = pose.value;
     const k = p.size / 100;

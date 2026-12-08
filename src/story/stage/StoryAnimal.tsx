@@ -236,6 +236,9 @@ function animalPose(now: number, a: PoseArgs): Pose {
     v.gazeX = at.gx * at.on;
     v.gazeY = at.gy * at.on;
     if (parts.head) v.head += at.head * at.on;
+    // ears perk up towards what it watches
+    v.earL = (v.earL ?? 0) - 7 * at.on;
+    v.earR = (v.earR ?? 0) - 7 * at.on;
     p.rot += at.head * 0.15 * at.on;
   }
   // reactions
@@ -260,7 +263,11 @@ function animalPose(now: number, a: PoseArgs): Pose {
   }
   const st = ctl.stroke.get();
   v.sleepy = Math.max(v.sleepy, 0.55 * st);
-  if (st > 0) p.rot += 1.2 * st * Math.sin(now * 1.3); // leans into the hand, slowly
+  if (st > 0) {
+    p.rot += 1.2 * st * Math.sin(now * 1.3); // leans into the hand, slowly
+    v.earL = (v.earL ?? 0) + 12 * st;
+    v.earR = (v.earR ?? 0) + 12 * st;
+  }
   const sleepAt = ctl.sleepAt.get();
   let sleep = 0;
   if (sleepAt !== -1) sleep = fallAsleep(p, now - sleepAt, parts, act);

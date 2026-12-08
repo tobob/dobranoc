@@ -346,10 +346,18 @@ Port silnika z filmów (`pastelki/frontend/src/video`) do `src/engine/` — szcz
   i łagodne zgniecenie/rozciągnięcie (najwyżej 7 %), sprężyny mocno tłumione. Obrazek bez części rusza się cały.
   `life.ts` dostał przesuwanie ciężaru ciała, głowę za spojrzeniem, leniwy ogon, poruszenie skrzydeł i oddech we śnie.
   Rysunek się nie zmienia: ruszają się tylko transformacje i części `pk-*`.
+- `lids.ts` (2026-12-08, Bob: „mrugnięcie nie może zgniatać oka”) — prawdziwe powieki: płaski kształt w kolorze
+  twarzy/futra (ostatni wypełniony kształt pod środkiem oka), przycięty do kształtu oka (clip Skii), z zaokrągloną
+  dolną krawędzią i linią ink na niej; zamknięte oko to miękki łuk ‿. Mrugnięcie wolne (0,13 s w dół, 0,2 s w górę),
+  senne powieki opadają i drżą, ziewanie zaciska oczy powiekami.
+- Nowe części (dodaje je agent biblioteki, konwerter i silnik już je obsługują): `pk-ear-l`/`pk-ear-r` (uszy drgają,
+  stawiają się przy uwadze, opadają przy senności i podskakują z opóźnieniem), `pk-beak-top`/`pk-beak-bottom` albo
+  `pk-beak` (dziób otwiera się na zawiasie u nasady przy mówieniu i ziewaniu), `pk-arm-l-tip`/`pk-arm-r-tip` (końce
+  skrzydeł w grupie skrzydła, idą za uderzeniem z opóźnieniem). Pan Sowa leci seriami trzech uderzeń skrzydeł
+  i szybuje; ciało buja się przeciwnie do skrzydeł.
 
 Nie przeniesione (niepotrzebne w aplikacji albo na później): oś czasu, kamera i przejścia, nakładki tekstowe, montaż,
-eksport wideo; spirale „dizzy” są w `face.ts`, ale bez rysowania. Rigi z biblioteki nie mają części uszu, więc uszy
-ruszają się razem z głową.
+eksport wideo; spirale „dizzy” są w `face.ts`, ale bez rysowania.
 
 ## 11. Pytania do Boba
 
