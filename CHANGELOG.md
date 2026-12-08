@@ -5,3 +5,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 `store/whats-new.json`.
 
 ## [Unreleased]
+
+### Added
+
+- Prototype scene "Edyta under her blanket": pick one of three blankets, drag it over Edyta, she yawns and falls asleep.
+- Animation engine ported from the Pastelki videos (idle life, faces, particles, wind, wings) on Skia.

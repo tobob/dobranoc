@@ -8,16 +8,23 @@ Plik studia: czytaj go zanim zaczniesz pracę nad aplikacją, a po każdej istot
 | iOS bundle ID | `com.tobob.dobranoc` |
 | Android package | `com.tobob.dobranoc` |
 | EAS | konto `tobobu`, projectId w `app.json` → `extra.eas.projectId` (`studio link dobranoc`) |
-| Repo | `github.com/tobob/dobranoc` (do założenia) |
+| Repo | `github.com/tobob/dobranoc` (publiczne, MIT) |
 | Utworzona | 2026-12-08 |
 
 ## Co robi
 
-TODO: 2–3 zdania. Dla kogo, główny ekran, co jest offline / co wymaga sieci.
+Spokojny rytuał przed snem (5–10 min) dla dzieci 2–6 lat: Pan Sowa prosi o pomoc w usypianiu zwierzątek, liczenie owieczek z Edytą, kołysanka z gwiazd, aplikacja „zasypia”. Całkowicie offline, bez uprawnień, bez monetyzacji (decyzja Boba 2026-12-08). Koncepcja i wszystkie kwestie: `docs/CONCEPT.md` (SZKIC do akceptacji Boba).
 
 ## Architektura i pułapki
 
-TODO: kluczowe pliki, uprawnienia (lokalizacja, powiadomienia…), widgety, natywne moduły.
+- `src/engine/` — port silnika animacji z filmów Pastelek (Skia 2.14 + Reanimated 4 worklety): oddech, mrugnięcia, miny, usta, cząsteczki, wiatr, skrzydła. Zasada: liczby trzymamy zgodne z `pastelki/frontend/src/video` (komentarz na górze każdego pliku mówi, skąd).
+- Postaci: rysunki z biblioteki → `tools/art/rig.mjs` → `src/art/rigs/*.ts` (wygenerowane, nie edytować). Źródło: `tools/art/src/<slug>.svg` + wersja w `SOURCES`.
+- Scena prototypu: `src/scenes/edyta-blanket/`; nastrój „w chmurce” (Bob 2026-12-08): `src/feel/` (DuskMeadow, TouchGlow). Układ liczony z rozmiaru okna (iOS 27).
+- Pułapki Skii 2.14: `createPicture` w worklecie (UI) wywalał się na metodach canvasu → cząsteczki to pula `<Circle>`; `SkPath` jest niemutowalny (budowanie przez `Skia.PathBuilder`); `useFrameCallback().timeSinceFirstFrame` zeruje się przy ponownej rejestracji — zegar liczyć od `f.timestamp`.
+- Metro z `CI=1` nie przeładowuje plików — do pracy uruchamiać bez CI.
+- Brak uprawnień; Android `blockedPermissions` (także VIBRATE — haptyka przez `performAndroidHapticsAsync`).
+- Pliki `Particles.tsx` vs `particles.ts` kolidowały na macOS (system plików bez wielkości liter) → komponent nazywa się `ParticleLayer.tsx`.
+- DEV: `xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto full -AppleLanguages "(pl)"` odgrywa scenę sama (zrzuty). `openurl` z simctl pokazuje systemowe „Open in…?”, które zostaje do restartu symulatora.
 
 ## Sklepy
 
@@ -25,3 +32,5 @@ TODO: kluczowe pliki, uprawnienia (lokalizacja, powiadomienia…), widgety, naty
 - **Android:** nie wydana
 
 ## Historia
+
+- 2026-12-08: utworzona (`studio new`), koncepcja `docs/CONCEPT.md` (szkic), prototyp sceny „Edyta pod kocykiem” z portem silnika animacji z filmów.

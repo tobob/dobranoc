@@ -1,18 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback } from 'react';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { CREAM, INK } from '@/constants/ui';
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync().catch(() => {});
+SplashScreen.setOptions({ duration: 600, fade: true });
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  // Hide the splash once the first screen has laid out (everything is bundled, nothing to wait for).
+  const ready = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={styles.root} onLayout={ready}>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false, animation: 'fade', animationDuration: 500, contentStyle: { backgroundColor: INK.deep } }}>
+        {/* The evening has drags everywhere: no edge-swipe back. */}
+        <Stack.Screen name="index" options={{ gestureEnabled: false, statusBarStyle: 'light' }} />
+        <Stack.Screen name="grown-ups" options={{ contentStyle: { backgroundColor: CREAM.DEFAULT } }} />
+      </Stack>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({ root: { flex: 1, backgroundColor: INK.deep } });
