@@ -26,10 +26,12 @@ import { StoryPlayer, type PlayedStory } from './stage/StoryPlayer';
 
 export interface DevStart {
   /** auto-play: everything ('evening'), only up to the first choice ('choose'), or the story/ending given */
-  auto: 'evening' | 'choose' | 'story' | null;
+  auto: 'evening' | 'choose' | 'story' | 'goodnight' | null;
   animal?: string;
   variant?: string;
   ending?: 'sheep' | 'stars';
+  /** start the sky this dark (0 dusk … 1 night) to look at the night stages */
+  night?: number;
 }
 
 export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) {
@@ -39,6 +41,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     let e = startEvening(eveningDate(), getMemory());
     if (dev?.animal) e = step(e, getMemory(), { e: 'pick', animal: dev.animal, variant: dev.variant });
     if (dev?.ending) e = { ...e, phase: { k: 'ending', which: dev.ending } };
+    if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
   const send = useCallback((x: EveningEvent) => setEv((e) => step(e, getMemory(), x)), []);
@@ -50,7 +53,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     if (t0.get() < 0) t0.set(f.timestamp);
     clock.set((f.timestamp - t0.get()) / 1000);
   });
-  const night = useSharedValue(nightOf(ev));
+  const night = useSharedValue(dev?.night ?? (ev.phase.k === 'goodnight' ? 0.97 : nightOf(ev)));
 
   // a wish from the valley map: meet this animal next
   const used = useRef<string | null>(null);

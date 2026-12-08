@@ -12,6 +12,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ### Added
 
+- The goodnight ending rises into a living pastel sky (nebulae, Milky Way, twinkling and spiked stars, a falling star, puffy parallax clouds, a sleepy moon that peeks), the evening's night stages share it step by step, and the background follows a very gentle tilt parallax (grown-ups switch, off with Reduce Motion).
 - Story engine that plays any scenario file: an evening that branches (Pan Sowa offers 2–3 sleepy animals, each sleeping animal recommends friends), 3 or 5 animals, then counting sheep with Edyta or lighting the stars, then the app falls asleep.
 - 66 animals in six lands with 220+ short variants, built from a library of mini-games: tuck in, choose, find, count, match, sort, put in order, who is hiding, stroke, lights (every one by tap or drag, nothing to lose, a soft hint after two tries).
 - Dolina Snów: a map where every animal the child helped sleeps; new ones wait in a light mist.

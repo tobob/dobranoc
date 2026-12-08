@@ -25,7 +25,7 @@ export interface Memory {
   lastRegion?: string;
   lastEnding?: 'sheep' | 'stars';
   tonight?: { date: string; animals: TonightAnimal[] };
-  settings: { length: 'short' | 'long' };
+  settings: { length: 'short' | 'long'; /** the gentle tilt parallax of the sky (src/feel/tilt.tsx); undefined = on */ tilt?: boolean };
 }
 
 const EMPTY: Memory = { met: {}, settings: { length: 'short' } };

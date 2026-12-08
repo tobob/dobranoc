@@ -14,7 +14,7 @@ import { tx } from '@/story/text';
 
 /**
  * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" (tonight's facts and skills, kept only
- * on this device), the evening length (3 or 5 animals) and a reset. More settings (lullaby, second language, lock
+ * on this device), the evening length (3 or 5 animals), the gentle tilt parallax of the sky and a reset. More settings (lullaby, second language, lock
  * until morning — docs/CONCEPT.md §7) come later.
  */
 export default function GrownUps() {
@@ -27,6 +27,8 @@ export default function GrownUps() {
   const tonight = mem.tonight?.date === eveningDate() ? mem.tonight.animals : [];
   const skills = learningWords(tonight.flatMap((a) => a.learning), lang);
   const setLength = (length: 'short' | 'long') => setMemory((m) => ({ ...m, settings: { ...m.settings, length } }));
+  const setTilt = (tilt: boolean) => setMemory((m) => ({ ...m, settings: { ...m.settings, tilt } }));
+  const tiltOn = mem.settings.tilt !== false;
 
   return (
     <SafeAreaView style={styles.root}>
@@ -69,6 +71,24 @@ export default function GrownUps() {
                 ))}
               </View>
               <AppText style={styles.note}>{t('grownups.lengthNote')}</AppText>
+            </View>
+
+            <View style={styles.card}>
+              <AppText style={styles.title}>{t('grownups.tilt')}</AppText>
+              <View style={styles.row}>
+                {([true, false] as const).map((on) => (
+                  <Pressable
+                    key={String(on)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: tiltOn === on }}
+                    onPress={() => setTilt(on)}
+                    style={[styles.pill, tiltOn === on && styles.pillOn]}
+                  >
+                    <AppText style={[styles.pillText, tiltOn === on && styles.pillTextOn]}>{t(on ? 'grownups.on' : 'grownups.off')}</AppText>
+                  </Pressable>
+                ))}
+              </View>
+              <AppText style={styles.note}>{t('grownups.tiltNote')}</AppText>
             </View>
 
             <View style={styles.card}>

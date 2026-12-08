@@ -1,22 +1,29 @@
 /**
- * The app falls asleep (WORLD.md §2 end): the night meadow, Pan Sowa awake on watch, fireflies, „Dobranoc.
- * Kolorowych snów.”, and then the screen sinks slowly to almost black. No "again?" — the evening has an end.
+ * The app falls asleep (WORLD.md §2 end; Bob, 2026-12-08). Pan Sowa on the night meadow says „Dobranoc. Kolorowych
+ * snów.” and the camera slowly rises into the sky (≈ 11 s, eased in and out): the meadow and the owl slide down out of
+ * view, the stars, the sleepy moon and puffy clouds come down to meet us at their own depths, and we float in a calm
+ * pastel sky above a cloud bank — a star twinkles now and then, a soft falling star glides by, the moon peeks and
+ * closes its eye again. The lullaby plays and the screen sinks slowly to almost dark. No "again?" — the evening ends.
  */
-import { Canvas } from 'react-native-skia';
-import { useEffect, useMemo } from 'react';
+import { Canvas, Group } from 'react-native-skia';
+import { useCallback, useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { music, sfx } from '@/audio';
 import { INK } from '@/constants/ui';
 import { Particles, type Emitter } from '@/engine';
-import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
+import { DuskMeadow, LIFT, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { useLang } from '@/i18n';
 
 import { Bubble } from './stage/Bubble';
 import { useAnimalCtl, StoryAnimal, animalVerbs } from './stage/StoryAnimal';
 import { ENGINE_LINES } from './text';
 import { useSpeech } from './voice';
+
+/** the goodnight timeline, seconds from the start */
+export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, dimAt: 24, dimDur: 26, dimTo: 0.86 } as const;
 
 export function Goodnight({ clock, night, palette, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; children?: React.ReactNode }) {
   const lang = useLang();
@@ -28,23 +35,41 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
   const size = Math.min(width * 0.3, height * 0.2);
   const owl = { x: width * 0.72, feet: height * 0.62 };
   const dark = useSharedValue(0);
+  const lift = useSharedValue(0);
+  const t0 = useSharedValue(-1);
+  const local = useDerivedValue(() => (t0.get() < 0 ? 0 : clock.get() - t0.get()));
   useEffect(() => {
+    t0.set(clock.get());
     night.set(withTiming(1, { duration: 4000 }));
-    const id = setTimeout(() => speech.say([ENGINE_LINES.end, ENGINE_LINES.shh]), 1200);
-    dark.set(withDelay(9000, withTiming(0.82, { duration: 20000 })));
-    return () => clearTimeout(id);
+    const timers = [
+      setTimeout(() => speech.say([ENGINE_LINES.end, ENGINE_LINES.shh]), GOODNIGHT.say * 1000),
+      // as Pan Sowa says „Dobranoc”, the camera rises slowly into the sky
+      setTimeout(() => {
+        sfx('whoosh');
+        music.scene('lullaby'); // EveningScreen starts it with the phase; calling again is harmless
+        lift.set(withTiming(1, { duration: GOODNIGHT.riseDur * 1000, easing: Easing.inOut(Easing.sin) }));
+      }, GOODNIGHT.rise * 1000),
+      setTimeout(() => sfx('sleep'), GOODNIGHT.dimAt * 1000),
+    ];
+    dark.set(withDelay(GOODNIGHT.dimAt * 1000, withTiming(GOODNIGHT.dimTo, { duration: GOODNIGHT.dimDur * 1000, easing: Easing.inOut(Easing.quad) })));
+    return () => timers.forEach(clearTimeout);
     // once
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const darkStyle = useAnimatedStyle(() => ({ opacity: dark.get() }));
+  const groundT = useDerivedValue(() => [{ translateY: lift.get() * LIFT.ground * height }]);
   const layout = { width, height, horizon: height * 0.55, ground: owl.feet - size * 0.08 };
   const emitters: Emitter[] = useMemo(() => [{ id: 'ff', type: 'fireflies', start: 0, dur: 1e6, rate: 1.2, area: { x: 0, y: height * 0.45, w: width, h: height * 0.45 } }], [width, height]);
+  const twinkle = useCallback(() => sfx('star', { volume: 0.5 }), []);
+  const fall = useCallback(() => sfx('shooting-star'), []);
   return (
     <View style={styles.root}>
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} />
-        <StoryAnimal id="owl" pic="owl" x={owl.x} feet={owl.feet} size={size} clock={clock} ctl={ctl} cover={null} />
-        <Particles t={clock} emitters={emitters} short={Math.min(width, height)} />
+        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} lift={lift} dream skyT={local} onTwinkle={twinkle} onFall={fall} />
+        <Group transform={groundT}>
+          <StoryAnimal id="owl" pic="owl" x={owl.x} feet={owl.feet} size={size} clock={clock} ctl={ctl} cover={null} />
+          <Particles t={clock} emitters={emitters} short={Math.min(width, height)} />
+        </Group>
         <Vignette layout={layout} night={night} />
       </Canvas>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dark, darkStyle]} />

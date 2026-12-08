@@ -13,6 +13,8 @@ import { EveningScreen, type DevStart } from '@/story/EveningScreen';
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto choose               # wake the owl, stop at the choice
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAnimal edyta -dobranocVariant blanket   # one story, auto
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocEnding stars              # an ending (sheep | stars)
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto goodnight           # straight to the goodnight sky
+ *   add `-dobranocNight 0.7` to start the sky that dark, `-dobranocTilt sweep` to fake a slow tilt (no sensor)
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocScreen valley              # or grown-ups (gate skipped)
  *   add `-dobranocLang pl` to any of them to force the language
  * (`-dobranocAuto none` with an animal: open it without auto-play; `-dobranocAuto full` = the old Edyta prototype)
@@ -27,14 +29,16 @@ export default function Evening() {
     let animal = params.devAnimal ?? arg('dobranocAnimal');
     let variant = params.variant ?? arg('dobranocVariant');
     const ending = params.ending ?? arg('dobranocEnding');
+    const nightArg = Number(arg('dobranocNight'));
     if (auto === 'full' || auto === 'pick') [auto, animal, variant] = ['story', 'edyta', 'blanket'];
     const out: DevStart = {
-      auto: auto === 'evening' || auto === 'choose' ? auto : (animal || ending) && auto !== 'none' ? 'story' : null,
+      auto: auto === 'evening' || auto === 'choose' || auto === 'goodnight' ? auto : (animal || ending) && auto !== 'none' ? 'story' : null,
       animal: animal || undefined,
       variant: variant || undefined,
       ending: ending === 'sheep' || ending === 'stars' ? ending : undefined,
+      night: nightArg >= 0 && nightArg <= 1 && arg('dobranocNight') != null ? nightArg : undefined,
     };
-    return out.auto || out.animal || out.ending ? out : undefined;
+    return out.auto || out.animal || out.ending || out.night != null ? out : undefined;
   }, [params.auto, params.devAnimal, params.variant, params.ending]);
   useEffect(() => {
     if (!__DEV__ || Platform.OS !== 'ios') return;

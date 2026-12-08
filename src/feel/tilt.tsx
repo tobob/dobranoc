@@ -1,0 +1,108 @@
+/**
+ * A very gentle tilt parallax for the sky and the background (Bob, 2026-12-08): when the phone tilts a little, the
+ * layers behind the characters slide a few points, the far ones more than the near ones (stars ≈ 8 pt, the back hill
+ * ≈ 2 pt; the characters' plane and the front hill stay put). Translation only, no rotation or zoom.
+ *
+ * Gravity from Reanimated's `useAnimatedSensor` (no extra native module), heavily low-passed (≈ 0.6 s) and measured
+ * against a slowly re-centring rest pose (≈ 6 s), so any way of holding the phone feels neutral. Off with iOS Reduce
+ * Motion, with the grown-ups' switch „Ruch przy przechylaniu”, and while the app is in the background (the sensor
+ * component unmounts).
+ *
+ * DEV: `-dobranocTilt sweep` fakes a slow tilt sweep (the simulator has no accelerometer).
+ */
+import { useEffect, useState } from 'react';
+import { AppState, Platform, Settings } from 'react-native';
+import { SensorType, useAnimatedSensor, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
+
+import { useMemory } from '@/story/memory';
+
+export type Tilt = { x: number; y: number };
+
+/** how far each depth slides at full tilt, in points */
+export const TILT_PX = { cosmos: 9, stars: 8, moon: 7, farClouds: 6, glow: 5, nearClouds: 4, mist: 3, backHill: 2 } as const;
+
+const SMOOTH = 0.6; // s, low-pass of the reading
+const RECENTER = 6; // s, how slowly the rest pose follows
+const FULL = 0.22; // a change of ≈ 13° of gravity direction = full tilt
+
+const fakeSweep = __DEV__ && Platform.OS === 'ios' && Settings.get('dobranocTilt') === 'sweep';
+
+function useAppActive() {
+  const [active, setActive] = useState(AppState.currentState === 'active');
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => setActive(s === 'active'));
+    return () => sub.remove();
+  }, []);
+  return active;
+}
+
+/** the shared tilt (−1 … 1 per axis, already smoothed); stays at 0 when tilt is off */
+export function useTilt(): { tilt: SharedValue<Tilt>; on: boolean } {
+  const tilt = useSharedValue<Tilt>({ x: 0, y: 0 });
+  const reduced = useReducedMotion();
+  const mem = useMemory();
+  const active = useAppActive();
+  const on = !reduced && mem.settings.tilt !== false && active;
+  useEffect(() => {
+    if (!on) tilt.set({ x: 0, y: 0 });
+  }, [on, tilt]);
+  return { tilt, on };
+}
+
+type Filter = { fx: number; fy: number; bx: number; by: number; init: number };
+
+function step(f: Filter, gx: number, gy: number, dt: number): Tilt {
+  'worklet';
+  if (!f.init) {
+    f.fx = f.bx = gx;
+    f.fy = f.by = gy;
+    f.init = 1;
+  }
+  const a = 1 - Math.exp(-dt / SMOOTH);
+  const b = 1 - Math.exp(-dt / RECENTER);
+  f.fx += (gx - f.fx) * a;
+  f.fy += (gy - f.fy) * a;
+  f.bx += (f.fx - f.bx) * b;
+  f.by += (f.fy - f.by) * b;
+  const soft = (v: number) => v / Math.sqrt(1 + v * v);
+  return { x: soft((f.fx - f.bx) / FULL), y: soft((f.fy - f.by) / FULL) };
+}
+
+/** mounted only while tilt is on: reads gravity and writes the smoothed tilt */
+export function TiltSensor({ tilt }: { tilt: SharedValue<Tilt> }) {
+  return fakeSweep ? <FakeTilt tilt={tilt} /> : <RealTilt tilt={tilt} />;
+}
+
+function RealTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
+  const sensor = useAnimatedSensor(SensorType.GRAVITY, { interval: 33 });
+  const f = useSharedValue<Filter>({ fx: 0, fy: 0, bx: 0, by: 0, init: 0 });
+  useFrameCallback((fr) => {
+    const g = sensor.sensor.get();
+    const m = Math.hypot(g.x, g.y, g.z);
+    if (m < 0.01) return;
+    const st = { ...f.get() };
+    tilt.set(step(st, g.x / m, g.y / m, Math.min(0.1, (fr.timeSincePreviousFrame ?? 16) / 1000)));
+    f.set(st);
+  });
+  return null;
+}
+
+function FakeTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
+  const f = useSharedValue<Filter>({ fx: 0, fy: 0, bx: 0, by: 0, init: 0 });
+  useFrameCallback((fr) => {
+    const s = fr.timeSinceFirstFrame / 1000;
+    // a hand slowly rocking the phone ≈ ±15° left–right and ±10° forward–back
+    const gx = 0.26 * Math.sin((2 * Math.PI * s) / 7);
+    const gy = 0.17 * Math.sin((2 * Math.PI * s) / 11);
+    const st = { ...f.get() };
+    tilt.set(step(st, gx, gy, Math.min(0.1, (fr.timeSincePreviousFrame ?? 16) / 1000)));
+    f.set(st);
+  });
+  return null;
+}
+
+/** a translate for a layer at depth `px` (moves against the tilt) */
+export function tiltShift(t: Tilt, px: number): { x: number; y: number } {
+  'worklet';
+  return { x: -t.x * px, y: t.y * px };
+}
