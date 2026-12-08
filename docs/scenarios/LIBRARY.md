@@ -1,0 +1,727 @@
+# Pastelki library inventory (snapshot 2026-12-08, 670 drawings)
+
+Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/files/<slug>/<slug>-v<n>.svg. Generated once from the API; do NOT crawl the site, use this file.
+
+## Zwierzęta (, 93)
+
+- alpaka (alpaka / alpaca) v2
+- bazancica-w-gniezdzie (bażancica w gnieździe / pheasant hen on her nest) v1
+- bazant (bażant / pheasant) v3
+- bear (miś brunatny / bear) v4
+- bee (pszczoła / bee) v4
+- bird (ptaszek / bird) v5
+- bobr (bóbr / beaver) v3
+- bocian (bocian / stork) v1
+- bocian-bialy (bocian biały / white stork) v1
+- butterfly (motyl / butterfly) v3
+- cat (kot / cat) v4
+- crow (wrona / crow) v2
+- delfin (delfin / dolphin) v2
+- dinosaur (dinozaur / dinosaur) v4
+- dog (pies / dog) v7
+- duck (kaczka / duck) v4
+- dzieciol (dzięcioł / woodpecker) v1
+- dzieciol-duzy (dzięcioł duży / great spotted woodpecker) v1
+- fish (rybka / fish) v4
+- flamingo (flaming / flamingo) v4
+- foka (foka / seal) v2
+- fox (lis / fox) v6
+- frog (żaba / frog) v4
+- gil (gil / bullfinch) v1
+- gil-samica (gil (samica) / female bullfinch) v1
+- giraffe (żyrafa / giraffe) v4
+- golab (gołąb / pigeon) v1
+- hedgehog (jeż / hedgehog) v4
+- hen (kura / hen) v4
+- hipopotam (hipopotam / hippo) v2
+- horse (koń / horse) v4
+- jaskolka-dymowka (jaskółka dymówka / barn swallow) v1
+- jednorozec (jednorożec / unicorn) v2
+- jemioluszka (jemiołuszka / Bohemian waxwing) v1
+- jez-z-jablkiem (jeż z jabłkiem / hedgehog with an apple) v2
+- jezozwierz (jeżozwierz / porcupine) v1
+- kaczka-krzyzowka (kaczka krzyżówka / mallard) v1
+- kangur (kangur / kangaroo) v5
+- kapibara-2 (kapibara / capybara) v1
+- koala (koala / koala) v2
+- kogut (kogut / rooster) v5
+- kos (kos / blackbird) v1
+- kot-drzemie (kot drzemie / napping cat) v1
+- kot-idzie (kot idzie / walking cat) v1
+- krab (krab / crab) v2
+- krokodyl-przyjazny-bez-zebow (krokodyl (przyjazny, bez zębów) / friendly crocodile) v4
+- krowa (krowa / cow) v1
+- labedz (łabędź / swan) v1
+- ladybug (biedronka / ladybug) v5
+- leniwiec (leniwiec / sloth) v1
+- lew (lew / lion) v1
+- lis-polarny-latem (lis polarny latem / Arctic fox in summer) v1
+- lis-polarny-zima (lis polarny zimą / Arctic fox in winter) v1
+- malpka (małpka / monkey) v1
+- mazurek (mazurek / tree sparrow) v1
+- mouse (myszka / mouse) v4
+- nosorozec (nosorożec / rhinoceros) v2
+- octopus (ośmiornica / octopus) v5
+- osiolek (osiołek / donkey) v6
+- owieczka-po-strzyzeniu (owieczka po strzyżeniu / sheep after shearing) v1
+- owl (sowa / owl) v4
+- panda (panda / panda) v2
+- papuga-ara (papuga ara / macaw) v1
+- pardwa-latem (pardwa latem / ptarmigan in summer) v1
+- pardwa-zima (pardwa zimą / ptarmigan in winter) v1
+- parrot (papuga / parrot) v4
+- pelikan (pelikan / pelican) v1
+- penguin (pingwin / penguin) v2
+- pig (świnka / pig) v4
+- pingwinek-na-lodzie (pingwinek na lodzie / penguin on the ice) v7
+- pingwinek-z-kokardka (pingwin z muszką / penguin with a bow tie) v7
+- rabbit (królik / rabbit) v4
+- sarna (sarna / roe deer) v1
+- sheep (owca / sheep) v2
+- sikora-bogatka (sikora bogatka / great tit) v1
+- slon (słoń / elephant) v1
+- snail (ślimak / snail) v4
+- sojka (sójka / Eurasian jay) v1
+- squirrel (wiewiórka / squirrel) v4
+- turtle (żółw / turtle) v4
+- tygrys (tygrys / tiger) v1
+- whale (wieloryb / whale) v4
+- wilk (wilk / wolf) v3
+- worm (robaczek / worm) v4
+- wrobel (wróbel / house sparrow) v1
+- zaba-z-wielkimi-oczami-2 (żaba z wielkimi oczami / big-eyed frog) v1
+- zajac (zając / hare) v3
+- zebra-2 (zebra / zebra) v1
+- zlota-rybka (złota rybka / goldfish) v3
+- zolna (żołna / bee-eater) v1
+- zolw-ladowy (żółw lądowy / tortoise) v1
+- zuraw (żuraw / crane bird) v3
+- zyrafa-maluch-z-kokardka (żyrafa maluch z kokardką / baby giraffe with a bow) v5
+
+## Natura i pogoda (, 58)
+
+- acorn (żołądź / acorn) v3
+- cebulka-tulipana (cebulka tulipana / tulip bulb) v1
+- cloud (chmurka / cloud) v3
+- dmuchawiec (dmuchawiec / dandelion clock) v1
+- flower (kwiatek / flower) v1
+- gajno-wiewiorki (gajno wiewiórki / squirrel's drey) v1
+- galazka-jarzebiny (gałązka jarzębiny / rowan twig with berries) v1
+- iceberg (góra lodowa / iceberg) v1
+- jablon-jesien (jabłoń jesienią / apple tree in autumn) v1
+- jablon-wiosna (jabłoń wiosną / apple tree in spring) v1
+- jablon-zima (jabłoń zimą / apple tree in winter) v1
+- kaczka-na-stawie (kaczka na stawie / duck on a pond) v1
+- kaktus (kaktus / cactus) v1
+- kamien (kamień / stone) v1
+- karmnik (karmnik / bird feeder) v1
+- kasztan (kasztan / chestnut) v1
+- kepka-trawy (kępka trawy / tuft of grass) v1
+- kepka-trawy-ze-szronem (kępka trawy ze szronem / frosted grass) v1
+- kielek (kiełek / sprout) v1
+- klosy-pszenicy (kłosy pszenicy / ears of wheat) v1
+- krzak-z-czerwonymi-owocami (krzak z czerwonymi owocami / bush with red berries) v1
+- leaf (listek / leaf) v1
+- lisc-jesienny (liść jesienny / autumn leaf) v2
+- lisc-ze-szronem (liść ze szronem / frosted leaf) v1
+- maly-wulkan (mały wulkan / little volcano) v1
+- mloda-leszczyna (młoda leszczyna / hazel seedling) v1
+- mlody-dab-z-zoledzia (młody dąb z żołędzia / oak seedling) v1
+- moon (księżyc / moon) v3
+- muchomor (muchomor / fly agaric) v1
+- mushroom (grzybek / mushroom) v3
+- muszelka (muszelka / seashell) v1
+- nasionko (nasionko / seed) v1
+- osniezony-szczyt (ośnieżony szczyt / snowy mountain peak) v1
+- pokrzywa (pokrzywa / stinging nettle) v1
+- pond (staw / pond) v1
+- pszenica-ozima-kielki (kiełki pszenicy ozimej / winter wheat sprouts) v1
+- rainbow (tęcza / rainbow) v1
+- raindrop (kropla deszczu / raindrop) v3
+- roza (róża / rose) v1
+- sea (morze / sea) v3
+- slady-kota (ślady kota / cat tracks) v1
+- slady-lisa (ślady lisa / fox tracks) v1
+- slady-ptaszka (ślady ptaszka / bird tracks) v1
+- slady-sarny (ślady sarny / roe deer tracks) v1
+- slady-zajaca (ślady zająca / hare tracks) v1
+- slonecznik (słonecznik / sunflower) v3
+- slonecznik-w-doniczce (słonecznik w doniczce / sunflower in a pot) v1
+- snowflake (płatek śniegu / snowflake) v1
+- sople (sople / icicles) v1
+- star (gwiazdka / star) v1
+- stokrotka (stokrotka / daisy) v3
+- suche-kwiaty-z-nasionkami (suche kwiaty z nasionkami / dry flower heads with seeds) v1
+- sun (słońce / sun) v3
+- tree (drzewo / tree) v3
+- tulipan (tulipan / tulip) v1
+- turbina-wiatrowa (turbina wiatrowa / wind turbine) v2
+- zaba-z-parasolka (żaba z parasolką / frog with an umbrella) v1
+- zamarzniety-staw (zamarznięty staw / frozen pond) v1
+
+## Jedzenie (, 51)
+
+- ananas (ananas / pineapple) v1
+- ananas-w-okularach (ananas w okularach / pineapple with sunglasses) v1
+- apple (jabłko / apple) v3
+- banana (banan / banana) v3
+- blueberries (borówki / blueberries) v3
+- bone (kość / bone) v1
+- bread (chleb / bread) v3
+- brokul (brokuł / broccoli) v1
+- cake (tort / cake) v3
+- carrot (marchewka / carrot) v1
+- cheese (ser / cheese) v1
+- cherry (wiśnie / cherries) v3
+- ciastko (ciastko / cookie) v1
+- ciastko-z-kawalkiem-czekolady (ciastko z kawałkiem czekolady / chocolate chip cookie) v1
+- corn (kukurydza / corn) v1
+- egg (jajko / egg) v3
+- fioletowy-baklazan (fioletowy bakłażan / eggplant) v1
+- grapes (winogrona / grapes) v3
+- hay (siano / hay) v3
+- honey (miód / honey) v3
+- jezyna (jeżyna / blackberry) v1
+- kalafior (kalafior / cauliflower) v1
+- kapusta (kapusta / cabbage) v1
+- kiwi (kiwi / kiwi) v1
+- kubeczek-z-truskawkami (kubeczek z truskawkami / cup of strawberries) v1
+- lemon (cytryna / lemon) v3
+- lody-w-rozku (lody w rożku / ice cream cone) v1
+- milk (mleko / milk) v1
+- miseczka-z-ziarenkami (miseczka z ziarenkami / bowl of seeds) v1
+- mleko-w-butelce (mleko w butelce / bottle of milk) v1
+- obiad-na-talerzu (obiad na talerzu / dinner on a plate) v1
+- ogorek (ogórek / cucumber) v1
+- orange (pomarańcza / orange) v3
+- orzech-laskowy (orzech laskowy / hazelnut) v1
+- pear (gruszka / pear) v3
+- peas (groszek / peas) v1
+- pierogi (pierogi / dumpling) v1
+- pizza (pizza / pizza) v1
+- platki-owsiane-w-miseczce (płatki owsiane w miseczce / oat flakes in a bowl) v1
+- plum (śliwka / plum) v3
+- pokrojone-jablko (pokrojone jabłko / apple slices) v1
+- przekrojona-cebula (przekrojona cebula / half an onion) v1
+- pumpkin (dynia / pumpkin) v3
+- rogalik (rogalik / croissant) v1
+- sandwich (kanapka / sandwich) v7
+- slonina-dla-ptakow (słonina dla ptaków / suet for birds) v1
+- strawberry (truskawka / strawberry) v3
+- tomato (pomidor / tomato) v3
+- watermelon (arbuz / watermelon) v1
+- worek-maki (worek mąki / sack of flour) v1
+- zolta-gruszka-z-lisciem (żółta gruszka z liściem / pear with a leaf) v1
+
+## W domu (, 49)
+
+- bed (łóżko / bed) v1
+- book (książka / book) v1
+- chusteczka (chusteczka / tissue) v1
+- clock (zegar / clock) v1
+- crayon (kredka / crayon) v1
+- cup (kubek / cup) v1
+- druty-z-szalikiem (druty z szalikiem / knitting needles with a scarf) v1
+- grabie (grabie / rake) v1
+- grzebien-do-wlosow (grzebień do włosów / hair comb) v3
+- kalamarz-z-piorkiem (kałamarz z piórkiem / inkwell with a feather) v1
+- kaloryfer (kaloryfer / radiator) v1
+- kapibara-w-kapieli (kapibara w kąpieli / capybara in the bath) v3
+- key (klucz / key) v3
+- klebek-welny (kłębek wełny / ball of yarn) v1
+- koc-piknikowy (koc piknikowy / picnic blanket) v1
+- kolowrotek (kołowrotek / spinning wheel) v1
+- koszyk (koszyk / basket) v1
+- kropla-miodu-na-lyzeczce (kropla miodu na łyżeczce / honey dipper) v1
+- krzeslo (krzesło / chair) v1
+- kubek-z-kostka-lodu (kubek z kostką lodu / glass of water with an ice cube) v1
+- kurek-na-wietrze (kurek na wietrze / weathercock) v2
+- lamp (lampka / lamp) v1
+- lampka-i-pilka-ziemia (lampka i piłka-Ziemia / a lamp and a ball as the Earth) v2
+- lodowka (lodówka / fridge) v1
+- maly-kot-z-klebkiem-welny (mały kot z kłębkiem wełny / kitten with a ball of yarn) v1
+- miseczka-z-woda (miseczka z wodą / bowl of water) v1
+- nocnik (nocnik / potty) v3
+- nozyczki (nożyczki / scissors) v1
+- okno-zima (okno zimą / window in winter) v1
+- pillow (poduszka / pillow) v3
+- pralka (pralka / washing machine) v3
+- pranie-na-sznurku (pranie na sznurku / laundry on a line) v1
+- rolka-papieru-toaletowego (rolka papieru toaletowego / toilet paper roll) v1
+- soap (mydło / soap) v3
+- solniczka-i-pieprzniczka (solniczka i pieprzniczka / salt and pepper shakers) v1
+- spoon (łyżka / spoon) v1
+- stol (stół / table) v1
+- szczoteczka-do-mycia-butelek (szczoteczka do mycia butelek / bottle brush) v1
+- szczoteczka-do-wlosow (szczoteczka do włosów / hairbrush) v4
+- szklanka (szklanka / glass) v1
+- talerz (talerz / plate) v1
+- telefon-komorkowy (telefon komórkowy / mobile phone) v1
+- termometr (termometr / thermometer) v1
+- toothbrush (szczoteczka do zębów / toothbrush) v2
+- tubka-pasty-do-zebow (tubka pasty do zębów / toothpaste tube) v3
+- umbrella (parasol / umbrella) v3
+- walizka (walizka / suitcase) v1
+- walkie-talkie (walkie-talkie / walkie-talkie) v1
+- zolty-recznik (żółty ręcznik / towel) v1
+
+## Święta i przyjęcia (, 42)
+
+- adwentowy-lampion (adwentowy lampion / advent lantern) v3
+- aniolek (aniołek / little angel) v1
+- balon-z-usmiechem (balon z uśmiechem / smiling balloon) v1
+- balony (balony / balloons) v3
+- balwanek-z-miotla (bałwanek z miotłą / snowman with a broom) v1
+- choinka (choinka / Christmas tree) v1
+- choinkowa-bombka (choinkowa bombka / Christmas bauble) v3
+- ciastko-z-lukrem (ciastko z lukrem / iced cookie) v1
+- czapka-mikolaja (czapka mikołaja / santa hat) v1
+- domek-w-laponii (Domek w Laponii / Cabin in Lapland) v1
+- duzy-czerwony-balon (duży czerwony balon / big red balloon) v1
+- dyniowa-lampa (dyniowa lampa / pumpkin lantern) v1
+- dzwonek (dzwonek / bell) v4
+- elf (Elf / Elf) v1
+- fajerwerk (fajerwerk / firework) v1
+- gwiazda-betlejemska (gwiazda betlejemska / Star of Bethlehem) v1
+- gwiazda-wigilijna (gwiazda wigilijna / Christmas star) v2
+- gwiazdka-zimowa (gwiazdka zimowa / winter snowflake star) v1
+- kalendarz-adwentowy (kalendarz adwentowy / advent calendar) v1
+- kapelusz-czarodzieja (kapelusz czarodzieja / wizard hat) v1
+- kolorowy-baner-z-choragiewkami (kolorowy baner z chorągiewkami / bunting flags) v1
+- koperta-do-mikolaja (Koperta z listem do Mikołaja / Envelope for Santa) v1
+- krasnoludek (krasnoludek / garden gnome) v3
+- kubek-kakao (Kubek gorącego kakao / Mug of hot cocoa) v1
+- lampion (lampion / paper lantern) v1
+- mikolaj (mikołaj / Santa Claus) v1
+- muffinka-z-wisienka (muffinka z wisienką / cupcake with cherry) v1
+- pierniczek (pierniczek / gingerbread man) v1
+- piskle-w-jajku (pisklę w jajku / chick hatching) v1
+- renifer (renifer / reindeer) v1
+- reniferek-buzka (Buźka reniferka / Reindeer face) v1
+- sanie-mikolaja (Sanie Mikołaja / Santa's sleigh) v1
+- skarpeta-swiateczna (skarpeta świąteczna / Christmas stocking) v1
+- swieca-adwentowa (świeca adwentowa / Advent candle) v1
+- urodzinowa-swieczka (urodzinowa świeczka / birthday candle) v1
+- wielkanocny-zajaczek (wielkanocny zajączek / easter bunny) v1
+- wieniec-adwentowy (wieniec adwentowy / Advent wreath) v1
+- witraz-aniolek (witraż z aniołkiem / stained glass angel) v1
+- witraz-gwiazda (witraż z gwiazdą / stained glass star) v1
+- witraz-lampion (witraż z lampionem / stained glass lantern) v1
+- witraz-swieca (witraż ze świecą / stained glass candle) v1
+- worek-z-prezentami (Worek z prezentami / Sack of presents) v1
+
+## Ubranka (, 39)
+
+- bluza-z-kapturem (bluza z kapturem / hoodie) v1
+- boot (kalosz / rain boot) v1
+- ciepla-czapka-dla-misia (ciepła czapka dla misia / teddy bear's winter hat) v1
+- cieply-szalik-w-paski (ciepły szalik w paski / striped scarf) v1
+- czapka-z-daszkiem (czapka z daszkiem / baseball cap) v1
+- czapka-z-pomponem (czapka z pomponem / bobble hat) v1
+- czapka-z-uszami (czapka z uszami / bear ear hat) v1
+- hat (czapka / hat) v1
+- kapcie (kapcie / slippers) v5
+- kapcie-dla-dziecka (kapcie dla dziecka / baby slippers) v1
+- kapcie-w-ksztalcie-krolika (kapcie w kształcie królika / bunny slippers) v2
+- kapelusz-czarodzieja-z-gwiazdkami (kapelusz czarodzieja z gwiazdkami / wizard hat with stars) v1
+- kapelusz-kowbojski (kapelusz kowbojski / cowboy hat) v1
+- kapelusz-slomkowy (kapelusz słomkowy / straw hat) v3
+- kapelusz-z-piorkiem (kapelusz z piórkiem / feathered hat) v1
+- kolorowy-kostium-klauna (kolorowy kostium klauna / clown costume) v1
+- kombinezon (kombinezon / romper) v1
+- kombinezon-dinozaura (kombinezon dinozaura / dinosaur onesie) v1
+- koszulka (koszulka / t-shirt) v1
+- koszulka-w-paski (koszulka w paski / striped t-shirt) v1
+- koszulka-z-kieszonka (koszulka z kieszonką / pocket tee) v1
+- koszulka-z-sercem (koszulka z sercem / heart t-shirt) v1
+- kotek-w-kapeluszu (kotek w kapeluszu / kitten in a hat) v1
+- kozaczek (kozaczek / little ankle boot) v1
+- mitten (rękawiczka / mitten) v1
+- pizama (piżama / pyjamas) v1
+- plaszcz (płaszcz / coat) v1
+- plaszczyk-przeciwdeszczowy (płaszczyk przeciwdeszczowy / raincoat) v1
+- pomaranczowy-lis-zima-w-szaliku (pomarańczowy lis zimą w szaliku / fox in a scarf) v1
+- scarf (szalik / scarf) v1
+- shoe (bucik / shoe) v1
+- sock (skarpetka / sock) v1
+- spodenki (spodenki / shorts) v3
+- spodniczka (spódniczka / skirt) v1
+- stokrotkowy-wianek (stokrotkowy wianek / daisy crown) v1
+- sunglasses (okulary przeciwsłoneczne / sunglasses) v1
+- sweter (sweter / sweater) v3
+- sweterek-z-guzikami (sweterek z guzikami / cardigan with buttons) v1
+- sztormiak-zolty-z-kapturem (sztormiak żółty z kapturem / hooded raincoat) v1
+
+## Zabawki (, 36)
+
+- autko-wyscigowe (autko wyścigowe / toy race car) v1
+- baczek (bączek / spinning top) v1
+- ball (piłka / ball) v3
+- balloon (balonik / balloon) v3
+- block (klocek / toy block) v1
+- bucket (wiaderko / bucket) v1
+- ciuchcia-z-klockami (ciuchcia z klockami / toy train with blocks) v1
+- drum (bębenek / drum) v1
+- gift (prezent / gift) v1
+- grzechotka (grzechotka / rattle) v1
+- gumowa-kaczuszka (gumowa kaczuszka / rubber duck) v1
+- heart-toy (serduszko / heart) v3
+- kaczka-na-kolkach-do-ciagniecia (kaczka na kółkach do ciągnięcia / pull-along duck) v1
+- kite (latawiec / kite) v1
+- kon-na-biegunach (koń na biegunach / rocking horse) v1
+- koparka-z-wiaderkiem (koparka z wiaderkiem / bucket digger) v1
+- koparka-zabawka (koparka zabawka / toy digger) v1
+- koparka-zabawka-z-wiaderkiem (koparka-zabawka z wiaderkiem / toy digger with a bucket) v1
+- maly-robot (mały robot / little robot) v1
+- misio-w-czapce (misio w czapce / teddy bear in a hat) v1
+- party-hat (czapeczka urodzinowa / party hat) v2
+- pluszowa-zyrafa (pluszowa żyrafa / plush giraffe toy) v1
+- pluszowy-kotek (pluszowy kotek / plush kitten) v1
+- pluszowy-krolik (pluszowy królik / plush bunny) v1
+- pluszowy-lis (pluszowy lis / plush fox) v1
+- pluszowy-pies (pluszowy pies / plush dog) v1
+- pluszowy-slon (pluszowy słoń / plush elephant) v1
+- rakieta-zabawka (rakieta zabawka / toy rocket) v1
+- rowerek-trojkolowy (rowerek trójkołowy / tricycle) v1
+- shovel (łopatka / shovel) v3
+- snowman (bałwanek / snowman) v4
+- teddy (pluszowy miś / teddy bear) v3
+- zabawkowy-pociag (zabawkowy pociąg / toy train) v1
+- zjezdzalnia-dla-lalek (zjeżdżalnia dla lalek / doll slide) v1
+- zolta-kaczka-na-kolkach (żółta kaczka na kółkach / pull-along duck toy) v4
+- zolty-kubeczek-z-kaczuszka (żółty kubeczek z kaczuszką / duck bath toy cup) v1
+
+## Zwierzęce maluchy (, 34)
+
+- chick (kurczątko / chick) v4
+- chomik (chomik / hamster) v1
+- cielatko (cielątko / calf) v1
+- duckling (kaczątko / duckling) v4
+- dzik (dzik / wild boar) v1
+- foczka (foczka / little seal) v1
+- foka-maluch (foka maluch / baby seal) v1
+- golabek-w-gniezdzie (gołąbek w gnieździe / little pigeon in a nest) v1
+- jezyk (jeżyk / baby hedgehog) v1
+- kaczuszka-z-mama (kaczuszka z mamą / baby duck) v4
+- kangurek-w-woreczku (kangurek w woreczku / baby kangaroo in pouch) v1
+- kangurek-z-mama (kangurek z mamą / kangaroo with mum) v2
+- kitten (kotek / kitten) v4
+- koala-maluch (koala maluch / baby koala) v1
+- kotek-ze-skarpetka (kotek ze skarpetką / kitten with sock) v1
+- kozlatko (koźlątko / kid goat) v2
+- krokodylek-maluch (krokodylek maluch / baby crocodile) v1
+- kroliczek (króliczek / baby bunny) v1
+- kurczatko-w-skorupce (kurczątko w skorupce / chick hatching from egg) v1
+- lamb (owieczka / lamb) v2
+- maluch-pandy (maluch pandy / baby panda) v1
+- maly-lew (mały lew / lion cub) v1
+- maly-pies-szczeniak-z-pilka (mały pies szczeniak z piłką / puppy with a ball) v1
+- maly-wieloryb (mały wieloryb / baby whale) v1
+- mlode-lisiatko (młode lisiątko / fox cub) v1
+- mlody-slon (młody słoń / baby elephant) v1
+- mors-maluch (mors maluch / walrus pup) v1
+- pluszowy-zajac (pluszowy zając / plush bunny with long ears) v2
+- prosiaczek (prosiaczek / piglet) v2
+- puppy (szczeniaczek / puppy) v7
+- rodzinka-kaczek (rodzinka kaczek / duck family) v1
+- zolw-w-skorupie-z-kwiatkiem (żółw w skorupie z kwiatkiem / turtle with a flower) v1
+- zrebaczek (źrebaczek / foal) v5
+- zyrafka-w-szaliku (żyrafka w szaliku / giraffe in a scarf) v1
+
+## Owady i robaczki (, 33)
+
+- biedronka-na-lisciu (biedronka na liściu / ladybug on leaf) v4
+- bielinek (bielinek / cabbage white butterfly) v2
+- cykada-na-lisciu (cykada na liściu / cicada on a leaf) v1
+- cytrynek (cytrynek / brimstone butterfly) v1
+- gasienica (gąsienica / caterpillar) v5
+- gasienica-na-galazce (gąsienica na gałązce / caterpillar on a twig) v1
+- gasienica-pawika (gąsienica pawika / peacock butterfly caterpillar) v1
+- gasienica-z-lisciem (gąsienica z liściem / caterpillar eating a leaf) v1
+- jajeczka-motyla-na-lisciu (jajeczka motyla na liściu / butterfly eggs on a leaf) v2
+- komar (komar / mosquito) v1
+- konik-polny (konik polny / grasshopper) v1
+- mala-pszczolka-w-ulu (mała pszczółka w ulu / little bee in a hive) v1
+- modraszek (modraszek / common blue butterfly) v2
+- motyl-na-kwiatku (motyl na kwiatku / butterfly on a flower) v2
+- motylek-w-kropki (motylek w kropki / polka dot butterfly) v1
+- mrowka (mrówka / ant) v4
+- mucha (mucha / fly) v1
+- osa (osa / wasp) v1
+- pajak (pająk / spider) v4
+- paz-krolowej (paź królowej / swallowtail butterfly) v2
+- poczwarka-motyla (poczwarka motyla / butterfly chrysalis) v2
+- pszczolka-na-kwiatku (pszczółka na kwiatku / bee on flower) v2
+- ropucha (ropucha / toad) v1
+- rusalka-pawik (rusałka pawik / peacock butterfly) v1
+- slimak-w-muszli-na-lisciu (ślimak w muszli na liściu / snail on a leaf) v1
+- stonoga (stonoga / centipede) v1
+- swietlik (świetlik / firefly) v5
+- trzmiel (trzmiel / bumblebee) v4
+- wazka (ważka / dragonfly) v3
+- zaba-na-lisciu-lilii (żaba na liściu lilii / frog on a lily pad) v1
+- zielona-gasienica-na-jablku (zielona gąsienica na jabłku / caterpillar on an apple) v1
+- zuk (żuk / beetle) v2
+- zuk-gnojnik (żuk gnojnik / dung beetle) v1
+
+## Zwierzęce buźki (, 31)
+
+- buzka-dinozaura (buźka dinozaura / dinosaur face) v1
+- buzka-jeza (buźka jeża / hedgehog face) v1
+- buzka-kaczki (buźka kaczki / duck face) v1
+- buzka-konia (buźka konia / horse face) v1
+- buzka-kota (buźka kota / cat face) v1
+- buzka-kozki (buźka kózki / goat face) v1
+- buzka-krolika (buźka królika / rabbit face) v1
+- buzka-misia (buźka misia / bear face) v1
+- buzka-owieczki (buźka owieczki / sheep face) v1
+- buzka-pandy (buźka pandy / panda face) v1
+- buzka-psa (buźka psa / dog face) v1
+- buzka-slonia (buźka słonia / elephant face) v1
+- buzka-swinki (buźka świnki / pig face) v1
+- buzka-tygrysiatka (buźka tygrysiątka / tiger cub face) v1
+- buzka-wilka (buźka wilka / wolf face) v1
+- buzka-zaby (buźka żaby / frog face) v1
+- calf (cielątko / calf) v2
+- cow (krowa / cow) v4
+- elephant (słoń / elephant) v4
+- kapibara (kapibara / capybara) v2
+- lion (lew / lion) v4
+- lisek-na-spacerze (buźka lisa / fox face) v2
+- monkey (małpka / monkey) v4
+- mors (mors / walrus) v3
+- pingwin (pingwin / penguin face) v1
+- sowa-buzka (sowa buźka / owl face) v1
+- tiger (tygrys / tiger) v4
+- zaba-z-wielkimi-oczami (żaba z wielkimi oczami / big-eyed frog face) v1
+- zajac-buzka (zając buźka / hare face) v1
+- zebra (zebra / zebra) v2
+- zyrafa-buzka (żyrafa buźka / giraffe face) v1
+
+## Kosmos (, 30)
+
+- astronauta-mis (astronauta-miś / astronaut teddy bear) v3
+- gwiazda-kosmiczna-z-usmiechem (gwiazda kosmiczna z uśmiechem / smiling star) v1
+- gwiazda-polarna (gwiazda polarna / bright star) v1
+- gwiazda-spadajaca (gwiazda spadająca / shooting star) v3
+- gwiazda-w-koronie (gwiazda w koronie / star with crown) v1
+- gwiazdozbior-wielkiego-wozu (wielki wóz / big dipper) v3
+- helm-astronauty (hełm astronauty / space helmet) v1
+- jowisz (jowisz / Jupiter) v1
+- kometa (kometa / comet) v3
+- kometa-z-kolorowym-ogonem (kometa z kolorowym ogonem / colourful comet) v1
+- koparka-kosmiczna (koparka kosmiczna / space digger) v1
+- kosmiczna-kometa-z-ogonem (kosmiczna kometa z ogonem / comet with a tail) v1
+- kosmiczna-rakieta-z-oknem (kosmiczna rakieta z oknem / rocket with a window) v1
+- kosmiczny-kot (kosmiczny kot / space cat) v1
+- kosmiczny-pies-w-helmie (kosmiczny pies w hełmie / astronaut dog) v1
+- ksiezycowy-lazik (księżycowy łazik / moon rover) v1
+- mala-kometa-z-usmiechem (mała kometa z uśmiechem / smiling little comet) v1
+- maly-kosmita (mały kosmita / little alien) v3
+- maly-ufoludek-na-planecie (mały ufoludek na planecie / little alien on a planet) v1
+- mars (mars / Mars) v1
+- planeta-z-pierscieniem (planeta z pierścieniem / ringed planet) v3
+- pomaranczowa-planeta-z-ksiezycem (pomarańczowa planeta z księżycem / planet with a moon) v1
+- satelita (satelita / satellite) v3
+- saturn (saturn / Saturn) v1
+- sloneczko-kosmiczne-z-promykami (słoneczko kosmiczne z promykami / sun with rays) v1
+- statek-kosmiczny (statek kosmiczny / spaceship) v1
+- teleskop (teleskop / telescope) v1
+- ufo (ufo / flying saucer) v3
+- ziemia (ziemia / planet Earth) v3
+- ziemia-z-osia (Ziemia z przechyloną osią / Earth with its tilted axis) v1
+
+## Muzyka (, 30)
+
+- akordeon (akordeon / accordion) v1
+- beben-perkusyjny (bęben perkusyjny / drum kit snare) v1
+- beben-z-wesolym-slonikiem (bęben z wesołym słonikiem / drum with a happy elephant) v1
+- bebenek-marszowy (bębenek marszowy / snare drum) v3
+- bebenek-tamburyn (bębenek tamburyn / tambourine) v1
+- bebenek-z-kokarda (bębenek z kokardą / drum with a bow) v1
+- bebenek-z-paleczkami (bębenek z pałeczkami / drum with sticks) v1
+- cymbalki (cymbałki / xylophone) v3
+- dzieciecy-beben-na-stojaku (dziecięcy bęben na stojaku / toy drum on a stand) v1
+- flet (flet / flute) v1
+- fortepian-dla-misia (fortepian dla misia / teddy bear piano) v1
+- gitara (gitara / guitar) v3
+- gitara-basowa (gitara basowa / bass guitar) v1
+- marakasy (marakasy / maracas) v3
+- mikrofon (mikrofon / microphone) v1
+- nutka (nutka / music note) v1
+- pianino (pianino / piano) v1
+- pianino-zabawka (pianino zabawka / toy piano) v4
+- pozytywka (pozytywka / music box) v2
+- pozytywka-z-baletnica (pozytywka z baletnicą / music box with a ballerina) v1
+- pozytywka-z-kaczuszka (pozytywka z kaczuszką / duck music box) v1
+- pozytywka-z-misiem (pozytywka z misiem / music box with a teddy bear) v1
+- pozytywka-z-zajacem (pozytywka z zającem / music box with a bunny) v1
+- skrzypce (skrzypce / violin) v3
+- sluchawki (słuchawki / headphones) v1
+- trabka (trąbka / trumpet) v3
+- trojkat-perkusyjny (trójkąt perkusyjny / triangle instrument) v1
+- tuba (tuba / tuba) v1
+- ukulele (ukulele / ukulele) v1
+- ukulele-dla-misia (ukulele dla misia / teddy bear ukulele) v1
+
+## Sport i ruch (, 30)
+
+- balwan-na-lyzwach (bałwan na łyżwach / snowman ice skating) v1
+- banki-mydlane (bańki mydlane / soap bubbles) v3
+- dmuchane-kolko-do-plywania (dmuchane kółko do pływania / swim ring) v2
+- duza-czerwona-pilka (duża czerwona piłka / big red ball) v1
+- dzwonek-rowerowy (dzwonek rowerowy / bicycle bell) v2
+- hulajnoga (hulajnoga / scooter) v1
+- hulajnoga-dla-misia (hulajnoga dla misia / teddy bear on a scooter) v1
+- hustawka (huśtawka / swing) v1
+- kask-rowerowy (kask rowerowy / bicycle helmet) v1
+- koparka-piaskowa (koparka piaskowa / sand digger toy) v3
+- krokiet (krokiet / croquet) v1
+- lopata-do-sniegu (łopata do śniegu / snow shovel) v3
+- lyzwa (łyżwa / ice skate) v1
+- maska-do-plywania (maska do pływania / swim goggles) v1
+- piaskownica (piaskownica / sandbox) v4
+- pilka-do-koszykowki (piłka do koszykówki / basketball) v1
+- pilka-nozna (piłka nożna / football) v1
+- pilka-plazowa (piłka plażowa / beach ball) v4
+- rolka (rolka / roller) v1
+- rolki (rolki / roller skates) v1
+- rower-biegowy (rower biegowy / balance bike) v1
+- rurka-do-plywania (rurka do pływania / snorkel) v1
+- sanki (sanki / sled) v1
+- skakanka (skakanka / jump rope) v1
+- trampolina (trampolina / trampoline) v1
+- wrotki (wrotki / roller skate) v1
+- zjezdzalnia (zjeżdżalnia / slide) v1
+- zjezdzalnia-dla-maluchow (zjeżdżalnia dla maluchów / toddler slide) v1
+- zjezdzalnia-wodna-z-kaczuszka (zjeżdżalnia wodna z kaczuszką / duck on a water slide) v1
+- zolty-dzieciecy-rowerek-na-kolkach (żółty dziecięcy rowerek na kółkach / toddler balance trike) v1
+
+## Domki i miejsca (, 28)
+
+- barn (stodoła / barn) v1
+- beehive (ul / beehive) v1
+- doghouse (buda / doghouse) v3
+- domek-dla-ptakow (domek dla ptaków / birdhouse) v1
+- domek-na-drzewie (domek na drzewie / treehouse) v1
+- domek-z-kominem (domek z kominem / cottage with a chimney) v1
+- domek-z-soplami (domek z soplami / house with icicles) v1
+- house (domek / house) v1
+- hutch (klatka królika / rabbit hutch) v1
+- kennel-bowl (miska / pet bowl) v5
+- kolyska (kołyska / cradle) v1
+- komin (komin / chimney) v1
+- komin-z-dymkiem (komin z dymkiem / chimney with smoke) v1
+- kominek (kominek / fireplace) v1
+- latarnia-morska (latarnia morska / lighthouse) v1
+- lawka (ławka / bench) v1
+- maly-domek-z-ogrodkiem (mały domek z ogródkiem / cottage) v1
+- namiot (namiot / tent) v1
+- nest (gniazdo / nest) v1
+- ptaszek-w-gniezdzie (ptaszek w gnieździe / bird in a nest) v1
+- sklep (sklep / shop) v1
+- skrzynka-z-klockami (skrzynka z klockami / toy chest) v1
+- studnia (studnia / well) v1
+- trojkatny-namiot-cyrkowy (trójkątny namiot cyrkowy / circus tent) v1
+- wesole-miasteczko-karuzela (wesołe miasteczko: karuzela / merry-go-round) v1
+- wiatrak (wiatrak / windmill) v1
+- zamek-z-piasku (zamek z piasku / sandcastle) v1
+- zegar-z-kukulka (zegar z kukułką / cuckoo clock) v1
+
+## Pojazdy (, 28)
+
+- airplane (samolot / airplane) v1
+- autobus (autobus / bus) v3
+- balon-na-gorace-powietrze (balon na gorące powietrze / hot air balloon) v1
+- bicycle (rower / bicycle) v1
+- boat (łódka / boat) v1
+- car (samochód / car) v1
+- czerwony-autobus-pietrowy (czerwony autobus piętrowy / double-decker bus) v2
+- dzieciecy-wozek (dziecięcy wózek / pram) v1
+- dzwig (dźwig / crane) v1
+- helikopter (helikopter / helicopter) v1
+- koparka (koparka / excavator) v1
+- koparka-bohatera (koparka bohatera / hero excavator) v1
+- maly-woz-z-dynia (mały wóz z dynią / pumpkin cart) v1
+- parowoz (parowóz / steam locomotive) v1
+- rakieta (rakieta / rocket) v1
+- statek-parowy (statek parowy / steamboat) v1
+- szczeniak-w-lodce (szczeniak w łódce / puppy in a boat) v1
+- train (pociąg / train) v1
+- traktor (traktor / tractor) v1
+- tramwaj (tramwaj / tram) v1
+- woz-kempingowy (wóz kempingowy / camper van) v2
+- woz-policyjny (wóz policyjny / police car) v3
+- woz-strazacki (wóz strażacki / fire truck) v1
+- woz-z-lodami (wóz z lodami / ice cream truck) v1
+- woz-z-sianem (wóz z sianem / hay cart) v1
+- zolta-ciezarowka (żółta ciężarówka / yellow truck) v1
+- zolta-koparko-ladowarka (żółta koparko-ładowarka / yellow backhoe loader) v1
+- zolta-lodz-podwodna (żółta łódź podwodna / yellow submarine) v1
+
+## Morskie stworzenia (, 27)
+
+- delfinek-skaczacy (delfinek skaczący / jumping dolphin) v1
+- fala (fala / wave) v1
+- kalamarnica (kałamarnica / squid) v1
+- kalamarnica-w-okularach (kałamarnica w okularach / squid wearing glasses) v1
+- konik-morski (konik morski / seahorse) v5
+- kotwica (kotwica / anchor) v2
+- krewetka (krewetka / shrimp) v4
+- kuter-rybacki (kuter rybacki / fishing boat) v1
+- lew-morski (lew morski / sea lion) v1
+- lodowa-gora-z-pingwinem (lodowa góra z pingwinem / iceberg with a penguin) v1
+- lodz-podwodna (łódź podwodna / submarine) v2
+- meduza (meduza / jellyfish) v4
+- mewa (mewa / seagull) v1
+- mors-2 (mors / walrus) v1
+- narwal (narwal / narwhal) v3
+- osmiornica-w-kapieli (ośmiornica w kąpieli / octopus in the bath) v1
+- osmiorniczka-w-kapeluszu (ośmiorniczka w kapeluszu / little octopus in a hat) v1
+- plaszczka (płaszczka / stingray) v1
+- rak-pustelnik (rak pustelnik / hermit crab) v4
+- rekin (rekin / shark) v4
+- rekin-wielorybi (rekin wielorybi / whale shark) v2
+- rozgwiazda (rozgwiazda / starfish) v4
+- ryba-morska (ryba morska / sea fish) v1
+- statek (statek / ship) v2
+- wydra-morska (wydra morska / sea otter) v1
+- zlota-rybka-w-misce (złota rybka w misce / goldfish in a bowl) v1
+- zolw-morski (żółw morski / sea turtle) v5
+
+## Dinozaury (, 16)
+
+- ankylozaur (ankylozaur / ankylosaurus) v1
+- dinozaur-z-dluga-szyja (dinozaur z długą szyją / long-neck dinosaur) v4
+- dinozaurek-w-skorupce (dinozaurek w skorupce / baby dinosaur hatching) v1
+- dinozaurek-z-balonikiem (dinozaurek z balonikiem / little dinosaur with a balloon) v1
+- dinozaurek-z-kwiatkiem (dinozaurek z kwiatkiem / little dinosaur with a flower) v1
+- diplodok (diplodok / diplodocus) v1
+- jajko-dinozaura (jajko dinozaura / dinosaur egg) v4
+- maly-dinozaur-spiacy (mały dinozaur śpiący / sleeping little dinosaur) v1
+- maly-pterodaktyl (mały pterodaktyl / little pterodactyl) v3
+- parazaurolof (parazaurolof / parasaurolophus) v2
+- smok (smok / dragon) v4
+- stegozaur (stegozaur / stegosaurus) v2
+- triceratops (triceratops / triceratops) v4
+- tyranozaur (tyranozaur / friendly T-rex) v4
+- welociraptor-z-piorkami (welociraptor z piórkami / feathered raptor) v1
+- zielony-dinozaurek (zielony dinozaurek / little green dinosaur) v1
+
+## Buzie i emocje (, 15)
+
+- buzia-ze-lza-ze-szczescia (buzia ze łzą ze szczęścia / happy tears face) v1
+- emotikon-zdziwiona-gwiazdka (emotikon zdziwiona gwiazdka / surprised star) v1
+- smutna-buzia (smutna buzia / sad face) v4
+- smutna-buzia-z-lezka (smutna buzia z łezką / sad face with a tear) v1
+- smutna-chmurka (smutna chmurka / sad cloud) v1
+- smutny-deszczowy-obloczek (smutny deszczowy obłoczek / little rain cloud) v1
+- spiaca-buzia (śpiąca buzia / sleepy face) v4
+- usmiechnieta-buzia (uśmiechnięta buzia / smiley face) v4
+- usmiechnieta-chmurka (uśmiechnięta chmurka / happy cloud face) v4
+- wesola-buzia-z-jezykiem (wesoła buzia z językiem / silly face with tongue out) v1
+- wesola-buzia-z-rumiencami (wesoła buzia z rumieńcami / blushing happy face) v1
+- wesola-buzia-ze-smiechem (wesoła buzia ze śmiechem / laughing face) v4
+- zdziwiona-buzia (zdziwiona buzia / surprised face) v4
+- zla-buzia (zła buzia / angry face) v4
+- zyrafa-z-korona (żyrafa z koroną / giraffe with a crown) v1
