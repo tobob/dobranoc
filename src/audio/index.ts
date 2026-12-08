@@ -140,6 +140,8 @@ AppState.addEventListener('change', (s) => {
 interface Voice {
   player: AudioPlayer;
   file: string;
+  /** fixed playback rate (pitch) of this player, set once at creation: never changed while it plays */
+  rate: number;
   busyUntil: number;
   /** rewound to 0 and ready for an instant play() (tracked in JS: no currentTime reads) */
   ready: boolean;
@@ -163,11 +165,26 @@ function preload() {
   for (const file of Object.keys(SFX_FILES))
     for (let k = 0; k < polyOf(file); k++)
       jobs.push(() => {
-        const player = createAudioPlayer(SFX_FILES[file]!);
+        // keepAudioSessionActive: the session is activated once and stays up, instead of a deactivate/activate
+        // round trip (slow, and it can stall AVFoundation) after every short sound
+        const player = createAudioPlayer(SFX_FILES[file]!, { keepAudioSessionActive: true });
+        // the gentle pitch variation is fixed per player (variants × players give the variety); a rate change on a
+        // player that is busy is exactly the kind of native call that must not happen on the fly
+        const jit = pitchOf(file);
+        const rate = jit ? 1 + jit * (polyOf(file) > 1 ? (k ? 0.7 : -0.7) : Math.random() * 2 - 1) : 1;
         player.shouldCorrectPitch = false; // a playback-rate change is a pitch change (varispeed)
+        if (rate !== 1) player.setPlaybackRate(rate);
         const pool = pools.get(file) ?? [];
-        pool.push({ player, file, busyUntil: 0, ready: true });
+        pool.push({ player, file, rate, busyUntil: 0, ready: true });
         pools.set(file, pool);
+        // learn the real length a little later, off any hot path
+        setTimeout(() => {
+          try {
+            if (!lengthMs.has(file) && player.duration > 0) lengthMs.set(file, player.duration * 1000);
+          } catch {
+            // not loaded yet: the guess stays
+          }
+        }, 1500);
       });
   for (const name of ['dusk', 'story', 'night', 'lullaby'] as const) jobs.push(() => void deckFor(name));
   const batch = () => {
@@ -186,31 +203,35 @@ function preload() {
 // load the players shortly after start (silently: nothing plays before the first touch)
 setTimeout(preload, 1500);
 
-/** native side of one sfx start, outside the caller's handler */
-function start(v: Voice, rate: number, volume: number) {
+/** pitch jitter of a file's sound (from its name: tap-2 → tap) */
+const pitchOf = (file: string) => SFX[file.replace(/-\d+$/, '') as SfxName]?.pitch ?? 0;
+
+/**
+ * Native side of one sfx start, outside the caller's handler: only a volume and a play() on a player that is idle
+ * and already rewound. Never a seek or a rate change on a busy player. After the sound has ended (plus a margin) the
+ * player is rewound, and it only counts as free again once that seek has completed.
+ */
+function start(v: Voice, volume: number) {
   const p = v.player;
   try {
-    p.setPlaybackRate(rate);
     p.volume = volume;
-    if (v.ready) p.play();
-    else p.seekTo(0).then(() => p.play(), () => p.play()); // stolen while playing: rewind, then play
-    v.ready = false;
-    let len = lengthMs.get(v.file);
-    if (len == null && p.duration > 0) lengthMs.set(v.file, (len = p.duration * 1000));
-    const ms = (len ?? GUESS_MS) / rate + 40;
+    p.play();
+    const ms = (lengthMs.get(v.file) ?? GUESS_MS) / v.rate + 60;
     v.busyUntil = Date.now() + ms;
     if (v.rewind) clearTimeout(v.rewind);
-    // rewind when done, so the next start is instant
     v.rewind = setTimeout(() => {
-      if (Date.now() < v.busyUntil) return;
-      p.seekTo(0).then(() => (v.ready = Date.now() >= v.busyUntil), () => {});
-    }, ms + 30);
+      p.seekTo(0).then(
+        () => (v.ready = true),
+        () => (v.ready = true),
+      );
+    }, ms + 60);
   } catch {
-    // gone
+    v.ready = true;
   }
 }
 
 export function sfx(name: SfxName, opts?: { n?: number; volume?: number }): void {
+  if (DEV_FENCE) devFence(name);
   try {
     if (!getAudioSettings().sounds) return;
     if (!awake) {
@@ -231,24 +252,25 @@ export function sfx(name: SfxName, opts?: { n?: number; volume?: number }): void
     const important = name === 'goodnight' || name === 'right';
     if (busy >= MAX_SFX_VOICES && !important) return;
 
-    // a free player of this file, else a free sibling variant (tap-2 for tap-1), else steal the one ending first
+    // a free, rewound player of this file, else of a sibling variant (tap-2 for tap-1); else the sound is dropped
     const pool = pools.get(file);
     if (!pool?.length) return; // not loaded yet: skip, never create here
-    let voice = pool.find((v) => v.busyUntil <= now);
+    const free = (v: Voice) => v.ready && v.busyUntil <= now;
+    let voice = pool.find(free);
     if (!voice && /-\d+$/.test(file) && !/^(count|light|star)-/.test(file)) {
       const base = file.replace(/-\d+$/, '-');
       pools.forEach((vs, f) => {
-        if (!voice && f.startsWith(base)) voice = vs.find((v) => v.busyUntil <= now);
+        if (!voice && f.startsWith(base)) voice = vs.find(free);
       });
     }
-    voice ??= pool.reduce((a, b) => (a.busyUntil < b.busyUntil ? a : b));
+    if (!voice) return;
 
     const j = (x: number) => 1 + (Math.random() * 2 - 1) * x;
-    const rate = def.pitch ? j(def.pitch) : 1;
     const volume = Math.min(1, SFX_VOLUME * def.vol * (opts?.volume ?? 1) * j(def.jitter));
     const v = voice;
-    v.busyUntil = now + (lengthMs.get(v.file) ?? GUESS_MS) / rate; // reserved now; start() refines it
-    setTimeout(() => start(v, rate, volume), 0);
+    v.ready = false; // reserved now
+    v.busyUntil = now + (lengthMs.get(v.file) ?? GUESS_MS) / v.rate;
+    setTimeout(() => start(v, volume), 0);
     if (name === 'goodnight') dip(lengthMs.get(v.file) ?? 20000);
   } catch {
     // fire-and-forget: never throws
@@ -282,7 +304,7 @@ function deckFor(name: Piece): Deck | null {
   let d = decks.find((x) => x.name === name);
   if (d) return d;
   try {
-    const player = createAudioPlayer(MUSIC_FILES[name]);
+    const player = createAudioPlayer(MUSIC_FILES[name], { keepAudioSessionActive: true });
     player.loop = true; // the files are exact periods: a seamless native loop
     player.volume = 0;
     d = { name, player, mix: 0, target: 0, vol: 0, playing: false };
@@ -408,7 +430,7 @@ export const music = {
 // ── DEV self-test (iOS simulator, no effect in release) ─────────────────────────────────────────────────────────
 // `xcrun simctl launch booted com.tobob.dobranoc -dobranocAudioTest 1`: wakes the audio without a touch, plays every
 // sound once and walks the music scenes, logging what loaded and the levels (we cannot hear the simulator).
-if (__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocAudioTest')) {
+if (__DEV__ && Platform.OS === 'ios' && String(Settings.get('dobranocAudioTest')) === '1') {
   setTimeout(() => {
     const log = (...a: unknown[]) => console.log('[audio-test]', ...a);
     wakeAudio();
@@ -463,4 +485,61 @@ if (__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocAudioTest')) {
     }, 21000);
     setTimeout(() => log('music on again', state()), 25000);
   }, 3000);
+}
+
+// `-dobranocAudioTest pickTap`: the FenceCount pattern (pick, then tap 1.1 s later) six times, while a frame monitor
+// logs every requestAnimationFrame gap over 100 ms (rAF is driven by the main thread's display link).
+if (__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocAudioTest') === 'pickTap') {
+  setTimeout(() => {
+    const log = (...a: unknown[]) => console.log('[audio-test]', ...a);
+    const t0 = performance.now();
+    const at = () => ((performance.now() - t0) / 1000).toFixed(2);
+    let last = 0;
+    let worst = 0;
+    let frames = 0;
+    let stop = false;
+    const frame = (t: number) => {
+      if (last) {
+        const gap = t - last;
+        worst = Math.max(worst, gap);
+        if (gap > 100) log(`frame gap ${gap.toFixed(0)} ms ending at ${at()} s`);
+      }
+      last = t;
+      frames++;
+      if (!stop) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    wakeAudio();
+    for (let r = 0; r < 6; r++) {
+      setTimeout(() => (log(`pick at ${at()} s`), sfx('pick')), 2000 + r * 3000);
+      setTimeout(() => (log(`tap at ${at()} s`), sfx('tap')), 3100 + r * 3000);
+    }
+    setTimeout(() => {
+      stop = true;
+      log(`pickTap done: ${frames} frames in ${at()} s, worst frame gap ${worst.toFixed(0)} ms`);
+    }, 22000);
+  }, 3000);
+}
+
+// `-dobranocAudioTest fence` (with `-dobranocEnding sheep`): replays the FenceCount freeze report: every sfx('pick')
+// is followed by sfx('tap') 1.1 s later, every call is logged, and a frame monitor logs rAF gaps over 100 ms.
+const DEV_FENCE = __DEV__ && Platform.OS === 'ios' && Settings.get('dobranocAudioTest') === 'fence';
+const fenceT0 = Date.now();
+function devFence(name: SfxName) {
+  console.log('[audio-test]', `sfx(${name}) at ${((Date.now() - fenceT0) / 1000).toFixed(2)} s`);
+  if (name === 'pick') setTimeout(() => sfx('tap'), 1100);
+}
+if (DEV_FENCE) {
+  let last = 0;
+  let worst = 0;
+  const frame = (t: number) => {
+    if (last) {
+      worst = Math.max(worst, t - last);
+      if (t - last > 100) console.log('[audio-test]', `frame gap ${(t - last).toFixed(0)} ms ending at ${((Date.now() - fenceT0) / 1000).toFixed(2)} s`);
+    }
+    last = t;
+    if (Date.now() - fenceT0 < 90000) requestAnimationFrame(frame);
+    else console.log('[audio-test]', `fence done, worst frame gap ${worst.toFixed(0)} ms`);
+  };
+  requestAnimationFrame(frame);
 }
