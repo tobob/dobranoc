@@ -23,7 +23,7 @@ import { ENGINE_LINES } from './text';
 import { useSpeech } from './voice';
 
 /** the goodnight timeline, seconds from the start */
-export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, dimAt: 24, dimDur: 26, dimTo: 0.86 } as const;
+export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 24, dimDur: 26, dimTo: 0.86 } as const;
 
 export function Goodnight({ clock, night, palette, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; children?: React.ReactNode }) {
   const lang = useLang();
@@ -36,6 +36,8 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
   const owl = { x: width * 0.72, feet: height * 0.62 };
   const dark = useSharedValue(0);
   const lift = useSharedValue(0);
+  // the deep sky blooms in over the rise and the first seconds after it
+  const reveal = useSharedValue(0);
   const t0 = useSharedValue(-1);
   const local = useDerivedValue(() => (t0.get() < 0 ? 0 : clock.get() - t0.get()));
   useEffect(() => {
@@ -49,6 +51,7 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
         sfx('goodnight'); // the lullaby's first phrase, slow, over the rise to the sky
         music.scene('lullaby'); // EveningScreen starts it with the phase; calling again is harmless
         lift.set(withTiming(1, { duration: GOODNIGHT.riseDur * 1000, easing: Easing.inOut(Easing.sin) }));
+        reveal.set(withTiming(1, { duration: (GOODNIGHT.riseDur + GOODNIGHT.bloom) * 1000, easing: Easing.inOut(Easing.sin) }));
       }, GOODNIGHT.rise * 1000),
       setTimeout(() => sfx('sleep'), GOODNIGHT.dimAt * 1000),
     ];
@@ -66,7 +69,7 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
   return (
     <View style={styles.root}>
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} lift={lift} dream skyT={local} onTwinkle={twinkle} onFall={fall} />
+        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} lift={lift} reveal={reveal} dream skyT={local} onTwinkle={twinkle} onFall={fall} />
         <Group transform={groundT}>
           <StoryAnimal id="owl" pic="owl" x={owl.x} feet={owl.feet} size={size} clock={clock} ctl={ctl} cover={null} />
           <Particles t={clock} emitters={emitters} short={Math.min(width, height)} />

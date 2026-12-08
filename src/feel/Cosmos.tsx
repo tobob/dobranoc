@@ -34,6 +34,8 @@ uniform float3 dustCol;
 uniform float3 hiCol;
 uniform float2 core;
 uniform float coreAmt;
+uniform float gain;
+uniform float maskLo;
 
 float hash(float2 p) {
   p = fract(p * float2(123.34, 456.21));
@@ -49,12 +51,15 @@ float noise(float2 p) {
 float fbm(float2 p) {
   float v = 0.0;
   float a = 0.5;
+  float sum = 0.0;
   for (int i = 0; i < 6; i++) {
     v += a * noise(p);
+    sum += a;
     p = p * 2.03 + float2(17.1, 9.2);
-    a *= 0.5;
+    a *= gain;
   }
-  return v;
+  // normalised, and stretched when the gain is low (fewer fine octaves = smoother but flatter noise)
+  return (v / sum - 0.5) * (1.0 + (0.5 - gain) * 4.5) + 0.5;
 }
 float3 ramp(float t) {
   t = clamp(t, 0.0, 1.0);
@@ -73,16 +78,19 @@ half4 main(float2 xy) {
     float2 q = float2(fbm(p), fbm(p + float2(5.2, 1.3)));
     float2 r = float2(fbm(p + 4.0 * q + float2(1.7, 9.2)), fbm(p + 4.0 * q + float2(8.3, 2.8)));
     float f = fbm(p + 4.0 * r);
-    float ridge = 1.0 - abs(2.0 * fbm(p * 1.7 + 2.6 * r) - 1.0);
-    ridge = pow(ridge, 7.0);
+    float ridge = 1.0 - abs(2.0 * fbm(p * 1.15 + 2.2 * r) - 1.0);
+    ridge = pow(ridge, 5.0);
+    // each layer lives in its own large patches (teal here, peach there), so the colours stay apart
+    float patch = maskLo < 0.0 ? 1.0 : smoothstep(maskLo, maskLo + 0.22, fbm(uv * 0.55 + float2(seed * 3.1, 1.7)));
     float dust = smoothstep(0.5, 0.72, fbm(p * 1.25 + 3.0 * q + float2(9.0, 4.0)));
     float cd = distance(e, core);
     float coreG = exp(-cd * cd / 0.025) * coreAmt;
     float dens = smoothstep(thresh, thresh + 0.45, f);
     float3 gas = ramp(f * 0.75 + length(q) * 0.35 - 0.2 + r.x * 0.25);
     gas = mix(gas, hiCol, clamp(ridge * 0.8 + coreG * 0.7, 0.0, 1.0));
-    float gasA = clamp(dens * 0.6 + ridge * 0.45 * dens + coreG * 0.6, 0.0, 1.0) * (1.0 - 0.8 * dust);
-    float dustA = dust * 0.5 * smoothstep(thresh - 0.1, thresh + 0.3, f) * (1.0 - gasA);
+    patch = max(patch, clamp(coreG * 1.2, 0.0, 1.0));
+    float gasA = clamp(dens * (maskLo < 0.0 ? 0.5 : 0.95) + ridge * 0.4 * dens + coreG * 0.6, 0.0, 1.0) * (1.0 - 0.8 * dust) * patch;
+    float dustA = dust * 0.5 * smoothstep(thresh - 0.1, thresh + 0.3, f) * (1.0 - gasA) * patch;
     float a = (gasA + dustA) * edge;
     float3 col = (gas * gasA + dustCol * dustA) * edge;
     return half4(half3(col), half(a));
@@ -179,21 +187,26 @@ const DUST = mix(INK.deep, ACCENTS.plum.deep, 0.25);
 type Ramp = [string, string, string, string];
 /** colour ramps of the nebula layers, far → near (luminous pastels; the darkest stops sink into the plum-ink sky) */
 const RAMPS: Ramp[] = [
-  [mix(INK.deep, ACCENTS.plum.deep, 0.6), ACCENTS.plum.DEFAULT, mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.5), ACCENTS.rose.soft],
-  [mix(INK.deep, TEAL, 0.5), TEAL, TEAL_SOFT, mix(TEAL_SOFT, ACCENTS.sky.soft, 0.5)],
-  [mix(INK.deep, ACCENTS.rose.deep, 0.6), ACCENTS.rose.DEFAULT, mix(ACCENTS.rose.soft, ACCENTS.peach.soft, 0.5), ACCENTS.peach.soft],
-  [ACCENTS.plum.deep, ACCENTS.plum.DEFAULT, ACCENTS.plum.soft, ACCENTS.rose.soft],
-  [ACCENTS.rose.deep, ACCENTS.peach.DEFAULT, mix(ACCENTS.peach.soft, ACCENTS.rose.soft, 0.4), ACCENTS.peach.soft],
+  // lavender base mist
+  [mix(INK.deep, ACCENTS.plum.deep, 0.6), ACCENTS.plum.DEFAULT, mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.4), ACCENTS.plum.soft],
+  // teal clouds
+  [mix(INK.deep, TEAL, 0.55), TEAL, mix(TEAL, TEAL_SOFT, 0.5), TEAL_SOFT],
+  // the rose core
+  [mix(INK.deep, ACCENTS.rose.deep, 0.6), ACCENTS.rose.deep, ACCENTS.rose.DEFAULT, ACCENTS.rose.soft],
+  // peach clouds
+  [mix(INK.deep, ACCENTS.peach.deep, 0.5), ACCENTS.peach.DEFAULT, mix(ACCENTS.peach.DEFAULT, ACCENTS.peach.soft, 0.5), ACCENTS.peach.soft],
 ];
-const HI = [ACCENTS.rose.tint, ACCENTS.sky.tint, ACCENTS.sun.tint, ACCENTS.rose.tint, ACCENTS.sun.tint];
+const HI = [ACCENTS.plum.tint, ACCENTS.sky.tint, ACCENTS.rose.tint, ACCENTS.sun.tint];
 
-/** a nebula layer: noise scale, gas threshold, texture resolution, its luminous core */
+/**
+ * The nebula layers, far → near: noise scale, gas threshold, octave gain (lower = smoother, no grain), texture
+ * resolution (low = pre-blurred), the patch mask (−1 = everywhere) and the luminous core.
+ */
 export const NEBULA_LAYERS = [
-  { scale: 0.9, thresh: 0.42, res: 0.4, core: [0.55, 0.45], coreAmt: 0.0, seed: 3.1 },
-  { scale: 1.35, thresh: 0.46, res: 0.4, core: [0.3, 0.3], coreAmt: 0.0, seed: 7.7 },
-  { scale: 1.9, thresh: 0.45, res: 0.45, core: [0.62, 0.42], coreAmt: 1.3, seed: 1.9 },
-  { scale: 2.7, thresh: 0.52, res: 0.5, core: [0.4, 0.6], coreAmt: 0.0, seed: 5.3 },
-  { scale: 3.8, thresh: 0.56, res: 0.5, core: [0.5, 0.5], coreAmt: 0.0, seed: 9.4 },
+  { scale: 0.8, thresh: 0.42, gain: 0.5, res: 0.35, maskLo: -1, core: [0.5, 0.5], coreAmt: 0.0, seed: 3.1 },
+  { scale: 1.1, thresh: 0.36, gain: 0.4, res: 0.28, maskLo: 0.38, core: [0.3, 0.3], coreAmt: 0.0, seed: 7.7 },
+  { scale: 1.25, thresh: 0.4, gain: 0.4, res: 0.28, maskLo: 0.56, core: [0.6, 0.42], coreAmt: 1.4, seed: 1.9 },
+  { scale: 1.15, thresh: 0.37, gain: 0.4, res: 0.28, maskLo: 0.46, core: [0.5, 0.5], coreAmt: 0.0, seed: 9.4 },
 ] as const;
 
 interface Bake {
@@ -208,6 +221,8 @@ interface Bake {
   hi?: string;
   core?: readonly number[];
   coreAmt?: number;
+  gain?: number;
+  maskLo?: number;
 }
 
 /** a texture rendered once from the sky shader */
@@ -215,7 +230,7 @@ function useBaked(b: Bake) {
   const tw = Math.max(8, Math.round(b.w * b.res));
   const th = Math.max(8, Math.round(b.h * b.res));
   const ramp = b.ramp ?? RAMPS[0]!;
-  const key = `${b.kind}|${b.seed}|${tw}|${th}|${b.scale}|${b.thresh}|${ramp.join()}|${b.hi}|${b.core?.join()}|${b.coreAmt}`;
+  const key = `${b.kind}|${b.seed}|${tw}|${th}|${b.scale}|${b.thresh}|${ramp.join()}|${b.hi}|${b.core?.join()}|${b.coreAmt}|${b.gain}|${b.maskLo}`;
   const element = useMemo(
     () =>
       EFFECT ? (
@@ -236,6 +251,8 @@ function useBaked(b: Bake) {
               hiCol: rgb(b.hi ?? CREAM[200]),
               core: [...(b.core ?? [0.5, 0.5])],
               coreAmt: b.coreAmt ?? 0,
+              gain: b.gain ?? 0.5,
+              maskLo: b.maskLo ?? -1,
             }}
           />
         </Fill>
@@ -266,7 +283,7 @@ export function NebulaLayer({ i, W, H, tall, t, vis }: CosmosProps & { i: number
   const L = NEBULA_LAYERS[i]!;
   const w = W * 1.24;
   const h = H * (0.95 + tall);
-  const tex = useBaked({ kind: 0, seed: L.seed, w, h, res: L.res, scale: L.scale, thresh: L.thresh, ramp: RAMPS[i], hi: HI[i], core: L.core, coreAmt: L.coreAmt });
+  const tex = useBaked({ kind: 0, seed: L.seed, w, h, res: L.res, scale: L.scale, thresh: L.thresh, ramp: RAMPS[i], hi: HI[i], core: L.core, coreAmt: L.coreAmt, gain: L.gain, maskLo: L.maskLo });
   const x = -W * 0.12;
   const y = -H * tall;
   const amp = 6 + 4 * i;
@@ -291,7 +308,7 @@ export function NebulaLayer({ i, W, H, tall, t, vis }: CosmosProps & { i: number
       {L.coreAmt > 0 ? (
         // the luminous core's bloom, pulsing slowly
         <Circle c={core} r={W * 0.42} opacity={coreOpacity} blendMode="plus">
-          <RadialGradient c={core} r={W * 0.42} colors={[rgba(ACCENTS.peach.soft, 0.55), rgba(ACCENTS.rose.soft, 0.22), rgba(ACCENTS.plum.soft, 0)]} />
+          <RadialGradient c={core} r={W * 0.42} colors={[rgba(ACCENTS.rose.soft, 0.5), rgba(ACCENTS.rose.DEFAULT, 0.2), rgba(ACCENTS.plum.soft, 0)]} />
         </Circle>
       ) : null}
     </Group>
@@ -311,7 +328,7 @@ export function ColorCycle({ W, H, tall, t, vis }: CosmosProps) {
     const a = (TAU * t.get()) / 180 + Math.PI;
     return vec(W / 2 + Math.cos(a) * W, H / 2 + Math.sin(a) * H * 0.8);
   });
-  const opacity = useDerivedValue(() => vis.get() * 0.16);
+  const opacity = useDerivedValue(() => vis.get() * 0.07);
   return (
     <Rect x={-W * 0.2} y={-H * tall - H * 0.1} width={W * 1.4} height={H * (1.2 + tall)} blendMode="srcATop" opacity={opacity}>
       <LinearGradient start={start} end={end} colors={[ACCENTS.rose.DEFAULT, ACCENTS.plum.DEFAULT, TEAL, ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT]} />
@@ -325,7 +342,7 @@ export function MilkyWay({ W, H, tall, t, vis }: CosmosProps) {
   const h = H * (0.9 + tall);
   const tex = useBaked({ kind: 1, seed: 2.3, w, h, res: 1, ramp: [ACCENTS.plum.soft, ACCENTS.rose.soft, TEAL_SOFT, CREAM[200]], hi: CREAM[50] });
   const transform = useDerivedValue(() => [{ translateX: -W * 0.05 + 4 * Math.sin((TAU * t.get()) / 67) }, { translateY: -H * tall }]);
-  const opacity = useDerivedValue(() => vis.get() * (0.5 + 0.15 * Math.sin((TAU * t.get()) / 37)));
+  const opacity = useDerivedValue(() => vis.get() * (0.38 + 0.12 * Math.sin((TAU * t.get()) / 37)));
   return (
     <Group transform={transform} opacity={opacity} blendMode="plus">
       <Image image={tex} x={0} y={0} width={w} height={h} fit="fill" sampling={LINEAR} />
@@ -382,7 +399,7 @@ export function GodRays({ cx, cy, size, t, vis }: { cx: number; cy: SharedValue<
     { translateX: -size / 2 },
     { translateY: -size / 2 },
   ]);
-  const opacity = useDerivedValue(() => vis.get() * (0.4 + 0.15 * Math.sin((TAU * t.get()) / 27)));
+  const opacity = useDerivedValue(() => vis.get() * (0.26 + 0.1 * Math.sin((TAU * t.get()) / 27)));
   return (
     <Group transform={transform} opacity={opacity} blendMode="screen">
       <Image image={tex} x={0} y={0} width={size} height={size} fit="fill" sampling={LINEAR} />
@@ -395,24 +412,17 @@ export function AuroraCurtain({ W, H, y, t, vis }: { W: number; H: number; y: nu
   const w = W * 1.4;
   const h = H * 0.42;
   const a = useBaked({ kind: 4, seed: 1.7, w, h, res: 0.5, ramp: [TEAL, TEAL_SOFT, ACCENTS.plum.soft, ACCENTS.rose.soft] });
-  const b = useBaked({ kind: 4, seed: 4.9, w, h, res: 0.5, ramp: [TEAL_SOFT, ACCENTS.sky.soft, ACCENTS.rose.soft, ACCENTS.plum.soft] });
+  // one curtain (texture budget); it sways, swells and its folds drift as it slides
   const tA = useDerivedValue(() => {
     const tt = t.get();
-    return [{ translateX: -W * 0.2 + W * 0.07 * Math.sin((TAU * tt) / 53) }, { translateY: y - h * (1 + 0.1 * Math.sin((TAU * tt) / 31)) }, { scaleY: 1 + 0.1 * Math.sin((TAU * tt) / 31) }];
+    const sy = 1 + 0.12 * Math.sin((TAU * tt) / 31);
+    return [{ translateX: -W * 0.2 + W * 0.08 * Math.sin((TAU * tt) / 53) }, { translateY: y - h * sy }, { scaleY: sy }, { scaleX: 1 + 0.04 * Math.sin((TAU * tt) / 41) }];
   });
-  const tB = useDerivedValue(() => {
-    const tt = t.get();
-    return [{ translateX: -W * 0.2 - W * 0.06 * Math.sin((TAU * tt) / 61 + 1) }, { translateY: y - h * 0.92 }, { scaleY: 0.92 + 0.08 * Math.sin((TAU * tt) / 37 + 2) }];
-  });
-  const oA = useDerivedValue(() => vis.get() * (0.38 + 0.22 * Math.sin((TAU * t.get()) / 43)));
-  const oB = useDerivedValue(() => vis.get() * (0.38 - 0.22 * Math.sin((TAU * t.get()) / 43)));
+  const oA = useDerivedValue(() => vis.get() * (0.5 + 0.2 * Math.sin((TAU * t.get()) / 43)));
   return (
     <Group blendMode="screen">
       <Group transform={tA} opacity={oA}>
         <Image image={a} x={0} y={0} width={w} height={h} fit="fill" sampling={LINEAR} />
-      </Group>
-      <Group transform={tB} opacity={oB}>
-        <Image image={b} x={0} y={0} width={w} height={h} fit="fill" sampling={LINEAR} />
       </Group>
     </Group>
   );

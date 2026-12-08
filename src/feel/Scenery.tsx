@@ -312,10 +312,11 @@ export function LandFlowers({ land, layout, t, night }: S & { land: Land }) {
   const colors = FLOWER_COLORS[land];
   const list = useMemo(() => {
     if (!colors) return [];
-    const n = land === 'meadow' ? 7 : 5;
+    const n = land === 'meadow' ? 12 : land === 'farm' ? 10 : 6;
     return Array.from({ length: n }, (_, i) => ({
       x: W * (0.04 + 0.92 * ((i + 0.5 * rand(43, i, 1)) / n)),
-      y: ground + H * (0.07 + 0.05 * rand(43, i, 2)),
+      // spread from just below the ground line down to the near ground
+      y: ground + H * (0.07 + (i % 3) * 0.1 + 0.05 * rand(43, i, 2)),
       h: short * (0.045 + 0.025 * rand(43, i, 3)),
       color: colors[i % colors.length]!,
     }));
@@ -395,6 +396,154 @@ export function LandAir({ land, layout, t, night }: S & { land: Land }) {
       {land === 'meadow' || land === 'farm' || land === 'forest' || land === 'sea'
         ? Array.from({ length: 7 }, (_, i) => <Drifter key={`f${i}`} kind="firefly" i={i} W={W} H={H} y0={horizon - H * 0.08} y1={H * 0.95} t={t} vis={ffVis} />)
         : null}
+    </Group>
+  );
+}
+
+// ── the near ground: each land's soft foreground details (static paths, a few slow movers) ──────────────
+
+type Tri = readonly [string, string, string];
+const tri = (c: string, a: number, k = 0.3): Tri => [rgba(c, a), rgba(eveningOf(c), a), rgba(nightOf(c, k), a)];
+
+/** a static path coloured through the evening (one derived colour) */
+function Tinted({ path, colors, night, blur, stroke }: { path: ReturnType<typeof Skia.Path.Make>; colors: Tri; night: SharedValue<number>; blur?: number; stroke?: number }) {
+  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [colors[0], colors[1], colors[2]]));
+  return (
+    <Path path={path} color={color} style={stroke ? 'stroke' : 'fill'} strokeWidth={stroke} strokeCap="round">
+      {blur ? <BlurMask blur={blur} style="normal" /> : null}
+    </Path>
+  );
+}
+
+/** a foam line on the beach, sliding in and out very slowly */
+function Foam({ k, path, W, t, night }: { k: number; path: ReturnType<typeof Skia.Path.Make>; W: number; t: SharedValue<number>; night: SharedValue<number> }) {
+  const transform = useDerivedValue(() => [{ translateX: W * 0.04 * Math.sin((TAU * t.get()) / (9 + 3 * k) + k) }, { translateY: 3 * Math.sin((TAU * t.get()) / (7 + 2 * k)) }]);
+  const opacity = useDerivedValue(() => (0.55 + 0.3 * Math.sin((TAU * t.get()) / (7 + 2 * k) + 1)) * (1 - 0.35 * night.get()));
+  return (
+    <Group transform={transform} opacity={opacity}>
+      <Path path={path} color={rgba(CREAM[50], 0.8)} style="stroke" strokeWidth={3} strokeCap="round">
+        <BlurMask blur={1.5} style="normal" />
+      </Path>
+    </Group>
+  );
+}
+
+function useGround(land: Land, W: number, H: number, ground: number) {
+  return useMemo(() => {
+    const short = Math.min(W, H);
+    const top = ground + H * 0.05;
+    const span = H - top;
+    const P = () => Skia.PathBuilder.Make();
+    const at = (i: number, salt: number, y0 = 0.05, y1 = 0.95) => ({ x: W * (0.04 + 0.92 * rand(salt, i, 1)), y: top + span * (y0 + (y1 - y0) * rand(salt, i, 2)) });
+    const out: { a?: ReturnType<typeof Skia.Path.Make>; b?: ReturnType<typeof Skia.Path.Make>; c?: ReturnType<typeof Skia.Path.Make>; d?: ReturnType<typeof Skia.Path.Make>; foam?: ReturnType<typeof Skia.Path.Make>[] } = {};
+    if (land === 'sea') {
+      // sand ripples, pebbles, shells and foam lines where the waves reach
+      const ripples = P(), pebbles = P(), shells = P(), ribs = P();
+      for (let i = 0; i < 9; i++) {
+        const { x, y } = at(i, 61, 0.15, 0.95);
+        const w = short * (0.12 + 0.08 * rand(61, i, 3));
+        ripples.moveTo(x - w, y).quadTo(x, y - short * 0.012, x + w, y);
+      }
+      for (let i = 0; i < 10; i++) {
+        const { x, y } = at(i, 63, 0.1, 0.95);
+        const r = short * (0.008 + 0.01 * rand(63, i, 3));
+        pebbles.addOval({ x: x - r * 1.3, y: y - r * 0.8, width: r * 2.6, height: r * 1.6 });
+      }
+      for (let i = 0; i < 5; i++) {
+        const { x, y } = at(i, 65, 0.2, 0.9);
+        const r = short * (0.022 + 0.01 * rand(65, i, 3));
+        shells.moveTo(x - r, y).quadTo(x - r, y - r * 1.25, x, y - r * 1.2).quadTo(x + r, y - r * 1.25, x + r, y).close();
+        for (let k = -2; k <= 2; k++) ribs.moveTo(x, y - r * 0.05).lineTo(x + (k / 2) * r * 0.8, y - r * 1.05);
+      }
+      out.a = ripples.build();
+      out.b = pebbles.build();
+      out.c = shells.build();
+      out.d = ribs.build();
+      out.foam = [0, 1, 2].map((k) => {
+        const y = ground + H * (0.035 + 0.035 * k);
+        const f = P().moveTo(-W * 0.1, y);
+        for (let i = 0; i < 7; i++) f.quadTo(-W * 0.1 + (i + 0.5) * W * 0.2, y + (i % 2 ? 4 : -4), -W * 0.1 + (i + 1) * W * 0.2, y);
+        return f.build();
+      });
+    } else if (land === 'winter') {
+      // soft snow drifts with a cool shadow, a few glints
+      const drifts = P(), shade = P();
+      for (let i = 0; i < 6; i++) {
+        const { x, y } = at(i, 71, 0.1, 0.95);
+        const w = short * (0.22 + 0.14 * rand(71, i, 3));
+        const h = w * 0.26;
+        // a mound: lit snow on top, a cool lavender shadow under its right side
+        const mound = (b: ReturnType<typeof P>, dx: number, dy: number, k: number) =>
+          b.moveTo(x - w / 2 + dx, y + dy).cubicTo(x - w * 0.3 + dx, y - h * k + dy, x + w * 0.1 + dx, y - h * k + dy, x + w / 2 + dx, y + dy).close();
+        mound(shade, w * 0.06, h * 0.12, 1.0);
+        mound(drifts, 0, 0, 1.05);
+      }
+      out.a = shade.build();
+      out.b = drifts.build();
+    } else if (land === 'forest') {
+      // ferns and fallen leaves
+      const ferns = P(), leaves = P();
+      for (let i = 0; i < 6; i++) {
+        const { x, y } = at(i, 81, 0.15, 0.9);
+        const h = short * (0.09 + 0.05 * rand(81, i, 3));
+        const lean = (rand(81, i, 4) - 0.5) * h * 0.6;
+        ferns.moveTo(x, y).quadTo(x + lean * 0.3, y - h * 0.5, x + lean, y - h);
+        for (let k = 1; k <= 6; k++) {
+          const u = k / 7;
+          const px = x + lean * u * u, py = y - h * u;
+          const l = h * 0.22 * (1 - u * 0.7);
+          ferns.moveTo(px, py).quadTo(px - l * 0.6, py - l * 0.1, px - l, py + l * 0.25);
+          ferns.moveTo(px, py).quadTo(px + l * 0.6, py - l * 0.1, px + l, py + l * 0.25);
+        }
+      }
+      for (let i = 0; i < 12; i++) {
+        const { x, y } = at(i, 83, 0.05, 0.95);
+        const r = short * (0.014 + 0.008 * rand(83, i, 3));
+        const a = rand(83, i, 4) * Math.PI;
+        const dx = Math.cos(a) * r, dy = Math.sin(a) * r * 0.5;
+        leaves.moveTo(x - dx, y - dy).quadTo(x - dy * 1.2, y + dx * 0.6, x + dx, y + dy).quadTo(x + dy * 1.2, y - dx * 0.6, x - dx, y - dy).close();
+      }
+      out.a = ferns.build();
+      out.b = leaves.build();
+    } else {
+      // meadow, farm, far away: small pebbles and clover dots between the grass
+      const dots = P();
+      for (let i = 0; i < 14; i++) {
+        const { x, y } = at(i, 91, 0.1, 0.95);
+        const r = short * (0.006 + 0.006 * rand(91, i, 3));
+        dots.addOval({ x: x - r * 1.2, y: y - r * 0.8, width: r * 2.4, height: r * 1.6 });
+      }
+      out.b = dots.build();
+    }
+    return out;
+  }, [land, W, H, ground]);
+}
+
+const GROUND_COLORS: Record<Land, { a?: Tri; b?: Tri; c?: Tri; d?: Tri }> = {
+  sea: {
+    a: tri(mix(ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT, 0.3), 0.35),
+    b: tri(mix(ACCENTS.plum.soft, ACCENTS.sky.soft, 0.4), 0.75),
+    c: tri(ACCENTS.rose.soft, 0.9, 0.2),
+    d: tri(ACCENTS.rose.DEFAULT, 0.6, 0.2),
+  },
+  winter: { a: tri(mix(ACCENTS.sky.soft, ACCENTS.plum.soft, 0.4), 0.7), b: tri(CREAM[50], 0.85, 0.15) },
+  forest: { a: tri(ACCENTS.leaf.deep, 0.7, 0.25), b: tri(ACCENTS.peach.DEFAULT, 0.7, 0.25) },
+  meadow: { b: tri(mix(ACCENTS.leaf.DEFAULT, ACCENTS.sun.soft, 0.3), 0.45) },
+  farm: { b: tri(mix(ACCENTS.peach.soft, ACCENTS.leaf.soft, 0.4), 0.5) },
+  faraway: { b: tri(mix(ACCENTS.peach.deep, ACCENTS.rose.soft, 0.4), 0.45) },
+};
+
+export function LandGround({ land, layout, t, night }: S & { land: Land }) {
+  const { width: W, height: H, ground } = layout;
+  const g = useGround(land, W, H, ground);
+  const c = GROUND_COLORS[land];
+  return (
+    <Group>
+      {g.a && c.a ? <Tinted path={g.a} colors={c.a} night={night} blur={land === 'winter' ? 3 : undefined} stroke={land === 'sea' ? 2.5 : land === 'forest' ? 2.2 : undefined} /> : null}
+      {g.foam ? g.foam.map((f, k) => <Foam key={k} k={k} path={f} W={W} t={t} night={night} />) : null}
+      {g.b && c.b ? <Tinted path={g.b} colors={c.b} night={night} blur={land === 'winter' ? 2 : 0.6} /> : null}
+      {g.c && c.c ? <Tinted path={g.c} colors={c.c} night={night} /> : null}
+      {g.d && c.d ? <Tinted path={g.d} colors={c.d} night={night} stroke={1.2} /> : null}
     </Group>
   );
 }

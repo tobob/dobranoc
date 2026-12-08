@@ -10,7 +10,10 @@ import { BlurMask, Group, LinearGradient, Path, Skia, vec } from 'react-native-s
 import { useMemo } from 'react';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
+import { ACCENTS } from '@/constants/ui';
 import { rand, worldBreath } from '@/engine';
+
+import { mix, rgba } from './color';
 
 /** a puffy cloud in a w × h box: 4–6 puffs along a rounded base and 2–3 on top (seeded) */
 export function puffPath(seed: number, i: number, w: number, h: number) {
@@ -88,11 +91,13 @@ export function CloudLayer(p: CloudLayerProps) {
 
 /**
  * A soft cloud bank along the bottom of the screen (the goodnight sky): where the meadow was, the child now floats
- * above a sea of pastel cloud. One path, one blur, drifting very slowly sideways.
+ * above a sea of pastel cloud, its tops catching the moonlight. Drawn as: a halo of light above the tops (added),
+ * a bright rim, then the body slightly lower (so the rim shows along every puff) and a few lit puffs for volume.
+ * Paths are built once; the bank drifts very slowly sideways.
  */
 export function CloudBank({ W, H, t, opacity, colors }: { W: number; H: number; t: SharedValue<number>; opacity: SharedValue<number>; colors: SharedValue<string[]> }) {
   const short = Math.min(W, H);
-  const path = useMemo(() => {
+  const { body, lit } = useMemo(() => {
     const p = Skia.PathBuilder.Make();
     const n = 7;
     for (let k = 0; k < n; k++) {
@@ -100,19 +105,35 @@ export function CloudBank({ W, H, t, opacity, colors }: { W: number; H: number; 
       p.addCircle(-W * 0.2 + (k / (n - 1)) * W * 1.4, H * (0.88 + 0.04 * rand(91, k, 2)), r);
     }
     // a row of smaller puffs on top, so the bank reads billowy
-    for (let k = 0; k < 4; k++) {
-      const r = short * (0.13 + 0.06 * rand(92, k, 1));
-      p.addCircle(W * (0.08 + 0.28 * k + 0.08 * rand(92, k, 2)), H * (0.8 + 0.03 * rand(92, k, 3)), r);
+    const l = Skia.PathBuilder.Make();
+    for (let k = 0; k < 5; k++) {
+      const r = short * (0.11 + 0.06 * rand(92, k, 1));
+      const x = W * (0.02 + 0.24 * k + 0.08 * rand(92, k, 2)), y = H * (0.8 + 0.03 * rand(92, k, 3));
+      p.addCircle(x, y, r);
+      l.addCircle(x - r * 0.15, y - r * 0.25, r * 0.6);
     }
     p.addRect({ x: -W * 0.2, y: H * 0.9, width: W * 1.4, height: H * 0.2 });
-    return p.build();
+    return { body: p.build(), lit: l.build() };
   }, [W, H, short]);
   const transform = useDerivedValue(() => [{ translateX: W * 0.05 * Math.sin(t.get() / 23) }, { translateY: H * 0.12 * (1 - opacity.get()) }]);
+  const rimGlow = useDerivedValue(() => opacity.get() * (0.75 + 0.25 * Math.sin(t.get() / 7)));
+  const drop = short * 0.022;
   return (
     <Group transform={transform} opacity={opacity}>
-      <Path path={path}>
-        <LinearGradient start={vec(0, H * 0.7)} end={vec(0, H)} colors={colors} />
-        <BlurMask blur={short * 0.06} style="normal" />
+      <Group opacity={rimGlow} blendMode="plus">
+        <Path path={body} color={rgba(mix(ACCENTS.rose.soft, ACCENTS.plum.soft, 0.5), 0.35)} transform={[{ translateY: -drop * 0.6 }]}>
+          <BlurMask blur={short * 0.05} style="normal" />
+        </Path>
+      </Group>
+      <Path path={body} color={rgba(mix(ACCENTS.sun.tint, ACCENTS.rose.tint, 0.5), 0.92)}>
+        <BlurMask blur={short * 0.01} style="normal" />
+      </Path>
+      <Path path={body} transform={[{ translateY: drop }]}>
+        <LinearGradient start={vec(0, H * 0.72)} end={vec(0, H)} colors={colors} />
+        <BlurMask blur={short * 0.025} style="normal" />
+      </Path>
+      <Path path={lit} color={rgba(mix(ACCENTS.rose.soft, ACCENTS.plum.tint, 0.5), 0.35)} transform={[{ translateY: drop }]}>
+        <BlurMask blur={short * 0.04} style="normal" />
       </Path>
     </Group>
   );

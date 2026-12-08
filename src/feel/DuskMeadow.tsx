@@ -21,11 +21,11 @@ import { ACCENTS, CREAM, INK, MEADOW } from '@/constants/ui';
 import { flutterAt, GUST, gustAt, smooth, worldBreath } from '@/engine';
 
 import { CloudBank, CloudLayer } from './Clouds';
-import { AuroraCurtain, Clusters, ColorCycle, Dust, FarStars, Galaxies, GodRays, MilkyWay, NEBULA_LAYERS, NebulaLayer, revealAt, SpikeStars } from './Cosmos';
+import { AuroraCurtain, Clusters, ColorCycle, FarStars, Galaxies, GodRays, MilkyWay, NEBULA_LAYERS, NebulaLayer, revealAt, SpikeStars } from './Cosmos';
 import { mix, rgba } from './color';
 import { SleepyMoon } from './Moon';
 import { Ray, ShootingStar, SkyGlow, Sparkles, TwinkleStars } from './NightSky';
-import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandMid, nightOf, type Land } from './Scenery';
+import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
 import { TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
 
 const TAU = Math.PI * 2;
@@ -72,8 +72,8 @@ function Tuft({ x, y, h, t, i, night, grass }: { x: number; y: number; h: number
 /** how far each layer travels when the camera rises into the sky (`lift` 0 → 1), as a fraction of the height */
 export const LIFT = { stars: 0.25, aurora: 0.25, moon: 0.18, farClouds: 0.38, nearClouds: 0.62, ground: 0.82 } as const;
 /** the nebula layers' rise and tilt, far → near */
-const NEB_LIFT = [0.07, 0.11, 0.16, 0.21, 0.27];
-const NEB_TILT = [10, 9, 8, 7, 6];
+const NEB_LIFT = [0.07, 0.12, 0.17, 0.23];
+const NEB_TILT = [10, 9, 8, 7];
 
 // skies (tokens and their mixes only): night at 0.6, deep night at 1, and the goodnight sky high above it all
 const NIGHT = [INK.soft, mix(ACCENTS.plum.soft, ACCENTS.plum.DEFAULT, 0.35), mix(ACCENTS.plum.soft, ACCENTS.sky.soft, 0.5)] as const;
@@ -82,10 +82,10 @@ const DREAM = [mix(INK.deep, ACCENTS.plum.deep, 0.3), mix(INK.DEFAULT, ACCENTS.s
 const CLOUD = {
   dusk: [rgba(CREAM[50], 0.62), rgba(ACCENTS.rose.tint, 0.5)],
   night: [rgba(mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.3), 0.42), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.4), 0.35)],
-  dream: [rgba(mix(ACCENTS.rose.soft, ACCENTS.plum.soft, 0.5), 0.5), rgba(mix(ACCENTS.plum.DEFAULT, INK.deep, 0.45), 0.42)],
+  dream: [rgba(mix(ACCENTS.rose.soft, ACCENTS.plum.soft, 0.5), 0.32), rgba(mix(ACCENTS.plum.DEFAULT, INK.deep, 0.45), 0.3)],
 } as const;
 const MIST_NIGHT = mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.4);
-const BANK = [rgba(mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.45), 0.72), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.4), 0.82)];
+const BANK = [rgba(mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.35), 0.95), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.35), 0.97)];
 
 /** a layer's offset: the camera lift (fraction of H) and the tilt parallax (px) */
 function useShift(H: number, lift: SharedValue<number> | undefined, range: number, tilt: SharedValue<Tilt>, px: number) {
@@ -101,6 +101,8 @@ type MeadowProps = P & {
   lift?: SharedValue<number>;
   /** the goodnight sky: a taller sky, every deep-sky layer, glows, sparkles, a falling star and a cloud bank */
   dream?: boolean;
+  /** the goodnight reveal (0 → 1 over the rise and the first seconds after it): the deep sky blooms in layer by layer */
+  reveal?: SharedValue<number>;
   /** local time for the falling star's schedule (dream) */
   skyT?: SharedValue<number>;
   onTwinkle?: () => void;
@@ -114,11 +116,11 @@ const LAND_HUE: Record<Land, string> = {
   farm: ACCENTS.leaf.DEFAULT,
   forest: ACCENTS.leaf.deep,
   winter: ACCENTS.sky.DEFAULT,
-  sea: mix(ACCENTS.peach.DEFAULT, ACCENTS.sky.DEFAULT, 0.4),
+  sea: mix(ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT, 0.3),
   faraway: ACCENTS.peach.DEFAULT,
 };
 
-export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE, lift, dream, skyT, onTwinkle, onFall }: MeadowProps) {
+export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE, lift, dream, reveal, skyT, onTwinkle, onFall }: MeadowProps) {
   const pal = palette;
   const land: Land = LANDS.includes(pal.land as Land) ? (pal.land as Land) : 'meadow';
   const { width: W, height: H, horizon, ground } = layout;
@@ -147,6 +149,15 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
       x: ((i + 0.5) / n) * W + ((i * 37) % 23) - 11,
       y: ground + H * 0.06 + ((i * 53) % 5) * H * 0.012,
       h: short * (0.03 + ((i * 29) % 3) * 0.007),
+    }));
+  }, [W, H, ground, short]);
+  // more grass further down the ground for the grassy lands (the near ground is part of the scene too)
+  const lowTufts = useMemo(() => {
+    const n = Math.max(6, Math.round(W / 60));
+    return Array.from({ length: n * 2 }, (_, i) => ({
+      x: ((i % n) + 0.5 + 0.4 * Math.sin(i * 7.3)) * (W / n),
+      y: ground + H * (0.16 + 0.12 * Math.floor(i / n) + 0.05 * Math.abs(Math.sin(i * 3.7))),
+      h: short * (0.034 + 0.012 * Math.abs(Math.sin(i * 5.1))),
     }));
   }, [W, H, ground, short]);
   const starBand = useMemo<[number, number]>(() => (dream ? [-H * LIFT.stars, horizon * 0.85] : [0, horizon * 0.8]), [dream, H, horizon]);
@@ -189,26 +200,28 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const dreamVis = useDerivedValue(() => smooth(0.15, 0.9, p.get()));
   // the deep sky comes out step by step as the animals fall asleep (night ≈ 0.33 → 0.59 → 0.86 → 1) and, on the
   // goodnight rise, the remaining layers reveal one by one (revealAt)
-  const farStarsVis = useDerivedValue(() => smooth(0.35, 0.8, night.get()));
-  const nebVis = [0, 1, 2, 3, 4].map((i) =>
+  // dream (goodnight): the sky starts sparse — the moon, a few stars, a hint of mist — and the rest blooms in on the
+  // rise and in the seconds after it, one layer after another
+  const r = useDerivedValue(() => (reveal ? reveal.get() : p.get()));
+  const D = !!dream;
+  const farStarsVis = useDerivedValue(() => (D ? 0.25 + 0.75 * revealAt(r.get(), 1, 7) : smooth(0.35, 0.8, night.get())));
+  const nebVis = [0, 1, 2, 3].map((i) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks -- a fixed list, same hooks every render
     useDerivedValue(() => {
-      const n = night.get();
-      const q = p.get();
-      const evening = i < 3 ? smooth(0.42 + 0.08 * i, 0.95, n) * (0.7 + 0.1 * i) : 0;
-      return Math.max(evening, n * revealAt(q, i < 3 ? 0 : i - 1, 6) * (i === 1 ? 1 : 0.9));
+      if (D) return i === 0 ? 0.3 + 0.4 * revealAt(r.get(), 0, 7) : revealAt(r.get(), i, 7);
+      return i < 3 ? smooth(0.42 + 0.08 * i, 0.95, night.get()) * (0.7 + 0.1 * i) : 0;
     }),
   );
   const cycleVis = useDerivedValue(() => smooth(0.6, 1, night.get()));
-  const milkyVis = useDerivedValue(() => smooth(0.55, 1, night.get()) * (0.8 + 0.2 * p.get()));
-  const clusterVis = useDerivedValue(() => Math.max(smooth(0.75, 1, night.get()) * 0.6, revealAt(p.get(), 2, 6)));
-  const spikeVis = useDerivedValue(() => smooth(0.62, 1, night.get()));
-  const heroVis = useDerivedValue(() => revealAt(p.get(), 2, 6));
-  const galaxyVis = useDerivedValue(() => smooth(0.7, 1, night.get()) * 0.9);
-  const raysVis = useDerivedValue(() => moonVis.get() * Math.max(0.3 * smooth(0.7, 1, night.get()), revealAt(p.get(), 3, 6)));
-  const auroraVis = useDerivedValue(() => Math.max(smooth(0.8, 1, night.get()) * 0.7, revealAt(p.get(), 4, 6)));
-  const dustVis = useDerivedValue(() => revealAt(p.get(), 5, 6));
-  const glowVis = useDerivedValue(() => revealAt(p.get(), 0, 6));
+  const milkyVis = useDerivedValue(() => (D ? 0.15 + 0.6 * revealAt(r.get(), 2, 7) : smooth(0.55, 1, night.get()) * 0.8));
+  const clusterVis = useDerivedValue(() => (D ? revealAt(r.get(), 4, 7) : smooth(0.75, 1, night.get()) * 0.6));
+  const spikeVis = useDerivedValue(() => (D ? revealAt(r.get(), 3, 7) : smooth(0.62, 1, night.get())));
+  const heroVis = useDerivedValue(() => revealAt(r.get(), 5, 7));
+  const galaxyVis = useDerivedValue(() => (D ? revealAt(r.get(), 4, 7) : smooth(0.7, 1, night.get())) * 0.9);
+  const raysVis = useDerivedValue(() => moonVis.get() * (D ? 0.2 + 0.8 * revealAt(r.get(), 2, 7) : 0.3 * smooth(0.7, 1, night.get())));
+  const auroraVis = useDerivedValue(() => (D ? revealAt(r.get(), 6, 7) : smooth(0.8, 1, night.get()) * 0.7));
+  const dustVis = useDerivedValue(() => revealAt(r.get(), 6, 7));
+  const glowVis = useDerivedValue(() => revealAt(r.get(), 1, 7));
   const fallOn = useDerivedValue(() => smooth(0.85, 1, p.get()) * night.get());
   const cloudColors = useDerivedValue(() => {
     const n = night.get();
@@ -227,7 +240,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
     return {
       far: [tri(air(pal.hillBack, 0.55), 0.55), tri(air(backLow, 0.45), 0.55)],
       back: [tri(pal.hillBack, 0.45), tri(backLow, 0.52)],
-      front: [tri(pal.hillFront, 0.3), tri(pal.hillBack, 0.4)],
+      front: [tri(pal.hillFront, 0.3), tri(pal.hillBack, 0.4), tri(mix(pal.hillBack, hue, 0.3), 0.48)],
       nightAir: mix(nightOf(pal.hillBack, 0.5), DEEP[2], 0.45),
     };
   }, [pal, land]);
@@ -241,7 +254,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   });
   const frontColors = useDerivedValue(() => {
     const n = night.get();
-    return [interpolateColor(n, [0, 0.5, 1], [...hillCols.front[0]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.front[1]!])];
+    return [interpolateColor(n, [0, 0.5, 1], [...hillCols.front[0]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.front[1]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.front[2]!])];
   });
   const mistColors = useDerivedValue(() => {
     const n = night.get();
@@ -272,6 +285,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const mistT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.mist);
   const groundT = useShift(H, lift, LIFT.ground, tilt, 0);
   const nebN = dream ? NEBULA_LAYERS.length : 3;
+  const grassy = land === 'meadow' || land === 'farm' || land === 'faraway';
 
   return (
     <Group>
@@ -307,7 +321,6 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
         <TwinkleStars W={W} band={starBand} n={dream ? 36 : 18} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
       </Group>
-      {dream ? <Dust W={W} H={H} tall={tall} t={t} vis={dustVis} /> : null}
 
       {/* the sun: a warm radial glow and a soft disc, sinking behind the hill */}
       <Circle c={sunC} r={short * 0.62} opacity={sunGlow}>
@@ -372,7 +385,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           <LinearGradient start={vec(0, ground - H * 0.03)} end={vec(0, H)} colors={frontColors} />
           <BlurMask blur={2} style="normal" />
         </Path>
-        {tufts.map((tf, i) => (
+        <LandGround land={land} layout={layout} t={t} night={night} />
+        {(grassy ? [...tufts, ...lowTufts] : tufts).map((tf, i) => (
           <Tuft key={i} i={i} t={t} night={night} grass={GRASS[land]} {...tf} />
         ))}
         <LandFlowers land={land} layout={layout} t={t} night={night} />
