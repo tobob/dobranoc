@@ -33,7 +33,7 @@ The look is "like being inside a cloud": milky translucent layers, drifting past
 ## Tech stack
 
 - [Expo](https://expo.dev) SDK 58, React Native 0.88, React 19 and TypeScript, [Expo Router](https://docs.expo.dev/router/introduction/).
-- [`@shopify/react-native-skia`](https://shopify.github.io/react-native-skia/) 2.14 for the scene and the characters.
+- [`react-native-skia`](https://wcandillon.github.io/react-native-skia/) 3 (Graphite on Metal/Vulkan) for the scene and the characters. Android needs API 26+ with Vulkan 1.1.
 - [`react-native-reanimated`](https://docs.swmansion.com/react-native-reanimated/) 4 worklets for every frame, [`react-native-gesture-handler`](https://docs.swmansion.com/react-native-gesture-handler/) 3 (hooks API) for the drag.
 - [`expo-haptics`](https://docs.expo.dev/versions/latest/sdk/haptics/), [`expo-localization`](https://docs.expo.dev/versions/latest/sdk/localization/).
 

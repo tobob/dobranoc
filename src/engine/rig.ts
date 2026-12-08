@@ -4,7 +4,7 @@
  * (pastelki frontend/src/video/scene.ts `partTransform`, `wingBeat`, `eyeShift`). The channel writes SVG transform
  * strings; here the same steps become Skia transform arrays (same order, same pivots, same numbers).
  */
-import type { Transforms3d } from '@shopify/react-native-skia';
+import type { Transforms3d } from 'react-native-skia';
 
 import { sadSmile, wowEyes } from './face';
 import type { PartName, Parts } from './life';

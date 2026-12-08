@@ -5,7 +5,7 @@
  *   const glow = useTouchGlow(clock);   <View onTouchStart={(e) => glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY)}>
  *   <TouchGlow glow={glow} />           (inside the Canvas, above the scene)
  */
-import { BlurMask, Circle, Group, RadialGradient, vec } from '@shopify/react-native-skia';
+import { BlurMask, Circle, Group, RadialGradient, vec } from 'react-native-skia';
 import { useCallback } from 'react';
 import { useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
 

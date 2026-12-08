@@ -6,7 +6,7 @@
  *
  *   <Particles t={clock} emitters={[{ id: 'ff', type: 'fireflies', start: 3, dur: 600, rate: 1.2, area }]} short={w} />
  */
-import { Circle, Group } from '@shopify/react-native-skia';
+import { Circle, Group } from 'react-native-skia';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { particlesAt, type Emitter, type Particle } from './particles';

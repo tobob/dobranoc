@@ -3,7 +3,7 @@
  * soft look (docs/CONCEPT.md → Nastrój: a faint outline instead of the library's charcoal 4) in a box 86 × 40 picture units, the same units as Edyta's 100-unit picture, so it
  * fits her exactly when tucked in. New drawing → goes to the Pastelki library review queue later (docs/CONCEPT.md).
  */
-import { Group, Path, Rect } from '@shopify/react-native-skia';
+import { Group, Path, Rect } from 'react-native-skia';
 import type { SharedValue } from 'react-native-reanimated';
 
 import { ACCENTS, INK } from '@/constants/ui';

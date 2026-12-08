@@ -13,7 +13,7 @@
  * `beforeHead` is drawn inside the character's own coordinates (its 100-unit box) right before the head, so a
  * blanket can lie over the body and under the face, breathing with her.
  */
-import { Group, Path, Skia, type SkPath } from '@shopify/react-native-skia';
+import { Group, Path, Skia, type SkPath } from 'react-native-skia';
 import { Fragment, useMemo, type ReactNode } from 'react';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 

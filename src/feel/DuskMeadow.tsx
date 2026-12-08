@@ -10,7 +10,7 @@
  * Only brand tokens (src/constants/ui.ts) and mixes of them. Performance: one BlurMask per soft shape (cheap mask
  * filter, no backdrop blur), static paths built once per window size, every frame only moves gradients and opacities.
  */
-import { BlurMask, Circle, Group, LinearGradient, Path, RadialGradient, Rect, Skia, vec } from '@shopify/react-native-skia';
+import { BlurMask, Circle, Group, LinearGradient, Path, RadialGradient, Rect, Skia, vec } from 'react-native-skia';
 import { useMemo } from 'react';
 import { interpolateColor, useDerivedValue, type SharedValue } from 'react-native-reanimated';
 

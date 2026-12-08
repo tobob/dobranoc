@@ -12,7 +12,7 @@
  *
  * DEV: `autoPlay` ('pick' | 'full') plays the scene by itself for simulator screenshots (app/index.tsx).
  */
-import { Canvas, Group } from '@shopify/react-native-skia';
+import { Canvas, Group } from 'react-native-skia';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
