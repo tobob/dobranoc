@@ -19,7 +19,7 @@ import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { joyArc, joyArcs, MOUTH_INSIDE, MOUTH_LINE, mouthMix, openMouth, sleepArc, TONGUE } from './face';
 import type { Pose } from './life';
-import { eyeShift, isNode, partTransform, unionBox, type Box, type Rig, type RigNode, type RigShape } from './rig';
+import { eyeShift, isNode, partTransform, rigParts, unionBox, type Box, type Rig, type RigNode, type RigShape } from './rig';
 
 const INK = '#4B4453';
 const pathCache = new Map<string, SkPath>();
@@ -73,11 +73,20 @@ function NodeView({ node, ctx, beforeHead }: { node: RigNode; ctx: Ctx; beforeHe
       <EyeArcs node={node} ctx={ctx} />
     </>
   );
-  if (!node.part || !node.box) return children;
-  if (node.part === 'mouth' && isSmile(node)) return <SmileMouth node={node} ctx={ctx} />;
+  // the group's own SVG transform, clip and opacity sit inside the part's movement (the part box is in parent units)
+  const own =
+    node.m || node.clip || node.op != null ? (
+      <Group matrix={node.m} clip={node.clip ? skPath(node.clip) : undefined} opacity={node.op ?? 1}>
+        {children}
+      </Group>
+    ) : (
+      children
+    );
+  if (!node.part || !node.box) return own;
+  if (node.part === 'mouth' && isSmile(node) && !node.m) return <SmileMouth node={node} ctx={ctx} />;
   return (
     <PartView node={node} ctx={ctx}>
-      {children}
+      {own}
     </PartView>
   );
 }
@@ -182,6 +191,8 @@ function SmileMouth({ node, ctx }: { node: RigNode; ctx: Ctx }) {
 
 export function Character({ rig, pose, beforeHead, winged = false }: { rig: Rig; pose: SharedValue<Pose>; beforeHead?: ReactNode; winged?: boolean }) {
   const eyeK = useMemo(() => eyeShift(rig), [rig]);
+  // a picture without a `pk-head` part gets `beforeHead` on top of everything (still inside its own box)
+  const hasHead = useMemo(() => !!rigParts(rig).head, [rig]);
   const ctx = useMemo(() => ({ pose, eyeK, winged }), [pose, eyeK, winged]);
   const transform = useDerivedValue(() => {
     const p = pose.value;
@@ -199,7 +210,8 @@ export function Character({ rig, pose, beforeHead, winged = false }: { rig: Rig;
   const opacity = useDerivedValue(() => (pose.value.visible ? pose.value.opacity : 0));
   return (
     <Group transform={transform} opacity={opacity}>
-      <NodeView node={rig.root} ctx={ctx} beforeHead={beforeHead} />
+      <NodeView node={rig.root} ctx={ctx} beforeHead={hasHead ? beforeHead : undefined} />
+      {hasHead ? null : beforeHead}
     </Group>
   );
 }

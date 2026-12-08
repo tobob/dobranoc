@@ -1,20 +1,33 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Settings, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
-import { CREAM, INK, RADIUS } from '@/constants/ui';
-import { useT } from '@/i18n';
+import { ACCENTS, CREAM, INK, RADIUS } from '@/constants/ui';
+import { useLang, useT } from '@/i18n';
+import { animal } from '@/story/content';
+import { learningWords } from '@/story/learning';
+import { eveningDate, resetMemory, setMemory, useMemory } from '@/story/memory';
+import { tx } from '@/story/text';
 
 /**
- * Grown-ups' area behind the parental gate. Prototype: the gate works; the settings (evening length, lullaby,
- * second language, lock until morning — docs/CONCEPT.md §6) are only announced.
+ * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" (tonight's facts and skills, kept only
+ * on this device), the evening length (3 or 5 animals) and a reset. More settings (lullaby, second language, lock
+ * until morning — docs/CONCEPT.md §7) come later.
  */
 export default function GrownUps() {
   const t = useT();
-  const [open, setOpen] = useState(false);
+  const lang = useLang();
+  const mem = useMemory();
+  // DEV screenshots: `-dobranocScreen grown-ups` skips the gate (never in release)
+  const [open, setOpen] = useState(__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScreen') === 'grown-ups');
+  const [resetDone, setResetDone] = useState(false);
+  const tonight = mem.tonight?.date === eveningDate() ? mem.tonight.animals : [];
+  const skills = learningWords(tonight.flatMap((a) => a.learning), lang);
+  const setLength = (length: 'short' | 'long') => setMemory((m) => ({ ...m, settings: { ...m.settings, length } }));
+
   return (
     <SafeAreaView style={styles.root}>
       <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.back}>
@@ -22,9 +35,56 @@ export default function GrownUps() {
       </Pressable>
       <ScrollView contentContainerStyle={styles.body}>
         {open ? (
-          <View style={styles.card}>
-            <AppText style={styles.title}>{t('grownups.title')}</AppText>
-            <AppText style={styles.text}>{t('grownups.soon')}</AppText>
+          <View style={styles.col}>
+            <View style={styles.card}>
+              <AppText style={styles.title}>{t('grownups.learned')}</AppText>
+              {tonight.length === 0 ? <AppText style={styles.text}>{t('grownups.nothing')}</AppText> : null}
+              {tonight.map((a) => (
+                <View key={a.id} style={styles.animal}>
+                  <AppText style={styles.name}>{tx(animal(a.id)?.name, lang) || a.id}</AppText>
+                  {a.facts.map((f) => (
+                    <AppText key={f.id} style={styles.text}>
+                      • {tx(f, lang)}
+                      {f.check && !/^pewne/.test(f.check) ? <AppText style={styles.check}> ({t('grownups.check')})</AppText> : null}
+                    </AppText>
+                  ))}
+                </View>
+              ))}
+              {skills.length ? <AppText style={styles.skills}>{t('grownups.practised', { list: skills.join(', ') })}</AppText> : null}
+            </View>
+
+            <View style={styles.card}>
+              <AppText style={styles.title}>{t('grownups.length')}</AppText>
+              <View style={styles.row}>
+                {(['short', 'long'] as const).map((l) => (
+                  <Pressable
+                    key={l}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: mem.settings.length === l }}
+                    onPress={() => setLength(l)}
+                    style={[styles.pill, mem.settings.length === l && styles.pillOn]}
+                  >
+                    <AppText style={[styles.pillText, mem.settings.length === l && styles.pillTextOn]}>{t(l === 'short' ? 'grownups.short' : 'grownups.long')}</AppText>
+                  </Pressable>
+                ))}
+              </View>
+              <AppText style={styles.note}>{t('grownups.lengthNote')}</AppText>
+            </View>
+
+            <View style={styles.card}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  resetMemory();
+                  setResetDone(true);
+                }}
+                style={styles.reset}
+              >
+                <AppText style={styles.resetText}>{t('grownups.reset')}</AppText>
+              </Pressable>
+              <AppText style={styles.note}>{resetDone ? t('grownups.resetDone') : t('grownups.resetNote')}</AppText>
+              <AppText style={styles.note}>{t('grownups.privacy')}</AppText>
+            </View>
           </View>
         ) : (
           <ParentalGate onPass={() => setOpen(true)} onFail={() => router.back()} />
@@ -39,7 +99,20 @@ const styles = StyleSheet.create({
   back: { paddingHorizontal: 20, paddingVertical: 12, alignSelf: 'flex-start', minHeight: 44 },
   backText: { fontSize: 18, fontWeight: '600', color: INK.soft },
   body: { flexGrow: 1, justifyContent: 'center', padding: 16, paddingBottom: 60 },
-  card: { backgroundColor: '#FFFFFF', borderRadius: RADIUS.card, padding: 24, gap: 12, maxWidth: 560, alignSelf: 'center' },
-  title: { fontSize: 26, fontWeight: '800' },
-  text: { fontSize: 18, lineHeight: 26, color: INK.soft },
+  col: { gap: 16, width: '100%', maxWidth: 600, alignSelf: 'center' },
+  card: { backgroundColor: CREAM[50], borderRadius: RADIUS.card, padding: 22, gap: 10, boxShadow: '0px 4px 14px rgba(75, 68, 83, 0.10)' },
+  title: { fontSize: 22, fontWeight: '800' },
+  animal: { gap: 4, paddingTop: 6 },
+  name: { fontSize: 18, fontWeight: '800', color: ACCENTS.plum.deep },
+  text: { fontSize: 17, lineHeight: 24, color: INK.soft },
+  check: { fontSize: 15, color: ACCENTS.peach.deep },
+  skills: { fontSize: 17, lineHeight: 24, color: INK.DEFAULT, fontWeight: '700', paddingTop: 6 },
+  row: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  pill: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, borderWidth: 2, borderColor: ACCENTS.plum.soft, minHeight: 48, justifyContent: 'center' },
+  pillOn: { backgroundColor: ACCENTS.plum.soft },
+  pillText: { fontSize: 17, fontWeight: '700', color: INK.soft },
+  pillTextOn: { color: INK.DEFAULT },
+  note: { fontSize: 15, lineHeight: 21, color: INK.faint },
+  reset: { alignSelf: 'flex-start', paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, backgroundColor: ACCENTS.rose.tint, minHeight: 48, justifyContent: 'center' },
+  resetText: { fontSize: 17, fontWeight: '700', color: ACCENTS.rose.deep },
 });

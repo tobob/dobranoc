@@ -12,5 +12,10 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ### Added
 
-- Prototype scene "Edyta under her blanket": pick one of three blankets, drag it over Edyta, she yawns and falls asleep.
+- Story engine that plays any scenario file: an evening that branches (Pan Sowa offers 2–3 sleepy animals, each sleeping animal recommends friends), 3 or 5 animals, then counting sheep with Edyta or lighting the stars, then the app falls asleep.
+- 66 animals in six lands with 220+ short variants, built from a library of mini-games: tuck in, choose, find, count, match, sort, put in order, who is hiding, stroke, lights (every one by tap or drag, nothing to lose, a soft hint after two tries).
+- Dolina Snów: a map where every animal the child helped sleeps; new ones wait in a light mist.
+- For grown-ups: what we learned tonight (facts and skills), short or long evenings, start over. Stored only on the device.
+- Every animal breathes, blinks, smiles, talks and falls asleep (210 library pictures turned into rigs). Each land has its own evening colours.
+- Prototype scene "Edyta under her blanket": pick one of three blankets, drag it over Edyta, she yawns and falls asleep (now one of Edyta's variants).
 - Animation engine ported from the Pastelki videos (idle life, faces, particles, wind, wings) on Skia.

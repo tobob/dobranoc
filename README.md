@@ -6,12 +6,18 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/1-zmierzch.png" width="200" alt="Dusk: Edyta and three blankets" />
-  <img src="docs/screenshots/2-kocyk.png" width="200" alt="The pink blanket is picked" />
-  <img src="docs/screenshots/3-zasypia.png" width="200" alt="Tucked in, falling asleep" />
-  <img src="docs/screenshots/4-noc.png" width="200" alt="Night, Edyta asleep" />
+  <img src="docs/screenshots/evening-1-choice.png" width="200" alt="Pan Sowa offers three sleepy animals" />
+  <img src="docs/screenshots/mechanic-hide.png" width="200" alt="Who is hiding? Ears peek out over a cloud" />
+  <img src="docs/screenshots/mechanic-tuck.png" width="200" alt="Edyta tucked in under the blanket she chose" />
+  <img src="docs/screenshots/valley.png" width="200" alt="Dolina Snów: met animals asleep, new ones in mist" />
 </p>
-<p align="center"><em>Early prototype of one scene (simulator screenshots).</em></p>
+<p align="center">
+  <img src="docs/screenshots/mechanic-choose.png" width="200" alt="Edyta names the blanket colour" />
+  <img src="docs/screenshots/mechanic-sequence.png" width="200" alt="Egg, hatching chick, chick: put them in order" />
+  <img src="docs/screenshots/mechanic-count.png" width="200" alt="Counting sheep with Edyta" />
+  <img src="docs/screenshots/grown-ups.png" width="200" alt="For grown-ups: what we learned tonight" />
+</p>
+<p align="center"><em>Simulator screenshots of the development build. Text bubbles stand in for the voices until they are recorded.</em></p>
 
 ## What it is
 
@@ -26,22 +32,44 @@ The plan and every child-facing line (drafts) are in [`docs/CONCEPT.md`](docs/CO
 
 ## Status
 
-Prototype of one scene, "Edyta pod kocykiem" (Edyta under her blanket): Edyta stands on the night meadow, breathing and blinking. The child taps one of three big folded blankets, Edyta smiles and the colour's name appears (a placeholder for her voice), then the child drags the blanket over her (or taps it). It settles into place with a soft haptic, she yawns, closes her eyes, says goodnight, the sky slides from golden dusk into a lavender night with the moon and fireflies.
+The story engine plays the whole evening from data:
 
-The look is "like being inside a cloud": milky translucent layers, drifting pastel gradients, soft glows and light motes, and an environment that breathes slowly in step with the characters (`src/feel/`).
+- **An evening that branches.** At sunset Pan Sowa offers 2–3 sleepy animals (picked by the date, preferring ones the child has not met, always one from another land). Each animal plays one of its short variants, says a true fact about how it sleeps, yawns and falls asleep, and the sky gets one step darker. Then it recommends 2 friends (Sowa adds a third). After 3 (short) or 5 (long) animals comes a calm ending, counting sheep with Edyta or lighting the stars, alternating, and the app falls asleep. There is no "again?".
+- **66 animals in 6 lands, 220+ variants** written as JSON files (`content/scenarios/<land>/<animal>.json`, format in [`docs/scenarios/WORLD.md`](docs/scenarios/WORLD.md)).
+- **A library of mini-game mechanics,** each one component driven only by its parameters: `say`, `tuck`, `choose`, `find`, `count`, `match`, `sort`, `sequence`, `hide`, `stroke`, `lights` (`sound` and `memory` are played as `find` for now). Every one works by tap and by drag, with targets of at least 2 × 2 cm, at most 4 choices, no losing: after two tries the right answer glows softly.
+- **Dolina Snów,** a map of the six lands: every animal the child helped sleeps there, the others wait in a light mist and can be met any time. No points, badges, counters or locks.
+- **For grown-ups** (behind the parental gate): "Czego dziś się dowiedzieliśmy" (tonight's facts and the skills practised), short or long evenings, and a reset. Everything is stored only on the device (`expo-sqlite/kv-store`).
+- **Living characters:** 210 library pictures are converted into rigs, so every animal breathes, blinks, looks at what the child holds, smiles, talks and closes its eyes when it falls asleep.
+
+The look is "like being inside a cloud": milky translucent layers, drifting pastel gradients in each land's colours, soft glows and light motes, and an environment that breathes slowly in step with the characters (`src/feel/`).
+
+## Adding a scenario
+
+1. Write `content/scenarios/<land>/<animalId>.json` following [`docs/scenarios/WORLD.md`](docs/scenarios/WORLD.md) §4 (the engine also accepts the variations listed in §5). Use picture slugs from [`docs/scenarios/LIBRARY.md`](docs/scenarios/LIBRARY.md).
+2. Run `npm run scenarios`. It validates every file, prints errors (the file is left out), warnings and the places it had to interpret (`guess:`), writes the normalised index to `src/story/generated/`, and converts any new library pictures into rigs. The pictures come from a local copy of the library, never from crawling the website:
+   ```bash
+   rsync -a --include='*/' --include='*.svg' --exclude='*' janusz:/srv/pastelki/data/public/ ~/.cache/pastelki-library/
+   ```
+3. Reload the app. To see one story at once in a development build:
+   ```bash
+   xcrun simctl launch booted com.tobob.dobranoc -dobranocAnimal hedgehog -dobranocVariant leaves -dobranocLang pl
+   ```
+   The story plays by itself, including every mini-game (there is no automated tapping in the simulator). Other DEV arguments: `-dobranocAuto evening` (the whole evening), `-dobranocAuto choose` (stop at the first choice), `-dobranocEnding sheep|stars`, `-dobranocScreen valley|grown-ups`. They do nothing in release builds.
+
+Recorded voices go to `assets/voice/<lang>/<lineId>.m4a`; `npm run scenarios` picks them up. Until a line has a recording it shows as a soft speech bubble.
 
 ## Tech stack
 
 - [Expo](https://expo.dev) SDK 58, React Native 0.88, React 19 and TypeScript, [Expo Router](https://docs.expo.dev/router/introduction/).
 - [`react-native-skia`](https://wcandillon.github.io/react-native-skia/) 3 (Graphite on Metal/Vulkan) for the scene and the characters. Android needs API 26+ with Vulkan 1.1.
 - [`react-native-reanimated`](https://docs.swmansion.com/react-native-reanimated/) 4 worklets for every frame, [`react-native-gesture-handler`](https://docs.swmansion.com/react-native-gesture-handler/) 3 (hooks API) for the drag.
-- [`expo-haptics`](https://docs.expo.dev/versions/latest/sdk/haptics/), [`expo-localization`](https://docs.expo.dev/versions/latest/sdk/localization/).
+- [`expo-haptics`](https://docs.expo.dev/versions/latest/sdk/haptics/), [`expo-localization`](https://docs.expo.dev/versions/latest/sdk/localization/), [`expo-audio`](https://docs.expo.dev/versions/latest/sdk/audio/) (voices; no microphone), [`expo-sqlite`](https://docs.expo.dev/versions/latest/sdk/sqlite/) key-value store (local memory only).
 
 ## The animation engine (`src/engine/`)
 
 A port of the Pastelki video engine (`frontend/src/video` in the Pastelki repo) from DOM SVG to Skia and Reanimated worklets. Every animal scene uses it the same way:
 
-1. `tools/art/rig.mjs` turns a library picture (`tools/art/src/<slug>.svg`, with `pk-*` parts) into a rig module in `src/art/rigs/`.
+1. `tools/art/rig.mjs` turns a library picture (`tools/art/src/<slug>.svg`, with `pk-*` parts; group transforms and clip paths included) into a rig module in `src/art/rigs/`. A picture it cannot flatten is kept as SVG text and drawn whole.
 2. A `Pose` shared value is recomputed every frame: `restPose` → what the scene wants (moods, mouth, gaze) → `lifeIdle` (breathing, blinks, glances, weight shift) → `applyMood`.
 3. `<Character rig pose />` and `<Particles />` draw it inside a Skia `<Canvas>`.
 
@@ -66,26 +94,33 @@ npx expo run:ios       # or: npx expo run:android
 
 The native `ios/` and `android/` folders are generated and not committed ([Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)).
 
-In a development build, `xcrun simctl launch booted com.tobob.dobranoc -dobranocAuto full` plays the scene by itself (`pick` stops after picking a blanket). This is for screenshots and does nothing in release builds.
+In a development build the DEV launch arguments from "Adding a scenario" play the evening or one story by themselves, for screenshots.
 
 ### Checks
 
 ```bash
-npm run check       # lint + typecheck
+npm run check       # scenario validation + lint + typecheck
+npm run scenarios   # rebuild the scenario index and the rigs for the pictures they use
 npm run rig         # regenerate src/art/rigs from tools/art/src
 ```
 
 ## Project structure
 
 ```
-src/app/            screens (Expo Router): the evening, the grown-ups' area
-src/engine/         the animation engine (port of the Pastelki video engine)
-src/feel/           the evening look: dusk meadow, light, clouds, touch glow
-src/scenes/         one folder per animal scene
-src/art/rigs/       generated character rigs (do not edit)
-src/i18n/           UI strings (pl, en for now; 17 languages planned)
-tools/art/          library SVGs and the rig converter
-docs/CONCEPT.md     the concept, script, voice lines and open questions
+src/app/              screens (Expo Router): the evening, Dolina Snów, the grown-ups' area
+src/story/            the story engine: evening state machine, memory, normalised content, voices
+src/story/mechanics/  one component per mini-game mechanic
+src/story/stage/      the stage: layout, the living animal, cards, speech bubble, story player
+src/story/generated/  the validated, normalised scenario index (generated, do not edit)
+src/engine/           the animation engine (port of the Pastelki video engine)
+src/feel/             the evening look: dusk meadow per land, light, clouds, touch glow
+src/art/rigs/         generated character rigs (do not edit)
+src/i18n/             UI strings (pl, en for now; 17 languages planned)
+content/scenarios/    one JSON file per animal, per land
+tools/scenarios/      the validator and normaliser
+tools/art/            library SVGs and the rig converter
+docs/scenarios/       the world, the scenario format, the library inventory
+docs/CONCEPT.md       the concept, script, voice lines and open questions
 ```
 
 ## License

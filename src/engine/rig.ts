@@ -36,6 +36,12 @@ export interface RigNode {
   side?: 'l' | 'r';
   /** geometry box like SVG getBBox() (no stroke), in the picture's 100 units */
   box?: Box;
+  /** the group's SVG transform as Skia's 3 × 3 row-major matrix (the box above is already transformed) */
+  m?: number[];
+  /** a clip path (SVG `clip-path`, in the group's own units) */
+  clip?: string;
+  /** the group's opacity */
+  op?: number;
   items: (RigNode | RigShape)[];
 }
 

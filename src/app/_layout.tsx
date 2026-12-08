@@ -22,6 +22,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, animation: 'fade', animationDuration: 500, contentStyle: { backgroundColor: INK.deep } }}>
         {/* The evening has drags everywhere: no edge-swipe back. */}
         <Stack.Screen name="index" options={{ gestureEnabled: false, statusBarStyle: 'light' }} />
+        <Stack.Screen name="valley" options={{ gestureEnabled: true }} />
         <Stack.Screen name="grown-ups" options={{ contentStyle: { backgroundColor: CREAM.DEFAULT } }} />
       </Stack>
     </GestureHandlerRootView>

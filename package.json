@@ -5,6 +5,7 @@
   "dependencies": {
     "eslint-config-expo": "~58.0.4",
     "expo": "~58.1.1",
+    "expo-audio": "~58.0.12",
     "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -13,6 +14,7 @@
     "expo-localization": "~58.0.5",
     "expo-router": "~58.0.34",
     "expo-splash-screen": "~58.0.15",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "react": "19.3.0",
@@ -38,7 +40,10 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "rig": "node tools/art/rig.mjs",
-    "check": "npm run lint && npm run typecheck"
+    "check": "npm run scenarios:check && npm run lint && npm run typecheck",
+    "scenarios": "node tools/scenarios/build-index.mjs && node tools/art/rig.mjs --content",
+    "scenarios:check": "node tools/scenarios/build-index.mjs --check --quiet",
+    "postinstall": "node tools/scenarios/build-index.mjs --quiet || true"
   },
   "private": true
 }

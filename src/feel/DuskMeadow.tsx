@@ -17,7 +17,7 @@ import { interpolateColor, useDerivedValue, type SharedValue } from 'react-nativ
 import { ACCENTS, CREAM, INK, MEADOW } from '@/constants/ui';
 import { flutterAt, GUST, gustAt, rand, smooth, worldBreath } from '@/engine';
 
-import { rgba } from './color';
+import { mix, rgba } from './color';
 
 const TAU = Math.PI * 2;
 const MOON_BODY = 'M45.8 18 A34 34 0 1 0 76.5 61.9 A27 27 0 0 1 45.8 18 Z';
@@ -29,6 +29,19 @@ export interface MeadowLayout {
   horizon: number;
   ground: number;
 }
+
+/** a land's evening light (src/story/regions.ts): the dusk sky top → horizon and the two hills */
+export interface MeadowPalette {
+  sky: [string, string, string];
+  hillBack: string;
+  hillFront: string;
+}
+/** the channel banner's meadow at dusk (the prototype's look) */
+export const DEFAULT_PALETTE: MeadowPalette = {
+  sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.peach.soft],
+  hillBack: MEADOW.hillBack,
+  hillFront: MEADOW.hillFront,
+};
 
 type P = { layout: MeadowLayout; t: SharedValue<number>; night: SharedValue<number>; breathId: string };
 
@@ -108,7 +121,9 @@ function Tuft({ x, y, h, t, i, night }: { x: number; y: number; h: number; t: Sh
   );
 }
 
-export function DuskMeadow({ layout, t, night, breathId }: P) {
+export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE }: P & { palette?: MeadowPalette }) {
+  const pal = palette;
+  const backLow = pal === DEFAULT_PALETTE ? ACCENTS.leaf.soft : mix(pal.hillBack, ACCENTS.leaf.soft, 0.5);
   const { width: W, height: H, horizon, ground } = layout;
   const short = Math.min(W, H);
   const sun = { x: W * 0.84, y: Math.min(horizon - H * 0.1, H * 0.24) };
@@ -143,9 +158,9 @@ export function DuskMeadow({ layout, t, night, breathId }: P) {
   const skyColors = useDerivedValue(() => {
     const n = night.value;
     const b = breath.value;
-    const top = interpolateColor(n, [0, 1], [ACCENTS.plum.soft, INK.soft]);
-    const mid = interpolateColor(n, [0, 1], [ACCENTS.rose.soft, ACCENTS.plum.soft]);
-    const low = interpolateColor(n, [0, 1], [ACCENTS.peach.soft, ACCENTS.sky.soft]);
+    const top = interpolateColor(n, [0, 1], [pal.sky[0], INK.soft]);
+    const mid = interpolateColor(n, [0, 1], [pal.sky[1], ACCENTS.plum.soft]);
+    const low = interpolateColor(n, [0, 1], [pal.sky[2], ACCENTS.sky.soft]);
     // the hue drifts a little with the breath: the middle leans towards rose tint and back
     return [top, interpolateColor(0.5 + 0.5 * b, [0, 1], [mid, interpolateColor(n, [0, 1], [ACCENTS.rose.tint, ACCENTS.plum.tint])]), low];
   });
@@ -169,12 +184,12 @@ export function DuskMeadow({ layout, t, night, breathId }: P) {
   const mistOpacity = useDerivedValue(() => 0.55 + 0.25 * breath.value);
 
   const backColors = useDerivedValue(() => [
-    interpolateColor(night.value, [0, 1], [MEADOW.hillBack, '#A49BB4']),
-    interpolateColor(night.value, [0, 1], [ACCENTS.leaf.soft, INK.soft]),
+    interpolateColor(night.value, [0, 1], [pal.hillBack, '#A49BB4']),
+    interpolateColor(night.value, [0, 1], [backLow, INK.soft]),
   ]);
   const frontColors = useDerivedValue(() => [
-    interpolateColor(night.value, [0, 1], [MEADOW.hillFront, ACCENTS.plum.soft]),
-    interpolateColor(night.value, [0, 1], [MEADOW.hillBack, '#9A91AB']),
+    interpolateColor(night.value, [0, 1], [pal.hillFront, ACCENTS.plum.soft]),
+    interpolateColor(night.value, [0, 1], [pal.hillBack, '#9A91AB']),
   ]);
 
   return (

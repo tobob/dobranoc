@@ -1,18 +1,45 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo } from 'react';
 import { Platform, Settings } from 'react-native';
 
-import { EdytaBlanketScene } from '@/scenes/edyta-blanket/EdytaBlanketScene';
+import { EveningScreen, type DevStart } from '@/story/EveningScreen';
 
 /**
- * Prototype: the evening is one scene for now — „Edyta pod kocykiem” (docs/CONCEPT.md, screen 3a).
- * DEV only (no effect in release): the scene plays by itself for simulator screenshots, from a launch argument
- *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto full      (or: pick)
- * or a link `dobranoc://?auto=full` (iOS asks to confirm a link from simctl).
+ * The evening (src/story/EveningScreen.tsx). `?animal=<id>` is a wish from the valley map (meet this one next).
+ *
+ * DEV only (no effect in release): play by itself for simulator screenshots — there is no automated tapping —
+ * from launch arguments
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto evening              # the whole evening
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto choose               # wake the owl, stop at the choice
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAnimal edyta -dobranocVariant blanket   # one story, auto
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocEnding stars              # an ending (sheep | stars)
+ *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocScreen valley              # or grown-ups (gate skipped)
+ *   add `-dobranocLang pl` to any of them to force the language
+ * (`-dobranocAuto none` with an animal: open it without auto-play; `-dobranocAuto full` = the old Edyta prototype)
+ * or the same as a link: dobranoc://?auto=evening, dobranoc://?devAnimal=edyta&variant=blanket.
  */
 export default function Evening() {
-  const { auto } = useLocalSearchParams<{ auto?: string }>();
-  const arg = __DEV__ && Platform.OS === 'ios' ? (Settings.get('dobranocAuto') as string | undefined) : undefined;
-  const want = auto ?? arg;
-  const play = __DEV__ && (want === 'pick' || want === 'full') ? want : undefined;
-  return <EdytaBlanketScene key={play ?? 'child'} autoPlay={play} />;
+  const params = useLocalSearchParams<{ auto?: string; devAnimal?: string; variant?: string; ending?: string; animal?: string }>();
+  const dev = useMemo<DevStart | undefined>(() => {
+    if (!__DEV__) return undefined;
+    const arg = (k: string) => (Platform.OS === 'ios' ? (Settings.get(k) as string | undefined) : undefined);
+    let auto = params.auto ?? arg('dobranocAuto');
+    let animal = params.devAnimal ?? arg('dobranocAnimal');
+    let variant = params.variant ?? arg('dobranocVariant');
+    const ending = params.ending ?? arg('dobranocEnding');
+    if (auto === 'full' || auto === 'pick') [auto, animal, variant] = ['story', 'edyta', 'blanket'];
+    const out: DevStart = {
+      auto: auto === 'evening' || auto === 'choose' ? auto : (animal || ending) && auto !== 'none' ? 'story' : null,
+      animal: animal || undefined,
+      variant: variant || undefined,
+      ending: ending === 'sheep' || ending === 'stars' ? ending : undefined,
+    };
+    return out.auto || out.animal || out.ending ? out : undefined;
+  }, [params.auto, params.devAnimal, params.variant, params.ending]);
+  useEffect(() => {
+    if (!__DEV__ || Platform.OS !== 'ios') return;
+    const screen = Settings.get('dobranocScreen') as string | undefined;
+    if (screen === 'valley' || screen === 'grown-ups') setTimeout(() => router.push(`/${screen}`), 600);
+  }, []);
+  return <EveningScreen key={dev ? JSON.stringify(dev) : 'child'} dev={dev} wish={params.animal} />;
 }

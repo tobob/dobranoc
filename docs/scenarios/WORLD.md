@@ -130,3 +130,71 @@ Zasady treści:
 
 Każda kraina ma też podsumowanie `docs/scenarios/<region>.md`: lista zwierzątek, tabela wariantów (mechanika i czego
 uczy), brakujące rysunki, propozycje nowych mechanik, fakty `do sprawdzenia` i pytania do Boba.
+
+## 5. Zmiany silnika
+
+> Dopisane przez silnik (2026-12-08). Format z §4 obowiązuje dalej. Pliki krain zostały napisane z drobnymi
+> różnicami, więc silnik **przyjmuje wszystkie warianty zapisu niżej** i przy budowaniu indeksu sprowadza je do
+> jednego kształtu (`tools/scenarios/normalize.mjs` → `src/story/generated/`, typy `Canon*` w `src/story/types.ts`).
+> Plików treści nikt nie musi poprawiać. `npm run scenarios` wypisuje przy każdym pliku linie `guess:`, czyli
+> miejsca, które silnik musiał zinterpretować.
+
+**Walidacja:** `npm run scenarios` (pełna, zapisuje indeks i rigi) albo `npm run scenarios:check` (tylko sprawdza,
+jest w `npm run check`).
+- **Błąd** (plik nie trafia do aplikacji): zły JSON, brak `id`/`region`/`name.pl|en`/`art.library`, brak grywalnego
+  wariantu, kwestia bez `id`/`who`/`pl`/`en`, to samo `id` kwestii albo zwierzątka w dwóch plikach.
+- **Ostrzeżenie** (plik działa): rysunek spoza `LIBRARY.md` (rysuje się miękka chmurka z podpisem), `friends`
+  wskazujące zwierzątko, którego jeszcze nie ma, nieznana mechanika (wariant jest pomijany, aż silnik ją dostanie),
+  brak parametru.
+
+**Kanoniczny kształt kroku** (co silnik czyta po normalizacji):
+
+| Pole | Znaczenie |
+|---|---|
+| `intro[]` | kwestie mówione na początku kroku (pytanie najpierw) |
+| `options[]` | do 4 obrazków: `{key, slug?, animal?, color?, prop?, shadow?, label?, line?}` |
+| `answers[]` | klucze dobrych odpowiedzi (`find`, `hide`; w `choose` każda jest dobra) |
+| `hint`, `right[]`, `wrong[]` | podpowiedź po 2. próbie, reakcja na dobry i na zły wybór |
+| `item`, `target`, `n`, `gender`, `strokes`, `mode` | jak w §3 |
+| `pairs[[a, b]]`, `groups[2]`, `items[{…, group}]`, `steps[]` | `match`, `sort`, `sequence` |
+| `peek` | `top` / `side` / `shadow` (`hide`) |
+
+**Przyjmowane zapisy:**
+- **Obrazek:** `"slug"`, `"idZwierzątka"` (rysuje się jego rysunek), `{slug}`, `{art}`, `{item}`, `{animal}`,
+  `{shadow: slug}` (miękka sylwetka). Do tego opcjonalnie `color`, `label`, `line`.
+- **Kolor:** `{color: "#hex" | "pink" | "różowy" …, name?, line?}`. Nazwy kolorów zamieniane są na tokeny marki.
+  Kolory wybierane przed `tuck` z kocykiem rysują się jako złożone kocyki (jak w prototypie Edyty).
+- **`tuck.item: "blanket-chosen"`** (także `"blanket"`, `"@choice"`): kocyk w kolorze wybranym w poprzednim `choose`.
+  Kocyk rysuje silnik (`src/story/art/blanket.tsx`), to jedyny „slug” spoza biblioteki.
+- **Pary (`match`, `memory`):** `[[a, b], …]` albo `[{a, b}, …]`. `match` pokazuje jedną parę naraz (pierwszy obrazek
+  na górze, partner wśród 2–3 na dole), więc na ekranie są najwyżej 4 rzeczy. Najwyżej 3 pary.
+- **Grupy (`sort`):** `["słowo-albo-slug", …]` albo `[{id, art|slug, label?}, …]`. Słowo, które nie jest
+  rysunkiem, staje się podpisem koszyka.
+- **Rzeczy do sortowania:** `[{art|slug, group}, …]`, `[[slug, group], …]` albo `["slug", …]`. Rzecz bez grupy
+  pasuje do obu koszyków. Najwyżej 6 rzeczy.
+- **`answer`:** tekst, lista (każda wymieniona odpowiedź jest dobra) albo numer opcji.
+- **`question`, `hint`:** id kwestii z `lines` tego kroku albo pełna kwestia `{id, who, pl, en}`. `question`
+  jako `{pl, en}` bez id dostaje id `<zwierzątko>.<wariant>.q<n>` (mówi Sowa). Zwykłe słowo (np. `"jedzenie"`) jest
+  pomijane, a zamiast podpowiedzi mówi Sowa: „Popatrz, coś tu świeci.”
+- **`line.on`:** `"right"`, `"wrong"` albo klucz opcji. Taka kwestia gra jako reakcja na ten wybór, nie na początku.
+  `choose` bez kwestii przy opcjach, a z `lines` w liczbie opcje + 1: pierwsza to pytanie, kolejne to reakcje na
+  opcje po kolei.
+- **`hide.peek`:** uszy, rogi, grzebień, szyja, poroże, wąsy, kły itp. → wystaje góra obrazka zza chmurki; ogon,
+  łapki, płetwa, skorupa, skrzydło itp. → wystaje bok; wszystko inne → miękki cień.
+- **`art.stand_in`:** `"slug (opis)"`. Silnik rysuje ten slug, dopóki właściwego rysunku nie ma w bibliotece.
+- **`needs`:** dowolny tekst, silnik go nie czyta (to notatka dla studia). Liczy się tylko to, czy silnik zna każdą
+  mechanikę wariantu. `needs: ["sound:<id>"]` trafia do `sounds` wariantu na później.
+- **`sound` → `find`:** dopóki nie ma plików dźwięków, „Kto tak mówi?” gra jako zagadka z obrazkami zwierząt.
+- **`memory` → `find`:** dopóki nie ma gry w pary, gra jako „znajdź taki sam” (karta wzoru na górze).
+- **`count` na częściach rysunku** (skrzydła ważki), `choose.mode: "bee_follows_choice"` i efekt `glow` świetlika:
+  jeszcze nie ma. Silnik gra zwykły `count` / `choose`, a tryb ignoruje.
+- **`lights.items`:** `star`/`gwiazda`, `swietlik`/`firefly`, `okno`/`window`, `latarenka`/`lantern` rysuje silnik.
+  Inny slug pokazuje rysunek, który przygasa albo się rozjaśnia. `mode`: `off` (domyślnie, gasimy) albo `on`.
+
+**Kwestie silnika** (te same zasady: id = nazwa nagrania): `sowa.hello`, `sowa.sunset`, `sowa.help`, `sowa.next`,
+`sowa.friends`, `sowa.stars`, `sowa.watch`, `sowa.end`, `sowa.shh`, `hint.another` („Hmm… może inny?”),
+`hint.look`, `edyta.count`, `edyta.goodnight` i liczebniki `count.<m|f|n>.<1–10>`. Fakt mówi Sowa, a nagranie
+ma nazwę `id` faktu. Teksty są w `src/story/text.ts`.
+
+**Głosy:** `assets/voice/<lang>/<idKwestii>.m4a`. `npm run scenarios` dopisuje je do indeksu. Dopóki nagrania nie ma,
+kwestia pokazuje się w dymku.

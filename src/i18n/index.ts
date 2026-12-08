@@ -5,6 +5,7 @@
  * second language come with the settings screen.
  */
 import { useLocales, type Locale as DeviceLocale } from 'expo-localization';
+import { Platform, Settings } from 'react-native';
 
 import en from './locales/en';
 import pl from './locales/pl';
@@ -28,8 +29,12 @@ export function langFromLocales(locales: readonly DeviceLocale[]): Lang {
   return 'en';
 }
 
+/** DEV only: `-dobranocLang pl` (launch argument) forces a language for screenshots */
+const DEV_LANG = __DEV__ && Platform.OS === 'ios' ? (Settings.get('dobranocLang') as string | undefined) : undefined;
+
 export function useLang(): Lang {
-  return langFromLocales(useLocales());
+  const device = langFromLocales(useLocales());
+  return isLang(DEV_LANG) ? DEV_LANG : device;
 }
 
 export type Vars = Record<string, string | number>;

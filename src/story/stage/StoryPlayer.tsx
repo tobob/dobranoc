@@ -1,0 +1,190 @@
+/**
+ * Plays one variant of one animal (docs/scenarios/WORLD.md §2 step 3) on the land's evening meadow:
+ *   for each step: its lines (the question first) → the mechanic (src/story/mechanics) → the fact, if any;
+ *   then the animal yawns and falls asleep, says goodnight, and the sky gets one step darker (`nightTo`).
+ * The same player runs the endings (counting sheep with Edyta, the stars' lullaby) from small built-in scenarios.
+ *
+ * Lines show as a soft bubble until voices exist (voice.ts). DEV `auto` lets every mechanic play itself.
+ */
+import { Canvas } from 'react-native-skia';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { withTiming, type SharedValue } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Particles, type Emitter } from '@/engine';
+import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
+import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
+import { useLang } from '@/i18n';
+
+import { Picture } from '../art/Picture';
+import { MECHANIC_VIEWS } from '../mechanics';
+import { factLine } from '../text';
+import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
+import { useSpeech } from '../voice';
+import type { StageApi } from './api';
+import { Bubble } from './Bubble';
+import { stageLayout } from './layout';
+import { animalVerbs, StoryAnimal, useAnimalCtl } from './StoryAnimal';
+
+export interface PlayedStory {
+  facts: Fact[];
+  learning: string[];
+}
+
+interface Props {
+  /** the animal (or the ending's host) */
+  who: { id: string; pic: string; home?: string };
+  variant: Pick<CanonVariant, 'steps' | 'sleep' | 'learning'>;
+  palette: MeadowPalette;
+  clock: SharedValue<number>;
+  night: SharedValue<number>;
+  nightTo: number;
+  auto: boolean;
+  /** the owl stays awake at the end (it watches over the valley) */
+  awake?: boolean;
+  /** lines said before the first step (an ending's invitation) */
+  opening?: CanonLine[];
+  onFinished: (played: PlayedStory) => void;
+  children?: ReactNode;
+}
+
+export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto, awake, opening, onFinished, children }: Props) {
+  const lang = useLang();
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const L = useMemo(() => stageLayout(width, height, insets), [width, height, insets]);
+  const ctl = useAnimalCtl();
+  const verbs = useMemo(() => animalVerbs(ctl, clock), [ctl, clock]);
+  const glow = useTouchGlow(clock);
+  const [cover, setCover] = useState<{ pic: Pic; chosen?: string } | null>(null);
+  const [current, setCurrent] = useState<{ step: CanonStep; n: number; done: () => void } | null>(null);
+  const [emitters, setEmitters] = useState<Emitter[]>([]);
+  const chosen = useRef<Pic | null>(null);
+  const alive = useRef(true);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(
+    () => () => {
+      alive.current = false;
+      timers.current.forEach(clearTimeout);
+    },
+    [],
+  );
+  const later = useCallback((ms: number, f: () => void) => {
+    timers.current.push(
+      setTimeout(() => {
+        if (alive.current) f();
+      }, ms),
+    );
+  }, []);
+  const wait = useCallback((ms: number) => new Promise<void>((r) => later(ms, r)), [later]);
+
+  const onTalk = useCallback((w: string, s: number) => (w === who.id ? verbs.talk(s) : undefined), [who.id, verbs]);
+  const speech = useSpeech(lang, onTalk);
+
+  const sparkle = useCallback(
+    (x: number, y: number) => {
+      const s = Math.min(L.width, L.height) * 0.12;
+      const now = clock.get(); // read here, not inside the state updater (that runs during render)
+      setEmitters((e) => [...e.filter((x) => x.type !== 'sparkles' || x.start > now - 3), { id: `sp${now}`, type: 'sparkles', start: now, dur: 0.7, rate: 7, size: 0.7, area: { x: x - s, y: y - s, w: 2 * s, h: 2 * s } }]);
+    },
+    [L, clock],
+  );
+
+  const api: StageApi = useMemo(
+    () => ({
+      L,
+      lang,
+      clock,
+      auto,
+      animal: { id: who.id, pic: who.pic },
+      head: { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.55 },
+      verbs,
+      say: speech.say,
+      hush: speech.hush,
+      glow: glow.add,
+      sparkle,
+      later,
+      chosen: () => chosen.current,
+      choose: (p: Pic) => {
+        chosen.current = p;
+      },
+      setCover,
+    }),
+    [L, lang, clock, auto, who.id, who.pic, verbs, speech.say, speech.hush, glow.add, sparkle, later],
+  );
+
+  // ── the script ─────────────────────────────────────────────────────────────────────────────────────────
+  const apiRef = useRef(api);
+  useEffect(() => {
+    apiRef.current = api;
+  }, [api]);
+  useEffect(() => {
+    let n = 0;
+    const facts: Fact[] = [];
+    (async () => {
+      await wait(900);
+      if (opening?.length) await apiRef.current.say(opening);
+      for (const st of variant.steps) {
+        if (!alive.current) return;
+        if (st.intro.length) await apiRef.current.say(st.intro);
+        if (!alive.current) return;
+        if (st.mechanic !== 'say' && MECHANIC_VIEWS[st.mechanic]) {
+          await new Promise<void>((done) => setCurrent({ step: st, n: ++n, done }));
+          setCurrent(null);
+          await wait(500);
+        }
+        if (st.fact) {
+          facts.push(st.fact);
+          apiRef.current.verbs.wow();
+          await apiRef.current.say([factLine(st.fact)]);
+        }
+      }
+      if (!alive.current) return;
+      // goodnight: a yawn, heavy lids, closed eyes; the sky one step darker; fireflies
+      const v = apiRef.current.verbs;
+      v.lookAway();
+      if (!awake) v.sleep();
+      night.set(withTiming(nightTo, { duration: 7000 }));
+      const ffAt = clock.get() + 2.5;
+      setEmitters((e) => [
+        ...e,
+        { id: 'fireflies', type: 'fireflies', start: ffAt, dur: 3600, rate: 0.9, area: { x: 0, y: L.horizon - L.height * 0.1, w: L.width, h: L.height * 0.4 } },
+      ]);
+      await wait(awake ? 600 : 3600);
+      if (variant.sleep.length) await apiRef.current.say(variant.sleep);
+      await wait(2200);
+      if (alive.current) onFinished({ facts, learning: variant.learning });
+    })();
+    // the script runs once per story
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const motes: Emitter = useMemo(
+    () => ({ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4, area: { x: L.width * 0.1, y: L.height * 0.08, w: L.width * 0.8, h: L.horizon * 0.85 } }),
+    [L],
+  );
+  const all = useMemo(() => [motes, ...emitters], [motes, emitters]);
+  const Mech = current ? MECHANIC_VIEWS[current.step.mechanic] : null;
+  const homeSize = L.animal.size * 0.42;
+
+  return (
+    <View style={styles.root} onTouchStart={(e) => glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY)}>
+      <Canvas style={StyleSheet.absoluteFill}>
+        <DuskMeadow layout={L} t={clock} night={night} breathId={who.id} palette={palette} />
+        {who.home ? (
+          <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />
+        ) : null}
+        <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
+        <Particles t={clock} emitters={all} short={Math.min(L.width, L.height)} />
+        <Vignette layout={L} night={night} />
+        <TouchGlow glow={glow} size={Math.min(L.width, L.height) * 0.3} />
+      </Canvas>
+      {Mech && current ? <Mech key={current.n} step={current.step} api={api} onDone={current.done} /> : null}
+      <Bubble speech={speech} top={L.bubbleTop} clock={clock} maxWidth={Math.min(L.width - 32, 640)} />
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ root: { flex: 1 } });

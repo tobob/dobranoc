@@ -1,0 +1,206 @@
+/**
+ * The evening, screen by screen (docs/scenarios/WORLD.md §2): Pan Sowa at sunset → the choice → an animal's story
+ * → its friends → … 3 or 5 animals → an ending → the app falls asleep. State: src/story/evening.ts (pure);
+ * memory (met animals, tonight's facts): src/story/memory.ts. Every change of screen is a slow fade.
+ *
+ * DEV (no effect in release) — see src/app/index.tsx for the launch arguments that auto-play it for screenshots.
+ */
+import { router } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { ACCENTS, INK } from '@/constants/ui';
+import { DEFAULT_PALETTE } from '@/feel/DuskMeadow';
+import { useT } from '@/i18n';
+
+import { animal, scenario } from './content';
+import { endingPlan } from './endings';
+import { nightOf, startEvening, step, type Evening, type EveningEvent } from './evening';
+import { Goodnight } from './Goodnight';
+import { eveningDate, getMemory, rememberAnimal, setMemory } from './memory';
+import { regionInfo } from './regions';
+import { SowaScene } from './SowaScene';
+import { StoryPlayer, type PlayedStory } from './stage/StoryPlayer';
+
+export interface DevStart {
+  /** auto-play: everything ('evening'), only up to the first choice ('choose'), or the story/ending given */
+  auto: 'evening' | 'choose' | 'story' | null;
+  animal?: string;
+  variant?: string;
+  ending?: 'sheep' | 'stars';
+}
+
+export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) {
+  const t = useT();
+  const insets = useSafeAreaInsets();
+  const [ev, setEv] = useState<Evening>(() => {
+    let e = startEvening(eveningDate(), getMemory());
+    if (dev?.animal) e = step(e, getMemory(), { e: 'pick', animal: dev.animal, variant: dev.variant });
+    if (dev?.ending) e = { ...e, phase: { k: 'ending', which: dev.ending } };
+    return e;
+  });
+  const send = useCallback((x: EveningEvent) => setEv((e) => step(e, getMemory(), x)), []);
+
+  // one clock for the whole evening (seconds), from the frame timestamps
+  const clock = useSharedValue(0);
+  const t0 = useSharedValue(-1);
+  useFrameCallback((f) => {
+    if (t0.get() < 0) t0.set(f.timestamp);
+    clock.set((f.timestamp - t0.get()) / 1000);
+  });
+  const night = useSharedValue(nightOf(ev));
+
+  // a wish from the valley map: meet this animal next
+  const used = useRef<string | null>(null);
+  useEffect(() => {
+    if (!wish || used.current === wish) return;
+    if (ev.phase.k === 'choose' || ev.phase.k === 'sunset') {
+      used.current = wish;
+      const id = setTimeout(() => send({ e: 'pick', animal: wish }), 0);
+      return () => clearTimeout(id);
+    }
+  }, [wish, ev.phase.k, send]);
+
+  const finished = useCallback(
+    (played: PlayedStory) => {
+      const ph = ev.phase;
+      if (ph.k !== 'story') return;
+      rememberAnimal({ id: ph.animal, variant: ph.variant, facts: played.facts, learning: played.learning }, animal(ph.animal)?.region ?? '');
+      send({ e: 'storyDone' });
+    },
+    [ev.phase, send],
+  );
+  const endingDone = useCallback(() => {
+    if (ev.phase.k === 'ending') {
+      const which = ev.phase.which;
+      setMemory((m) => ({ ...m, lastEnding: which }));
+    }
+    send({ e: 'endingDone' });
+  }, [ev.phase, send]);
+
+  const autoStory = !!dev && (dev.auto === 'evening' || dev.auto === 'story');
+  const ph = ev.phase;
+  const overlay = (
+    <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+      <Pressable
+        onPress={() => router.push('/grown-ups')}
+        accessibilityRole="button"
+        accessibilityLabel={t('a11y.grownups')}
+        hitSlop={8}
+        style={[styles.corner, { top: insets.top + 8, left: insets.left + 12 }]}
+      >
+        <View style={styles.dot} />
+        <View style={styles.dot} />
+        <View style={styles.dot} />
+      </Pressable>
+      {ph.k === 'choose' || ph.k === 'sunset' ? (
+        <Pressable
+          onPress={() => router.push('/valley')}
+          accessibilityRole="button"
+          accessibilityLabel={t('a11y.valley')}
+          hitSlop={8}
+          style={[styles.corner, styles.valley, { top: insets.top + 8, right: insets.right + 12 }]}
+        >
+          <View style={styles.moon} />
+          <View style={styles.moonCut} />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+
+  const body = useMemo(() => {
+    if (ph.k === 'sunset' || ph.k === 'choose')
+      return (
+        <SowaScene
+          mode={ph.k}
+          options={ph.k === 'choose' ? ph.options : []}
+          by={ph.k === 'choose' ? ph.by : null}
+          first={ev.done.length === 0}
+          clock={clock}
+          night={night}
+          palette={DEFAULT_PALETTE}
+          auto={dev?.auto === 'evening' ? 'evening' : dev?.auto === 'choose' ? 'choose' : null}
+          onWake={() => send({ e: 'wake' })}
+          onPick={(id) => send({ e: 'pick', animal: id })}
+        >
+          {overlay}
+        </SowaScene>
+      );
+    if (ph.k === 'story') {
+      const sc = scenario(ph.animal);
+      const v = sc?.variants.find((x) => x.id === ph.variant && x.playable);
+      if (!sc || !v) return null;
+      return (
+        <StoryPlayer
+          who={{ id: sc.id, pic: sc.pic, home: sc.home }}
+          variant={v}
+          palette={regionInfo(sc.region).palette}
+          clock={clock}
+          night={night}
+          nightTo={nightOf({ ...ev, done: [...ev.done, { animal: sc.id, variant: v.id }] })}
+          auto={autoStory}
+          awake={sc.id === 'owl'}
+          onFinished={finished}
+        >
+          {overlay}
+        </StoryPlayer>
+      );
+    }
+    if (ph.k === 'ending') {
+      const plan = endingPlan(ph.which, ev.total > 3);
+      return (
+        <StoryPlayer
+          who={plan.who}
+          variant={plan.variant}
+          opening={plan.opening}
+          awake={plan.awake}
+          palette={regionInfo('meadow').palette}
+          clock={clock}
+          night={night}
+          nightTo={0.97}
+          auto={autoStory}
+          onFinished={endingDone}
+        >
+          {overlay}
+        </StoryPlayer>
+      );
+    }
+    return (
+      <Goodnight clock={clock} night={night} palette={regionInfo('meadow').palette}>
+        {overlay}
+      </Goodnight>
+    );
+    // the overlay is rebuilt with the phase anyway
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ev, clock, night, finished, endingDone, send, autoStory, dev?.auto]);
+
+  const sceneKey = ph.k === 'story' ? `story-${ph.animal}` : ph.k === 'ending' ? `ending-${ph.which}` : ph.k === 'goodnight' ? 'goodnight' : 'sowa';
+  return (
+    <View style={styles.root}>
+      <Animated.View key={sceneKey} entering={FadeIn.duration(1200)} exiting={FadeOut.duration(900)} style={StyleSheet.absoluteFill}>
+        {body}
+      </Animated.View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: INK.deep },
+  corner: {
+    position: 'absolute',
+    flexDirection: 'row',
+    gap: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255, 248, 236, 0.12)',
+  },
+  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: ACCENTS.sun.tint, opacity: 0.6 },
+  valley: { width: 52, height: 52, borderRadius: 26 },
+  moon: { width: 24, height: 24, borderRadius: 12, backgroundColor: ACCENTS.sun.soft, opacity: 0.85 },
+  moonCut: { position: 'absolute', width: 20, height: 20, borderRadius: 10, left: 20, top: 12, backgroundColor: 'rgba(110, 102, 119, 0.9)' },
+});
