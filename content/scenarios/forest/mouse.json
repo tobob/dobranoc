@@ -177,7 +177,8 @@
               "id": "mouse.squeak.2",
               "who": "mouse",
               "pl": "To ja, myszka.",
-              "en": "It's me, the mouse."
+              "en": "It's me, the mouse.",
+              "on": "right"
             }
           ]
         },

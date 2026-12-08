@@ -257,7 +257,8 @@
               "id": "sea-otter.shell.7",
               "who": "sea-otter",
               "pl": "Dobrze, już leżą.",
-              "en": "Good, they're settled."
+              "en": "Good, they're settled.",
+              "on": "right"
             }
           ]
         }

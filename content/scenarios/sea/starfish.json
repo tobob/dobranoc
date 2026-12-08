@@ -179,7 +179,8 @@
               "id": "starfish.stars.4",
               "who": "starfish",
               "pl": "Dobrze. Każde na swoim miejscu.",
-              "en": "Good. Each in its place."
+              "en": "Good. Each in its place.",
+              "on": "right"
             }
           ]
         }
@@ -237,7 +238,8 @@
               "id": "starfish.peek.3",
               "who": "starfish",
               "pl": "Tak, rozgwiazda!",
-              "en": "Yes, a starfish!"
+              "en": "Yes, a starfish!",
+              "on": "right"
             }
           ]
         },

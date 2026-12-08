@@ -226,7 +226,8 @@
               "id": "jellyfish.peek.3",
               "who": "jellyfish",
               "pl": "Tak! Meduza.",
-              "en": "Yes! A jellyfish."
+              "en": "Yes! A jellyfish.",
+              "on": "right"
             }
           ]
         },

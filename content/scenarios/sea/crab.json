@@ -142,7 +142,8 @@
               "id": "crab.home.3",
               "who": "crab",
               "pl": "Tak! Tu jest dobrze.",
-              "en": "Yes! This is just right."
+              "en": "Yes! This is just right.",
+              "on": "right"
             }
           ]
         },
@@ -212,7 +213,8 @@
               "id": "crab.claws.3",
               "who": "crab",
               "pl": "Tak, ja!",
-              "en": "Yes, it's me!"
+              "en": "Yes, it's me!",
+              "on": "right"
             }
           ]
         },

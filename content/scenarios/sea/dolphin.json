@@ -85,7 +85,8 @@
               "id": "dolphin.half.3",
               "who": "dolphin",
               "pl": "Tak, to ja!",
-              "en": "Yes, that's me!"
+              "en": "Yes, that's me!",
+              "on": "right"
             },
             {
               "id": "dolphin.half.4",
@@ -228,7 +229,8 @@
               "id": "dolphin.whistle.3",
               "who": "dolphin",
               "pl": "Tak! Delfin!",
-              "en": "Yes! Dolphin!"
+              "en": "Yes! Dolphin!",
+              "on": "right"
             }
           ]
         },

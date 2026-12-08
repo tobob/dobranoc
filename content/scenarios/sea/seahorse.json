@@ -81,7 +81,8 @@
               "id": "seahorse.tail.3",
               "who": "seahorse",
               "pl": "Tak! Trzymam się mocno.",
-              "en": "Yes! Holding tight."
+              "en": "Yes! Holding tight.",
+              "on": "right"
             },
             {
               "id": "seahorse.tail.4",
@@ -211,7 +212,8 @@
               "id": "seahorse.hide.3",
               "who": "seahorse",
               "pl": "Tak, konik!",
-              "en": "Yes, a seahorse!"
+              "en": "Yes, a seahorse!",
+              "on": "right"
             }
           ]
         },

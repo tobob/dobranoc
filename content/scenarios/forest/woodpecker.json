@@ -83,7 +83,8 @@
               "id": "woodpecker.knock.2",
               "who": "woodpecker",
               "pl": "To ja, dzięcioł.",
-              "en": "It's me, the woodpecker."
+              "en": "It's me, the woodpecker.",
+              "on": "right"
             }
           ]
         },

@@ -220,7 +220,8 @@
               "id": "penguin.cold.3",
               "who": "penguin",
               "pl": "Tak. Lód jest zimny.",
-              "en": "Yes. Ice is cold."
+              "en": "Yes. Ice is cold.",
+              "on": "right"
             }
           ]
         },
@@ -246,7 +247,8 @@
               "id": "penguin.cold.5",
               "who": "penguin",
               "pl": "To ja! Elegancko.",
-              "en": "That's me! Smart."
+              "en": "That's me! Smart.",
+              "on": "right"
             },
             {
               "id": "penguin.cold.6",

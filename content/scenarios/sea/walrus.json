@@ -138,7 +138,8 @@
               "id": "walrus.tusks.3",
               "who": "walrus",
               "pl": "Tak, mors!",
-              "en": "Yes, a walrus!"
+              "en": "Yes, a walrus!",
+              "on": "right"
             }
           ]
         },
