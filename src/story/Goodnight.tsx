@@ -46,6 +46,7 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
       // as Pan Sowa says „Dobranoc”, the camera rises slowly into the sky
       setTimeout(() => {
         sfx('whoosh');
+        sfx('goodnight'); // the lullaby's first phrase, slow, over the rise to the sky
         music.scene('lullaby'); // EveningScreen starts it with the phase; calling again is harmless
         lift.set(withTiming(1, { duration: GOODNIGHT.riseDur * 1000, easing: Easing.inOut(Easing.sin) }));
       }, GOODNIGHT.rise * 1000),
