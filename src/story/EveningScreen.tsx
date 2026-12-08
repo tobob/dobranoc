@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { music, wakeAudio } from '@/audio';
 import { ACCENTS, INK } from '@/constants/ui';
 import { DEFAULT_PALETTE } from '@/feel/DuskMeadow';
 import { useT } from '@/i18n';
@@ -85,6 +86,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
 
   const autoStory = !!dev && (dev.auto === 'evening' || dev.auto === 'story');
   const ph = ev.phase;
+  useEffect(() => music.scene(ph.k === 'story' ? 'story' : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'), [ph.k]);
   const overlay = (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
       <Pressable
@@ -181,7 +183,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
 
   const sceneKey = ph.k === 'story' ? `story-${ph.animal}` : ph.k === 'ending' ? `ending-${ph.which}` : ph.k === 'goodnight' ? 'goodnight' : 'sowa';
   return (
-    <View style={styles.root}>
+    <View style={styles.root} onTouchStart={wakeAudio}>
       <Animated.View key={sceneKey} entering={FadeIn.duration(1200)} exiting={FadeOut.duration(900)} style={StyleSheet.absoluteFill}>
         {body}
       </Animated.View>

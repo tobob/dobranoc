@@ -1,0 +1,15 @@
+# Audio licences
+
+All music and sound effects in `assets/audio/` are **our own**: synthesised from scratch by the scripts in
+[`tools/audio/`](../../tools/audio/) (additive tones, filtered noise and a reverb written in plain JavaScript).
+No samples, loops, presets or recordings from anyone else are used, and no known melodies: the lullaby is an
+original tune (docs/CONCEPT.md §6).
+
+Licence: **MIT**, the same as the rest of this repository (see [`LICENSE`](../../LICENSE)).
+
+| Folder | What | Made with |
+|---|---|---|
+| `music/` | `dusk`, `story`, `night`, `lullaby`: seamless loops | `tools/audio/music.mjs` |
+| `sfx/` | every sound in `SfxName` (`src/audio/index.ts`), with variants | `tools/audio/sfx.mjs` |
+
+Third-party audio: none. If any is ever added, list it here with its source and licence (CC0 or MIT only).

@@ -8,6 +8,7 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { music } from '@/audio';
 import type { Lang } from '@/i18n';
 
 import { VOICES } from './content';
@@ -49,11 +50,13 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
   const token = useRef(0);
   const n = useRef(0);
   const wake = useRef<(() => void) | null>(null);
+  const ducked = useRef(false); // the music is lowered while a recorded voice talks
   useEffect(() => {
     const t = token;
     return () => {
       t.current++;
       wake.current?.();
+      if (ducked.current) music.duck((ducked.current = false));
       try {
         player.current?.remove();
       } catch {
@@ -65,6 +68,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
   const hush = useCallback(() => {
     token.current++;
     wake.current?.();
+    if (ducked.current) music.duck((ducked.current = false));
     try {
       player.current?.pause();
     } catch {
@@ -90,6 +94,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
             if (!player.current) player.current = createAudioPlayer(src);
             else player.current.replace(src);
             player.current.play();
+            if (!ducked.current) music.duck((ducked.current = true));
             // wait for the real length once it is known
             await new Promise((r) => setTimeout(r, 120));
             const d = player.current.duration;
@@ -107,6 +112,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
           };
         });
         wake.current = null;
+        if (ducked.current) music.duck((ducked.current = false));
       }
       if (token.current === my) setSaid(null);
     },

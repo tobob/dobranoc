@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Settings, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { setAudioSettings, useAudioSettings } from '@/audio';
 import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
 import { ACCENTS, CREAM, INK, RADIUS } from '@/constants/ui';
@@ -24,6 +25,7 @@ export default function GrownUps() {
   // DEV screenshots: `-dobranocScreen grown-ups` skips the gate (never in release)
   const [open, setOpen] = useState(__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScreen') === 'grown-ups');
   const [resetDone, setResetDone] = useState(false);
+  const sound = useAudioSettings();
   const tonight = mem.tonight?.date === eveningDate() ? mem.tonight.animals : [];
   const skills = learningWords(tonight.flatMap((a) => a.learning), lang);
   const setLength = (length: 'short' | 'long') => setMemory((m) => ({ ...m, settings: { ...m.settings, length } }));
@@ -89,6 +91,24 @@ export default function GrownUps() {
                 ))}
               </View>
               <AppText style={styles.note}>{t('grownups.tiltNote')}</AppText>
+            </View>
+
+            <View style={styles.card}>
+              <AppText style={styles.title}>{t('grownups.sound')}</AppText>
+              <View style={styles.row}>
+                {(['music', 'sounds'] as const).map((k) => (
+                  <Pressable
+                    key={k}
+                    accessibilityRole="switch"
+                    accessibilityState={{ checked: sound[k] }}
+                    onPress={() => setAudioSettings({ [k]: !sound[k] })}
+                    style={[styles.pill, sound[k] && styles.pillOn]}
+                  >
+                    <AppText style={[styles.pillText, sound[k] && styles.pillTextOn]}>{t(k === 'music' ? 'grownups.music' : 'grownups.sounds')}</AppText>
+                  </Pressable>
+                ))}
+              </View>
+              <AppText style={styles.note}>{t('grownups.soundNote')}</AppText>
             </View>
 
             <View style={styles.card}>
