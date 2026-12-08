@@ -1,0 +1,282 @@
+{
+  "id": "ladybug",
+  "region": "meadow",
+  "name": {
+    "pl": "Biedronka",
+    "en": "Ladybird"
+  },
+  "art": {
+    "library": "ladybug",
+    "version": 5,
+    "home": "biedronka-na-lisciu",
+    "channel": ""
+  },
+  "voice": "malutki, cienki, grzeczny; nowa persona 'ladybug' (do ustalenia)",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "animals",
+    "patterns"
+  ],
+  "friends": [
+    "bees",
+    "butterfly",
+    "rabbit"
+  ],
+  "facts": [
+    {
+      "id": "ladybug.fact.winter",
+      "pl": "Zimą biedronki chowają się razem w ciepłych szczelinach.",
+      "en": "In winter ladybirds hide together in cosy cracks.",
+      "source": "https://woodlandtrust.org.uk/trees-woods-and-wildlife/animals/beetles/7-spot-ladybird/",
+      "check": "pewne"
+    },
+    {
+      "id": "ladybug.fact.legs",
+      "pl": "Biedronka ma sześć nóżek, jak wszystkie owady.",
+      "en": "A ladybird has six legs, like all insects.",
+      "source": "https://www.britannica.com/animal/insect",
+      "check": "pewne"
+    },
+    {
+      "id": "ladybug.fact.spots",
+      "pl": "Biedronki mają różne wzorki: kropki, plamki albo prawie nic.",
+      "en": "Ladybirds have different patterns: dots, spots, or hardly any.",
+      "source": "https://www.britannica.com/animal/ladybug",
+      "check": "do sprawdzenia: ujednolicić z 'siedmiokropka' (7 kropek), jeśli Bob wybierze konkretny gatunek"
+    }
+  ],
+  "variants": [
+    {
+      "id": "together",
+      "title": {
+        "pl": "Biedronki razem",
+        "en": "Ladybirds together"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ladybug.together.1",
+              "who": "ladybug",
+              "pl": "Zimą śpimy razem. Jest cieplej.",
+              "en": "In winter we sleep together. It's warmer."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "biedronka-na-lisciu",
+            "target": "leaf",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "ladybug.together.2",
+              "who": "owl",
+              "pl": "Zbierzmy biedronki pod listkiem.",
+              "en": "Let's gather the ladybirds under a leaf."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ladybug.fact.winter",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "biedronki stulone pod listkiem",
+        "lines": [
+          {
+            "id": "ladybug.together.gn",
+            "who": "ladybug",
+            "pl": "Dobranoc… razem.",
+            "en": "Goodnight… together."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dots",
+      "title": {
+        "pl": "Kto ma kropki?",
+        "en": "Who has dots?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ladybug.dots.1",
+              "who": "ladybug",
+              "pl": "Mam kropeczki na plecach.",
+              "en": "I have little dots on my back."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "czułki",
+            "options": [
+              "ladybug",
+              "bee"
+            ],
+            "answer": "ladybug",
+            "hint": "ladybug.dots.4"
+          },
+          "lines": [
+            {
+              "id": "ladybug.dots.2",
+              "who": "owl",
+              "pl": "Kto się schował za listkiem?",
+              "en": "Who is hiding behind the leaf?"
+            },
+            {
+              "id": "ladybug.dots.3",
+              "who": "ladybug",
+              "pl": "To ja! Kropki mnie zdradziły.",
+              "en": "It's me! My dots gave me away.",
+              "on": "ladybug"
+            },
+            {
+              "id": "ladybug.dots.4",
+              "who": "owl",
+              "pl": "Jest czerwona i w kropki.",
+              "en": "It is red with dots."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ladybug.fact.legs",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "biedronka na listku",
+        "lines": [
+          {
+            "id": "ladybug.dots.gn",
+            "who": "ladybug",
+            "pl": "Dobranoc, listku.",
+            "en": "Goodnight, little leaf."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "sort",
+      "title": {
+        "pl": "Kropki albo paski",
+        "en": "Dots or stripes"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ladybug.sort.1",
+              "who": "ladybug",
+              "pl": "Jedni mają kropki. Inni mają paski.",
+              "en": "Some have dots. Others have stripes."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "kropki",
+              "paski"
+            ],
+            "items": [
+              {
+                "slug": "ladybug",
+                "group": "kropki"
+              },
+              {
+                "slug": "bee",
+                "group": "paski"
+              },
+              {
+                "slug": "motylek-w-kropki",
+                "group": "kropki"
+              },
+              {
+                "slug": "osa",
+                "group": "paski"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "ladybug.sort.2",
+              "who": "owl",
+              "pl": "Kto ma kropki, a kto paski?",
+              "en": "Who has dots, and who has stripes?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "ladybug"
+          },
+          "lines": [
+            {
+              "id": "ladybug.sort.3",
+              "who": "ladybug",
+              "pl": "Przykryjesz mnie listkiem?",
+              "en": "Will you cover me with a leaf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ladybug.fact.spots",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "biedronka pod dużym listkiem",
+        "lines": [
+          {
+            "id": "ladybug.sort.gn",
+            "who": "ladybug",
+            "pl": "Dobranoc, kropki.",
+            "en": "Goodnight, dots."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "ladybug",
+      "biedronka-na-lisciu",
+      "leaf",
+      "bee",
+      "osa",
+      "motylek-w-kropki"
+    ],
+    "missing": [
+      {
+        "what": "biedronki skulone w kupce (jeden obrazek)",
+        "why": "poza snu zimowego",
+        "where": ""
+      }
+    ]
+  }
+}

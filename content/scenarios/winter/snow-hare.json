@@ -1,0 +1,319 @@
+{
+  "id": "snow-hare",
+  "region": "winter",
+  "name": {
+    "pl": "Zając",
+    "en": "Mountain hare"
+  },
+  "art": {
+    "library": "zajac",
+    "version": 3,
+    "home": "slady-zajaca",
+    "channel": null
+  },
+  "voice": "cichy, ostrożny, miękki głos",
+  "age": "2+",
+  "learning": [
+    "winter",
+    "tracks",
+    "animals",
+    "counting"
+  ],
+  "friends": [
+    "arcticfox",
+    "hedgehog",
+    "mouse"
+  ],
+  "facts": [
+    {
+      "id": "snow-hare.fact.white",
+      "pl": "Zając bielak zimą ma białe futro.",
+      "en": "The mountain hare has a white coat in winter.",
+      "source": "https://en.wikipedia.org/wiki/Mountain_hare",
+      "check": "pewne"
+    },
+    {
+      "id": "snow-hare.fact.form",
+      "pl": "Zające nie kopią norek. Odpoczywają w płytkim dołku w trawie.",
+      "en": "Hares don't dig burrows. They rest in a shallow dip in the grass.",
+      "source": "https://mammal.org.uk/british-mammals/brown-hare",
+      "check": "pewne"
+    },
+    {
+      "id": "snow-hare.fact.young",
+      "pl": "Małe zające rodzą się z futerkiem i otwartymi oczami.",
+      "en": "Baby hares are born furry, with their eyes open.",
+      "source": "https://www.scottishspca.org/advice/hare/",
+      "check": "do sprawdzenia: źródło potwierdza ogólnie, dopasować do bielaka"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tracks",
+      "title": {
+        "pl": "Czyje to ślady?",
+        "en": "Whose tracks?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snow-hare.tracks.1",
+              "who": "snow-hare",
+              "pl": "Spacerowałem po śniegu.",
+              "en": "I took a walk in the snow."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "snow-hare.tracks.2",
+            "options": [
+              "slady-zajaca",
+              "slady-ptaszka"
+            ],
+            "answer": "slady-zajaca",
+            "hint": "snow-hare.tracks.3"
+          },
+          "lines": [
+            {
+              "id": "snow-hare.tracks.2",
+              "who": "snow-hare",
+              "pl": "Które ślady są moje?",
+              "en": "Which tracks are mine?"
+            },
+            {
+              "id": "snow-hare.tracks.3",
+              "who": "owl",
+              "pl": "Zając ma duże tylne łapy.",
+              "en": "A hare has big back feet."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snow-hare.fact.white",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w dołku, uszy położone",
+        "lines": [
+          {
+            "id": "snow-hare.tracks.gn",
+            "who": "snow-hare",
+            "pl": "Dobranoc… uszy na dół.",
+            "en": "Goodnight… ears down."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dip",
+      "title": {
+        "pl": "Dołek na sen",
+        "en": "A dip to sleep in"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snow-hare.dip.1",
+              "who": "snow-hare",
+              "pl": "Gdzie mam spać? Nie mam norki.",
+              "en": "Where do I sleep? I have no burrow."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "hay",
+            "target": "zajac"
+          },
+          "lines": [
+            {
+              "id": "snow-hare.dip.2",
+              "who": "owl",
+              "pl": "Wyścielmy dołek sianem.",
+              "en": "Let's line the dip with hay."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "snow-hare.dip.3",
+              "who": "snow-hare",
+              "pl": "Ach… miękko.",
+              "en": "Ah… so soft."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snow-hare.fact.form",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w płytkim dołku w trawie",
+        "lines": [
+          {
+            "id": "snow-hare.dip.gn",
+            "who": "snow-hare",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "frost",
+      "title": {
+        "pl": "Szron na trawie",
+        "en": "Frost on the grass"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snow-hare.frost.1",
+              "who": "snow-hare",
+              "pl": "Trawa lśni od szronu.",
+              "en": "The grass glitters with frost."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy-ze-szronem",
+            "n": 4,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "snow-hare.frost.2",
+              "who": "owl",
+              "pl": "Policzmy szronione kępki.",
+              "en": "Let's count the frosty tufts."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snow-hare.fact.young",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "przy szronionej kępce trawy",
+        "lines": [
+          {
+            "id": "snow-hare.frost.gn",
+            "who": "snow-hare",
+            "pl": "Dobranoc, trawko.",
+            "en": "Goodnight, little grass."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "ears",
+      "title": {
+        "pl": "Kto ma długie uszy?",
+        "en": "Who has long ears?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snow-hare.ears.1",
+              "who": "owl",
+              "pl": "Ktoś ma bardzo długie uszy.",
+              "en": "Someone has very long ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "długie uszy",
+            "options": [
+              "zajac",
+              "mouse",
+              "hedgehog"
+            ],
+            "answer": "zajac"
+          },
+          "lines": [
+            {
+              "id": "snow-hare.ears.2",
+              "who": "snow-hare",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snow-hare.ears.3",
+              "who": "snow-hare",
+              "pl": "To ja! Zając.",
+              "en": "It's me! The hare."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, uszy na plecach",
+        "lines": [
+          {
+            "id": "snow-hare.ears.gn",
+            "who": "snow-hare",
+            "pl": "Dobranoc, przyjaciele.",
+            "en": "Goodnight, friends."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "zajac",
+      "slady-zajaca",
+      "slady-ptaszka",
+      "hay",
+      "kepka-trawy-ze-szronem",
+      "mouse",
+      "hedgehog"
+    ],
+    "missing": [
+      {
+        "what": "zając bielak w białym zimowym futrze",
+        "why": "bohater jest bielakiem, `zajac` jest brązowy",
+        "where": "kanał: odcinek bob-pszczoly-gile (pierzenie)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "woodpecker",
+  "region": "forest",
+  "name": {
+    "pl": "Dzięcioł",
+    "en": "Woodpecker"
+  },
+  "art": {
+    "library": "dzieciol-duzy",
+    "version": 1,
+    "home": "tree",
+    "channel": ""
+  },
+  "voice": "żwawy, ale na wieczór cichy; ptak, więc bez uśmiechu (STYLE.md)",
+  "age": "2+",
+  "learning": [
+    "sounds",
+    "counting",
+    "animals"
+  ],
+  "friends": [
+    "owl",
+    "squirrel",
+    "bees"
+  ],
+  "facts": [
+    {
+      "id": "woodpecker.fact.drum",
+      "pl": "Dzięcioł puka w drzewo, żeby dać znać innym ptakom.",
+      "en": "A woodpecker taps on a tree to send a message to other birds.",
+      "source": "https://www.allaboutbirds.org/news/how-to-recognize-woodpeckers-by-their-drumming-sounds/",
+      "check": "pewne"
+    },
+    {
+      "id": "woodpecker.fact.tongue",
+      "pl": "Dzięcioł ma bardzo długi język. Zwija go wokół głowy.",
+      "en": "A woodpecker has a very long tongue. It curls it around its head.",
+      "source": "https://abcbirds.org/blog21/woodpecker-tongues/",
+      "check": "pewne"
+    },
+    {
+      "id": "woodpecker.fact.hole",
+      "pl": "Dzięcioł wykuwa dziuplę w drzewie.",
+      "en": "A woodpecker carves a hole in a tree.",
+      "source": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "check": "do sprawdzenia: znaleźć źródło o noclegu w dziupli (park narodowy / RSPB)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "knock",
+      "title": {
+        "pl": "Puk, puk",
+        "en": "Knock, knock"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "woodpecker-drum",
+            "options": [
+              {
+                "slug": "dzieciol-duzy"
+              },
+              {
+                "slug": "mouse"
+              },
+              {
+                "slug": "owl"
+              }
+            ],
+            "answer": "dzieciol-duzy"
+          },
+          "lines": [
+            {
+              "id": "woodpecker.knock.1",
+              "who": "woodpecker",
+              "pl": "Puk-puk-puk! Kto tak puka?",
+              "en": "Knock-knock-knock! Who's knocking?"
+            },
+            {
+              "id": "woodpecker.knock.2",
+              "who": "woodpecker",
+              "pl": "To ja, dzięcioł.",
+              "en": "It's me, the woodpecker."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "woodpecker.fact.drum",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "sound:woodpecker-drum"
+      ],
+      "sleep": {
+        "pose": "w dziupli, głowa pod skrzydłem",
+        "lines": [
+          {
+            "id": "woodpecker.knock.gn",
+            "who": "woodpecker",
+            "pl": "Puk… już nie puka. Dobranoc.",
+            "en": "Knock… no more knocking. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "count",
+      "title": {
+        "pl": "Policz puknięcia",
+        "en": "Count the knocks"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "tree",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "woodpecker.count.1",
+              "who": "woodpecker",
+              "pl": "Zapukamy trzy razy w drzewo.",
+              "en": "We'll knock three times on the tree."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "woodpecker.fact.tongue",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w dziupli, ptaszek się chowa",
+        "lines": [
+          {
+            "id": "woodpecker.count.gn",
+            "who": "woodpecker",
+            "pl": "Trzy puk. Dobranoc.",
+            "en": "Three knocks. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "title": {
+        "pl": "Gdzie mój domek?",
+        "en": "Where is my home?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "woodpecker.home.1",
+            "options": [
+              {
+                "slug": "tree"
+              },
+              {
+                "slug": "doghouse"
+              },
+              {
+                "slug": "bed"
+              }
+            ],
+            "answer": "tree",
+            "hint": "woodpecker.home.2"
+          },
+          "lines": [
+            {
+              "id": "woodpecker.home.1",
+              "who": "woodpecker",
+              "pl": "Gdzie dzięcioł robi domek?",
+              "en": "Where does a woodpecker make its home?"
+            },
+            {
+              "id": "woodpecker.home.2",
+              "who": "woodpecker",
+              "pl": "Wysoko i w drewnie.",
+              "en": "High up, in wood."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "woodpecker.fact.hole",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w dziupli w pniu",
+        "lines": [
+          {
+            "id": "woodpecker.home.gn",
+            "who": "woodpecker",
+            "pl": "Cichutko w drzewie. Dobranoc.",
+            "en": "Quiet in the tree. Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "dzieciol",
+      "dzieciol-duzy",
+      "tree",
+      "mouse",
+      "owl",
+      "doghouse",
+      "bed"
+    ],
+    "missing": [
+      {
+        "what": "dziupla w pniu z dzięciołem (widok z boku)",
+        "why": "scena snu",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "nagranie woodpecker-drum",
+        "why": "wariant knock",
+        "where": "potok dźwięku"
+      }
+    ]
+  }
+}

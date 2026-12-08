@@ -1,0 +1,308 @@
+{
+  "id": "parrot",
+  "region": "faraway",
+  "name": {
+    "pl": "Papuga",
+    "en": "Parrot"
+  },
+  "art": {
+    "library": "parrot",
+    "version": 4,
+    "home": "papuga-ara",
+    "channel": null
+  },
+  "voice": "kolorowy, wesoły, ale przyciszony; lubi powtarzać",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "colors",
+    "memory",
+    "sounds"
+  ],
+  "friends": [
+    "monkey",
+    "flamingo",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "parrot.fact.mimic",
+      "pl": "Papugi potrafią naśladować dźwięki, nawet ludzkie słowa.",
+      "en": "Parrots can copy sounds, even human words.",
+      "source": "https://www.britannica.com/animal/parrot-bird",
+      "check": "do sprawdzenia: Britannica nie dała się pobrać (403); sprawdzić zdanie w źródle"
+    },
+    {
+      "id": "parrot.fact.perch",
+      "pl": "Papuga śpi na gałęzi i mocno trzyma ją łapką.",
+      "en": "A parrot sleeps on a branch and holds on tight with its foot.",
+      "source": "https://www.allaboutparrots.com/?p=224915",
+      "check": "do sprawdzenia: słabe źródło (poradnik dla właścicieli). Potrzebne źródło ornitologiczne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "kolory",
+      "title": {
+        "pl": "Kolorowe piórka",
+        "en": "Colourful feathers"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "parrot.kolory.1",
+              "who": "parrot",
+              "pl": "Mam piórka w wielu kolorach.",
+              "en": "I have feathers in many colours."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "red",
+                "line": {
+                  "id": "parrot.kolory.2",
+                  "who": "parrot",
+                  "pl": "Czerwony! Jak jabłko.",
+                  "en": "Red! Like an apple."
+                }
+              },
+              {
+                "color": "blue",
+                "line": {
+                  "id": "parrot.kolory.3",
+                  "who": "parrot",
+                  "pl": "Niebieski! Jak niebo.",
+                  "en": "Blue! Like the sky."
+                }
+              },
+              {
+                "color": "yellow",
+                "line": {
+                  "id": "parrot.kolory.4",
+                  "who": "parrot",
+                  "pl": "Żółty! Jak słońce.",
+                  "en": "Yellow! Like the sun."
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "parrot.kolory.5",
+              "who": "owl",
+              "pl": "Jaki kolor piórka?",
+              "en": "Which colour feather?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "parrot.fact.perch",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "papuga na gałęzi, głowa wtulona w pióra",
+        "lines": [
+          {
+            "id": "parrot.kolory.gn",
+            "who": "parrot",
+            "pl": "Dobranoc… dobranoc.",
+            "en": "Goodnight… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "echo",
+      "title": {
+        "pl": "Papuga powtarza",
+        "en": "The parrot repeats"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "parrot.echo.1",
+              "who": "owl",
+              "pl": "Papuga lubi powtarzać.",
+              "en": "The parrot likes to repeat."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "parrot-chirp-soft",
+            "options": [
+              {
+                "art": "parrot"
+              },
+              {
+                "art": "slon"
+              },
+              {
+                "art": "lew"
+              }
+            ],
+            "answer": "parrot",
+            "hint": "parrot.echo.2"
+          },
+          "lines": [
+            {
+              "id": "parrot.echo.3",
+              "who": "owl",
+              "pl": "Kto tak świergocze?",
+              "en": "Who is chirping?"
+            },
+            {
+              "id": "parrot.echo.2",
+              "who": "owl",
+              "pl": "Ma kolorowe piórka.",
+              "en": "It has colourful feathers."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "parrot.echo.4",
+              "who": "parrot",
+              "pl": "Dobra-noc, do-bra-noc.",
+              "en": "Good-night, good-night."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "parrot.fact.mimic",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "papuga z głową pod skrzydłem",
+        "lines": [
+          {
+            "id": "parrot.echo.gn",
+            "who": "parrot",
+            "pl": "Dobranoc… noc.",
+            "en": "Goodnight… night."
+          }
+        ]
+      },
+      "needs": [
+        "sound:parrot-chirp-soft"
+      ]
+    },
+    {
+      "id": "pamiec",
+      "title": {
+        "pl": "Parami",
+        "en": "Pairs"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "parrot.pamiec.1",
+              "who": "owl",
+              "pl": "Znajdźmy pary papug.",
+              "en": "Let's find the parrot pairs."
+            }
+          ]
+        },
+        {
+          "mechanic": "memory",
+          "params": {
+            "pairs": [
+              [
+                {
+                  "art": "parrot"
+                },
+                {
+                  "art": "parrot"
+                }
+              ],
+              [
+                {
+                  "art": "papuga-ara"
+                },
+                {
+                  "art": "papuga-ara"
+                }
+              ],
+              [
+                {
+                  "art": "banana"
+                },
+                {
+                  "art": "banana"
+                }
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "parrot.pamiec.2",
+              "who": "parrot",
+              "pl": "Tu jest jedna… a gdzie druga?",
+              "en": "Here's one… where's the other?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "parrot.fact.mimic",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "dwie papugi obok siebie na gałęzi",
+        "lines": [
+          {
+            "id": "parrot.pamiec.gn",
+            "who": "parrot",
+            "pl": "Dobranoc, kolego.",
+            "en": "Goodnight, friend."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "parrot",
+      "papuga-ara",
+      "banana",
+      "slon",
+      "lew",
+      "tree"
+    ],
+    "missing": [
+      {
+        "what": "dźwięk: ciche świergotanie papugi",
+        "why": "mechanika sound",
+        "where": "dźwięki zwierząt"
+      },
+      {
+        "what": "papuga śpiąca z głową pod skrzydłem",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

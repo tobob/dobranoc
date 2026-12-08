@@ -1,0 +1,288 @@
+{
+  "id": "hedgehog",
+  "region": "forest",
+  "name": {
+    "pl": "Jeżyk",
+    "en": "Little hedgehog"
+  },
+  "art": {
+    "library": "hedgehog",
+    "version": 4,
+    "home": "lisc-jesienny",
+    "channel": "hedgehog z odcinka bob-pszczoly-sen-zimowy (HOG_BALL)"
+  },
+  "voice": "ciepły, cichy, dziecięcy; persona 'hedgehog' w personas.json",
+  "age": "2+",
+  "learning": [
+    "seasons",
+    "animals",
+    "counting"
+  ],
+  "friends": [
+    "squirrel",
+    "mouse",
+    "owl",
+    "ladybug"
+  ],
+  "facts": [
+    {
+      "id": "hedgehog.fact.winter",
+      "pl": "Jeże śpią całą zimę, aż do wiosny.",
+      "en": "Hedgehogs sleep all winter, until spring.",
+      "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
+      "check": "pewne"
+    },
+    {
+      "id": "hedgehog.fact.food",
+      "pl": "Jeże jedzą dżdżownice, chrząszcze i gąsienice.",
+      "en": "Hedgehogs eat worms, beetles and caterpillars.",
+      "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
+      "check": "pewne"
+    },
+    {
+      "id": "hedgehog.fact.nest",
+      "pl": "Na zimę jeż robi gniazdo z suchych liści.",
+      "en": "For winter a hedgehog builds a nest of dry leaves.",
+      "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "stroke",
+      "title": {
+        "pl": "Pogłaszczesz mnie?",
+        "en": "Will you stroke me?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "hedgehog.stroke.1",
+              "who": "hedgehog",
+              "pl": "Pogłaszczesz mnie?",
+              "en": "Will you stroke my back?"
+            },
+            {
+              "id": "hedgehog.stroke.2",
+              "who": "hedgehog",
+              "pl": "Mmm… jak miło.",
+              "en": "Mmm… that's nice."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hedgehog.fact.winter",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kulkę w liściach",
+        "lines": [
+          {
+            "id": "hedgehog.stroke.gn",
+            "who": "hedgehog",
+            "pl": "Dobranoc… do wiosny!",
+            "en": "Goodnight… see you in spring!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "leaves",
+      "title": {
+        "pl": "Kołderka z liści",
+        "en": "A blanket of leaves"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hedgehog.leaves.1",
+              "who": "hedgehog",
+              "pl": "Brrr… zimno mi w nosek.",
+              "en": "Brrr… my nose is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "lisc-jesienny",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.leaves.2",
+              "who": "owl",
+              "pl": "Przyniesiemy jeżykowi trzy listki.",
+              "en": "We'll bring the hedgehog three leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hedgehog.fact.nest",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kulkę pod liśćmi",
+        "lines": [
+          {
+            "id": "hedgehog.leaves.gn",
+            "who": "hedgehog",
+            "pl": "Ciepło… dobranoc.",
+            "en": "Warm… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "food",
+      "title": {
+        "pl": "Co jem na kolację?",
+        "en": "What's for supper?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "hedgehog.food.1",
+            "options": [
+              {
+                "slug": "worm"
+              },
+              {
+                "slug": "cheese"
+              },
+              {
+                "slug": "carrot"
+              }
+            ],
+            "answer": "worm",
+            "hint": "hedgehog.food.2"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.food.1",
+              "who": "hedgehog",
+              "pl": "Co lubi jeżyk? Dżdżownicę czy ser?",
+              "en": "What does a hedgehog like? A worm or cheese?"
+            },
+            {
+              "id": "hedgehog.food.2",
+              "who": "hedgehog",
+              "pl": "Pomyśl o ziemi i liściach.",
+              "en": "Think of soil and leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hedgehog.fact.food",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kulkę, brzuszek pełny",
+        "lines": [
+          {
+            "id": "hedgehog.food.gn",
+            "who": "hedgehog",
+            "pl": "Mniam… dobranoc.",
+            "en": "Yum… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "seasons",
+      "title": {
+        "pl": "Od jesieni do wiosny",
+        "en": "From autumn to spring"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "lisc-jesienny",
+              "snowflake",
+              "flower"
+            ]
+          },
+          "lines": [
+            {
+              "id": "hedgehog.seasons.1",
+              "who": "hedgehog",
+              "pl": "Jesień, zima, wiosna. Ułożymy?",
+              "en": "Autumn, winter, spring. Shall we line them up?"
+            },
+            {
+              "id": "hedgehog.seasons.2",
+              "who": "hedgehog",
+              "pl": "Najpierw liście, potem śnieg.",
+              "en": "First leaves, then snow."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hedgehog.fact.winter",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kulkę, nad nim płatki śniegu",
+        "lines": [
+          {
+            "id": "hedgehog.seasons.gn",
+            "who": "hedgehog",
+            "pl": "Obudź mnie wiosną.",
+            "en": "Wake me in spring."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "hedgehog",
+      "jezyk",
+      "lisc-jesienny",
+      "snowflake",
+      "flower",
+      "worm",
+      "cheese",
+      "carrot"
+    ],
+    "missing": [
+      {
+        "what": "jeż zwinięty w kulkę (pk-* do snu)",
+        "why": "poza snu",
+        "where": "kanał: HOG_BALL w bobSenZimowy.ts"
+      },
+      {
+        "what": "gniazdo z liści dla jeża",
+        "why": "scena zasypiania",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

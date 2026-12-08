@@ -1,0 +1,312 @@
+{
+  "id": "seal",
+  "region": "winter",
+  "name": {
+    "pl": "Foka",
+    "en": "Seal"
+  },
+  "art": {
+    "library": "foka",
+    "version": 2,
+    "home": "iceberg",
+    "channel": null
+  },
+  "voice": "łagodny, powolny, trochę sennie ziewający",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "sleep",
+    "counting",
+    "homes"
+  ],
+  "friends": [
+    "polarbear",
+    "penguin",
+    "dolphin"
+  ],
+  "facts": [
+    {
+      "id": "seal.fact.pup",
+      "pl": "Małe foki szare rodzą się w białym, puszystym futerku.",
+      "en": "Baby grey seals are born in soft, fluffy white fur.",
+      "source": "https://en.wikipedia.org/wiki/Grey_seal",
+      "check": "pewne"
+    },
+    {
+      "id": "seal.fact.rest",
+      "pl": "Foki odpoczywają na skałach, piasku albo lodzie.",
+      "en": "Seals rest on rocks, sand or ice.",
+      "source": "https://en.wikipedia.org/wiki/Grey_seal",
+      "check": "pewne"
+    },
+    {
+      "id": "seal.fact.water",
+      "pl": "Foki potrafią drzemać też w wodzie.",
+      "en": "Seals can also nap in the water.",
+      "source": "https://oceanservice.noaa.gov/facts/",
+      "check": "do sprawdzenia: znaleźć dokładną stronę NOAA/uczelni o śnie fok w wodzie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "fluff",
+      "title": {
+        "pl": "Puszyste futerko",
+        "en": "Fluffy fur"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seal.fluff.1",
+              "who": "seal",
+              "pl": "Uaaa… jestem śpiąca.",
+              "en": "Yaaawn… I'm sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "seal.fluff.2",
+              "who": "owl",
+              "pl": "Pogłaszczmy fokę. Powoli.",
+              "en": "Let's stroke the seal. Slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seal.fact.pup",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na brzuszku na lodzie",
+        "lines": [
+          {
+            "id": "seal.fluff.gn",
+            "who": "seal",
+            "pl": "Dobranoc… mmm.",
+            "en": "Goodnight… mmm."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "homes",
+      "title": {
+        "pl": "Kto gdzie odpoczywa?",
+        "en": "Who rests where?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seal.homes.1",
+              "who": "seal",
+              "pl": "Ja odpoczywam na lodzie.",
+              "en": "I rest on the ice."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "foka",
+                "b": "iceberg"
+              },
+              {
+                "a": "owl",
+                "b": "tree"
+              },
+              {
+                "a": "hedgehog",
+                "b": "lisc-jesienny"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "seal.homes.2",
+              "who": "owl",
+              "pl": "Kto gdzie ma swoje miejsce?",
+              "en": "Who has which place?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seal.fact.rest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na kawałku lodu, głowa na łapce",
+        "lines": [
+          {
+            "id": "seal.homes.gn",
+            "who": "seal",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "whiskers",
+      "title": {
+        "pl": "Czyje to wąsy?",
+        "en": "Whose whiskers?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seal.whiskers.1",
+              "who": "owl",
+              "pl": "Ktoś ma długie wąsy.",
+              "en": "Someone has long whiskers."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "wąsy",
+            "options": [
+              "foka",
+              "mors",
+              "cat"
+            ],
+            "answer": "foka"
+          },
+          "lines": [
+            {
+              "id": "seal.whiskers.2",
+              "who": "seal",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seal.whiskers.3",
+              "who": "seal",
+              "pl": "To ja! Foka.",
+              "en": "It's me! The seal."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seal.fact.water",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "unosi się lekko na wodzie",
+        "lines": [
+          {
+            "id": "seal.whiskers.gn",
+            "who": "seal",
+            "pl": "Dobranoc, fale.",
+            "en": "Goodnight, waves."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stars",
+      "title": {
+        "pl": "Trzy gwiazdki nad lodem",
+        "en": "Three stars over the ice"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seal.stars.1",
+              "who": "seal",
+              "pl": "Niebo robi się ciemne.",
+              "en": "The sky is getting dark."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "seal.stars.2",
+              "who": "owl",
+              "pl": "Zapalmy trzy gwiazdki.",
+              "en": "Let's light three stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seal.fact.pup",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta na lodzie pod gwiazdami",
+        "lines": [
+          {
+            "id": "seal.stars.gn",
+            "who": "seal",
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, little stars."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "foka",
+      "iceberg",
+      "owl",
+      "tree",
+      "hedgehog",
+      "lisc-jesienny",
+      "mors",
+      "cat",
+      "star"
+    ],
+    "missing": [
+      {
+        "what": "foczka szara – białe puszyste szczenię",
+        "why": "fakt o białym futerku",
+        "where": "brak w bibliotece (jest mors-maluch, ale to mors)"
+      }
+    ]
+  }
+}

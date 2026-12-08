@@ -1,0 +1,290 @@
+{
+  "id": "dinosaur",
+  "region": "faraway",
+  "name": {
+    "pl": "Dinozaur",
+    "en": "Dinosaur"
+  },
+  "art": {
+    "library": "maly-dinozaur-spiacy",
+    "version": 1,
+    "home": "zielony-dinozaurek",
+    "channel": null
+  },
+  "voice": "miękki, powolny, bardzo młody; „dawno, dawno temu” opowiada Sowa",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "history",
+    "sizes",
+    "sequence"
+  ],
+  "friends": [
+    "hen",
+    "parrot",
+    "turtle"
+  ],
+  "facts": [
+    {
+      "id": "dinosaur.fact.egg",
+      "pl": "Dinozaury wykluwały się z jajek.",
+      "en": "Dinosaurs hatched from eggs.",
+      "source": "https://www.amnh.org/dinosaurs",
+      "check": "do sprawdzenia: adres ogólny AMNH, nie pobrany w tej sesji; fakt powszechnie potwierdzony"
+    },
+    {
+      "id": "dinosaur.fact.mei",
+      "pl": "Małego dinozaura Mei znaleziono w Chinach. Spał jak ptak, z głową pod ramieniem.",
+      "en": "A little dinosaur called Mei was found in China. It slept like a bird, head tucked under its arm.",
+      "source": "https://www.nature.com/news/2004/041011/full/news041011-7.html",
+      "check": "pewne (Nature 2004, AMNH, Smithsonian)"
+    },
+    {
+      "id": "dinosaur.fact.plants",
+      "pl": "Wiele dinozaurów z długą szyją jadło rośliny.",
+      "en": "Many long-necked dinosaurs ate plants.",
+      "source": "https://www.smithsonianmag.com/legacy_blog/how-did-dinosaurs-sleep/",
+      "check": "do sprawdzenia: potwierdzić w muzeum (np. NHM Londyn); źródło Smithsonian dotyczy snu"
+    },
+    {
+      "id": "dinosaur.fact.birds",
+      "pl": "Ptaki to dalecy krewni dinozaurów.",
+      "en": "Birds are distant relatives of dinosaurs.",
+      "source": "https://www.smithsonianmag.com/legacy_blog/how-did-dinosaurs-sleep/",
+      "check": "do sprawdzenia: potwierdzić w AMNH lub muzeum"
+    }
+  ],
+  "variants": [
+    {
+      "id": "jajko",
+      "title": {
+        "pl": "Z jajka dinozaur",
+        "en": "A dinosaur from an egg"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dinosaur.jajko.1",
+              "who": "owl",
+              "pl": "Dawno, dawno temu żyły dinozaury.",
+              "en": "Long, long ago, dinosaurs lived."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              {
+                "art": "jajko-dinozaura"
+              },
+              {
+                "art": "dinozaurek-w-skorupce"
+              },
+              {
+                "art": "zielony-dinozaurek"
+              }
+            ],
+            "hint": "dinosaur.jajko.2"
+          },
+          "lines": [
+            {
+              "id": "dinosaur.jajko.3",
+              "who": "owl",
+              "pl": "Jajko, potem dinozaurek.",
+              "en": "First the egg, then the little dinosaur."
+            },
+            {
+              "id": "dinosaur.jajko.2",
+              "who": "owl",
+              "pl": "Najpierw jajko.",
+              "en": "The egg comes first."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dinosaur.fact.egg",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "mały dinozaur zwinięty obok skorupki",
+        "lines": [
+          {
+            "id": "dinosaur.jajko.gn",
+            "who": "dinosaur",
+            "pl": "Dobranoc… z jajka.",
+            "en": "Goodnight… from the egg."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "szyja",
+      "title": {
+        "pl": "Długa szyja",
+        "en": "A long neck"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dinosaur.szyja.1",
+              "who": "owl",
+              "pl": "Dawno temu, wśród wysokich drzew…",
+              "en": "Long ago, among tall trees…"
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "dinosaur.szyja.3",
+            "options": [
+              {
+                "art": "dinozaur-z-dluga-szyja"
+              },
+              {
+                "art": "triceratops"
+              },
+              {
+                "art": "stegozaur"
+              }
+            ],
+            "answer": "dinozaur-z-dluga-szyja",
+            "hint": "dinosaur.szyja.2"
+          },
+          "lines": [
+            {
+              "id": "dinosaur.szyja.3",
+              "who": "owl",
+              "pl": "Który dinozaur ma długą szyję?",
+              "en": "Which dinosaur has a long neck?"
+            },
+            {
+              "id": "dinosaur.szyja.2",
+              "who": "owl",
+              "pl": "Sięga do wysokich liści.",
+              "en": "It reaches high leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dinosaur.fact.plants",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "dinozaur z długą szyją leży, głowa na ziemi",
+        "lines": [
+          {
+            "id": "dinosaur.szyja.gn",
+            "who": "dinosaur",
+            "pl": "Dobranoc, drzewa.",
+            "en": "Goodnight, trees."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "jak-ptak",
+      "title": {
+        "pl": "Śpi jak ptak",
+        "en": "Sleeping like a bird"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dinosaur.jak-ptak.1",
+              "who": "owl",
+              "pl": "Dinozaurek jest bardzo śpiący.",
+              "en": "The little dinosaur is very sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cloud",
+            "target": "maly-dinozaur-spiacy"
+          },
+          "lines": [
+            {
+              "id": "dinosaur.jak-ptak.2",
+              "who": "owl",
+              "pl": "Chmurka jak kołderka.",
+              "en": "A cloud as a blanket."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "dinosaur.jak-ptak.3",
+              "who": "dinosaur",
+              "pl": "Pogłaszcz mnie. Mmm.",
+              "en": "Stroke me. Mmm."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dinosaur.fact.mei",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "mały dinozaur zwinięty, głowa pod ramieniem",
+        "lines": [
+          {
+            "id": "dinosaur.jak-ptak.gn",
+            "who": "dinosaur",
+            "pl": "Zzz… dobranoc.",
+            "en": "Zzz… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "maly-dinozaur-spiacy",
+      "zielony-dinozaurek",
+      "jajko-dinozaura",
+      "dinozaurek-w-skorupce",
+      "dinozaur-z-dluga-szyja",
+      "triceratops",
+      "stegozaur",
+      "cloud"
+    ],
+    "missing": [
+      {
+        "what": "dawna sawanna / paprocie (tło „dawno temu”)",
+        "why": "tło krainy",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "skamieniały szkielet Mei (pamiątka)",
+        "why": "opcjonalnie do faktu o Mei",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

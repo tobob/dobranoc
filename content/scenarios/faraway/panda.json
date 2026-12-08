@@ -1,0 +1,286 @@
+{
+  "id": "panda",
+  "region": "faraway",
+  "name": {
+    "pl": "Panda",
+    "en": "Panda"
+  },
+  "art": {
+    "library": "panda",
+    "version": 2,
+    "home": "maluch-pandy",
+    "channel": null
+  },
+  "voice": "puchaty, powolny, mruczący; maluch piszczy cichutko",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "food",
+    "sizes"
+  ],
+  "friends": [
+    "koala",
+    "bear",
+    "monkey"
+  ],
+  "facts": [
+    {
+      "id": "panda.fact.bamboo",
+      "pl": "Panda je bambus przez wiele godzin dziennie. Między posiłkami odpoczywa.",
+      "en": "A panda eats bamboo for many hours a day. It rests between meals.",
+      "source": "https://nationalzoo.si.edu/animals/giant-panda",
+      "check": "pewne: 10-16 godz. jedzenia, drzemki 2-4 godz. (National Zoo)"
+    },
+    {
+      "id": "panda.fact.cub",
+      "pl": "Maluch pandy jest na początku bardzo, bardzo malutki.",
+      "en": "A baby panda is very, very tiny at first.",
+      "source": "https://nationalzoo.si.edu/animals/giant-panda",
+      "check": "pewne: ok. 85-140 g, 1/900 masy mamy"
+    }
+  ],
+  "variants": [
+    {
+      "id": "bambus",
+      "title": {
+        "pl": "Bambus na kolację",
+        "en": "Bamboo for supper"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "panda.bambus.1",
+              "who": "owl",
+              "pl": "W górach pandy jedzą bambus.",
+              "en": "In the mountains pandas eat bamboo."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "bambus",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "panda.bambus.2",
+              "who": "panda",
+              "pl": "Przynieś mi trzy łodygi.",
+              "en": "Bring me three stalks, please."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "panda.bambus.3",
+              "who": "panda",
+              "pl": "Chrup, chrup… pyszne.",
+              "en": "Crunch, crunch… yummy."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "panda.fact.bamboo",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "panda siedzi oparta o pień, bambus w łapkach",
+        "lines": [
+          {
+            "id": "panda.bambus.gn",
+            "who": "panda",
+            "pl": "Dobranoc… chrum.",
+            "en": "Goodnight… crunch."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "maluch",
+      "title": {
+        "pl": "Od malucha do pandy",
+        "en": "From cub to panda"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "panda.maluch.1",
+              "who": "owl",
+              "pl": "Maluch pandy rośnie.",
+              "en": "The panda cub is growing."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              {
+                "art": "maluch-pandy"
+              },
+              {
+                "art": "panda"
+              },
+              {
+                "art": "slon"
+              }
+            ],
+            "hint": "panda.maluch.2"
+          },
+          "lines": [
+            {
+              "id": "panda.maluch.3",
+              "who": "owl",
+              "pl": "Od najmniejszego do największego.",
+              "en": "From smallest to biggest."
+            },
+            {
+              "id": "panda.maluch.2",
+              "who": "owl",
+              "pl": "Najpierw maluszek.",
+              "en": "The little one comes first."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "panda.fact.cub",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "maluch zwinięty na brzuchu mamy",
+        "lines": [
+          {
+            "id": "panda.maluch.gn",
+            "who": "panda",
+            "pl": "Dobranoc, maluszku.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "co-je",
+      "title": {
+        "pl": "Co je panda?",
+        "en": "What does a panda eat?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "panda.co-je.1",
+              "who": "panda",
+              "pl": "Jestem głodna… trochę.",
+              "en": "I'm a little hungry."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "panda.co-je.3",
+            "options": [
+              {
+                "art": "bambus"
+              },
+              {
+                "art": "apple"
+              },
+              {
+                "art": "cheese"
+              }
+            ],
+            "answer": "bambus",
+            "hint": "panda.co-je.2"
+          },
+          "lines": [
+            {
+              "id": "panda.co-je.3",
+              "who": "panda",
+              "pl": "Co lubi panda?",
+              "en": "What does a panda like?"
+            },
+            {
+              "id": "panda.co-je.2",
+              "who": "owl",
+              "pl": "Jest zielone i wysokie.",
+              "en": "It's green and tall."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "panda.co-je.4",
+              "who": "panda",
+              "pl": "Pogłaszcz mnie po brzuszku.",
+              "en": "Stroke my tummy, please."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "panda leży na plecach, łapki na brzuchu",
+        "lines": [
+          {
+            "id": "panda.co-je.gn",
+            "who": "panda",
+            "pl": "Mmm… dobranoc.",
+            "en": "Mmm… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "panda",
+      "maluch-pandy",
+      "buzka-pandy",
+      "slon",
+      "apple",
+      "cheese"
+    ],
+    "missing": [
+      {
+        "what": "bambus (łodygi i liście)",
+        "why": "count, find, scena",
+        "where": "drzewa i rośliny"
+      },
+      {
+        "what": "góry z bambusem (tło)",
+        "why": "tło krainy",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "panda śpiąca na plecach",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

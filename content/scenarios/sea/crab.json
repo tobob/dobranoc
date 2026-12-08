@@ -1,0 +1,266 @@
+{
+  "id": "crab",
+  "region": "sea",
+  "name": {
+    "pl": "Krab",
+    "en": "Crab"
+  },
+  "art": {
+    "library": "krab",
+    "version": 2,
+    "home": "sea",
+    "extra": [
+      "rak-pustelnik",
+      "kamien",
+      "muszelka"
+    ]
+  },
+  "voice": "mruczący, skrobiący, spokojny (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "matching"
+  ],
+  "friends": [
+    "starfish",
+    "octopus",
+    "snail"
+  ],
+  "facts": [
+    {
+      "id": "crab.fact.side",
+      "pl": "Kraby chodzą bokiem, bo nogi zginają się na boki.",
+      "en": "Crabs walk sideways because their legs bend to the sides.",
+      "source": "https://utmsi.utexas.edu/science-and-the-sea/print-article/why-crabs-scuttle-sideways/",
+      "check": "pewne (uproszczenie; badania mówią też o ewolucji, nie wchodzimy w to)"
+    },
+    {
+      "id": "crab.fact.rest",
+      "pl": "Kraby odpoczywają ukryte pod kamieniami albo w norkach.",
+      "en": "Crabs rest hidden under stones or in burrows.",
+      "source": "https://animaldiversity.org/",
+      "check": "do sprawdzenia: fakt ogólny, trzeba konkretnej podstrony (np. Carcinus maenas) i potwierdzenia, że to odpoczynek/sen"
+    }
+  ],
+  "variants": [
+    {
+      "id": "side",
+      "title": {
+        "pl": "Krok w bok",
+        "en": "Step sideways"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "crab.side.1",
+              "who": "crab",
+              "pl": "Chodzę bokiem. Patrz!",
+              "en": "I walk sideways. Look!"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "krab",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "crab.side.2",
+              "who": "owl",
+              "pl": "Policzmy kroki w bok.",
+              "en": "Let's count the steps sideways."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "crab.fact.side",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "schowany pod kamieniem, szczypce złożone",
+        "lines": [
+          {
+            "id": "crab.side.gn",
+            "who": "crab",
+            "pl": "Dobranoc… klik, klik.",
+            "en": "Goodnight… click, click."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "home",
+      "title": {
+        "pl": "Gdzie czyj domek?",
+        "en": "Whose home is whose?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "crab.home.1",
+              "who": "crab",
+              "pl": "Każdy ma swój kącik.",
+              "en": "Everyone has a cosy corner."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "rak-pustelnik",
+                "b": "muszelka"
+              },
+              {
+                "a": "krab",
+                "b": "kamien"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "crab.home.2",
+              "who": "owl",
+              "pl": "Połączmy kraby z domkami.",
+              "en": "Let's match crabs with homes."
+            },
+            {
+              "id": "crab.home.3",
+              "who": "crab",
+              "pl": "Tak! Tu jest dobrze.",
+              "en": "Yes! This is just right."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "crab.fact.rest",
+          "lines": [
+            {
+              "id": "crab.home.4",
+              "who": "crab",
+              "pl": "Pod kamieniem ciepło.",
+              "en": "It's cosy under a stone."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "pod kamieniem",
+        "lines": [
+          {
+            "id": "crab.home.gn",
+            "who": "crab",
+            "pl": "Dobranoc, domku.",
+            "en": "Goodnight, little home."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "claws",
+      "title": {
+        "pl": "Dwa szczypce",
+        "en": "Two claws"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "crab.claws.1",
+              "who": "crab",
+              "pl": "Mam dwa szczypce.",
+              "en": "I have two claws."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "łapki",
+            "options": [
+              "krab",
+              "rozgwiazda"
+            ],
+            "answer": "krab"
+          },
+          "lines": [
+            {
+              "id": "crab.claws.2",
+              "who": "owl",
+              "pl": "Kto się schował za kamieniem?",
+              "en": "Who is hiding behind the stone?"
+            },
+            {
+              "id": "crab.claws.3",
+              "who": "crab",
+              "pl": "Tak, ja!",
+              "en": "Yes, it's me!"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "krab"
+          },
+          "lines": [
+            {
+              "id": "crab.claws.4",
+              "who": "crab",
+              "pl": "Przykryjesz mnie poduszką?",
+              "en": "Will you tuck me in with a pillow?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "schowany pod kamieniem",
+        "lines": [
+          {
+            "id": "crab.claws.gn",
+            "who": "crab",
+            "pl": "Dobranoc… klik.",
+            "en": "Goodnight… click."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "krab",
+      "rak-pustelnik",
+      "muszelka",
+      "kamien",
+      "rozgwiazda",
+      "pillow"
+    ],
+    "missing": [
+      {
+        "what": "kamień z nory (schronienie krabów)",
+        "why": "poza snu",
+        "where": "można użyć kamien"
+      }
+    ]
+  }
+}

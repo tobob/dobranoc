@@ -1,0 +1,443 @@
+{
+  "id": "bob",
+  "region": "meadow",
+  "name": {
+    "pl": "Bażant Bob",
+    "en": "Bob the pheasant"
+  },
+  "art": {
+    "library": "bazant",
+    "version": 3,
+    "home": "tree",
+    "channel": "bażant Bob z reelBazant i odcinków bob-pszczoly*"
+  },
+  "voice": "persona 'bob' w personas.json (darkman, uroczysty, dobroduszny); w wersji do snu ściszony",
+  "age": "2+",
+  "learning": [
+    "colors",
+    "animals",
+    "listening"
+  ],
+  "friends": [
+    "bees",
+    "snail",
+    "edyta",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "bob.fact.roost",
+      "pl": "Bażanty często śpią wysoko, na drzewach i w krzakach.",
+      "en": "Pheasants often sleep up high, in trees and bushes.",
+      "source": "https://www.allaboutbirds.org/guide/Ring-necked_Pheasant/lifehistory",
+      "check": "pewne (All About Birds: nocują na drzewach lub w gęstych krzewach; GWCT: nie muszą wysoko, więc słowo 'często', nie 'zawsze')"
+    },
+    {
+      "id": "bob.fact.tail",
+      "pl": "Bażant ma długi ogon. Ma go samiec.",
+      "en": "The pheasant has a long tail. The male has it.",
+      "source": "https://www.allaboutbirds.org/guide/Ring-necked_Pheasant/id",
+      "check": "do sprawdzenia: kwestia o długim ogonie samca; źródło sprawdzić przed nagraniem"
+    },
+    {
+      "id": "bob.fact.nectar",
+      "pl": "Miód robią pszczoły z nektaru kwiatów. Nie rośnie w słoikach.",
+      "en": "Bees make honey from the nectar of flowers. It doesn't grow in jars.",
+      "source": "https://www.britannica.com/animal/honeybee",
+      "check": "pewne"
+    },
+    {
+      "id": "bob.fact.cow",
+      "pl": "Krowa mówi muu.",
+      "en": "A cow says moo.",
+      "source": "https://www.britannica.com/animal/cow",
+      "check": "pewne (oczywiste; źródło formalne)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Kto za mną chodzi?",
+        "en": "Who is following me?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bob.tail.1",
+              "who": "bob",
+              "pl": "Uwaga, uwaga! Ktoś za mną chodzi.",
+              "en": "Attention, everyone! Someone is following me."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "tail",
+            "options": [
+              "cat",
+              "mouse",
+              "bazant"
+            ],
+            "answer": "bazant",
+            "hint": "bob.tail.4"
+          },
+          "lines": [
+            {
+              "id": "bob.tail.2",
+              "who": "owl",
+              "pl": "Czyj to ogon?",
+              "en": "Whose tail is that?"
+            },
+            {
+              "id": "bob.tail.3",
+              "who": "bob",
+              "pl": "Ha! To mój ogon! Piękny.",
+              "en": "Ha! It's my tail! Lovely.",
+              "on": "bazant"
+            },
+            {
+              "id": "bob.tail.4",
+              "who": "owl",
+              "pl": "Ogon ma wszystkie kolory Boba.",
+              "en": "The tail has all of Bob's colours."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bob.fact.tail",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "Bob na gałęzi, ogon zwisa jak kołderka",
+        "lines": [
+          {
+            "id": "bob.tail.gn",
+            "who": "bob",
+            "pl": "Dobranoc. Ja, bażant Bob, już śpię.",
+            "en": "Goodnight. I, Bob the pheasant, am sleeping now."
+          }
+        ]
+      },
+      "needs": [
+        "bazant_ogon_do_hide"
+      ]
+    },
+    {
+      "id": "moo",
+      "title": {
+        "pl": "Sprawdzałem, czy uważacie",
+        "en": "I was checking you were listening"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bob.moo.1",
+              "who": "bob",
+              "pl": "Krowa mówi kwa-kwa!",
+              "en": "A cow says quack-quack!"
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "cow",
+            "options": [
+              "cow",
+              "duck"
+            ],
+            "answer": "cow",
+            "hint": "bob.moo.5"
+          },
+          "lines": [
+            {
+              "id": "bob.moo.2",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            },
+            {
+              "id": "bob.moo.3",
+              "who": "bob",
+              "pl": "Muu? No tak, muu. Sprawdzałem, czy uważacie!",
+              "en": "Moo? Oh yes, moo. I was checking you were listening!",
+              "on": "cow"
+            },
+            {
+              "id": "bob.moo.5",
+              "who": "owl",
+              "pl": "To duże zwierzę, które daje mleko.",
+              "en": "A big animal that gives milk."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "gender": "f",
+            "mode": "off"
+          },
+          "lines": [
+            {
+              "id": "bob.moo.4",
+              "who": "owl",
+              "pl": "Zgaśmy trzy gwiazdki dla Boba.",
+              "en": "Let's put out three little stars for Bob."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bob.fact.cow",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "Bob na gałęzi, głowa pod skrzydłem",
+        "lines": [
+          {
+            "id": "bob.moo.gn",
+            "who": "bob",
+            "pl": "Dobranoc. Uważałem. Prawie.",
+            "en": "Goodnight. I was listening. Almost."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "feathers",
+      "title": {
+        "pl": "Ogon w trzech kolorach",
+        "en": "A tail in three colours"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bob.feathers.1",
+              "who": "bob",
+              "pl": "Mam najpiękniejsze pióra na łące.",
+              "en": "I have the loveliest feathers in the meadow."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "#F28C38",
+                "name": "pomarańczowy",
+                "id": "orange"
+              },
+              {
+                "color": "#3E9C8F",
+                "name": "turkusowy",
+                "id": "turquoise"
+              },
+              {
+                "color": "#F6C945",
+                "name": "złoty",
+                "id": "gold"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "bob.feathers.2",
+              "who": "owl",
+              "pl": "Które piórko wybierzemy?",
+              "en": "Which feather shall we pick?"
+            },
+            {
+              "id": "bob.feathers.3",
+              "who": "bob",
+              "pl": "Pomarańczowe! Jak słońce.",
+              "en": "Orange! Like the sun.",
+              "on": "orange"
+            },
+            {
+              "id": "bob.feathers.4",
+              "who": "bob",
+              "pl": "Turkusowe! Jak staw.",
+              "en": "Turquoise! Like the pond.",
+              "on": "turquoise"
+            },
+            {
+              "id": "bob.feathers.5",
+              "who": "bob",
+              "pl": "Złote! Jak miód.",
+              "en": "Golden! Like honey.",
+              "on": "gold"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "koc-piknikowy",
+            "target": "bazant"
+          },
+          "lines": [
+            {
+              "id": "bob.feathers.6",
+              "who": "bob",
+              "pl": "Przykryjesz mój ogon?",
+              "en": "Will you cover my tail?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bob.fact.roost",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "Bob w koronie drzewa, ogon pod kocykiem",
+        "lines": [
+          {
+            "id": "bob.feathers.gn",
+            "who": "bob",
+            "pl": "Dobranoc, łąko.",
+            "en": "Goodnight, meadow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "jar",
+      "title": {
+        "pl": "Miód w słoikach?",
+        "en": "Honey in jars?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bob.jar.1",
+              "who": "bob",
+              "pl": "Uwaga! Miód rośnie w słoikach!",
+              "en": "Attention! Honey grows in jars!"
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "bob.jar.2",
+            "options": [
+              "flower",
+              "tree",
+              "kamien"
+            ],
+            "answer": "flower",
+            "hint": "bob.jar.5"
+          },
+          "lines": [
+            {
+              "id": "bob.jar.2",
+              "who": "owl",
+              "pl": "Skąd jest miód?",
+              "en": "Where does honey come from?"
+            },
+            {
+              "id": "bob.jar.3",
+              "who": "bob",
+              "pl": "Z kwiatków! Wiedziałem. Prawie.",
+              "en": "From flowers! I knew it. Almost.",
+              "on": "right"
+            },
+            {
+              "id": "bob.jar.5",
+              "who": "owl",
+              "pl": "Pszczółki odwiedzają je w słońcu.",
+              "en": "Bees visit them in the sun."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "bee",
+            "target": "beehive",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bob.jar.4",
+              "who": "bees",
+              "pl": "Bzz… pomóż nam wrócić do ula.",
+              "en": "Bzz… help us fly home."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bob.fact.nectar",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "Bob pod drzewem, obok ula",
+        "lines": [
+          {
+            "id": "bob.jar.gn",
+            "who": "bob",
+            "pl": "Dobranoc. Dziękuję za mądrą pomoc.",
+            "en": "Goodnight. Thank you for the clever help."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "bazant",
+      "tree",
+      "nest",
+      "cow",
+      "duck",
+      "cat",
+      "mouse",
+      "star",
+      "flower",
+      "kamien",
+      "koc-piknikowy",
+      "bee",
+      "beehive"
+    ],
+    "missing": [
+      {
+        "what": "ogon bażanta jako osobna część (do 'hide')",
+        "why": "wariant 'tail' (hide: peek tail)",
+        "where": "kanał: pk-tail w reels.ts"
+      },
+      {
+        "what": "bażant śpiący na gałęzi, głowa pod skrzydłem",
+        "why": "poza snu",
+        "where": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "id": "ermine",
+  "region": "winter",
+  "name": {
+    "pl": "Gronostaj",
+    "en": "Ermine"
+  },
+  "art": {
+    "library": "mouse",
+    "version": 4,
+    "home": "slady-zajaca",
+    "channel": null,
+    "stand_in": "mouse (zastępczo, brak rysunku gronostaja)"
+  },
+  "voice": "cienki, żwawy, szeptem",
+  "age": "3+",
+  "learning": [
+    "colors",
+    "seasons",
+    "winter",
+    "counting"
+  ],
+  "friends": [
+    "hare",
+    "mouse",
+    "marmot"
+  ],
+  "facts": [
+    {
+      "id": "ermine.fact.white",
+      "pl": "W chłodnych krajach gronostaj zimą ma białe futro.",
+      "en": "In cold lands the ermine has a white coat in winter.",
+      "source": "https://en.wikipedia.org/wiki/Stoat",
+      "check": "pewne"
+    },
+    {
+      "id": "ermine.fact.tip",
+      "pl": "Czubek ogonka gronostaja zostaje czarny.",
+      "en": "The tip of the ermine's tail stays black.",
+      "source": "https://en.wikipedia.org/wiki/Stoat",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "coat",
+      "title": {
+        "pl": "Biały czy brązowy?",
+        "en": "White or brown?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ermine.coat.1",
+              "who": "ermine",
+              "pl": "Zmieniam futerko na zimę.",
+              "en": "I change my fur for winter."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "white",
+                "line": {
+                  "id": "ermine.coat.2",
+                  "who": "ermine",
+                  "pl": "Biały na śnieg. Pięknie.",
+                  "en": "White for the snow. Lovely."
+                }
+              },
+              {
+                "color": "brown",
+                "line": {
+                  "id": "ermine.coat.3",
+                  "who": "ermine",
+                  "pl": "Brązowy jak latem. Ładnie.",
+                  "en": "Brown like summer. Nice."
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "ermine.coat.4",
+              "who": "owl",
+              "pl": "Jaki kolor wybierzesz?",
+              "en": "Which colour will you pick?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ermine.fact.white",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w śnieżnej szczelinie",
+        "lines": [
+          {
+            "id": "ermine.coat.gn",
+            "who": "ermine",
+            "pl": "Dobranoc, śnieżku.",
+            "en": "Goodnight, snow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "flakes",
+      "title": {
+        "pl": "Płatki na futerku",
+        "en": "Flakes on the fur"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ermine.flakes.1",
+              "who": "ermine",
+              "pl": "Pada śnieg.",
+              "en": "It is snowing."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "snowflake",
+            "n": 5,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "ermine.flakes.2",
+              "who": "owl",
+              "pl": "Policzmy płatki na futerku.",
+              "en": "Let's count the flakes on the fur."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ermine.fact.white",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "z płatkami na grzbiecie",
+        "lines": [
+          {
+            "id": "ermine.flakes.gn",
+            "who": "ermine",
+            "pl": "Dobranoc, płatki.",
+            "en": "Goodnight, flakes."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "white",
+      "title": {
+        "pl": "Co jest białe?",
+        "en": "What is white?"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ermine.white.1",
+              "who": "ermine",
+              "pl": "Zimą jestem biały.",
+              "en": "In winter I'm white."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "white",
+                "slug": "snowflake",
+                "pl": "białe",
+                "en": "white"
+              },
+              {
+                "id": "colour",
+                "slug": "strawberry",
+                "pl": "kolorowe",
+                "en": "coloured"
+              }
+            ],
+            "items": [
+              {
+                "slug": "snowflake",
+                "group": "white"
+              },
+              {
+                "slug": "carrot",
+                "group": "colour"
+              },
+              {
+                "slug": "snowman",
+                "group": "white"
+              },
+              {
+                "slug": "strawberry",
+                "group": "colour"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "ermine.white.2",
+              "who": "owl",
+              "pl": "Co białe, co kolorowe?",
+              "en": "What is white, what is coloured?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ermine.fact.tip",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, czubek ogonka czarny",
+        "lines": [
+          {
+            "id": "ermine.white.gn",
+            "who": "ermine",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Czarny czubek",
+        "en": "The black tip"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "ermine.tail.1",
+              "who": "ermine",
+              "pl": "Mam czarny czubek ogonka.",
+              "en": "I have a black tip on my tail."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "ermine.tail.2",
+              "who": "owl",
+              "pl": "Pogłaszczmy ogonek.",
+              "en": "Let's stroke the little tail."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "ermine.fact.tip",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, ogonek obok nosa",
+        "lines": [
+          {
+            "id": "ermine.tail.gn",
+            "who": "ermine",
+            "pl": "Dobranoc… ciepło.",
+            "en": "Goodnight… warm."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "mouse",
+      "snowflake",
+      "snowman",
+      "carrot",
+      "strawberry",
+      "slady-zajaca"
+    ],
+    "missing": [
+      {
+        "what": "gronostaj w białym zimowym futrze z czarnym czubkiem ogona",
+        "why": "bohater",
+        "where": "brak w bibliotece (stand-in: mouse)"
+      },
+      {
+        "what": "gronostaj w brązowym letnim futrze",
+        "why": "wariant coat",
+        "where": "brak"
+      }
+    ]
+  }
+}

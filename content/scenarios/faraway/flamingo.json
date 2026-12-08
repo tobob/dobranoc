@@ -1,0 +1,293 @@
+{
+  "id": "flamingo",
+  "region": "faraway",
+  "name": {
+    "pl": "Flaming",
+    "en": "Flamingo"
+  },
+  "art": {
+    "library": "flamingo",
+    "version": 4,
+    "home": "pond",
+    "channel": null
+  },
+  "voice": "delikatny, trochę dostojny, szeptem; ptasie „fiju” w tle",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "colors",
+    "balance"
+  ],
+  "friends": [
+    "duck",
+    "frog",
+    "parrot"
+  ],
+  "facts": [
+    {
+      "id": "flamingo.fact.leg",
+      "pl": "Flamingi często śpią, stojąc na jednej nodze.",
+      "en": "Flamingos often sleep standing on one leg.",
+      "source": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-flamingos-stand-one-leg-180956323/",
+      "check": "pewne: mówimy tylko, że tak robią. Powód jest sporny, więc go nie podajemy"
+    },
+    {
+      "id": "flamingo.fact.flock",
+      "pl": "Flamingi żyją w dużych stadach.",
+      "en": "Flamingos live in big flocks.",
+      "source": "https://animals.sandiegozoo.org/animals/flamingo",
+      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+    }
+  ],
+  "variants": [
+    {
+      "id": "noga",
+      "title": {
+        "pl": "Na jednej nodze",
+        "en": "On one leg"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "flamingo.noga.1",
+              "who": "owl",
+              "pl": "Flaming stoi w wodzie. Ile ma nóg?",
+              "en": "The flamingo stands in the water. How many legs?"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "flamingo",
+            "n": 1,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "flamingo.noga.2",
+              "who": "flamingo",
+              "pl": "Jedna noga w wodzie.",
+              "en": "One leg in the water."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "flamingo.fact.leg",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "flaming stoi na jednej nodze, głowa wtulona w pióra",
+        "lines": [
+          {
+            "id": "flamingo.noga.gn",
+            "who": "flamingo",
+            "pl": "Ćśś… dobranoc.",
+            "en": "Shh… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "rozowy",
+      "title": {
+        "pl": "Różowy kocyk",
+        "en": "A pink blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "flamingo.rozowy.1",
+              "who": "flamingo",
+              "pl": "Lubię różowy.",
+              "en": "I like pink."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "pink",
+                "line": {
+                  "id": "flamingo.rozowy.2",
+                  "who": "flamingo",
+                  "pl": "Różowy! Jak ja.",
+                  "en": "Pink! Like me."
+                }
+              },
+              {
+                "color": "blue",
+                "line": {
+                  "id": "flamingo.rozowy.3",
+                  "who": "flamingo",
+                  "pl": "Niebieski. Jak niebo.",
+                  "en": "Blue. Like the sky."
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "flamingo.rozowy.4",
+              "who": "owl",
+              "pl": "Jaki kolor wybierzemy?",
+              "en": "Which colour shall we pick?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "flamingo"
+          },
+          "lines": [
+            {
+              "id": "flamingo.rozowy.5",
+              "who": "owl",
+              "pl": "Kocyk dla flaminga.",
+              "en": "A blanket for the flamingo."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "flaming stoi na jednej nodze pod kocykiem",
+        "lines": [
+          {
+            "id": "flamingo.rozowy.gn",
+            "who": "flamingo",
+            "pl": "Dobranoc… różowo.",
+            "en": "Goodnight… pinkly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "kto-wyglada",
+      "title": {
+        "pl": "Różowe piórka",
+        "en": "Pink feathers"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "flamingo.kto-wyglada.1",
+              "who": "owl",
+              "pl": "Nad stawem coś różowego.",
+              "en": "Something pink above the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "rozowe pioro",
+            "options": [
+              {
+                "art": "flamingo"
+              },
+              {
+                "art": "duck"
+              },
+              {
+                "art": "parrot"
+              }
+            ],
+            "answer": "flamingo",
+            "hint": "flamingo.kto-wyglada.2"
+          },
+          "lines": [
+            {
+              "id": "flamingo.kto-wyglada.3",
+              "who": "owl",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            },
+            {
+              "id": "flamingo.kto-wyglada.2",
+              "who": "owl",
+              "pl": "Stoi na jednej nodze.",
+              "en": "It stands on one leg."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "flamingo",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "flamingo.kto-wyglada.4",
+              "who": "flamingo",
+              "pl": "Policzymy flamingi.",
+              "en": "Shall we count the flamingos?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "flamingo.fact.flock",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stado flamingów, każdy na jednej nodze, nad stawem",
+        "lines": [
+          {
+            "id": "flamingo.kto-wyglada.gn",
+            "who": "flamingo",
+            "pl": "Dobranoc, stadko.",
+            "en": "Goodnight, flock."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "flamingo",
+      "pond",
+      "duck",
+      "parrot",
+      "pillow"
+    ],
+    "missing": [
+      {
+        "what": "różowe pióro / szyja flaminga wystająca zza trzciny (do `hide`)",
+        "why": "hide, część peek",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "flaming śpiący z głową w piórach",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "kilka flamingów w stadzie",
+        "why": "scena snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

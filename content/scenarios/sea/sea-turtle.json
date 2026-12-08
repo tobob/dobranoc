@@ -1,0 +1,298 @@
+{
+  "id": "sea-turtle",
+  "region": "sea",
+  "name": {
+    "pl": "Żółw morski",
+    "en": "Sea turtle"
+  },
+  "art": {
+    "library": "zolw-morski",
+    "version": 5,
+    "home": "sea",
+    "extra": [
+      "zolw-w-skorupie-z-kwiatkiem",
+      "banki-mydlane"
+    ]
+  },
+  "voice": "bardzo wolny, głęboki, łagodny (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "size",
+    "family",
+    "counting"
+  ],
+  "friends": [
+    "whale",
+    "seahorse",
+    "turtle"
+  ],
+  "facts": [
+    {
+      "id": "sea-turtle.fact.hours",
+      "pl": "Żółw morski śpi pod wodą. Wynurza się po powietrze, kiedy trzeba.",
+      "en": "A sea turtle sleeps underwater. It comes up for air when it needs to.",
+      "source": "https://ocean.si.edu/ocean-life/reptiles/sea-turtles",
+      "check": "pewne w ogólności; podajemy 'długo, nawet kilka godzin' tylko po sprawdzeniu (źródła podają od 2 do 7 godzin)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "breath",
+      "title": {
+        "pl": "Oddech i bąbelki",
+        "en": "Breath and bubbles"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-turtle.breath.1",
+              "who": "sea-turtle",
+              "pl": "Płynę bardzo wolno.",
+              "en": "I swim very slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "banki-mydlane",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "sea-turtle.breath.2",
+              "who": "owl",
+              "pl": "Policzmy bąbelki.",
+              "en": "Let's count the bubbles."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "sea-turtle.fact.hours",
+          "lines": [
+            {
+              "id": "sea-turtle.breath.3",
+              "who": "sea-turtle",
+              "pl": "Potem wracam po oddech.",
+              "en": "Then I come up for air."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "spokojnie pod wodą przy dnie",
+        "lines": [
+          {
+            "id": "sea-turtle.breath.gn",
+            "who": "sea-turtle",
+            "pl": "Dobranoc… wolno, wolno.",
+            "en": "Goodnight… slowly, slowly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "mama",
+      "title": {
+        "pl": "Mama i maluszek",
+        "en": "Mama and baby"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-turtle.mama.1",
+              "who": "sea-turtle",
+              "pl": "Gdzie mój maluszek?",
+              "en": "Where's my little one?"
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "zolw-morski",
+                "b": "zolw-w-skorupie-z-kwiatkiem"
+              },
+              {
+                "a": "whale",
+                "b": "maly-wieloryb"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "sea-turtle.mama.2",
+              "who": "owl",
+              "pl": "Połączmy mamy z maluchami.",
+              "en": "Let's match mamas and babies."
+            },
+            {
+              "id": "sea-turtle.mama.3",
+              "who": "sea-turtle",
+              "pl": "Są razem!",
+              "en": "They're together!"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "sea-turtle.mama.4",
+              "who": "sea-turtle",
+              "pl": "Mmm… ciepło.",
+              "en": "Mmm… warm."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "obok maluszka",
+        "lines": [
+          {
+            "id": "sea-turtle.mama.gn",
+            "who": "sea-turtle",
+            "pl": "Dobranoc, maluszku.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "size",
+      "title": {
+        "pl": "Duże i małe",
+        "en": "Big and small"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-turtle.size.1",
+              "who": "sea-turtle",
+              "pl": "Mam duży pancerz.",
+              "en": "I have a big shell."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "duże",
+              "małe"
+            ],
+            "items": [
+              {
+                "art": "whale",
+                "group": "duże"
+              },
+              {
+                "art": "muszelka",
+                "group": "małe"
+              },
+              {
+                "art": "zolw-morski",
+                "group": "duże"
+              },
+              {
+                "art": "krewetka",
+                "group": "małe"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "sea-turtle.size.2",
+              "who": "owl",
+              "pl": "Co duże, a co małe?",
+              "en": "What is big, what is small?"
+            },
+            {
+              "id": "sea-turtle.size.3",
+              "who": "sea-turtle",
+              "pl": "Tak, dobrze.",
+              "en": "Yes, good."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "pancerz",
+            "options": [
+              "zolw-morski",
+              "krab",
+              "snail"
+            ],
+            "answer": "zolw-morski"
+          },
+          "lines": [
+            {
+              "id": "sea-turtle.size.4",
+              "who": "owl",
+              "pl": "Kto ma taki pancerz?",
+              "en": "Who has a shell like this?"
+            },
+            {
+              "id": "sea-turtle.size.5",
+              "who": "sea-turtle",
+              "pl": "To ja!",
+              "en": "That's me!"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "przy dnie, pancerz nad piaskiem",
+        "lines": [
+          {
+            "id": "sea-turtle.size.gn",
+            "who": "sea-turtle",
+            "pl": "Dobranoc… pod pancerzem.",
+            "en": "Goodnight… under my shell."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "zolw-morski",
+      "zolw-w-skorupie-z-kwiatkiem",
+      "whale",
+      "maly-wieloryb",
+      "banki-mydlane",
+      "muszelka",
+      "krewetka",
+      "krab",
+      "snail"
+    ],
+    "missing": [
+      {
+        "what": "żółw morski śpiący pod wodą (poza snu)",
+        "why": "v1",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

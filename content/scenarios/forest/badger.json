@@ -1,0 +1,290 @@
+{
+  "id": "badger",
+  "region": "forest",
+  "name": {
+    "pl": "Borsuk",
+    "en": "Badger"
+  },
+  "art": {
+    "library": "bear",
+    "version": null,
+    "home": "kepka-trawy",
+    "channel": "",
+    "stand_in": "bear (borsuk: zwalista sylwetka, zastępczo do czasu rysunku borsuka)"
+  },
+  "voice": "niski, spokojny, mruczący; cichy pan z nory",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "night",
+    "animals"
+  ],
+  "friends": [
+    "owl",
+    "hedgehog",
+    "frog"
+  ],
+  "facts": [
+    {
+      "id": "badger.fact.bedding",
+      "pl": "Borsuk wyściela legowisko suchą trawą i liśćmi.",
+      "en": "A badger lines its bed with dry grass and leaves.",
+      "source": "https://www.wildlifeonline.me.uk/animals/article/european-badger-setts",
+      "check": "pewne"
+    },
+    {
+      "id": "badger.fact.sett",
+      "pl": "Borsuk mieszka pod ziemią, w norze z wieloma korytarzami.",
+      "en": "A badger lives underground, in a burrow with many tunnels.",
+      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/badger/",
+      "check": "pewne"
+    },
+    {
+      "id": "badger.fact.night",
+      "pl": "Borsuk wychodzi z nory wieczorem, gdy robi się ciemno.",
+      "en": "A badger comes out of its burrow in the evening, when it gets dark.",
+      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/badger/",
+      "check": "do sprawdzenia: potwierdzić zdanie na stronie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "bed",
+      "title": {
+        "pl": "Legowisko z trawy",
+        "en": "A bed of grass"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "badger.bed.1",
+              "who": "badger",
+              "pl": "Przyniesiemy trzy kępki trawy.",
+              "en": "We'll bring three tufts of grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "badger.fact.bedding",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:borsuk"
+      ],
+      "sleep": {
+        "pose": "zwinięty w norze na suchej trawie",
+        "lines": [
+          {
+            "id": "badger.bed.gn",
+            "who": "badger",
+            "pl": "Miękko… dobranoc.",
+            "en": "Soft… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gather",
+      "title": {
+        "pl": "Co do legowiska?",
+        "en": "What goes in the bed?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "badger.gather.1",
+            "options": [
+              {
+                "slug": "kepka-trawy"
+              },
+              {
+                "slug": "lody-w-rozku"
+              },
+              {
+                "slug": "lamp"
+              }
+            ],
+            "answer": "kepka-trawy",
+            "hint": "badger.gather.2"
+          },
+          "lines": [
+            {
+              "id": "badger.gather.1",
+              "who": "badger",
+              "pl": "Co zabiorę do legowiska?",
+              "en": "What shall I take to my bed?"
+            },
+            {
+              "id": "badger.gather.2",
+              "who": "badger",
+              "pl": "Coś suchego i miękkiego.",
+              "en": "Something dry and soft."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "badger.fact.sett",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:borsuk"
+      ],
+      "sleep": {
+        "pose": "w podziemnej norze",
+        "lines": [
+          {
+            "id": "badger.gather.gn",
+            "who": "badger",
+            "pl": "Pod ziemią cicho. Dobranoc.",
+            "en": "Quiet underground. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark",
+      "title": {
+        "pl": "Robi się ciemno",
+        "en": "It's getting dark"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "badger.dark.1",
+              "who": "badger",
+              "pl": "Mrok… czas wyjść z nory.",
+              "en": "Dusk… time to leave my burrow."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "badger.dark.2",
+              "who": "badger",
+              "pl": "Zapalimy trzy gwiazdki.",
+              "en": "Let's light three stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "badger.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:borsuk"
+      ],
+      "sleep": {
+        "pose": "w norze, gdy świta",
+        "lines": [
+          {
+            "id": "badger.dark.gn",
+            "who": "badger",
+            "pl": "Dobranoc… dzień idzie.",
+            "en": "Goodnight… the day is coming."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stroke",
+      "title": {
+        "pl": "Pasiasta główka",
+        "en": "A stripy head"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "badger.stroke.1",
+              "who": "badger",
+              "pl": "Pogłaszczesz mnie po główce?",
+              "en": "Will you stroke my head?"
+            },
+            {
+              "id": "badger.stroke.2",
+              "who": "badger",
+              "pl": "Mmm… miło.",
+              "en": "Mmm… lovely."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "badger.stroke.3",
+              "who": "badger",
+              "pl": "Teraz mogę zasnąć.",
+              "en": "Now I can sleep."
+            }
+          ]
+        }
+      ],
+      "needs": [
+        "art:borsuk"
+      ],
+      "sleep": {
+        "pose": "zwinięty w legowisku",
+        "lines": [
+          {
+            "id": "badger.stroke.gn",
+            "who": "badger",
+            "pl": "Dobranoc, przyjacielu.",
+            "en": "Goodnight, friend."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "kepka-trawy",
+      "lody-w-rozku",
+      "lamp",
+      "star"
+    ],
+    "missing": [
+      {
+        "what": "borsuk (zwierzę, pasiasta główka)",
+        "why": "brak w bibliotece",
+        "where": "zlecenie w Pastelkach"
+      },
+      {
+        "what": "nora borsucza (wejście, korytarze)",
+        "why": "dom i scena snu",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

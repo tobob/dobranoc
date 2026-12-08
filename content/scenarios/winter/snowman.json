@@ -1,0 +1,334 @@
+{
+  "id": "snowman",
+  "region": "winter",
+  "name": {
+    "pl": "Bałwanek",
+    "en": "Snowman"
+  },
+  "art": {
+    "library": "snowman",
+    "version": 4,
+    "home": "balwanek-z-miotla",
+    "channel": "bałwanek z edyta-pogoda-balwan"
+  },
+  "voice": "pogodny, spokojny, trochę jak dobry sąsiad; bez ruchu, bo bałwanek nie chodzi",
+  "age": "2+",
+  "learning": [
+    "winter",
+    "water",
+    "counting",
+    "temperature"
+  ],
+  "friends": [
+    "reindeer",
+    "edyta",
+    "hare"
+  ],
+  "facts": [
+    {
+      "id": "snowman.fact.flake",
+      "pl": "Płatek śniegu ma sześć ramion.",
+      "en": "A snowflake has six arms.",
+      "source": "https://www.snowcrystals.com/",
+      "check": "pewne"
+    },
+    {
+      "id": "snowman.fact.water",
+      "pl": "Śnieg to zamarznięta woda. Gdy się ogrzeje, znów jest wodą.",
+      "en": "Snow is frozen water. When it warms up, it is water again.",
+      "source": "https://en.wikipedia.org/wiki/Snow",
+      "check": "pewne"
+    },
+    {
+      "id": "snowman.fact.shortest",
+      "pl": "Najkrótszy dzień w roku jest 21 grudnia. Potem dni znów robią się dłuższe.",
+      "en": "The shortest day of the year is 21 December. After that the days grow longer again.",
+      "source": "https://www.rmg.co.uk/stories/time/when-winter-solstice-shortest-day",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "hat",
+      "title": {
+        "pl": "Czapka i szalik",
+        "en": "Hat and scarf"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowman.hat.1",
+              "who": "snowman",
+              "pl": "Dobry wieczór. Jest mi chłodno.",
+              "en": "Good evening. I feel chilly."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cieply-szalik-w-paski",
+            "target": "snowman"
+          },
+          "lines": [
+            {
+              "id": "snowman.hat.2",
+              "who": "owl",
+              "pl": "Zawiążmy bałwankowi szalik.",
+              "en": "Let's tie a scarf on the snowman."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "czapka-z-pomponem",
+            "target": "snowman"
+          },
+          "lines": [
+            {
+              "id": "snowman.hat.3",
+              "who": "snowman",
+              "pl": "A teraz czapka. Dziękuję!",
+              "en": "And now a hat. Thank you!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowman.fact.flake",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi pod gwiazdami w czapce i szaliku",
+        "lines": [
+          {
+            "id": "snowman.hat.gn",
+            "who": "snowman",
+            "pl": "Nie śpię. Patrzę w gwiazdy.",
+            "en": "I don't sleep. I watch the stars."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "warm-cold",
+      "title": {
+        "pl": "Ciepłe i zimne",
+        "en": "Warm and cold"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowman.warm-cold.1",
+              "who": "snowman",
+              "pl": "Lubię zimne rzeczy.",
+              "en": "I like cold things."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "cold",
+                "slug": "snowflake",
+                "pl": "zimne",
+                "en": "cold"
+              },
+              {
+                "id": "warm",
+                "slug": "kaloryfer",
+                "pl": "ciepłe",
+                "en": "warm"
+              }
+            ],
+            "items": [
+              {
+                "slug": "sople",
+                "group": "cold"
+              },
+              {
+                "slug": "kubek-kakao",
+                "group": "warm"
+              },
+              {
+                "slug": "snowflake",
+                "group": "cold"
+              },
+              {
+                "slug": "kaloryfer",
+                "group": "warm"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "snowman.warm-cold.2",
+              "who": "owl",
+              "pl": "Co zimne, co ciepłe?",
+              "en": "What is cold, what is warm?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowman.fact.water",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi w śniegu, uśmiechnięty",
+        "lines": [
+          {
+            "id": "snowman.warm-cold.gn",
+            "who": "snowman",
+            "pl": "Dobranoc, śnieżku.",
+            "en": "Goodnight, little snow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cycle",
+      "title": {
+        "pl": "Z chmury do chmury",
+        "en": "From cloud to cloud"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowman.cycle.1",
+              "who": "snowman",
+              "pl": "Skąd się wziąłem? Z płatków.",
+              "en": "Where do I come from? From flakes."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "snowflake",
+              "snowman",
+              "raindrop"
+            ]
+          },
+          "lines": [
+            {
+              "id": "snowman.cycle.2",
+              "who": "owl",
+              "pl": "Płatek, bałwanek… co dalej?",
+              "en": "A flake, a snowman… what next?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowman.cycle.3",
+              "who": "snowman",
+              "pl": "Wiosną będę kropelką. I znów śniegiem.",
+              "en": "In spring I'll be a drop. Then snow again."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "stoi spokojnie w księżycowym świetle",
+        "lines": [
+          {
+            "id": "snowman.cycle.gn",
+            "who": "snowman",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stars",
+      "title": {
+        "pl": "Gwiazdki dla bałwanka",
+        "en": "Stars for the snowman"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowman.stars.1",
+              "who": "snowman",
+              "pl": "Dziś jest bardzo krótki dzień.",
+              "en": "Today is a very short day."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 5,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "snowman.stars.2",
+              "who": "owl",
+              "pl": "Zapalmy pięć gwiazdek.",
+              "en": "Let's light five stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowman.fact.shortest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pod rozgwieżdżonym niebem",
+        "lines": [
+          {
+            "id": "snowman.stars.gn",
+            "who": "snowman",
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, little stars."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "snowman",
+      "balwanek-z-miotla",
+      "cieply-szalik-w-paski",
+      "czapka-z-pomponem",
+      "sople",
+      "kubek-kakao",
+      "kaloryfer",
+      "snowflake",
+      "raindrop",
+      "star"
+    ],
+    "missing": []
+  }
+}

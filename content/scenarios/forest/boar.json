@@ -1,0 +1,291 @@
+{
+  "id": "boar",
+  "region": "forest",
+  "name": {
+    "pl": "Mały dzik",
+    "en": "Wild boar piglet"
+  },
+  "art": {
+    "library": "dzik",
+    "version": 1,
+    "home": "kepka-trawy",
+    "channel": ""
+  },
+  "voice": "wesoły, mały, chrumkający; cichy na wieczór",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "sounds",
+    "animals"
+  ],
+  "friends": [
+    "pig",
+    "hedgehog",
+    "bear"
+  ],
+  "facts": [
+    {
+      "id": "boar.fact.stripes",
+      "pl": "Małe dziki mają pasiaste futerko.",
+      "en": "Baby wild boars have a striped coat.",
+      "source": "https://mammal.org.uk/british-mammals/wild-boar",
+      "check": "pewne"
+    },
+    {
+      "id": "boar.fact.nest",
+      "pl": "Locha robi dla maluchów gniazdo z traw i gałązek.",
+      "en": "The mother boar makes a nest of grass and twigs for her piglets.",
+      "source": "https://mammal.org.uk/british-mammals/wild-boar",
+      "check": "pewne"
+    },
+    {
+      "id": "boar.fact.acorn",
+      "pl": "Dziki lubią żołędzie.",
+      "en": "Wild boars like acorns.",
+      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/wild-boar/",
+      "check": "do sprawdzenia: potwierdzić zdanie o żołędziach na stronie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "nest",
+      "title": {
+        "pl": "Gniazdo z trawy",
+        "en": "A grass nest"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "boar.nest.1",
+              "who": "boar",
+              "pl": "Zbierzemy trzy kępki trawy.",
+              "en": "We'll gather three tufts of grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "boar.fact.nest",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w gnieździe z trawy, przytulone",
+        "lines": [
+          {
+            "id": "boar.nest.gn",
+            "who": "boar",
+            "pl": "Chrum… dobranoc.",
+            "en": "Oink… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "acorn",
+      "title": {
+        "pl": "Co wącha dzik?",
+        "en": "What is the piglet sniffing?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "boar.acorn.1",
+            "options": [
+              {
+                "slug": "acorn"
+              },
+              {
+                "slug": "lody-w-rozku"
+              },
+              {
+                "slug": "cheese"
+              }
+            ],
+            "answer": "acorn",
+            "hint": "boar.acorn.2"
+          },
+          "lines": [
+            {
+              "id": "boar.acorn.1",
+              "who": "boar",
+              "pl": "Co dzik znajdzie pod drzewem?",
+              "en": "What will a boar find under a tree?"
+            },
+            {
+              "id": "boar.acorn.2",
+              "who": "boar",
+              "pl": "Coś z dębu.",
+              "en": "Something from an oak."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "boar.fact.acorn",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty pod drzewem",
+        "lines": [
+          {
+            "id": "boar.acorn.gn",
+            "who": "boar",
+            "pl": "Mniam. Dobranoc.",
+            "en": "Yum. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "grunt",
+      "title": {
+        "pl": "Kto chrumka?",
+        "en": "Who grunts?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "boar-grunt",
+            "options": [
+              {
+                "slug": "dzik"
+              },
+              {
+                "slug": "owl"
+              },
+              {
+                "slug": "mouse"
+              }
+            ],
+            "answer": "dzik"
+          },
+          "lines": [
+            {
+              "id": "boar.grunt.1",
+              "who": "boar",
+              "pl": "Chrum-chrum! Kto to?",
+              "en": "Oink-oink! Who is it?"
+            },
+            {
+              "id": "boar.grunt.2",
+              "who": "boar",
+              "pl": "To ja, mały dzik.",
+              "en": "It's me, the little boar."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "boar.fact.stripes",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "sound:boar-grunt"
+      ],
+      "sleep": {
+        "pose": "w gnieździe z trawy",
+        "lines": [
+          {
+            "id": "boar.grunt.gn",
+            "who": "boar",
+            "pl": "Chrum… śpię.",
+            "en": "Oink… sleeping."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stroke",
+      "title": {
+        "pl": "Pasiaste futerko",
+        "en": "Striped fur"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "boar.stroke.1",
+              "who": "boar",
+              "pl": "Pogłaszczesz moje paski?",
+              "en": "Will you stroke my stripes?"
+            },
+            {
+              "id": "boar.stroke.2",
+              "who": "boar",
+              "pl": "Mmm… chrum.",
+              "en": "Mmm… oink."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "boar.stroke.3",
+              "who": "boar",
+              "pl": "Teraz mogę zasnąć.",
+              "en": "Now I can sleep."
+            }
+          ]
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięte przy mamie",
+        "lines": [
+          {
+            "id": "boar.stroke.gn",
+            "who": "boar",
+            "pl": "Dobranoc, mamo.",
+            "en": "Goodnight, mum."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "dzik",
+      "kepka-trawy",
+      "acorn",
+      "lody-w-rozku",
+      "cheese",
+      "owl",
+      "mouse"
+    ],
+    "missing": [
+      {
+        "what": "warchlak (mały dzik w paski)",
+        "why": "dzik v1 prawdopodobnie dorosły; sprawdzić",
+        "where": "zlecenie w Pastelkach"
+      },
+      {
+        "what": "nagranie boar-grunt",
+        "why": "wariant grunt",
+        "where": "potok dźwięku"
+      }
+    ]
+  }
+}

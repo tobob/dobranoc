@@ -1,0 +1,286 @@
+{
+  "id": "turtle",
+  "region": "meadow",
+  "name": {
+    "pl": "Żółw błotny",
+    "en": "Pond turtle"
+  },
+  "art": {
+    "library": "turtle",
+    "version": 4,
+    "home": "pond",
+    "channel": ""
+  },
+  "voice": "niski, spokojny, powolny; nowa persona 'turtle'",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "seasons",
+    "habitats"
+  ],
+  "friends": [
+    "fish",
+    "frog",
+    "duck"
+  ],
+  "facts": [
+    {
+      "id": "turtle.fact.winter",
+      "pl": "Zimą żółw błotny śpi na dnie stawu, w mule.",
+      "en": "In winter the European pond turtle sleeps at the bottom of the pond, in the mud.",
+      "source": "https://animaldiversity.org/accounts/Emys_orbicularis/",
+      "check": "pewne (kilka źródeł zoo; ADW jako źródło główne, sprawdzić zdanie przed nagraniem)"
+    },
+    {
+      "id": "turtle.fact.sun",
+      "pl": "Żółw lubi wygrzewać się na słońcu.",
+      "en": "A turtle likes to bask in the sun.",
+      "source": "https://doaj.org/article/abea6af1d686424a9f7da34b16ea9161",
+      "check": "pewne (PLoS ONE 2021 o wygrzewaniu żółwia błotnego)"
+    },
+    {
+      "id": "turtle.fact.shell",
+      "pl": "Skorupa żółwia to jego domek, rośnie razem z nim.",
+      "en": "A turtle's shell is its house, and it grows with the turtle.",
+      "source": "https://www.britannica.com/animal/turtle-reptile",
+      "check": "do sprawdzenia: źródło o rośnięciu skorupy"
+    }
+  ],
+  "variants": [
+    {
+      "id": "sun",
+      "title": {
+        "pl": "Wygrzewanie na słońcu",
+        "en": "Basking in the sun"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "turtle.sun.1",
+              "who": "turtle",
+              "pl": "Mmm… ciepły kamień.",
+              "en": "Mmm… a warm stone."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "turtle.sun.2",
+            "options": [
+              "sun",
+              "snowflake"
+            ],
+            "answer": "sun",
+            "hint": "turtle.sun.4"
+          },
+          "lines": [
+            {
+              "id": "turtle.sun.2",
+              "who": "owl",
+              "pl": "Co grzeje żółwia?",
+              "en": "What warms the turtle?"
+            },
+            {
+              "id": "turtle.sun.3",
+              "who": "turtle",
+              "pl": "Słoneczko. Jak miło.",
+              "en": "The sun. How nice.",
+              "on": "right"
+            },
+            {
+              "id": "turtle.sun.4",
+              "who": "owl",
+              "pl": "Świeci na niebie.",
+              "en": "It shines in the sky."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "turtle.fact.sun",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żółw na kamieniu przy stawie",
+        "lines": [
+          {
+            "id": "turtle.sun.gn",
+            "who": "turtle",
+            "pl": "Dobranoc… powoli.",
+            "en": "Goodnight… slowly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "shell",
+      "title": {
+        "pl": "Co to za skorupa?",
+        "en": "Whose shell is that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "turtle.shell.1",
+              "who": "turtle",
+              "pl": "Mam skorupę. To mój domek.",
+              "en": "I have a shell. It's my house."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "shell",
+            "options": [
+              "turtle",
+              "snail",
+              "hedgehog"
+            ],
+            "answer": "turtle",
+            "hint": "turtle.shell.4"
+          },
+          "lines": [
+            {
+              "id": "turtle.shell.2",
+              "who": "owl",
+              "pl": "Kto się schował w skorupie?",
+              "en": "Who is hiding in the shell?"
+            },
+            {
+              "id": "turtle.shell.3",
+              "who": "turtle",
+              "pl": "To ja, żółw. Wystawiam nosek.",
+              "en": "It's me, the turtle. I'm poking out my nose.",
+              "on": "turtle"
+            },
+            {
+              "id": "turtle.shell.4",
+              "who": "owl",
+              "pl": "Mieszka przy stawie.",
+              "en": "It lives by the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "turtle.fact.shell",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żółw zwinięty pod skorupą",
+        "lines": [
+          {
+            "id": "turtle.shell.gn",
+            "who": "turtle",
+            "pl": "Dobranoc, skorupko.",
+            "en": "Goodnight, little shell."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "winter",
+      "title": {
+        "pl": "Sen w mule",
+        "en": "Sleeping in the mud"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "turtle.winter.1",
+              "who": "turtle",
+              "pl": "Zimą idę na dno stawu.",
+              "en": "In winter I go to the bottom of the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "turtle"
+          },
+          "lines": [
+            {
+              "id": "turtle.winter.2",
+              "who": "turtle",
+              "pl": "Przykryjesz mnie liściem?",
+              "en": "Will you cover me with a leaf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3,
+            "target": "turtle"
+          },
+          "lines": [
+            {
+              "id": "turtle.winter.3",
+              "who": "turtle",
+              "pl": "Mmm… spokojnie.",
+              "en": "Mmm… peaceful."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "turtle.fact.winter",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żółw pod liściem na dnie stawu",
+        "lines": [
+          {
+            "id": "turtle.winter.gn",
+            "who": "turtle",
+            "pl": "Dobranoc… do wiosny.",
+            "en": "Goodnight… until spring."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "turtle",
+      "pond",
+      "leaf",
+      "sun",
+      "snowflake",
+      "snail",
+      "hedgehog",
+      "kamien"
+    ],
+    "missing": [
+      {
+        "what": "żółw błotny na kamieniu (jest turtle, ale nie błotny)",
+        "why": "dokładność gatunku (pytanie do Boba)",
+        "where": ""
+      },
+      {
+        "what": "dno stawu z mułem (tło snu zimowego)",
+        "why": "wariant 'winter'",
+        "where": ""
+      }
+    ]
+  }
+}

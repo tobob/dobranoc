@@ -1,0 +1,287 @@
+{
+  "id": "cat",
+  "region": "farm",
+  "name": {
+    "pl": "Kotek",
+    "en": "Cat"
+  },
+  "art": {
+    "library": "cat",
+    "version": 4,
+    "home": "kot-drzemie",
+    "channel": null
+  },
+  "voice": "mruczący, cichutki, miękki",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "observing",
+    "sounds"
+  ],
+  "friends": [
+    "dog",
+    "mouse",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "cat.fact.sleep",
+      "pl": "Koty śpią dwanaście do szesnastu godzin na dobę.",
+      "en": "Cats sleep twelve to sixteen hours a day.",
+      "source": "https://en.wikipedia.org/wiki/Cat",
+      "check": "pewne"
+    },
+    {
+      "id": "cat.fact.dusk",
+      "pl": "Koty są najbardziej ruchliwe o świcie i o zmierzchu.",
+      "en": "Cats are most active at dawn and dusk.",
+      "source": "https://en.wikipedia.org/wiki/Cat",
+      "check": "pewne (crepuscular)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "yarn",
+      "title": {
+        "pl": "Trzy kłębki wełny",
+        "en": "Three balls of yarn"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cat.yarn.1",
+              "who": "cat",
+              "pl": "Miau… Bawiłam się kłębkiem.",
+              "en": "Meow… I was playing with yarn."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "klebek-welny",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "cat.yarn.2",
+              "who": "owl",
+              "pl": "Schowajmy trzy kłębki do koszyka.",
+              "en": "Let's put three balls of yarn in the basket."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cat.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w kłębek",
+        "lines": [
+          {
+            "id": "cat.yarn.gn",
+            "who": "cat",
+            "pl": "Miau… dobranoc.",
+            "en": "Meow… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "rodzaj 'kotek/kotka' do ustalenia (pytanie dla Boba)"
+      ]
+    },
+    {
+      "id": "ears",
+      "title": {
+        "pl": "Czyje to uszka?",
+        "en": "Whose ears?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ears",
+            "options": [
+              "cat",
+              "rabbit",
+              "dog"
+            ],
+            "answer": "cat",
+            "question": "cat.ears.1"
+          },
+          "lines": [
+            {
+              "id": "cat.ears.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać dwa spiczaste uszka.",
+              "en": "Who's hiding? Two pointy ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cat.ears.2",
+              "who": "cat",
+              "pl": "Miau! To ja.",
+              "en": "Meow! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cat.fact.dusk",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w kłębek",
+        "lines": [
+          {
+            "id": "cat.ears.gn",
+            "who": "cat",
+            "pl": "Miau… dobranoc.",
+            "en": "Meow… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "nap",
+      "title": {
+        "pl": "Poduszka dla kotka",
+        "en": "A pillow for the cat"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cat.nap.1",
+              "who": "cat",
+              "pl": "Miau… Chcę się zdrzemnąć.",
+              "en": "Meow… I'd like a nap."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "kot-drzemie"
+          },
+          "lines": [
+            {
+              "id": "cat.nap.2",
+              "who": "cat",
+              "pl": "Poduszka… mruu.",
+              "en": "A pillow… purr."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cat.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "śpi na poduszce",
+        "lines": [
+          {
+            "id": "cat.nap.gn",
+            "who": "cat",
+            "pl": "Mruu… dobranoc.",
+            "en": "Purr… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "meow",
+      "title": {
+        "pl": "Kto miauczy?",
+        "en": "Who says meow?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "cat",
+            "options": [
+              "cat",
+              "duck"
+            ],
+            "answer": "cat",
+            "question": "cat.meow.1"
+          },
+          "lines": [
+            {
+              "id": "cat.meow.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cat.meow.2",
+              "who": "cat",
+              "pl": "Miau! To ja.",
+              "en": "Meow! That's me."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży w kłębek",
+        "lines": [
+          {
+            "id": "cat.meow.gn",
+            "who": "cat",
+            "pl": "Miau… dobranoc.",
+            "en": "Meow… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk kota"
+      ]
+    }
+  ],
+  "assets": {
+    "have": [
+      "cat",
+      "kitten",
+      "kot-drzemie",
+      "klebek-welny",
+      "koszyk",
+      "pillow",
+      "rabbit",
+      "dog",
+      "mouse"
+    ],
+    "missing": [
+      {
+        "what": "kot śpiący na poduszce",
+        "why": "poza snu (jest kot-drzemie, do oceny)",
+        "where": "sprawdzić kot-drzemie"
+      }
+    ]
+  }
+}

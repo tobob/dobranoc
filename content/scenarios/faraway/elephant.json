@@ -1,0 +1,323 @@
+{
+  "id": "elephant",
+  "region": "faraway",
+  "name": {
+    "pl": "Słoń",
+    "en": "Elephant"
+  },
+  "art": {
+    "library": "slon",
+    "version": 1,
+    "home": "mlody-slon",
+    "channel": null
+  },
+  "voice": "głęboki, łagodny, powolny; słonik cichutki",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "counting",
+    "sounds"
+  ],
+  "friends": [
+    "giraffe",
+    "zebra",
+    "whale"
+  ],
+  "facts": [
+    {
+      "id": "elephant.fact.sleep",
+      "pl": "Dziki słoń śpi tylko ze dwie godziny na dobę, najczęściej stojąc.",
+      "en": "A wild elephant sleeps only about two hours a day, mostly standing up.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382951",
+      "check": "pewne"
+    },
+    {
+      "id": "elephant.fact.calf",
+      "pl": "Słoniątko odpoczywa tuż przy mamie.",
+      "en": "A baby elephant rests right next to its mum.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382951",
+      "check": "do sprawdzenia: źródło mówi o dorosłych; potrzebne źródło (zoo/park) o młodych, które leżą przy mamie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "mama",
+      "title": {
+        "pl": "Słonik i mama",
+        "en": "Little elephant and mum"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "elephant.mama.1",
+              "who": "owl",
+              "pl": "Daleko stąd, na sawannie, słonie szykują się do snu.",
+              "en": "Far away on the savanna, elephants get ready for bed."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                {
+                  "art": "mlody-slon"
+                },
+                {
+                  "art": "slon"
+                }
+              ],
+              [
+                {
+                  "art": "maly-lew"
+                },
+                {
+                  "art": "lew"
+                }
+              ],
+              [
+                {
+                  "art": "kangurek-z-mama"
+                },
+                {
+                  "art": "kangur"
+                }
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "elephant.mama.2",
+              "who": "elephant",
+              "pl": "Gdzie jest moja mama?",
+              "en": "Where is my mum?"
+            },
+            {
+              "id": "elephant.mama.3",
+              "who": "owl",
+              "pl": "Mamy i maluchy są razem.",
+              "en": "Mums and little ones stay together."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "elephant.fact.calf",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "słoniątko leży przy nodze mamy, mama stoi nad nim",
+        "lines": [
+          {
+            "id": "elephant.mama.gn",
+            "who": "elephant",
+            "pl": "Dobranoc, mamo… dobranoc.",
+            "en": "Goodnight, Mum… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "traba",
+      "title": {
+        "pl": "Kto trąbi?",
+        "en": "Who is trumpeting?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "elephant.traba.1",
+              "who": "elephant",
+              "pl": "Tuuu! Mam długą trąbę.",
+              "en": "Toot! I have a long trunk."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "elephant-trumpet-soft",
+            "options": [
+              {
+                "art": "slon"
+              },
+              {
+                "art": "malpka"
+              }
+            ],
+            "answer": "slon",
+            "hint": "elephant.traba.2"
+          },
+          "lines": [
+            {
+              "id": "elephant.traba.3",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who makes that sound?"
+            },
+            {
+              "id": "elephant.traba.2",
+              "who": "owl",
+              "pl": "Posłuchaj jeszcze raz. Duże zwierzątko.",
+              "en": "Listen once more. A big animal."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "mlody-slon"
+          },
+          "lines": [
+            {
+              "id": "elephant.traba.4",
+              "who": "owl",
+              "pl": "Poduszka dla słonika.",
+              "en": "A pillow for the little elephant."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "elephant.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "słonik z trąbą zwiniętą na poduszce",
+        "lines": [
+          {
+            "id": "elephant.traba.gn",
+            "who": "elephant",
+            "pl": "Dobranoc… tuuu…",
+            "en": "Goodnight… toot…"
+          }
+        ]
+      },
+      "needs": [
+        "sound:elephant-trumpet-soft"
+      ]
+    },
+    {
+      "id": "trawa",
+      "title": {
+        "pl": "Trawa dla słonia",
+        "en": "Grass for the elephant"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "elephant.trawa.1",
+              "who": "elephant",
+              "pl": "Mmm… mam ochotę na trawę.",
+              "en": "Mmm… I fancy some grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "elephant.trawa.2",
+              "who": "owl",
+              "pl": "Przynieśmy trzy kępki trawy.",
+              "en": "Let's bring three tufts of grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "elephant.trawa.3",
+              "who": "elephant",
+              "pl": "Pogłaszcz mnie po trąbie.",
+              "en": "Stroke my trunk, please."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "elephant.trawa.4",
+              "who": "elephant",
+              "pl": "Mmm… dziękuję.",
+              "en": "Mmm… thank you."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "słoń stoi z przymkniętymi oczami",
+        "lines": [
+          {
+            "id": "elephant.trawa.gn",
+            "who": "elephant",
+            "pl": "Dobranoc… zzz…",
+            "en": "Goodnight… zzz…"
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "slon",
+      "mlody-slon",
+      "buzka-slonia",
+      "kepka-trawy",
+      "pillow",
+      "maly-lew",
+      "lew",
+      "kangur",
+      "kangurek-z-mama",
+      "malpka"
+    ],
+    "missing": [
+      {
+        "what": "sawanna o zmierzchu (tło)",
+        "why": "tło krainy",
+        "where": "tło krainy faraway: sawanna, drzewo akacjowe"
+      },
+      {
+        "what": "nagranie: łagodne zatrąbienie słonia",
+        "why": "mechanika sound",
+        "where": "dźwięki zwierząt"
+      },
+      {
+        "what": "słoń śpiący stojący z przymkniętymi oczami",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "młody słoń leżący",
+        "why": "poza snu maluszka",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

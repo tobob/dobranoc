@@ -1,0 +1,310 @@
+{
+  "id": "horse",
+  "region": "farm",
+  "name": {
+    "pl": "Konik",
+    "en": "Horse"
+  },
+  "art": {
+    "library": "horse",
+    "version": 4,
+    "home": "barn",
+    "channel": null
+  },
+  "voice": "spokojny, głęboki, łagodny",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "sounds",
+    "mothers and babies"
+  ],
+  "friends": [
+    "donkey",
+    "edyta",
+    "fox"
+  ],
+  "facts": [
+    {
+      "id": "horse.fact.stand",
+      "pl": "Konie potrafią drzemać na stojąco.",
+      "en": "Horses can doze standing up.",
+      "source": "https://en.wikipedia.org/wiki/Horse",
+      "check": "pewne (cytat: 'sleep both standing up and lying down')"
+    },
+    {
+      "id": "horse.fact.lie",
+      "pl": "Do głębokiego snu koń musi się położyć.",
+      "en": "For deep sleep a horse has to lie down.",
+      "source": "https://en.wikipedia.org/wiki/Horse",
+      "check": "pewne (cytat: 'must lie down to reach REM sleep')"
+    }
+  ],
+  "variants": [
+    {
+      "id": "doze",
+      "title": {
+        "pl": "Drzemka na stojąco",
+        "en": "A standing nap"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "horse.doze.1",
+              "who": "horse",
+              "pl": "Prr… Zdrzemnę się chwilę.",
+              "en": "Brrr… I'll doze for a bit."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "horse.doze.2",
+              "who": "horse",
+              "pl": "Mmm… miła grzywka.",
+              "en": "Mmm… lovely mane."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "horse.fact.stand",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi z opuszczoną głową, oczy przymknięte",
+        "lines": [
+          {
+            "id": "horse.doze.gn",
+            "who": "horse",
+            "pl": "Prr… dobranoc.",
+            "en": "Brrr… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "poza stojąca z przymkniętymi oczami"
+      ]
+    },
+    {
+      "id": "apples",
+      "title": {
+        "pl": "Trzy jabłuszka",
+        "en": "Three apples"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "horse.apples.1",
+              "who": "horse",
+              "pl": "Mam ochotę na jabłko.",
+              "en": "I fancy an apple."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "apple",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "horse.apples.2",
+              "who": "owl",
+              "pl": "Policzmy jabłka dla konika.",
+              "en": "Let's count apples for the horse."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "horse.apples.3",
+              "who": "horse",
+              "pl": "Mniam. Dziękuję.",
+              "en": "Yum. Thank you."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "horse.fact.lie",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "kładzie się na sianie",
+        "lines": [
+          {
+            "id": "horse.apples.gn",
+            "who": "horse",
+            "pl": "Prr… dobranoc.",
+            "en": "Brrr… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "foal",
+      "title": {
+        "pl": "Konik i źrebaczek",
+        "en": "Horse and foal"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "horse",
+                "zrebaczek"
+              ],
+              [
+                "krowa",
+                "cielatko"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "horse.foal.1",
+              "who": "owl",
+              "pl": "Każdy konik ma swojego malucha.",
+              "en": "Every horse has a little one."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "horse.foal.2",
+              "who": "horse",
+              "pl": "Źrebaczek jest przy mnie.",
+              "en": "My foal is by my side."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "horse.fact.stand",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi, źrebaczek przytulony",
+        "lines": [
+          {
+            "id": "horse.foal.gn",
+            "who": "horse",
+            "pl": "Dobranoc, maleńki.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "neigh",
+      "title": {
+        "pl": "Kto parska i rży?",
+        "en": "Who whinnies?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "horse",
+            "options": [
+              "horse",
+              "dog",
+              "cat"
+            ],
+            "answer": "horse",
+            "question": "horse.neigh.1"
+          },
+          "lines": [
+            {
+              "id": "horse.neigh.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "horse.neigh.2",
+              "who": "horse",
+              "pl": "Iii-ha! To ja.",
+              "en": "Neigh! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "horse.fact.lie",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na boku w słomie",
+        "lines": [
+          {
+            "id": "horse.neigh.gn",
+            "who": "horse",
+            "pl": "Prr… dobranoc.",
+            "en": "Brrr… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk konia"
+      ]
+    }
+  ],
+  "assets": {
+    "have": [
+      "horse",
+      "zrebaczek",
+      "apple",
+      "krowa",
+      "cielatko",
+      "dog",
+      "cat",
+      "hay",
+      "barn"
+    ],
+    "missing": [
+      {
+        "what": "koń leżący na boku",
+        "why": "poza snu (głęboki sen)",
+        "where": "nowa poza"
+      },
+      {
+        "what": "koń stojący z opuszczoną głową",
+        "why": "poza drzemki",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

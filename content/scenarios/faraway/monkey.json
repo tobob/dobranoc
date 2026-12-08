@@ -1,0 +1,294 @@
+{
+  "id": "monkey",
+  "region": "faraway",
+  "name": {
+    "pl": "Małpka",
+    "en": "Monkey"
+  },
+  "art": {
+    "library": "malpka",
+    "version": 1,
+    "home": "banana",
+    "channel": null
+  },
+  "voice": "żwawy, ale teraz szeptem; chichocze cichutko",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "food",
+    "friendship"
+  ],
+  "friends": [
+    "parrot",
+    "sloth",
+    "squirrel"
+  ],
+  "facts": [
+    {
+      "id": "monkey.fact.trees",
+      "pl": "Wiele małp śpi na drzewach, a niektóre przytulone do siebie.",
+      "en": "Many monkeys sleep in trees, and some snuggle up together.",
+      "source": "https://www.ab.mpg.de/306525/Sleeping-in-Groups",
+      "check": "pewne: dotyczy wielu, nie wszystkich gatunków"
+    },
+    {
+      "id": "monkey.fact.friends",
+      "pl": "Małpy, które w dzień czeszą sobie futerko, częściej śpią blisko siebie.",
+      "en": "Monkeys that groom each other by day often sleep close together at night.",
+      "source": "https://discovermagazine.com/planet-earth/friendly-monkeys-have-more-cuddle-buddies",
+      "check": "do sprawdzenia: dotyczy makaków; sprawdzić badanie źródłowe"
+    }
+  ],
+  "variants": [
+    {
+      "id": "banany",
+      "title": {
+        "pl": "Banany na kolację",
+        "en": "Bananas for supper"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "monkey.banany.1",
+              "who": "owl",
+              "pl": "W dżungli małpka jest głodna przed snem.",
+              "en": "In the jungle a little monkey is hungry before bed."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "banana",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "monkey.banany.2",
+              "who": "monkey",
+              "pl": "Poproszę trzy banany.",
+              "en": "Three bananas, please."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "monkey.banany.3",
+              "who": "monkey",
+              "pl": "Mniam… pyszne.",
+              "en": "Yum… delicious."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "monkey.fact.trees",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "małpka siedzi na gałęzi, ogon owinięty wokół niej",
+        "lines": [
+          {
+            "id": "monkey.banany.gn",
+            "who": "monkey",
+            "pl": "Dobranoc… uuu.",
+            "en": "Goodnight… ooh."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "kto-krzyczy",
+      "title": {
+        "pl": "Kto woła w dżungli?",
+        "en": "Who calls in the jungle?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "monkey.kto-krzyczy.1",
+              "who": "owl",
+              "pl": "Z dżungli słychać cichy głos.",
+              "en": "A soft voice from the jungle."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "monkey-hoo-soft",
+            "options": [
+              {
+                "art": "malpka"
+              },
+              {
+                "art": "parrot"
+              },
+              {
+                "art": "lew"
+              }
+            ],
+            "answer": "malpka",
+            "hint": "monkey.kto-krzyczy.2"
+          },
+          "lines": [
+            {
+              "id": "monkey.kto-krzyczy.3",
+              "who": "owl",
+              "pl": "Kto tak woła?",
+              "en": "Who is calling?"
+            },
+            {
+              "id": "monkey.kto-krzyczy.2",
+              "who": "owl",
+              "pl": "Lubi banany i skacze po drzewach.",
+              "en": "It loves bananas and jumps in trees."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "monkey.fact.friends",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "dwie małpki przytulone na gałęzi",
+        "lines": [
+          {
+            "id": "monkey.kto-krzyczy.gn",
+            "who": "monkey",
+            "pl": "Dobranoc, przyjacielu.",
+            "en": "Goodnight, friend."
+          }
+        ]
+      },
+      "needs": [
+        "sound:monkey-hoo-soft"
+      ]
+    },
+    {
+      "id": "kto-zjada",
+      "title": {
+        "pl": "Co lubi małpka?",
+        "en": "What does a monkey like?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "monkey.kto-zjada.1",
+              "who": "monkey",
+              "pl": "Szukam czegoś dobrego.",
+              "en": "I'm looking for a treat."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "monkey.kto-zjada.3",
+            "options": [
+              {
+                "art": "banana"
+              },
+              {
+                "art": "bone"
+              },
+              {
+                "art": "cheese"
+              }
+            ],
+            "answer": "banana",
+            "hint": "monkey.kto-zjada.2"
+          },
+          "lines": [
+            {
+              "id": "monkey.kto-zjada.3",
+              "who": "monkey",
+              "pl": "Co lubi małpka?",
+              "en": "What does a monkey like?"
+            },
+            {
+              "id": "monkey.kto-zjada.2",
+              "who": "owl",
+              "pl": "Jest żółte i ma skórkę.",
+              "en": "It's yellow and has a peel."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "malpka"
+          },
+          "lines": [
+            {
+              "id": "monkey.kto-zjada.4",
+              "who": "owl",
+              "pl": "Liście dla małpki jak kołderka.",
+              "en": "Leaves as a blanket for the monkey."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "małpka zwinięta na gałęzi pod liściem",
+        "lines": [
+          {
+            "id": "monkey.kto-zjada.gn",
+            "who": "monkey",
+            "pl": "Mniam… dobranoc.",
+            "en": "Yum… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "malpka",
+      "monkey",
+      "banana",
+      "bone",
+      "cheese",
+      "parrot",
+      "lew",
+      "leaf",
+      "tree"
+    ],
+    "missing": [
+      {
+        "what": "dźwięk: cichy głos małpki",
+        "why": "mechanika sound",
+        "where": "dźwięki zwierząt"
+      },
+      {
+        "what": "dżungla o zmierzchu (tło, liany)",
+        "why": "tło krainy",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "liana / gałąź do siedzenia",
+        "why": "scena snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "snail",
+  "region": "meadow",
+  "name": {
+    "pl": "Pani Ślimak",
+    "en": "Mrs Snail"
+  },
+  "art": {
+    "library": "snail",
+    "version": 4,
+    "home": "slimak-w-muszli-na-lisciu",
+    "channel": "pani Ślimak z reelBazant"
+  },
+  "voice": "persona 'slimak' (gosia, filtr 'old'): powolna, mądra, uprzejma; mówi do Boba 'Panie Bobie'",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "slow",
+    "senses"
+  ],
+  "friends": [
+    "bob",
+    "hedgehog",
+    "frog"
+  ],
+  "facts": [
+    {
+      "id": "snail.fact.shell",
+      "pl": "Muszla rośnie razem ze ślimakiem.",
+      "en": "The shell grows along with the snail.",
+      "source": "https://www.britannica.com/animal/gastropod/The-shell",
+      "check": "pewne"
+    },
+    {
+      "id": "snail.fact.hide",
+      "pl": "Gdy zimno albo sucho, ślimak chowa się w muszli.",
+      "en": "When it's cold or dry, the snail hides in its shell.",
+      "source": "https://mdc.mo.gov/discover-nature/field-guide/land-snails-slugs",
+      "check": "pewne"
+    },
+    {
+      "id": "snail.fact.eyes",
+      "pl": "Ślimak ma oczka na końcach czułków.",
+      "en": "A snail has little eyes at the tips of its tentacles.",
+      "source": "https://en.wikipedia.org/wiki/Land_snail",
+      "check": "pewne (u ślimaków lądowych; u wodnych oczy bywają u podstawy czułków, mówimy o ślimaku z łąki)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "peek",
+      "title": {
+        "pl": "Kto wystaje z muszli?",
+        "en": "Who is peeking out?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snail.peek.1",
+              "who": "snail",
+              "pl": "Powoli… powoli… dzień dobry.",
+              "en": "Slowly… slowly… hello."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "tentacles",
+            "options": [
+              "snail",
+              "ladybug"
+            ],
+            "answer": "snail",
+            "hint": "snail.peek.4"
+          },
+          "lines": [
+            {
+              "id": "snail.peek.2",
+              "who": "owl",
+              "pl": "Czyje to czułki?",
+              "en": "Whose feelers are those?"
+            },
+            {
+              "id": "snail.peek.3",
+              "who": "snail",
+              "pl": "To ja. Wyszłam z muszli.",
+              "en": "It's me. I came out of my shell.",
+              "on": "snail"
+            },
+            {
+              "id": "snail.peek.4",
+              "who": "owl",
+              "pl": "Ma domek na plecach.",
+              "en": "It has a house on its back."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snail.fact.eyes",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ślimak w muszli, czułki schowane",
+        "lines": [
+          {
+            "id": "snail.peek.gn",
+            "who": "snail",
+            "pl": "Dobranoc… powoli.",
+            "en": "Goodnight… slowly."
+          }
+        ]
+      },
+      "needs": [
+        "snail_tentacles_peek"
+      ]
+    },
+    {
+      "id": "house",
+      "title": {
+        "pl": "Dom na plecach",
+        "en": "A house on the back"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snail.house.1",
+              "who": "snail",
+              "pl": "Mój dom zawsze ze mną chodzi.",
+              "en": "My house always goes with me."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "snail.house.2",
+            "options": [
+              "snail",
+              "frog",
+              "fish"
+            ],
+            "answer": "snail",
+            "hint": "snail.house.4"
+          },
+          "lines": [
+            {
+              "id": "snail.house.2",
+              "who": "owl",
+              "pl": "Kto ma dom na plecach?",
+              "en": "Who has a house on its back?"
+            },
+            {
+              "id": "snail.house.3",
+              "who": "snail",
+              "pl": "To ja! Mam muszelkę.",
+              "en": "It's me! I have a shell.",
+              "on": "right"
+            },
+            {
+              "id": "snail.house.4",
+              "who": "owl",
+              "pl": "Chodzi bardzo powoli.",
+              "en": "It walks very slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snail.fact.shell",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ślimak w muszli na liściu",
+        "lines": [
+          {
+            "id": "snail.house.gn",
+            "who": "snail",
+            "pl": "Dobranoc, domku.",
+            "en": "Goodnight, little house."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stroke",
+      "title": {
+        "pl": "Pogłaszczę muszelkę",
+        "en": "Stroking the shell"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snail.stroke.1",
+              "who": "snail",
+              "pl": "Pogłaszczesz moją muszelkę?",
+              "en": "Will you stroke my shell?"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3,
+            "target": "snail"
+          },
+          "lines": [
+            {
+              "id": "snail.stroke.2",
+              "who": "snail",
+              "pl": "Mmm… jak spokojnie.",
+              "en": "Mmm… so calm."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snail.fact.hide",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ślimak schowany w muszli",
+        "lines": [
+          {
+            "id": "snail.stroke.gn",
+            "who": "snail",
+            "pl": "Dobranoc… w muszli.",
+            "en": "Goodnight… in my shell."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "snail",
+      "slimak-w-muszli-na-lisciu",
+      "leaf",
+      "ladybug",
+      "frog",
+      "fish"
+    ],
+    "missing": [
+      {
+        "what": "ślimak z wyciągniętymi czułkami do 'hide' (peek)",
+        "why": "wariant 'peek'",
+        "where": ""
+      },
+      {
+        "what": "sama muszla (do głaskania)",
+        "why": "wariant 'stroke'",
+        "where": "można użyć snail"
+      }
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "id": "dog",
+  "region": "farm",
+  "name": {
+    "pl": "Piesek",
+    "en": "Dog"
+  },
+  "art": {
+    "library": "dog",
+    "version": 7,
+    "home": "doghouse",
+    "channel": null
+  },
+  "voice": "wierny, ciepły, łagodny",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "sounds",
+    "food"
+  ],
+  "friends": [
+    "cat",
+    "hedgehog",
+    "fox"
+  ],
+  "facts": [
+    {
+      "id": "dog.fact.sleep",
+      "pl": "Pies śpi około dziesięciu godzin na dobę.",
+      "en": "A dog sleeps about ten hours a day.",
+      "source": "https://en.wikipedia.org/wiki/Dog_behavior",
+      "check": "pewne (średnio 10,1 h u psa w niewoli)"
+    },
+    {
+      "id": "dog.fact.dream",
+      "pl": "Psu we śnie czasem drgają łapki.",
+      "en": "A dog's paws sometimes twitch in its sleep.",
+      "source": "https://en.wikipedia.org/wiki/Dog",
+      "check": "do sprawdzenia: popularne, brak potwierdzenia w pobranym tekście; szukać źródła naukowego (REM u psów)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "pat",
+      "title": {
+        "pl": "Głaskanie przed snem",
+        "en": "A pat before bed"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dog.pat.1",
+              "who": "dog",
+              "pl": "Hau… Jestem śpiący.",
+              "en": "Woof… I'm sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "dog.pat.2",
+              "who": "dog",
+              "pl": "Mmm… dobrze.",
+              "en": "Mmm… lovely."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dog.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w budzie",
+        "lines": [
+          {
+            "id": "dog.pat.gn",
+            "who": "dog",
+            "pl": "Hau… dobranoc.",
+            "en": "Woof… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "woof",
+      "title": {
+        "pl": "Kto szczeka hau?",
+        "en": "Who says woof?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "dog",
+            "options": [
+              "dog",
+              "cat"
+            ],
+            "answer": "dog",
+            "question": "dog.woof.1"
+          },
+          "lines": [
+            {
+              "id": "dog.woof.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dog.woof.2",
+              "who": "dog",
+              "pl": "Hau! To ja.",
+              "en": "Woof! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dog.fact.dream",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży przy budzie",
+        "lines": [
+          {
+            "id": "dog.woof.gn",
+            "who": "dog",
+            "pl": "Hau… dobranoc.",
+            "en": "Woof… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk psa"
+      ]
+    },
+    {
+      "id": "bone",
+      "title": {
+        "pl": "Co do miski?",
+        "en": "What goes in the bowl?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "bone",
+              "apple",
+              "carrot"
+            ],
+            "answer": "bone",
+            "question": "dog.bone.1",
+            "hint": "dog.bone.2"
+          },
+          "lines": [
+            {
+              "id": "dog.bone.1",
+              "who": "owl",
+              "pl": "Co lubi piesek?",
+              "en": "What does the dog like?"
+            },
+            {
+              "id": "dog.bone.2",
+              "who": "owl",
+              "pl": "Jest twarda.",
+              "en": "It's hard."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dog.bone.3",
+              "who": "dog",
+              "pl": "Kosteczka! Hau!",
+              "en": "A bone! Woof!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dog.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży z kostką przy łapie",
+        "lines": [
+          {
+            "id": "dog.bone.gn",
+            "who": "dog",
+            "pl": "Hau… dobranoc.",
+            "en": "Woof… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "pups",
+      "title": {
+        "pl": "Trzy szczeniaczki",
+        "en": "Three puppies"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dog.pups.1",
+              "who": "dog",
+              "pl": "Gdzie moje szczeniaczki?",
+              "en": "Where are my puppies?"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "puppy",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "dog.pups.2",
+              "who": "owl",
+              "pl": "Zbierzmy je do budy.",
+              "en": "Let's gather them into the doghouse."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dog.fact.dream",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w budzie ze szczeniaczkami",
+        "lines": [
+          {
+            "id": "dog.pups.gn",
+            "who": "dog",
+            "pl": "Hau… dobranoc.",
+            "en": "Woof… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "dog",
+      "puppy",
+      "doghouse",
+      "bone",
+      "kennel-bowl",
+      "miseczka-z-woda",
+      "apple",
+      "carrot",
+      "cat"
+    ],
+    "missing": [
+      {
+        "what": "pies śpiący zwinięty",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

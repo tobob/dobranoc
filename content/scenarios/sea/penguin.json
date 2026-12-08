@@ -1,0 +1,299 @@
+{
+  "id": "penguin",
+  "region": "sea",
+  "name": {
+    "pl": "Pingwin",
+    "en": "Penguin"
+  },
+  "art": {
+    "library": "pingwinek-na-lodzie",
+    "version": 7,
+    "home": "iceberg",
+    "extra": [
+      "pingwinek-z-kokardka",
+      "pingwin",
+      "lodowa-gora-z-pingwinem"
+    ]
+  },
+  "voice": "żartobliwy, ale cichy; (brak persony)",
+  "age": "3+",
+  "learning": [
+    "animals",
+    "warm-cold",
+    "counting",
+    "sorting"
+  ],
+  "friends": [
+    "walrus",
+    "whale",
+    "arcticfox"
+  ],
+  "facts": [
+    {
+      "id": "penguin.fact.naps",
+      "pl": "Niektóre pingwiny drzemią bardzo krótko, po kilka sekund, wiele razy.",
+      "en": "Some penguins nap very briefly, a few seconds at a time, many times.",
+      "source": "https://www.mpg.de/21169426/1127-orni-penguins-nesting-in-a-dangerous-environment-obtain-large-quantities-of-sleep-via-seconds-long-microsleeps-154562-x",
+      "check": "do sprawdzenia: badanie dotyczy pingwinów maskowych na gnieździe (Science 2023); mówimy 'niektóre pingwiny'; nie wspominamy o zagrożeniach"
+    },
+    {
+      "id": "penguin.fact.huddle",
+      "pl": "Pingwiny cesarskie ogrzewają się, stojąc blisko siebie.",
+      "en": "Emperor penguins keep warm by standing close together.",
+      "source": "https://www.antarctica.gov.au/news/2011/penguin-huddle-makes-waves/",
+      "check": "pewne (zamieniają się miejscami, tak że każdy bywa w środku)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "naps",
+      "title": {
+        "pl": "Drzemki po cztery sekundy",
+        "en": "Four-second naps"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "penguin.naps.1",
+              "who": "penguin",
+              "pl": "Drzemię, drzemię, drzemię.",
+              "en": "Nap, nap, nap."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "star",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "penguin.naps.2",
+              "who": "owl",
+              "pl": "Policzmy drzemki.",
+              "en": "Let's count the naps."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "penguin.fact.naps",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi na lodzie, oczy zamknięte",
+        "lines": [
+          {
+            "id": "penguin.naps.gn",
+            "who": "penguin",
+            "pl": "Dobranoc… drzemię.",
+            "en": "Goodnight… napping."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "huddle",
+      "title": {
+        "pl": "Razem jest cieplej",
+        "en": "Warmer together"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "penguin.huddle.1",
+              "who": "penguin",
+              "pl": "Brr… zimno. Chodźcie bliżej.",
+              "en": "Brr… cold. Come closer."
+            }
+          ]
+        },
+        {
+          "mechanic": "huddle",
+          "params": {
+            "items": [
+              "pingwinek-na-lodzie",
+              "pingwinek-z-kokardka",
+              "pingwin"
+            ],
+            "n": 3
+          },
+          "lines": [
+            {
+              "id": "penguin.huddle.2",
+              "who": "owl",
+              "pl": "Przysuńmy pingwinki do siebie.",
+              "en": "Let's bring the penguins close."
+            },
+            {
+              "id": "penguin.huddle.3",
+              "who": "penguin",
+              "pl": "Teraz jest ciepło!",
+              "en": "Now it's warm!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "penguin.fact.huddle",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w gromadce, przytulone",
+        "lines": [
+          {
+            "id": "penguin.huddle.gn",
+            "who": "penguin",
+            "pl": "Dobranoc, wszyscy.",
+            "en": "Goodnight, everyone."
+          }
+        ]
+      },
+      "needs": [
+        "huddle"
+      ]
+    },
+    {
+      "id": "cold",
+      "title": {
+        "pl": "Ciepło i zimno",
+        "en": "Warm and cold"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "penguin.cold.1",
+              "who": "penguin",
+              "pl": "Lubię zimne rzeczy.",
+              "en": "I like cold things."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "ciepło",
+              "zimno"
+            ],
+            "items": [
+              {
+                "art": "sun",
+                "group": "ciepło"
+              },
+              {
+                "art": "kominek",
+                "group": "ciepło"
+              },
+              {
+                "art": "iceberg",
+                "group": "zimno"
+              },
+              {
+                "art": "snowflake",
+                "group": "zimno"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "penguin.cold.2",
+              "who": "owl",
+              "pl": "Co ciepłe, a co zimne?",
+              "en": "What is warm, what is cold?"
+            },
+            {
+              "id": "penguin.cold.3",
+              "who": "penguin",
+              "pl": "Tak. Lód jest zimny.",
+              "en": "Yes. Ice is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "penguin.cold.4",
+            "options": [
+              "pingwinek-z-kokardka",
+              "pingwinek-na-lodzie"
+            ],
+            "answer": "pingwinek-z-kokardka",
+            "hint": "penguin.cold.6"
+          },
+          "lines": [
+            {
+              "id": "penguin.cold.4",
+              "who": "owl",
+              "pl": "Kto ma muszkę?",
+              "en": "Who has a bow tie?"
+            },
+            {
+              "id": "penguin.cold.5",
+              "who": "penguin",
+              "pl": "To ja! Elegancko.",
+              "en": "That's me! Smart."
+            },
+            {
+              "id": "penguin.cold.6",
+              "who": "owl",
+              "pl": "Ma muszkę pod dziobem.",
+              "en": "It has a bow tie under its beak."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "na lodzie, pod gwiazdami",
+        "lines": [
+          {
+            "id": "penguin.cold.gn",
+            "who": "penguin",
+            "pl": "Dobranoc, lodzie.",
+            "en": "Goodnight, ice."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "pingwinek-na-lodzie",
+      "pingwinek-z-kokardka",
+      "pingwin",
+      "iceberg",
+      "lodowa-gora-z-pingwinem",
+      "star",
+      "sun",
+      "kominek",
+      "snowflake"
+    ],
+    "missing": [
+      {
+        "what": "pingwiny w gromadce (huddle), kilka pozycji",
+        "why": "v2",
+        "where": "nowy rysunek lub powielenie"
+      },
+      {
+        "what": "pisklę pingwina",
+        "why": "ew. dodatkowy wariant rodzinny",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

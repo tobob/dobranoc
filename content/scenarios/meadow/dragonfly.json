@@ -1,0 +1,301 @@
+{
+  "id": "dragonfly",
+  "region": "meadow",
+  "name": {
+    "pl": "Ważka",
+    "en": "Dragonfly"
+  },
+  "art": {
+    "library": "wazka",
+    "version": 3,
+    "home": "pond",
+    "channel": ""
+  },
+  "voice": "lekki, szeptany; nowa persona 'dragonfly'",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "colors",
+    "animals"
+  ],
+  "friends": [
+    "frog",
+    "fish",
+    "duck"
+  ],
+  "facts": [
+    {
+      "id": "dragonfly.fact.hover",
+      "pl": "Ważka potrafi zawisnąć w powietrzu i lecieć do tyłu.",
+      "en": "A dragonfly can hover in the air and fly backwards.",
+      "source": "https://www.iowadnr.gov/news-release/2019-08-08/6-cool-things-you-should-know-about-dragonflies",
+      "check": "pewne"
+    },
+    {
+      "id": "dragonfly.fact.wings",
+      "pl": "Ważka ma cztery skrzydełka.",
+      "en": "A dragonfly has four wings.",
+      "source": "https://kids.britannica.com/students/article/dragonfly/274057",
+      "check": "pewne (cztery skrzydła to podstawowa cecha rzędu; wyniki wyszukiwania nie powtórzyły tego wprost, przejrzeć stronę przed nagraniem)"
+    },
+    {
+      "id": "dragonfly.fact.nymph",
+      "pl": "Mała ważka najpierw mieszka w wodzie, bez skrzydeł.",
+      "en": "A young dragonfly first lives in the water, without wings.",
+      "source": "https://mdc.mo.gov/discover-nature/field-guide/dragonfly-larvae",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "wings",
+      "title": {
+        "pl": "Cztery skrzydełka",
+        "en": "Four little wings"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dragonfly.wings.1",
+              "who": "dragonfly",
+              "pl": "Bzzz… lecę nad stawem.",
+              "en": "Bzzz… I'm flying over the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "wazka-skrzydlo",
+            "target": "wazka",
+            "n": 4,
+            "gender": "n",
+            "note": "stuknięcie w skrzydła"
+          },
+          "lines": [
+            {
+              "id": "dragonfly.wings.2",
+              "who": "owl",
+              "pl": "Policzmy skrzydełka ważki.",
+              "en": "Let's count the dragonfly's wings."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dragonfly.fact.wings",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ważka na trzcinie ze złożonymi skrzydłami",
+        "lines": [
+          {
+            "id": "dragonfly.wings.gn",
+            "who": "dragonfly",
+            "pl": "Dobranoc, trzcino.",
+            "en": "Goodnight, little reed."
+          }
+        ]
+      },
+      "needs": [
+        "wazka_skrzydla_do_liczenia"
+      ]
+    },
+    {
+      "id": "hover",
+      "title": {
+        "pl": "Ważka wisi w powietrzu",
+        "en": "The dragonfly hovers"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dragonfly.hover.1",
+              "who": "dragonfly",
+              "pl": "Zawisnę nad stawem. Ciszej.",
+              "en": "I'll hover over the pond. Quietly."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "dragonfly.hover.2",
+            "options": [
+              "pond",
+              "tree",
+              "kamien"
+            ],
+            "answer": "pond",
+            "hint": "dragonfly.hover.4"
+          },
+          "lines": [
+            {
+              "id": "dragonfly.hover.2",
+              "who": "owl",
+              "pl": "Gdzie mieszka mała ważka?",
+              "en": "Where does a young dragonfly live?"
+            },
+            {
+              "id": "dragonfly.hover.3",
+              "who": "dragonfly",
+              "pl": "W wodzie! Tam zaczęłam.",
+              "en": "In the water! That's where I began.",
+              "on": "right"
+            },
+            {
+              "id": "dragonfly.hover.4",
+              "who": "owl",
+              "pl": "Tam jest mokro.",
+              "en": "It is wet there."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dragonfly.fact.hover",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ważka na łodydze nad wodą",
+        "lines": [
+          {
+            "id": "dragonfly.hover.gn",
+            "who": "dragonfly",
+            "pl": "Dobranoc, stawie.",
+            "en": "Goodnight, pond."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "colour",
+      "title": {
+        "pl": "Błyszcząca ważka",
+        "en": "A shiny dragonfly"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dragonfly.colour.1",
+              "who": "dragonfly",
+              "pl": "Jakie mam skrzydełka?",
+              "en": "What colour are my wings?"
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "#5BA7D6",
+                "name": "niebieski",
+                "id": "blue"
+              },
+              {
+                "color": "#6AB56B",
+                "name": "zielony",
+                "id": "green"
+              },
+              {
+                "color": "#E5534B",
+                "name": "czerwony",
+                "id": "red"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "dragonfly.colour.2",
+              "who": "owl",
+              "pl": "Wybierzmy kolor ważki.",
+              "en": "Let's choose the dragonfly's colour."
+            },
+            {
+              "id": "dragonfly.colour.3",
+              "who": "dragonfly",
+              "pl": "Niebieska! Jak woda.",
+              "en": "Blue! Like the water.",
+              "on": "blue"
+            },
+            {
+              "id": "dragonfly.colour.4",
+              "who": "dragonfly",
+              "pl": "Zielona! Jak trawa.",
+              "en": "Green! Like the grass.",
+              "on": "green"
+            },
+            {
+              "id": "dragonfly.colour.5",
+              "who": "dragonfly",
+              "pl": "Czerwona! Jak maki.",
+              "en": "Red! Like poppies.",
+              "on": "red"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dragonfly.fact.nymph",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ważka przy trzcinie, skrzydła rozłożone",
+        "lines": [
+          {
+            "id": "dragonfly.colour.gn",
+            "who": "dragonfly",
+            "pl": "Dobranoc… ciszej.",
+            "en": "Goodnight… quietly."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "wazka",
+      "pond",
+      "kamien",
+      "tree",
+      "kepka-trawy"
+    ],
+    "missing": [
+      {
+        "what": "trzcina / sitowie (miejsce snu ważki)",
+        "why": "poza snu",
+        "where": ""
+      },
+      {
+        "what": "ważka w innych kolorach (zielona, czerwona)",
+        "why": "wariant 'colour'",
+        "where": "wystarczy zmiana koloru w silniku"
+      },
+      {
+        "what": "larwa ważki w wodzie",
+        "why": "opcjonalny krok sequence",
+        "where": ""
+      },
+      {
+        "what": "pojedyncze skrzydełko ważki jako cel do stukania (4 sztuki)",
+        "why": "wariant 'wings' (count)",
+        "where": "część rysunku wazka"
+      }
+    ]
+  }
+}

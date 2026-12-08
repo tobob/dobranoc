@@ -1,0 +1,282 @@
+{
+  "id": "firefly",
+  "region": "meadow",
+  "name": {
+    "pl": "Świetlik",
+    "en": "Firefly"
+  },
+  "art": {
+    "library": "swietlik",
+    "version": 5,
+    "home": "kepka-trawy",
+    "channel": ""
+  },
+  "voice": "ledwie słyszalny, szeptem; nowa persona 'firefly'",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "day and night",
+    "nature"
+  ],
+  "friends": [
+    "grasshopper",
+    "owl",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "firefly.fact.belly",
+      "pl": "Świetlik świeci brzuszkiem.",
+      "en": "A firefly glows with its little tummy.",
+      "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+      "check": "pewne"
+    },
+    {
+      "id": "firefly.fact.cold",
+      "pl": "Światło świetlika prawie nie grzeje.",
+      "en": "A firefly's light hardly gives any heat.",
+      "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+      "check": "pewne"
+    },
+    {
+      "id": "firefly.fact.night",
+      "pl": "Świetliki świecą wieczorem i w nocy.",
+      "en": "Fireflies glow in the evening and at night.",
+      "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "light",
+      "title": {
+        "pl": "Zapalmy światełka",
+        "en": "Let's light the lights"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "firefly.light.1",
+              "who": "firefly",
+              "pl": "Robi się ciemno. Czas świecić.",
+              "en": "It's getting dark. Time to glow."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "gender": "m",
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "firefly.light.2",
+              "who": "owl",
+              "pl": "Zapalmy trzy światełka.",
+              "en": "Let's light three little lights."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "firefly.fact.belly",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "świetliki mrugają coraz wolniej",
+        "lines": [
+          {
+            "id": "firefly.light.gn",
+            "who": "firefly",
+            "pl": "Dobranoc… światełko gaśnie.",
+            "en": "Goodnight… the light is fading."
+          }
+        ]
+      },
+      "needs": [
+        "glow_animation"
+      ]
+    },
+    {
+      "id": "daynight",
+      "title": {
+        "pl": "Dzień i noc",
+        "en": "Day and night"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "firefly.daynight.1",
+              "who": "firefly",
+              "pl": "Ja lubię noc.",
+              "en": "I like the night."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "dzień",
+              "noc"
+            ],
+            "items": [
+              {
+                "slug": "sun",
+                "group": "dzień"
+              },
+              {
+                "slug": "moon",
+                "group": "noc"
+              },
+              {
+                "slug": "swietlik",
+                "group": "noc"
+              },
+              {
+                "slug": "star",
+                "group": "noc"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "firefly.daynight.2",
+              "who": "owl",
+              "pl": "Co jest dla dnia, a co dla nocy?",
+              "en": "What is for day, and what is for night?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "firefly.fact.night",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "jeden świetlik świeci jak nocna lampka",
+        "lines": [
+          {
+            "id": "firefly.daynight.gn",
+            "who": "firefly",
+            "pl": "Dobranoc, księżycu.",
+            "en": "Goodnight, moon."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "memory",
+      "title": {
+        "pl": "Para świetlików",
+        "en": "Pairs of fireflies"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "firefly.memory.1",
+              "who": "firefly",
+              "pl": "Pobawimy się w pary?",
+              "en": "Shall we play pairs?"
+            }
+          ]
+        },
+        {
+          "mechanic": "memory",
+          "params": {
+            "pairs": [
+              [
+                "swietlik",
+                "swietlik"
+              ],
+              [
+                "moon",
+                "moon"
+              ],
+              [
+                "star",
+                "star"
+              ]
+            ],
+            "cards": 6
+          },
+          "lines": [
+            {
+              "id": "firefly.memory.2",
+              "who": "owl",
+              "pl": "Znajdź dwa takie same.",
+              "en": "Find two that match."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "gender": "m",
+            "mode": "off"
+          },
+          "lines": [
+            {
+              "id": "firefly.memory.3",
+              "who": "firefly",
+              "pl": "Zgaśmy światełka, jedno po drugim.",
+              "en": "Let's put out the lights, one by one."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "firefly.fact.cold",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "świetliki zgaszone, jedno ledwo świeci",
+        "lines": [
+          {
+            "id": "firefly.memory.gn",
+            "who": "firefly",
+            "pl": "Dobranoc… jeszcze jedno mrugnięcie.",
+            "en": "Goodnight… one last blink."
+          }
+        ]
+      },
+      "needs": [
+        "glow_animation"
+      ]
+    }
+  ],
+  "assets": {
+    "have": [
+      "swietlik",
+      "moon",
+      "sun",
+      "star",
+      "kepka-trawy"
+    ],
+    "missing": [
+      {
+        "what": "światło świetlika (osobna nakładka/animacja 'glow')",
+        "why": "tuck/lights, animacja świecenia",
+        "where": "silnik: nowa animacja `glow`"
+      }
+    ]
+  }
+}

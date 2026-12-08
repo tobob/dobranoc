@@ -1,0 +1,280 @@
+{
+  "id": "octopus",
+  "region": "sea",
+  "name": {
+    "pl": "Ośmiornica",
+    "en": "Octopus"
+  },
+  "art": {
+    "library": "octopus",
+    "version": 5,
+    "home": "sea",
+    "extra": [
+      "osmiorniczka-w-kapeluszu",
+      "osmiornica-w-kapieli"
+    ]
+  },
+  "voice": "cichy, ciekawski, bulgocze (brak persony)",
+  "age": "2+",
+  "learning": [
+    "colors",
+    "counting",
+    "animals"
+  ],
+  "friends": [
+    "seahorse",
+    "jellyfish",
+    "parrot"
+  ],
+  "facts": [
+    {
+      "id": "octopus.fact.colors",
+      "pl": "Ośmiornica we śnie zmienia kolory.",
+      "en": "An octopus changes colour while it sleeps.",
+      "source": "https://www.smithsonianmag.com/smart-news/octopuses-have-two-stages-sleep-similar-mammals-180977353/",
+      "check": "pewne (nie mówimy, że jej się coś śni)"
+    },
+    {
+      "id": "octopus.fact.hearts",
+      "pl": "Ośmiornica ma osiem ramion i trzy serca.",
+      "en": "An octopus has eight arms and three hearts.",
+      "source": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "colors",
+      "title": {
+        "pl": "Kolorowe sny",
+        "en": "Colourful dreams"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "octopus.colors.1",
+              "who": "octopus",
+              "pl": "Uf… jestem śpiąca.",
+              "en": "Phew… I'm sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "różowy",
+                "id": "pink"
+              },
+              {
+                "color": "niebieski",
+                "id": "blue"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "octopus.colors.2",
+              "who": "owl",
+              "pl": "Jaki kolor dziś nocą?",
+              "en": "Which colour tonight?"
+            },
+            {
+              "id": "octopus.colors.3",
+              "who": "octopus",
+              "pl": "Różowy! Ooo.",
+              "en": "Pink! Ooh.",
+              "on": "pink"
+            },
+            {
+              "id": "octopus.colors.4",
+              "who": "octopus",
+              "pl": "Niebieski! Ooo.",
+              "en": "Blue! Ooh.",
+              "on": "blue"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "octopus.fact.colors",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta w jamce, skóra zmienia kolor",
+        "lines": [
+          {
+            "id": "octopus.colors.gn",
+            "who": "octopus",
+            "pl": "Dobranoc… blub.",
+            "en": "Goodnight… blub."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "arms",
+      "title": {
+        "pl": "Osiem ramion",
+        "en": "Eight arms"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "octopus.arms.1",
+              "who": "octopus",
+              "pl": "Mam ramiona. Dużo!",
+              "en": "I have arms. Lots!"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "octopus",
+            "n": 8,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "octopus.arms.2",
+              "who": "owl",
+              "pl": "Policzmy ramiona.",
+              "en": "Let's count the arms."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "octopus.fact.hearts",
+          "lines": [
+            {
+              "id": "octopus.arms.3",
+              "who": "octopus",
+              "pl": "Osiem ramion i trzy serduszka.",
+              "en": "Eight arms and three little hearts."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta, ramiona schowane",
+        "lines": [
+          {
+            "id": "octopus.arms.gn",
+            "who": "octopus",
+            "pl": "Dobranoc, wszystkie ramiona.",
+            "en": "Goodnight, all my arms."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "hat",
+      "title": {
+        "pl": "Kto ma kapelusz?",
+        "en": "Who has the hat?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "octopus.hat.1",
+              "who": "octopus",
+              "pl": "Gdzie jest mój kapelusz?",
+              "en": "Where's my hat?"
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "octopus.hat.2",
+            "options": [
+              "osmiorniczka-w-kapeluszu",
+              "osmiornica-w-kapieli",
+              "kalamarnica"
+            ],
+            "answer": "osmiorniczka-w-kapeluszu",
+            "hint": "octopus.hat.5"
+          },
+          "lines": [
+            {
+              "id": "octopus.hat.2",
+              "who": "owl",
+              "pl": "Kto ma kapelusz?",
+              "en": "Who has a hat?"
+            },
+            {
+              "id": "octopus.hat.3",
+              "who": "octopus",
+              "pl": "Tak, to ja!",
+              "en": "Yes, that's me!"
+            },
+            {
+              "id": "octopus.hat.5",
+              "who": "owl",
+              "pl": "Ośmiorniczka ma kapelusz na głowie.",
+              "en": "The little octopus wears a hat on its head."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cloud",
+            "target": "octopus"
+          },
+          "lines": [
+            {
+              "id": "octopus.hat.4",
+              "who": "octopus",
+              "pl": "Przykryjesz mnie chmurką?",
+              "en": "Will you cover me with a cloud?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta pod kapeluszem",
+        "lines": [
+          {
+            "id": "octopus.hat.gn",
+            "who": "octopus",
+            "pl": "Dobranoc… pod kapeluszem.",
+            "en": "Goodnight… under my hat."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "octopus",
+      "osmiorniczka-w-kapeluszu",
+      "osmiornica-w-kapieli",
+      "kalamarnica",
+      "cloud"
+    ],
+    "missing": [
+      {
+        "what": "ośmiornica w kilku kolorach (różowa, niebieska)",
+        "why": "v1: zmiana koloru",
+        "where": "silnik może tintować rysunek; inaczej nowe warianty"
+      }
+    ]
+  }
+}

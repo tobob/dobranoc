@@ -1,0 +1,266 @@
+{
+  "id": "polarbear",
+  "region": "winter",
+  "name": {
+    "pl": "Niedźwiedzica polarna z maluszkiem",
+    "en": "Polar bear mum and cub"
+  },
+  "art": {
+    "library": "bear",
+    "version": 4,
+    "home": "osniezony-szczyt",
+    "channel": null,
+    "stand_in": "bear (brązowy miś, zastępczo do czasu rysunku białego niedźwiedzia)"
+  },
+  "voice": "mama niska i spokojna, maluszek cienki i senny",
+  "age": "2+",
+  "learning": [
+    "winter",
+    "warmth",
+    "homes",
+    "counting"
+  ],
+  "friends": [
+    "seal",
+    "arcticfox",
+    "whale"
+  ],
+  "facts": [
+    {
+      "id": "polarbear.fact.den",
+      "pl": "Niedźwiedzica polarna z maluszkami spędza zimę w norze wykopanej w śniegu.",
+      "en": "A polar bear mum spends the winter with her cubs in a den dug in the snow.",
+      "source": "https://polarbearsinternational.org/news-media/articles/polar-bear-denning-basics",
+      "check": "pewne"
+    },
+    {
+      "id": "polarbear.fact.warm",
+      "pl": "W norze jest dużo cieplej niż na dworze.",
+      "en": "Inside the den it is much warmer than outside.",
+      "source": "https://polarbearsinternational.org/news-media/articles/polar-bear-denning-basics",
+      "check": "pewne"
+    },
+    {
+      "id": "polarbear.fact.spring",
+      "pl": "Na wiosnę niedźwiedzica wychodzi z maluchami z nory.",
+      "en": "In spring the mum comes out of the den with her cubs.",
+      "source": "https://www.fws.gov/story/polar-bear-year-spring",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "hat",
+      "title": {
+        "pl": "Czapeczka dla malucha",
+        "en": "A hat for the cub"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "polarbear.hat.1",
+              "who": "polarbear",
+              "pl": "Maluszek marznie w uszka.",
+              "en": "The little one's ears are cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "ciepla-czapka-dla-misia",
+            "target": "polarbear"
+          },
+          "lines": [
+            {
+              "id": "polarbear.hat.2",
+              "who": "owl",
+              "pl": "Włóżmy maluchowi czapeczkę.",
+              "en": "Let's put a hat on the cub."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "polarbear.hat.3",
+              "who": "polarbear",
+              "pl": "Tuli się do mamy.",
+              "en": "He snuggles up to mum."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "polarbear.fact.den",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "mama i maluszek zwinięci w norze ze śniegu",
+        "lines": [
+          {
+            "id": "polarbear.hat.gn",
+            "who": "polarbear",
+            "pl": "Dobranoc, maleńki.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "warm",
+      "title": {
+        "pl": "Co ogrzeje malucha?",
+        "en": "What keeps the cub warm?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "polarbear.warm.1",
+              "who": "polarbear",
+              "pl": "Na zewnątrz jest mroźno.",
+              "en": "It's freezing outside."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "polarbear.warm.2",
+            "options": [
+              "ciepla-czapka-dla-misia",
+              "sunglasses",
+              "kapelusz-slomkowy"
+            ],
+            "answer": "ciepla-czapka-dla-misia",
+            "hint": "polarbear.warm.3"
+          },
+          "lines": [
+            {
+              "id": "polarbear.warm.2",
+              "who": "owl",
+              "pl": "Co założyć na mrozie?",
+              "en": "What to wear in the frost?"
+            },
+            {
+              "id": "polarbear.warm.3",
+              "who": "owl",
+              "pl": "Na głowę, żeby uszy nie marzły.",
+              "en": "For the head, so the ears stay warm."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "polarbear.fact.warm",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w ciepłej norze, tuląc się do mamy",
+        "lines": [
+          {
+            "id": "polarbear.warm.gn",
+            "who": "polarbear",
+            "pl": "Ciepło tu. Dobranoc.",
+            "en": "It's warm here. Goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stars",
+      "title": {
+        "pl": "Gwiazdy nad norą",
+        "en": "Stars above the den"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "polarbear.stars.1",
+              "who": "polarbear",
+              "pl": "Wyjrzyjmy z nory.",
+              "en": "Let's peek out of the den."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "polarbear.stars.2",
+              "who": "owl",
+              "pl": "Trzy gwiazdki nad śniegiem.",
+              "en": "Three stars above the snow."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "polarbear.fact.spring",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w norze, nosek pod łapką",
+        "lines": [
+          {
+            "id": "polarbear.stars.gn",
+            "who": "polarbear",
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, stars."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "bear",
+      "ciepla-czapka-dla-misia",
+      "sunglasses",
+      "kapelusz-slomkowy",
+      "star",
+      "osniezony-szczyt"
+    ],
+    "missing": [
+      {
+        "what": "niedźwiedź polarny (mama)",
+        "why": "`bear` jest brązowy",
+        "where": "brak w bibliotece"
+      },
+      {
+        "what": "niedźwiadek polarny (maluch)",
+        "why": "bohater scenariusza",
+        "where": "brak w bibliotece"
+      },
+      {
+        "what": "nora ze śniegu (przekrój albo wejście)",
+        "why": "dom",
+        "where": "brak w bibliotece"
+      }
+    ]
+  }
+}

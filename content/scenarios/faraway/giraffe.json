@@ -1,0 +1,329 @@
+{
+  "id": "giraffe",
+  "region": "faraway",
+  "name": {
+    "pl": "Żyrafa",
+    "en": "Giraffe"
+  },
+  "art": {
+    "library": "giraffe",
+    "version": 4,
+    "home": "zyrafa-maluch-z-kokardka",
+    "channel": null
+  },
+  "voice": "wysoki, cichy, trochę rozmarzony; mała żyrafka szeptem",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "sizes",
+    "colors"
+  ],
+  "friends": [
+    "elephant",
+    "horse",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "giraffe.fact.nap",
+      "pl": "Żyrafa śpi bardzo krótko, po kilka minut naraz.",
+      "en": "A giraffe sleeps very briefly, a few minutes at a time.",
+      "source": "https://adminblogs.sandiegozoo.org/?p=119902",
+      "check": "pewne"
+    },
+    {
+      "id": "giraffe.fact.neck",
+      "pl": "Żyrafa ma długą szyję i bardzo długie nogi.",
+      "en": "A giraffe has a long neck and very long legs.",
+      "source": "https://animals.sandiegozoo.org/animals/giraffe",
+      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+    },
+    {
+      "id": "giraffe.fact.curl",
+      "pl": "Odpoczywając, żyrafa może położyć głowę na grzbiecie, jak poduszkę.",
+      "en": "When resting, a giraffe may lay its head on its back like a pillow.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8795798/",
+      "check": "do sprawdzenia: badanie opisuje sen w zoo; potrzeba potwierdzenia opisu pozy"
+    }
+  ],
+  "variants": [
+    {
+      "id": "drzemka",
+      "title": {
+        "pl": "Króciutka drzemka",
+        "en": "A tiny nap"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "giraffe.drzemka.1",
+              "who": "owl",
+              "pl": "Żyrafa wysoko ma głowę. Pomóżmy jej odpocząć.",
+              "en": "The giraffe holds her head high. Let's help her rest."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              {
+                "art": "zyrafa-maluch-z-kokardka"
+              },
+              {
+                "art": "zyrafka-w-szaliku"
+              },
+              {
+                "art": "giraffe"
+              }
+            ],
+            "hint": "giraffe.drzemka.2"
+          },
+          "lines": [
+            {
+              "id": "giraffe.drzemka.3",
+              "who": "giraffe",
+              "pl": "Najpierw mała, potem większa.",
+              "en": "First small, then bigger."
+            },
+            {
+              "id": "giraffe.drzemka.2",
+              "who": "owl",
+              "pl": "Od najmniejszej do najwyższej.",
+              "en": "From the smallest to the tallest."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "giraffe.fact.nap",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żyrafa z główką złożoną na grzbiecie, nogi pod sobą",
+        "lines": [
+          {
+            "id": "giraffe.drzemka.gn",
+            "who": "giraffe",
+            "pl": "Dobranoc… tylko chwilkę.",
+            "en": "Goodnight… just a little while."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "szalik",
+      "title": {
+        "pl": "Szalik na długą szyję",
+        "en": "A scarf for a long neck"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "giraffe.szalik.1",
+              "who": "giraffe",
+              "pl": "Brr… mam zimną szyję.",
+              "en": "Brr… my neck is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "art": "scarf",
+                "line": {
+                  "id": "giraffe.szalik.2",
+                  "who": "giraffe",
+                  "pl": "Szalik w paski. Pasuje.",
+                  "en": "A striped scarf. Lovely."
+                }
+              },
+              {
+                "art": "cieply-szalik-w-paski",
+                "line": {
+                  "id": "giraffe.szalik.3",
+                  "who": "giraffe",
+                  "pl": "Ciepły, cieplutki!",
+                  "en": "Warm, so warm!"
+                }
+              },
+              {
+                "art": "hat",
+                "line": {
+                  "id": "giraffe.szalik.4",
+                  "who": "giraffe",
+                  "pl": "Czapka? Na głowę, nie na szyję.",
+                  "en": "A hat? For my head, not my neck."
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "giraffe.szalik.5",
+              "who": "owl",
+              "pl": "Jaki szalik wybierzemy?",
+              "en": "Which scarf shall we pick?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "zyrafka-w-szaliku",
+            "target": "giraffe"
+          },
+          "lines": [
+            {
+              "id": "giraffe.szalik.6",
+              "who": "owl",
+              "pl": "Owińmy szyję żyrafy.",
+              "en": "Let's wrap the giraffe's neck."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "giraffe.fact.neck",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żyrafa stoi z szyją owiniętą szalikiem",
+        "lines": [
+          {
+            "id": "giraffe.szalik.gn",
+            "who": "giraffe",
+            "pl": "Ciepło… dobranoc.",
+            "en": "Warm… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "kto",
+      "title": {
+        "pl": "Kto wyjrzał?",
+        "en": "Who is peeking?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "giraffe.kto.1",
+              "who": "owl",
+              "pl": "Coś wystaje zza drzewa. Długa szyja!",
+              "en": "Something is peeking from behind the tree. A long neck!"
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "szyja",
+            "options": [
+              {
+                "art": "giraffe"
+              },
+              {
+                "art": "zebra"
+              }
+            ],
+            "answer": "giraffe",
+            "hint": "giraffe.kto.2"
+          },
+          "lines": [
+            {
+              "id": "giraffe.kto.3",
+              "who": "owl",
+              "pl": "Kto to jest?",
+              "en": "Who is it?"
+            },
+            {
+              "id": "giraffe.kto.2",
+              "who": "owl",
+              "pl": "Zebra ma paski, a ta ma łatki.",
+              "en": "A zebra has stripes, this one has patches."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 2
+          },
+          "lines": [
+            {
+              "id": "giraffe.kto.4",
+              "who": "giraffe",
+              "pl": "Zgaśmy dwie gwiazdki.",
+              "en": "Let's switch off two stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "giraffe.fact.curl",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żyrafa z główką na grzbiecie",
+        "lines": [
+          {
+            "id": "giraffe.kto.gn",
+            "who": "giraffe",
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, stars."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "giraffe",
+      "zyrafa-maluch-z-kokardka",
+      "zyrafka-w-szaliku",
+      "zyrafa-buzka",
+      "scarf",
+      "cieply-szalik-w-paski",
+      "hat",
+      "zebra",
+      "star",
+      "tree"
+    ],
+    "missing": [
+      {
+        "what": "sylwetka szyi żyrafy wystającej zza drzewa (do `hide`)",
+        "why": "mechanika hide, część peek",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "żyrafa z główką złożoną na grzbiecie",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "sawanna o zmierzchu (tło)",
+        "why": "tło krainy",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

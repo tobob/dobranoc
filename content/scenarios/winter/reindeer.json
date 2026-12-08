@@ -1,0 +1,247 @@
+{
+  "id": "reindeer",
+  "region": "winter",
+  "name": {
+    "pl": "Renifer",
+    "en": "Reindeer"
+  },
+  "art": {
+    "library": "renifer",
+    "version": 1,
+    "home": "sanki",
+    "channel": null
+  },
+  "voice": "spokojny, szlachetny, cichy dzwoneczek",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "winter"
+  ],
+  "friends": [
+    "snowman",
+    "bear",
+    "arcticfox"
+  ],
+  "facts": [
+    {
+      "id": "reindeer.fact.antlers",
+      "pl": "Renifery mają rogi, nie tylko tatusiowie, ale i mamy.",
+      "en": "Reindeer have antlers. Not only dads, but mums too.",
+      "source": "https://en.wikipedia.org/wiki/Reindeer",
+      "check": "pewne"
+    },
+    {
+      "id": "reindeer.fact.hooves",
+      "pl": "Renifery mają szerokie kopyta, które dobrze chodzą po śniegu.",
+      "en": "Reindeer have wide hooves that walk well on snow.",
+      "source": "https://en.wikipedia.org/wiki/Reindeer",
+      "check": "do sprawdzenia: sekcja Hooves w Wikipedii nie została przeczytana, potwierdzić w drugim źródle"
+    },
+    {
+      "id": "reindeer.fact.north",
+      "pl": "Renifery mieszkają w chłodnych krajach na północy.",
+      "en": "Reindeer live in the cold lands of the north.",
+      "source": "https://en.wikipedia.org/wiki/Reindeer",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "antlers",
+      "title": {
+        "pl": "Kto ma rogi?",
+        "en": "Who has antlers?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "reindeer.antlers.1",
+              "who": "reindeer",
+              "pl": "Dobry wieczór. Mam duże rogi.",
+              "en": "Good evening. I have big antlers."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "reindeer.antlers.2",
+            "options": [
+              "renifer",
+              "rabbit"
+            ],
+            "answer": "renifer",
+            "hint": "reindeer.antlers.3"
+          },
+          "lines": [
+            {
+              "id": "reindeer.antlers.2",
+              "who": "owl",
+              "pl": "Kto ma rogi?",
+              "en": "Who has antlers?"
+            },
+            {
+              "id": "reindeer.antlers.3",
+              "who": "owl",
+              "pl": "Rosną na głowie jak gałązki.",
+              "en": "They grow on the head like branches."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "reindeer.fact.antlers",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży w śniegu, rogi na tle gwiazd",
+        "lines": [
+          {
+            "id": "reindeer.antlers.gn",
+            "who": "reindeer",
+            "pl": "Dobranoc… dzyń.",
+            "en": "Goodnight… ding."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "bells",
+      "title": {
+        "pl": "Dzwoneczki",
+        "en": "Little bells"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "reindeer.bells.1",
+              "who": "reindeer",
+              "pl": "Mam dzwoneczki na uprzęży.",
+              "en": "I have bells on my harness."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "dzwonek",
+            "n": 4,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "reindeer.bells.2",
+              "who": "owl",
+              "pl": "Policzmy dzwoneczki.",
+              "en": "Let's count the bells."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "reindeer.fact.north",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "z dzwoneczkami, które cichną",
+        "lines": [
+          {
+            "id": "reindeer.bells.gn",
+            "who": "reindeer",
+            "pl": "Ćśś… dzwoneczki śpią.",
+            "en": "Shh… the bells are sleeping."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "hay",
+      "title": {
+        "pl": "Siano na posłanie",
+        "en": "Hay for the bed"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "reindeer.hay.1",
+              "who": "reindeer",
+              "pl": "Chcę ułożyć się wygodnie.",
+              "en": "I'd like to lie down comfortably."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "hay",
+            "target": "renifer"
+          },
+          "lines": [
+            {
+              "id": "reindeer.hay.2",
+              "who": "owl",
+              "pl": "Wyścielmy posłanie sianem.",
+              "en": "Let's spread hay for the bed."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "reindeer.hay.3",
+              "who": "reindeer",
+              "pl": "Miękko jak chmurka.",
+              "en": "Soft as a cloud."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "reindeer.fact.hooves",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "złożył kopyta, głowa nisko",
+        "lines": [
+          {
+            "id": "reindeer.hay.gn",
+            "who": "reindeer",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "renifer",
+      "rabbit",
+      "dzwonek",
+      "hay",
+      "reniferek-buzka",
+      "sanki"
+    ],
+    "missing": []
+  }
+}

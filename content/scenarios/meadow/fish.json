@@ -1,0 +1,282 @@
+{
+  "id": "fish",
+  "region": "meadow",
+  "name": {
+    "pl": "Rybka",
+    "en": "Little fish"
+  },
+  "art": {
+    "library": "fish",
+    "version": 4,
+    "home": "pond",
+    "channel": ""
+  },
+  "voice": "bąbelkowy, cichutki, spokojny; nowa persona 'fish'",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "animals",
+    "habitats"
+  ],
+  "friends": [
+    "turtle",
+    "frog",
+    "duck"
+  ],
+  "facts": [
+    {
+      "id": "fish.fact.eyes",
+      "pl": "Ryby nie mają powiek. Śpią z otwartymi oczami.",
+      "en": "Fish have no eyelids. They sleep with their eyes open.",
+      "source": "https://www.britannica.com/question/How-do-fish-sleep",
+      "check": "pewne (większość ryb; u rekinów bywa inaczej, mówimy o rybce ze stawu)"
+    },
+    {
+      "id": "fish.fact.rest",
+      "pl": "Ryba odpoczywa i prawie się nie rusza.",
+      "en": "A fish rests and hardly moves.",
+      "source": "https://www.britannica.com/question/How-do-fish-sleep",
+      "check": "pewne (naukowcy wolą słowo 'odpoczynek')"
+    }
+  ],
+  "variants": [
+    {
+      "id": "count",
+      "title": {
+        "pl": "Policzmy rybki",
+        "en": "Let's count the fish"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "fish.count.1",
+              "who": "fish",
+              "pl": "Blup… blup… dobry wieczór.",
+              "en": "Blub… blub… good evening."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "zlota-rybka",
+            "target": "pond",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "fish.count.2",
+              "who": "owl",
+              "pl": "Ile rybek śpi w stawie?",
+              "en": "How many little fish are sleeping in the pond?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fish.fact.rest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "rybki w stawie, bąbelki",
+        "lines": [
+          {
+            "id": "fish.count.gn",
+            "who": "fish",
+            "pl": "Blup… dobranoc.",
+            "en": "Blub… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "eyes",
+      "title": {
+        "pl": "Otwarte oczy",
+        "en": "Open eyes"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "fish.eyes.1",
+              "who": "fish",
+              "pl": "Śpię, ale mam otwarte oczy.",
+              "en": "I'm sleeping, but my eyes are open."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "fish.eyes.2",
+            "options": [
+              "cat",
+              "fish",
+              "hen"
+            ],
+            "answer": [
+              "cat",
+              "hen"
+            ],
+            "hint": "fish.eyes.4",
+            "note": "dwie poprawne odpowiedzi; silnik: dowolna z answer"
+          },
+          "lines": [
+            {
+              "id": "fish.eyes.2",
+              "who": "owl",
+              "pl": "Kto zamyka oczy do snu?",
+              "en": "Who closes its eyes to sleep?"
+            },
+            {
+              "id": "fish.eyes.3",
+              "who": "fish",
+              "pl": "Ja nie mam powiek.",
+              "en": "I don't have eyelids.",
+              "on": "wrong"
+            },
+            {
+              "id": "fish.eyes.4",
+              "who": "owl",
+              "pl": "Te zwierzątka mają powieki.",
+              "en": "These animals have eyelids."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fish.fact.eyes",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "rybka pod liściem lilii, oczy otwarte",
+        "lines": [
+          {
+            "id": "fish.eyes.gn",
+            "who": "fish",
+            "pl": "Blup… dobranoc.",
+            "en": "Blub… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "home",
+      "title": {
+        "pl": "Gdzie kto mieszka",
+        "en": "Where does who live"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "fish.home.1",
+              "who": "fish",
+              "pl": "Ja mieszkam w wodzie.",
+              "en": "I live in the water."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "w wodzie",
+              "na łące"
+            ],
+            "items": [
+              {
+                "slug": "fish",
+                "group": "w wodzie"
+              },
+              {
+                "slug": "zlota-rybka",
+                "group": "w wodzie"
+              },
+              {
+                "slug": "butterfly",
+                "group": "na łące"
+              },
+              {
+                "slug": "ladybug",
+                "group": "na łące"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "fish.home.2",
+              "who": "owl",
+              "pl": "Kto w wodzie, a kto na łące?",
+              "en": "Who is in the water, and who is on the meadow?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "zaba-na-lisciu-lilii",
+            "target": "pond"
+          },
+          "lines": [
+            {
+              "id": "fish.home.3",
+              "who": "fish",
+              "pl": "Przykryjesz mój staw liściem?",
+              "en": "Will you cover my pond with a leaf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fish.fact.rest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "rybka pod liściem lilii",
+        "lines": [
+          {
+            "id": "fish.home.gn",
+            "who": "fish",
+            "pl": "Blup… cicho w stawie.",
+            "en": "Blub… quiet in the pond."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "fish",
+      "zlota-rybka",
+      "pond",
+      "cat",
+      "hen",
+      "butterfly",
+      "ladybug",
+      "zaba-na-lisciu-lilii"
+    ],
+    "missing": [
+      {
+        "what": "rybka z bąbelkami (animacja)",
+        "why": "wszystkie warianty",
+        "where": "silnik: bąbelki"
+      }
+    ]
+  }
+}

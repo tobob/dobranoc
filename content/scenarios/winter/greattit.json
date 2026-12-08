@@ -1,0 +1,351 @@
+{
+  "id": "greattit",
+  "region": "winter",
+  "name": {
+    "pl": "Sikorka",
+    "en": "Great tit"
+  },
+  "art": {
+    "library": "sikora-bogatka",
+    "version": 1,
+    "home": "karmnik",
+    "channel": null
+  },
+  "voice": "drobny, żwawy, cichy wieczorem",
+  "age": "2+",
+  "learning": [
+    "birds",
+    "sounds",
+    "winter",
+    "food"
+  ],
+  "friends": [
+    "bullfinch",
+    "woodpecker",
+    "snowyowl"
+  ],
+  "facts": [
+    {
+      "id": "greattit.fact.feeder",
+      "pl": "Zimą sikorki jedzą nasionka i odwiedzają karmniki.",
+      "en": "In winter great tits eat seeds and visit bird feeders.",
+      "source": "https://www.rspb.org.uk/birds-and-wildlife/great-tit",
+      "check": "pewne"
+    },
+    {
+      "id": "greattit.fact.roost",
+      "pl": "Zimą sikorki nocują w dziuplach i budkach.",
+      "en": "In winter great tits spend the night in tree holes and nest boxes.",
+      "source": "https://www.bto.org/volunteer-surveys/gbw/about/background/projects/roosting-survey/results/conclusions",
+      "check": "pewne"
+    },
+    {
+      "id": "greattit.fact.nofood",
+      "pl": "Ptaszkom dajemy nasionka i słoninę, a nie ciastka.",
+      "en": "Birds get seeds and suet, not cookies.",
+      "source": "https://www.rspb.org.uk/get-involved/activities/feed-the-birds/",
+      "check": "do sprawdzenia: wskazać dokładną stronę RSPB o tym, czym nie karmić"
+    }
+  ],
+  "variants": [
+    {
+      "id": "seeds",
+      "title": {
+        "pl": "Nasionka w karmniku",
+        "en": "Seeds in the feeder"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "greattit.seeds.1",
+              "who": "greattit",
+              "pl": "Czi-czi! Jestem głodna.",
+              "en": "Chee-chee! I'm hungry."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "nasionko",
+            "n": 5,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "greattit.seeds.2",
+              "who": "owl",
+              "pl": "Dosypmy pięć nasionek.",
+              "en": "Let's add five seeds."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "greattit.fact.feeder",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "przy karmniku, rozczochrana",
+        "lines": [
+          {
+            "id": "greattit.seeds.gn",
+            "who": "greattit",
+            "pl": "Najedzona. Dobranoc.",
+            "en": "Full. Goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "song",
+      "title": {
+        "pl": "Kto tak śpiewa?",
+        "en": "Who sings like that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "greattit.song.1",
+              "who": "owl",
+              "pl": "Słyszę znajomą piosenkę.",
+              "en": "I hear a familiar song."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "sikora-bogatka",
+            "options": [
+              "sikora-bogatka",
+              "kos",
+              "wrobel"
+            ],
+            "answer": "sikora-bogatka"
+          },
+          "lines": [
+            {
+              "id": "greattit.song.2",
+              "who": "greattit",
+              "pl": "Kto tak śpiewa?",
+              "en": "Who sings like that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "greattit.song.3",
+              "who": "greattit",
+              "pl": "To ja! Czi-czi!",
+              "en": "It's me! Chee-chee!"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "w dziupli, ogonek wystaje",
+        "lines": [
+          {
+            "id": "greattit.song.gn",
+            "who": "greattit",
+            "pl": "Dobranoc, ćwir.",
+            "en": "Goodnight, tweet."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "menu",
+      "title": {
+        "pl": "Co dla ptaszków?",
+        "en": "What is for the birds?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "greattit.menu.1",
+              "who": "greattit",
+              "pl": "Pomóż wybrać jedzenie.",
+              "en": "Help me choose the food."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "yes",
+                "slug": "karmnik",
+                "pl": "dla ptaszków",
+                "en": "for birds"
+              },
+              {
+                "id": "no",
+                "slug": "ciastko",
+                "pl": "dla ludzi",
+                "en": "for people"
+              }
+            ],
+            "items": [
+              {
+                "slug": "slonina-dla-ptakow",
+                "group": "yes"
+              },
+              {
+                "slug": "miseczka-z-ziarenkami",
+                "group": "yes"
+              },
+              {
+                "slug": "ciastko",
+                "group": "no"
+              },
+              {
+                "slug": "pizza",
+                "group": "no"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "greattit.menu.2",
+              "who": "owl",
+              "pl": "Co do karmnika, co dla ludzi?",
+              "en": "What goes in the feeder, what's for people?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "greattit.fact.nofood",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na gałązce, najedzona",
+        "lines": [
+          {
+            "id": "greattit.menu.gn",
+            "who": "greattit",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "hole",
+      "title": {
+        "pl": "Gdzie sikorka śpi?",
+        "en": "Where does the tit sleep?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "greattit.hole.1",
+              "who": "greattit",
+              "pl": "Noc idzie. Gdzie mam spać?",
+              "en": "Night is coming. Where do I sleep?"
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "greattit.hole.3",
+            "options": [
+              "tree",
+              "bed"
+            ],
+            "answer": "tree",
+            "hint": "greattit.hole.4"
+          },
+          "lines": [
+            {
+              "id": "greattit.hole.3",
+              "who": "owl",
+              "pl": "Gdzie śpi sikorka?",
+              "en": "Where does the tit sleep?"
+            },
+            {
+              "id": "greattit.hole.2",
+              "who": "owl",
+              "pl": "W drzewie! W dziupli.",
+              "en": "In a tree! In a hole.",
+              "on": "right"
+            },
+            {
+              "id": "greattit.hole.4",
+              "who": "owl",
+              "pl": "Szuka małej dziupli.",
+              "en": "It looks for a little hollow."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "greattit.fact.roost",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w dziupli drzewa, sama",
+        "lines": [
+          {
+            "id": "greattit.hole.gn",
+            "who": "greattit",
+            "pl": "Dobranoc, drzewko.",
+            "en": "Goodnight, little tree."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "sikora-bogatka",
+      "karmnik",
+      "nasionko",
+      "kos",
+      "wrobel",
+      "slonina-dla-ptakow",
+      "miseczka-z-ziarenkami",
+      "ciastko",
+      "pizza",
+      "tree",
+      "bed"
+    ],
+    "missing": [
+      {
+        "what": "odgłos sikorki bogatki (sound id `sikora-bogatka`)",
+        "why": "mechanika sound",
+        "where": "nagranie / biblioteka dźwięków"
+      },
+      {
+        "what": "odgłos kosa i wróbla (`kos`, `wrobel`)",
+        "why": "opcje do sound",
+        "where": "nagrania"
+      }
+    ]
+  }
+}

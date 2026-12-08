@@ -1,0 +1,338 @@
+{
+  "id": "lion",
+  "region": "faraway",
+  "name": {
+    "pl": "Lew",
+    "en": "Lion"
+  },
+  "art": {
+    "library": "lew",
+    "version": 1,
+    "home": "maly-lew",
+    "channel": null
+  },
+  "voice": "niski, miękki, leniwy; lwiątko piskliwe, ale cichutkie",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "counting",
+    "shapes"
+  ],
+  "friends": [
+    "zebra",
+    "cat",
+    "elephant"
+  ],
+  "facts": [
+    {
+      "id": "lion.fact.rest",
+      "pl": "Lwy odpoczywają przez większość dnia, nawet do dwudziestu godzin.",
+      "en": "Lions rest for most of the day, up to twenty hours.",
+      "source": "https://ielc.libguides.com/sdzg/factsheets/lions/behavior",
+      "check": "pewne"
+    },
+    {
+      "id": "lion.fact.pride",
+      "pl": "Lwy mieszkają w rodzinie. Nazywa się ją stadem.",
+      "en": "Lions live in a family called a pride.",
+      "source": "https://animals.sandiegozoo.org/animals/lion",
+      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+    }
+  ],
+  "variants": [
+    {
+      "id": "kupka",
+      "title": {
+        "pl": "Lwiątka w kupce",
+        "en": "A heap of cubs"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "lion.kupka.1",
+              "who": "owl",
+              "pl": "Lwiątka lubią spać razem.",
+              "en": "Lion cubs like to sleep together."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "maly-lew",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "lion.kupka.2",
+              "who": "lion",
+              "pl": "Policzymy lwiątka.",
+              "en": "Shall we count the cubs?"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "lion.kupka.3",
+              "who": "lion",
+              "pl": "Pogłaszcz mnie po grzywie.",
+              "en": "Stroke my mane, please."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "lion.fact.rest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "lwiątka śpią w kupce, jedno na drugim",
+        "lines": [
+          {
+            "id": "lion.kupka.gn",
+            "who": "lion",
+            "pl": "Mrrr… dobranoc.",
+            "en": "Mrrr… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "kto-mruczy",
+      "title": {
+        "pl": "Kto tak mruczy?",
+        "en": "Who is purring?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "lion.kto-mruczy.1",
+              "who": "owl",
+              "pl": "Słychać ciche mruczenie. Kto to?",
+              "en": "A soft purr. Who is it?"
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "lion-purr",
+            "options": [
+              {
+                "art": "lew"
+              },
+              {
+                "art": "cat"
+              },
+              {
+                "art": "slon"
+              }
+            ],
+            "answer": "lew",
+            "hint": "lion.kto-mruczy.2"
+          },
+          "lines": [
+            {
+              "id": "lion.kto-mruczy.3",
+              "who": "owl",
+              "pl": "Posłuchaj uważnie.",
+              "en": "Listen carefully."
+            },
+            {
+              "id": "lion.kto-mruczy.2",
+              "who": "owl",
+              "pl": "To duży kot z grzywą.",
+              "en": "A big cat with a mane."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "big",
+                "art": "lew"
+              },
+              {
+                "id": "small",
+                "art": "maly-lew"
+              }
+            ],
+            "items": [
+              {
+                "art": "lew",
+                "group": "big"
+              },
+              {
+                "art": "maly-lew",
+                "group": "small"
+              },
+              {
+                "art": "slon",
+                "group": "big"
+              },
+              {
+                "art": "mlody-slon",
+                "group": "small"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "lion.kto-mruczy.4",
+              "who": "lion",
+              "pl": "Co duże, co małe?",
+              "en": "What's big, what's small?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "lion.fact.pride",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "lew leży na boku, łapa pod głową",
+        "lines": [
+          {
+            "id": "lion.kto-mruczy.gn",
+            "who": "lion",
+            "pl": "Dobranoc, rodzinko.",
+            "en": "Goodnight, family."
+          }
+        ]
+      },
+      "needs": [
+        "sound:lion-purr"
+      ]
+    },
+    {
+      "id": "kolor",
+      "title": {
+        "pl": "Złoty kocyk",
+        "en": "A golden blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "lion.kolor.1",
+              "who": "lion",
+              "pl": "Jestem złoty jak słońce.",
+              "en": "I'm golden like the sun."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "art": "sun",
+                "line": {
+                  "id": "lion.kolor.2",
+                  "who": "lion",
+                  "pl": "Żółty. Jak słońce!",
+                  "en": "Yellow. Like the sun!"
+                }
+              },
+              {
+                "art": "cloud",
+                "line": {
+                  "id": "lion.kolor.3",
+                  "who": "lion",
+                  "pl": "Biały. Jak chmurka!",
+                  "en": "White. Like a cloud!"
+                }
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "lion.kolor.4",
+              "who": "owl",
+              "pl": "Jaki kocyk dla lwiątka?",
+              "en": "Which blanket for the cub?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "maly-lew"
+          },
+          "lines": [
+            {
+              "id": "lion.kolor.5",
+              "who": "owl",
+              "pl": "Przykryjmy lwiątko.",
+              "en": "Let's tuck in the cub."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "lwiątko zwinięte pod kocykiem przy mamie",
+        "lines": [
+          {
+            "id": "lion.kolor.gn",
+            "who": "lion",
+            "pl": "Mrrr… dobranoc.",
+            "en": "Mrrr… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "lew",
+      "lion",
+      "maly-lew",
+      "slon",
+      "mlody-slon",
+      "cat",
+      "sun",
+      "cloud",
+      "pillow"
+    ],
+    "missing": [
+      {
+        "what": "dźwięk: ciche mruczenie lwa",
+        "why": "mechanika sound",
+        "where": "dźwięki zwierząt"
+      },
+      {
+        "what": "stado lwów w kupie (kilka lwiątek razem)",
+        "why": "scena snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "kocyk żółty i biały (z wersjami kolorów)",
+        "why": "mechanika choose/tuck",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "id": "sea-otter",
+  "region": "sea",
+  "name": {
+    "pl": "Wydra morska",
+    "en": "Sea otter"
+  },
+  "art": {
+    "library": "wydra-morska",
+    "version": 1,
+    "home": "sea"
+  },
+  "voice": "miękki, czuły, trochę śpiący (brak persony)",
+  "age": "3+",
+  "learning": [
+    "animals",
+    "friendship",
+    "sorting"
+  ],
+  "friends": [
+    "harbor-seal",
+    "dolphin",
+    "turtle"
+  ],
+  "facts": [
+    {
+      "id": "sea-otter.fact.kelp",
+      "pl": "Wydra morska owija się wodorostem, żeby nie odpłynąć we śnie.",
+      "en": "A sea otter wraps itself in kelp so it doesn't drift away while it sleeps.",
+      "source": "https://montereybay.noaa.gov/visitor/access/sealssealionsotters.html",
+      "check": "pewne"
+    },
+    {
+      "id": "sea-otter.fact.paws",
+      "pl": "Wydry czasem trzymają się za łapki, kiedy odpoczywają razem.",
+      "en": "Sea otters sometimes hold paws when they rest together.",
+      "source": "https://discovermagazine.com/planet-earth/sea-otters-hold-hands-while-sleeping-and-they-even-cuddle",
+      "check": "do sprawdzenia: znane głównie z akwariów, rzadkie na wolności, brak pracy naukowej; bezpieczniej zostawić wodorost"
+    }
+  ],
+  "variants": [
+    {
+      "id": "kelp",
+      "title": {
+        "pl": "Wodorost na kołderkę",
+        "en": "Kelp for a blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-otter.kelp.1",
+              "who": "sea-otter",
+              "pl": "Fala mnie kołysze.",
+              "en": "The waves rock me."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "wodorost",
+            "target": "wydra-morska"
+          },
+          "lines": [
+            {
+              "id": "sea-otter.kelp.2",
+              "who": "sea-otter",
+              "pl": "Owiniesz mnie wodorostem?",
+              "en": "Will you wrap me in kelp?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "sea-otter.fact.kelp",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na plecach, owinięta wodorostem",
+        "lines": [
+          {
+            "id": "sea-otter.kelp.gn",
+            "who": "sea-otter",
+            "pl": "Dobranoc… nie odpłynę.",
+            "en": "Goodnight… I won't drift away."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "paws",
+      "title": {
+        "pl": "Trzymamy się za łapki",
+        "en": "Holding paws"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-otter.paws.1",
+              "who": "sea-otter",
+              "pl": "Nie chcę odpłynąć sama.",
+              "en": "I don't want to drift off alone."
+            }
+          ]
+        },
+        {
+          "mechanic": "hold",
+          "params": {
+            "items": [
+              "wydra-morska",
+              "wydra-morska"
+            ],
+            "seconds": 3
+          },
+          "lines": [
+            {
+              "id": "sea-otter.paws.2",
+              "who": "owl",
+              "pl": "Przytrzymaj dwie łapki razem.",
+              "en": "Hold two paws together."
+            },
+            {
+              "id": "sea-otter.paws.3",
+              "who": "sea-otter",
+              "pl": "Teraz jesteśmy razem.",
+              "en": "Now we're together."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "sea-otter.fact.paws",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na plecach, trzyma łapkę przyjaciółki",
+        "lines": [
+          {
+            "id": "sea-otter.paws.gn",
+            "who": "sea-otter",
+            "pl": "Dobranoc, przyjaciółko.",
+            "en": "Goodnight, friend."
+          }
+        ]
+      },
+      "needs": [
+        "hold"
+      ]
+    },
+    {
+      "id": "shell",
+      "title": {
+        "pl": "Muszelka na brzuszku",
+        "en": "A shell on my tummy"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sea-otter.shell.1",
+              "who": "sea-otter",
+              "pl": "Mam małą muszelkę.",
+              "en": "I have a little shell."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "slug": "muszelka"
+              },
+              {
+                "slug": "kamien"
+              },
+              {
+                "slug": "star"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "sea-otter.shell.2",
+              "who": "owl",
+              "pl": "Co wydra chce położyć na brzuszku?",
+              "en": "What would the otter like on her tummy?"
+            },
+            {
+              "id": "sea-otter.shell.3",
+              "who": "sea-otter",
+              "pl": "Muszelkę! Piękna.",
+              "en": "The shell! Lovely.",
+              "on": "muszelka"
+            },
+            {
+              "id": "sea-otter.shell.4",
+              "who": "sea-otter",
+              "pl": "Kamyk też jest miły.",
+              "en": "The stone is nice too.",
+              "on": "kamien"
+            },
+            {
+              "id": "sea-otter.shell.5",
+              "who": "sea-otter",
+              "pl": "I gwiazdkę, dziękuję.",
+              "en": "And the star, thank you.",
+              "on": "star"
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "woda",
+              "brzeg"
+            ],
+            "items": [
+              {
+                "art": "fala",
+                "group": "woda"
+              },
+              {
+                "art": "muszelka",
+                "group": "brzeg"
+              },
+              {
+                "art": "kamien",
+                "group": "brzeg"
+              },
+              {
+                "art": "kotwica",
+                "group": "woda"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "sea-otter.shell.6",
+              "who": "owl",
+              "pl": "Co na wodę, a co na brzeg?",
+              "en": "What goes on the water, what on the shore?"
+            },
+            {
+              "id": "sea-otter.shell.7",
+              "who": "sea-otter",
+              "pl": "Dobrze, już leżą.",
+              "en": "Good, they're settled."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "na plecach, muszelka na brzuszku",
+        "lines": [
+          {
+            "id": "sea-otter.shell.gn",
+            "who": "sea-otter",
+            "pl": "Dobranoc, muszelko.",
+            "en": "Goodnight, little shell."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "wydra-morska",
+      "muszelka",
+      "kamien",
+      "fala",
+      "kotwica",
+      "star"
+    ],
+    "missing": [
+      {
+        "what": "wodorost / kelp (rekwizyt do tuck)",
+        "why": "v1",
+        "where": "nowy rysunek (w bibliotece brak glonów)"
+      },
+      {
+        "what": "druga wydra (para łapek)",
+        "why": "v2: dwie wydry trzymają się za łapki",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

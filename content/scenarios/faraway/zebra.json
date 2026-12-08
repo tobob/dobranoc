@@ -1,0 +1,289 @@
+{
+  "id": "zebra",
+  "region": "faraway",
+  "name": {
+    "pl": "Zebra",
+    "en": "Zebra"
+  },
+  "art": {
+    "library": "zebra-2",
+    "version": 1,
+    "home": "zebra",
+    "channel": null
+  },
+  "voice": "spokojny, trochę koński, delikatny; źrebię cichutko",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "patterns",
+    "black-white"
+  ],
+  "friends": [
+    "horse",
+    "giraffe",
+    "lion"
+  ],
+  "facts": [
+    {
+      "id": "zebra.fact.stand",
+      "pl": "Zebra często drzemie na stojąco. Głęboko śpi, kiedy się położy.",
+      "en": "A zebra often dozes standing up. It sleeps deeply when it lies down.",
+      "source": "https://discoverwildlife.com/animal-facts/what-animals-sleep-standing-up",
+      "check": "pewne"
+    },
+    {
+      "id": "zebra.fact.stripes",
+      "pl": "Każda zebra ma inny wzór pasków.",
+      "en": "Every zebra has its own pattern of stripes.",
+      "source": "https://www.worldanimalprotection.org/latest/blogs/zebra-facts/",
+      "check": "do sprawdzenia: źródło organizacji, najlepiej dodać muzeum lub zoo"
+    }
+  ],
+  "variants": [
+    {
+      "id": "paski",
+      "title": {
+        "pl": "Paski",
+        "en": "Stripes"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "zebra.paski.1",
+              "who": "zebra",
+              "pl": "Mam paski. Czarne i białe.",
+              "en": "I have stripes. Black and white."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "zebra.paski.3",
+            "options": [
+              {
+                "art": "zebra"
+              },
+              {
+                "art": "giraffe"
+              }
+            ],
+            "answer": "zebra",
+            "hint": "zebra.paski.2"
+          },
+          "lines": [
+            {
+              "id": "zebra.paski.3",
+              "who": "zebra",
+              "pl": "Które zwierzątko ma paski?",
+              "en": "Which animal has stripes?"
+            },
+            {
+              "id": "zebra.paski.2",
+              "who": "owl",
+              "pl": "Paski, nie łatki.",
+              "en": "Stripes, not patches."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "zebra.fact.stripes",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zebra stoi, głowa nisko, oczy przymknięte",
+        "lines": [
+          {
+            "id": "zebra.paski.gn",
+            "who": "zebra",
+            "pl": "Dobranoc… paski spać.",
+            "en": "Goodnight… stripes sleep now."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cien",
+      "title": {
+        "pl": "Cień zebry",
+        "en": "The zebra's shadow"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "zebra.cien.1",
+              "who": "owl",
+              "pl": "Słońce zachodzi. Cienie rosną.",
+              "en": "The sun is setting. Shadows grow."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                {
+                  "art": "zebra-2"
+                },
+                {
+                  "shadow": "zebra-2"
+                }
+              ],
+              [
+                {
+                  "art": "giraffe"
+                },
+                {
+                  "shadow": "giraffe"
+                }
+              ],
+              [
+                {
+                  "art": "slon"
+                },
+                {
+                  "shadow": "slon"
+                }
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "zebra.cien.2",
+              "who": "owl",
+              "pl": "Który cień pasuje?",
+              "en": "Which shadow fits?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "zebra.fact.stand",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zebra drzemie na stojąco",
+        "lines": [
+          {
+            "id": "zebra.cien.gn",
+            "who": "zebra",
+            "pl": "Dobranoc, cieniu.",
+            "en": "Goodnight, shadow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "zrebie",
+      "title": {
+        "pl": "Źrebię i mama",
+        "en": "Foal and mum"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "zebra.zrebie.1",
+              "who": "zebra",
+              "pl": "Moje źrebię jest śpiące.",
+              "en": "My foal is sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              {
+                "art": "zrebaczek"
+              },
+              {
+                "art": "horse"
+              },
+              {
+                "art": "zebra"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "zebra.zrebie.2",
+              "who": "owl",
+              "pl": "Od małego do dużego.",
+              "en": "From small to big."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "zrebaczek"
+          },
+          "lines": [
+            {
+              "id": "zebra.zrebie.3",
+              "who": "owl",
+              "pl": "Poduszka dla źrebięcia.",
+              "en": "A pillow for the foal."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "źrebię leży przy mamie, mama stoi",
+        "lines": [
+          {
+            "id": "zebra.zrebie.gn",
+            "who": "zebra",
+            "pl": "Dobranoc, maleńki.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "zebra",
+      "zebra-2",
+      "giraffe",
+      "slon",
+      "zrebaczek",
+      "horse",
+      "pillow"
+    ],
+    "missing": [
+      {
+        "what": "sylwetki (cienie) zebry, żyrafy i słonia dla `match` kształt↔cień",
+        "why": "wariant cien",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "źrebię zebry (z paskami)",
+        "why": "`zrebaczek` to koń, nie zebra",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "zebra stojąca z zamkniętymi oczami",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

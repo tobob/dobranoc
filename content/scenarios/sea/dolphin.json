@@ -1,0 +1,282 @@
+{
+  "id": "dolphin",
+  "region": "sea",
+  "name": {
+    "pl": "Delfin",
+    "en": "Dolphin"
+  },
+  "art": {
+    "library": "delfin",
+    "version": 2,
+    "home": "sea",
+    "extra": [
+      "delfinek-skaczacy",
+      "fala"
+    ]
+  },
+  "voice": "wesoły, cichy, lekko piszczący (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "logic",
+    "sequence",
+    "counting"
+  ],
+  "friends": [
+    "whale",
+    "sea-otter",
+    "duck"
+  ],
+  "facts": [
+    {
+      "id": "dolphin.fact.half",
+      "pl": "Delfin śpi jedną połową mózgu. Druga połowa czuwa.",
+      "en": "A dolphin sleeps with one half of its brain. The other half stays awake.",
+      "source": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/",
+      "check": "pewne"
+    },
+    {
+      "id": "dolphin.fact.whistle",
+      "pl": "Każdy delfin ma swój własny gwizd.",
+      "en": "Every dolphin has its own whistle.",
+      "source": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+      "check": "do sprawdzenia: wiedza ogólnie znana (signature whistles), ale URL niezweryfikowany; fakt nie jest jeszcze użyty w żadnym kroku"
+    }
+  ],
+  "variants": [
+    {
+      "id": "half",
+      "title": {
+        "pl": "Jedna połowa śpi",
+        "en": "Half asleep"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dolphin.half.1",
+              "who": "dolphin",
+              "pl": "Cii… płyńmy powoli.",
+              "en": "Shh… let's swim slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "dolphin.half.2",
+            "options": [
+              "delfin",
+              "rekin-wielorybi"
+            ],
+            "answer": "delfin",
+            "hint": "dolphin.half.4"
+          },
+          "lines": [
+            {
+              "id": "dolphin.half.2",
+              "who": "owl",
+              "pl": "Który to delfin?",
+              "en": "Which one is the dolphin?"
+            },
+            {
+              "id": "dolphin.half.3",
+              "who": "dolphin",
+              "pl": "Tak, to ja!",
+              "en": "Yes, that's me!"
+            },
+            {
+              "id": "dolphin.half.4",
+              "who": "owl",
+              "pl": "Delfin ma uśmiechnięty pyszczek.",
+              "en": "The dolphin has a smiling face."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dolphin.fact.half",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "płynie wolno przy powierzchni, jedno oko lekko otwarte",
+        "lines": [
+          {
+            "id": "dolphin.half.gn",
+            "who": "dolphin",
+            "pl": "Dobranoc… jedno oko śpi.",
+            "en": "Goodnight… one eye sleeps."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "jump",
+      "title": {
+        "pl": "Skok i fala",
+        "en": "Jump and wave"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dolphin.jump.1",
+              "who": "dolphin",
+              "pl": "Hop! Jeszcze jeden skok.",
+              "en": "Hop! One last jump."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "fala",
+              "delfinek-skaczacy",
+              "delfin"
+            ]
+          },
+          "lines": [
+            {
+              "id": "dolphin.jump.2",
+              "who": "owl",
+              "pl": "Co po kolei?",
+              "en": "What comes in order?"
+            },
+            {
+              "id": "dolphin.jump.3",
+              "who": "dolphin",
+              "pl": "Fala, skok, plusk!",
+              "en": "Wave, jump, splash!"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "star",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "dolphin.jump.4",
+              "who": "dolphin",
+              "pl": "Policzymy gwiazdki?",
+              "en": "Shall we count stars?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "wolno płynie obok mamy",
+        "lines": [
+          {
+            "id": "dolphin.jump.gn",
+            "who": "dolphin",
+            "pl": "Dobranoc, fale.",
+            "en": "Goodnight, waves."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "whistle",
+      "title": {
+        "pl": "Gwizd delfina",
+        "en": "Dolphin whistle"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "dolphin.whistle.1",
+              "who": "dolphin",
+              "pl": "Fiii, fiii! To ja.",
+              "en": "Wheee! It's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "płetwa",
+            "options": [
+              "delfin",
+              "rekin-wielorybi",
+              "foka"
+            ],
+            "answer": "delfin"
+          },
+          "lines": [
+            {
+              "id": "dolphin.whistle.2",
+              "who": "owl",
+              "pl": "Kto się schował za falą?",
+              "en": "Who is hiding behind the wave?"
+            },
+            {
+              "id": "dolphin.whistle.3",
+              "who": "dolphin",
+              "pl": "Tak! Delfin!",
+              "en": "Yes! Dolphin!"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "fala",
+            "target": "delfin"
+          },
+          "lines": [
+            {
+              "id": "dolphin.whistle.4",
+              "who": "dolphin",
+              "pl": "Przykryjesz mnie falą?",
+              "en": "Will you tuck me in with a wave?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "kołysze się na fali",
+        "lines": [
+          {
+            "id": "dolphin.whistle.gn",
+            "who": "dolphin",
+            "pl": "Dobranoc… fiii.",
+            "en": "Goodnight… wheee."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "delfin",
+      "delfinek-skaczacy",
+      "fala",
+      "star",
+      "rekin-wielorybi",
+      "foka"
+    ],
+    "missing": [
+      {
+        "what": "płetwa delfina jako fragment do zgadywania (hide)",
+        "why": "silnik przycina rysunek",
+        "where": "bez nowego rysunku, jeśli silnik umie przycinać"
+      }
+    ]
+  }
+}

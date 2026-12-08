@@ -1,0 +1,302 @@
+{
+  "id": "snowyowl",
+  "region": "winter",
+  "name": {
+    "pl": "Sowa śnieżna",
+    "en": "Snowy owl"
+  },
+  "art": {
+    "library": "owl",
+    "version": 4,
+    "home": "osniezony-szczyt",
+    "channel": null,
+    "stand_in": "owl (zastępczo, ten sam rysunek co Pan Sowa; sowa śnieżna jest biała)"
+  },
+  "voice": "ten sam ciepły głos co Pan Sowa, ale cichszy; kuzynka",
+  "age": "2+",
+  "learning": [
+    "birds",
+    "day-night",
+    "winter",
+    "colors"
+  ],
+  "friends": [
+    "owl",
+    "greattit",
+    "bullfinch"
+  ],
+  "facts": [
+    {
+      "id": "snowyowl.fact.feet",
+      "pl": "Sowa śnieżna ma pióra nawet na łapkach.",
+      "en": "The snowy owl has feathers even on its feet.",
+      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
+      "check": "pewne"
+    },
+    {
+      "id": "snowyowl.fact.warm",
+      "pl": "Gęste pióra ogrzewają sowę śnieżną w mrozie.",
+      "en": "Thick feathers keep the snowy owl warm in the frost.",
+      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
+      "check": "pewne"
+    },
+    {
+      "id": "snowyowl.fact.white",
+      "pl": "Sowa śnieżna jest biała jak śnieg.",
+      "en": "The snowy owl is white like snow.",
+      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "feet",
+      "title": {
+        "pl": "Pióra jak skarpetki",
+        "en": "Feathers like socks"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowyowl.feet.1",
+              "who": "snowyowl",
+              "pl": "Uuu-hu! Jestem kuzynką Pana Sowy.",
+              "en": "Hoo-hoo! I'm Mr Owl's cousin."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "snowyowl.feet.2",
+            "options": [
+              "sock",
+              "shoe"
+            ],
+            "answer": "sock",
+            "hint": "snowyowl.feet.3"
+          },
+          "lines": [
+            {
+              "id": "snowyowl.feet.2",
+              "who": "snowyowl",
+              "pl": "Co grzeje łapki jak pióra?",
+              "en": "What warms feet like feathers?"
+            },
+            {
+              "id": "snowyowl.feet.3",
+              "who": "owl",
+              "pl": "Coś miękkiego na łapki.",
+              "en": "Something soft for the feet."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowyowl.fact.feet",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na gałęzi w śniegu, łapki w piórach",
+        "lines": [
+          {
+            "id": "snowyowl.feet.gn",
+            "who": "snowyowl",
+            "pl": "Dobranoc, kuzynie.",
+            "en": "Goodnight, cousin."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "eyes",
+      "title": {
+        "pl": "Kto ma wielkie oczy?",
+        "en": "Who has big eyes?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowyowl.eyes.1",
+              "who": "owl",
+              "pl": "Za gałęzią błyszczą oczy.",
+              "en": "Eyes glimmer behind a branch."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "głowa",
+            "options": [
+              "owl",
+              "hen",
+              "cat"
+            ],
+            "answer": "owl"
+          },
+          "lines": [
+            {
+              "id": "snowyowl.eyes.2",
+              "who": "snowyowl",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowyowl.fact.white",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "z głową wtuloną w pióra",
+        "lines": [
+          {
+            "id": "snowyowl.eyes.gn",
+            "who": "snowyowl",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "sky",
+      "title": {
+        "pl": "Od słońca do gwiazd",
+        "en": "From sun to stars"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowyowl.sky.1",
+              "who": "snowyowl",
+              "pl": "Niebo zmienia się co wieczór.",
+              "en": "The sky changes every evening."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "sun",
+              "moon",
+              "star"
+            ]
+          },
+          "lines": [
+            {
+              "id": "snowyowl.sky.2",
+              "who": "owl",
+              "pl": "Słońce, księżyc… a potem?",
+              "en": "Sun, moon… and then?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowyowl.fact.warm",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w śniegu pod gwiazdami",
+        "lines": [
+          {
+            "id": "snowyowl.sky.gn",
+            "who": "snowyowl",
+            "pl": "Dobranoc, gwiazdy.",
+            "en": "Goodnight, stars."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "fluff",
+      "title": {
+        "pl": "Puchate pióra",
+        "en": "Fluffy feathers"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "snowyowl.fluff.1",
+              "who": "snowyowl",
+              "pl": "Mam puchate pióra.",
+              "en": "I have fluffy feathers."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "snowyowl.fluff.2",
+              "who": "owl",
+              "pl": "Pogłaszczmy je delikatnie.",
+              "en": "Let's stroke them gently."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "snowyowl.fact.warm",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "nastroszona, oczy zamknięte",
+        "lines": [
+          {
+            "id": "snowyowl.fluff.gn",
+            "who": "snowyowl",
+            "pl": "Dobranoc… uuu.",
+            "en": "Goodnight… hoo."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "owl",
+      "sock",
+      "shoe",
+      "hen",
+      "cat",
+      "sun",
+      "moon",
+      "star"
+    ],
+    "missing": [
+      {
+        "what": "sowa śnieżna (biała, żółte oczy)",
+        "why": "bohater",
+        "where": "brak w bibliotece (stand-in: owl)"
+      }
+    ]
+  }
+}

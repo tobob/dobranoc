@@ -1,0 +1,296 @@
+{
+  "id": "kangaroo",
+  "region": "faraway",
+  "name": {
+    "pl": "Kangur",
+    "en": "Kangaroo"
+  },
+  "art": {
+    "library": "kangur",
+    "version": 5,
+    "home": "kangurek-z-mama",
+    "channel": null
+  },
+  "voice": "sprężysty, ale teraz cichy; kangurek cichutko chichocze",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "counting",
+    "sizes"
+  ],
+  "friends": [
+    "koala",
+    "rabbit",
+    "frog"
+  ],
+  "facts": [
+    {
+      "id": "kangaroo.fact.joey",
+      "pl": "Maleńki kangurek jest na początku wielkości fasolki i mieszka w torbie mamy.",
+      "en": "A tiny joey is about the size of a jellybean at first and lives in its mum's pouch.",
+      "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
+      "check": "pewne"
+    },
+    {
+      "id": "kangaroo.fact.pouch",
+      "pl": "Kangurek wychodzi z torby po około ośmiu miesiącach.",
+      "en": "A joey leaves the pouch after about eight months.",
+      "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
+      "check": "pewne: ok. 235 dni (kangur rudy)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "torba",
+      "title": {
+        "pl": "Kto wygląda z torby?",
+        "en": "Who peeks from the pouch?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "kangaroo.torba.1",
+              "who": "owl",
+              "pl": "W Australii mama ma torbę.",
+              "en": "In Australia a mum has a pouch."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "uszy z torby",
+            "options": [
+              {
+                "art": "kangurek-w-woreczku"
+              },
+              {
+                "art": "lamb"
+              }
+            ],
+            "answer": "kangurek-w-woreczku",
+            "hint": "kangaroo.torba.2"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.torba.3",
+              "who": "owl",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            },
+            {
+              "id": "kangaroo.torba.2",
+              "who": "owl",
+              "pl": "Mieszka w torbie.",
+              "en": "It lives in a pouch."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "kangaroo.fact.joey",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "kangurek w torbie mamy, mama siedzi",
+        "lines": [
+          {
+            "id": "kangaroo.torba.gn",
+            "who": "kangaroo",
+            "pl": "Dobranoc, kangurku.",
+            "en": "Goodnight, little joey."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "skoki",
+      "title": {
+        "pl": "Skok, skok, skok",
+        "en": "Hop, hop, hop"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "kangaroo.skoki.1",
+              "who": "kangaroo",
+              "pl": "Skaczę z mamą.",
+              "en": "I hop with Mum."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kangur",
+            "n": 4,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.skoki.2",
+              "who": "owl",
+              "pl": "Policzmy skoki.",
+              "en": "Let's count the hops."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "kangaroo.skoki.3",
+              "who": "kangaroo",
+              "pl": "Już nie skaczę.",
+              "en": "No more hopping."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "kangaroo.fact.pouch",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "kangur leży na boku w cieniu",
+        "lines": [
+          {
+            "id": "kangaroo.skoki.gn",
+            "who": "kangaroo",
+            "pl": "Dobranoc… skok.",
+            "en": "Goodnight… hop."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "kocyk",
+      "title": {
+        "pl": "Kocyk w torbie",
+        "en": "A blanket in the pouch"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "kangaroo.kocyk.1",
+              "who": "kangaroo",
+              "pl": "Mam małego w torbie.",
+              "en": "I have a little one in my pouch."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "kangurek-w-woreczku"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.kocyk.2",
+              "who": "owl",
+              "pl": "Poduszka do torby.",
+              "en": "A pillow for the pouch."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "kangaroo.kocyk.3",
+              "who": "kangaroo",
+              "pl": "Pogłaszcz kangurka.",
+              "en": "Stroke the little joey."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "kangaroo.kocyk.5",
+            "options": [
+              {
+                "art": "kangurek-w-woreczku"
+              },
+              {
+                "art": "koala-maluch"
+              },
+              {
+                "art": "kroliczek"
+              }
+            ],
+            "answer": "kangurek-w-woreczku",
+            "hint": "kangaroo.kocyk.4"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.kocyk.5",
+              "who": "owl",
+              "pl": "Kto jest w torbie?",
+              "en": "Who is in the pouch?"
+            },
+            {
+              "id": "kangaroo.kocyk.4",
+              "who": "owl",
+              "pl": "To kangurek.",
+              "en": "It's a joey."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "kangurek śpi w torbie, mama siedzi spokojnie",
+        "lines": [
+          {
+            "id": "kangaroo.kocyk.gn",
+            "who": "kangaroo",
+            "pl": "Dobranoc, maleńki.",
+            "en": "Goodnight, tiny one."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "kangur",
+      "kangurek-w-woreczku",
+      "kangurek-z-mama",
+      "koala-maluch",
+      "kroliczek",
+      "lamb",
+      "pillow"
+    ],
+    "missing": [
+      {
+        "what": "uszy kangurka wystające z torby (do `hide`)",
+        "why": "hide, część peek",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "kangur leżący na boku w cieniu",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

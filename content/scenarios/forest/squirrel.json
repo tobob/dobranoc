@@ -1,0 +1,284 @@
+{
+  "id": "squirrel",
+  "region": "forest",
+  "name": {
+    "pl": "Wiewiórka",
+    "en": "Squirrel"
+  },
+  "art": {
+    "library": "squirrel",
+    "version": 4,
+    "home": "gajno-wiewiorki",
+    "channel": "squirrel z odcinka bob-pszczoly-wiewiorka"
+  },
+  "voice": "żwawa, ale w nocy cicha i ciepła; głos z potoku (CONCEPT pyt. 3)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "trees"
+  ],
+  "friends": [
+    "hedgehog",
+    "bear",
+    "bees"
+  ],
+  "facts": [
+    {
+      "id": "squirrel.fact.nuts",
+      "pl": "Wiewiórki chowają orzechy na zimę.",
+      "en": "Squirrels hide nuts for winter.",
+      "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
+      "check": "pewne"
+    },
+    {
+      "id": "squirrel.fact.drey",
+      "pl": "Wiewiórka śpi w gnieździe z gałązek, które nazywa się gajno.",
+      "en": "A squirrel sleeps in a nest of twigs called a drey.",
+      "source": "https://www.woodlandtrust.org.uk/blog/2026/04/red-squirrel-facts/",
+      "check": "pewne"
+    },
+    {
+      "id": "squirrel.fact.oak",
+      "pl": "Z zapomnianego żołędzia może wyrosnąć dąb.",
+      "en": "A forgotten acorn can grow into an oak.",
+      "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "nut",
+      "title": {
+        "pl": "Schowam orzeszek",
+        "en": "I'll hide a nut"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "orzech-laskowy",
+            "target": "kepka-trawy"
+          },
+          "lines": [
+            {
+              "id": "squirrel.nut.1",
+              "who": "squirrel",
+              "pl": "Schowam orzeszek na później.",
+              "en": "I'll hide my nut for later."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "squirrel.fact.nuts",
+          "lines": []
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "squirrel.nut.2",
+              "who": "squirrel",
+              "pl": "Mam ciepłe gniazdko. I puszysty ogon.",
+              "en": "I have a warm nest. And a fluffy tail."
+            }
+          ]
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w gniazdku, owinięta puszystym ogonem",
+        "lines": [
+          {
+            "id": "squirrel.nut.gn",
+            "who": "squirrel",
+            "pl": "Dobranoc!",
+            "en": "Goodnight!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "count",
+      "title": {
+        "pl": "Orzeszki do spiżarni",
+        "en": "Nuts for the pantry"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "orzech-laskowy",
+            "n": 5,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "squirrel.count.1",
+              "who": "squirrel",
+              "pl": "Schowajmy pięć orzeszków.",
+              "en": "Let's hide five nuts."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "squirrel.count.2",
+              "who": "squirrel",
+              "pl": "Pięć. Wszystkie schowane.",
+              "en": "Five. All hidden."
+            }
+          ]
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięta w gnieździe",
+        "lines": [
+          {
+            "id": "squirrel.count.gn",
+            "who": "squirrel",
+            "pl": "Pięć orzeszków. Dobranoc.",
+            "en": "Five nuts. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "title": {
+        "pl": "Gdzie śpię?",
+        "en": "Where do I sleep?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "squirrel.home.1",
+            "options": [
+              {
+                "slug": "gajno-wiewiorki"
+              },
+              {
+                "slug": "bed"
+              },
+              {
+                "slug": "doghouse"
+              }
+            ],
+            "answer": "gajno-wiewiorki",
+            "hint": "squirrel.home.2"
+          },
+          "lines": [
+            {
+              "id": "squirrel.home.1",
+              "who": "squirrel",
+              "pl": "Gdzie śpi wiewiórka?",
+              "en": "Where does a squirrel sleep?"
+            },
+            {
+              "id": "squirrel.home.2",
+              "who": "squirrel",
+              "pl": "Wysoko, z gałązek.",
+              "en": "High up, made of twigs."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "squirrel.fact.drey",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w gajnie na drzewie, ogon jak kołdra",
+        "lines": [
+          {
+            "id": "squirrel.home.gn",
+            "who": "squirrel",
+            "pl": "Już w gniazdku. Dobranoc.",
+            "en": "Home in my nest. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oak",
+      "title": {
+        "pl": "Z żołędzia dąb",
+        "en": "From acorn to oak"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "acorn",
+              "mlody-dab-z-zoledzia",
+              "tree"
+            ]
+          },
+          "lines": [
+            {
+              "id": "squirrel.oak.1",
+              "who": "squirrel",
+              "pl": "Mały żołądź, młody dąb, duże drzewo.",
+              "en": "A little acorn, a young oak, a big tree."
+            },
+            {
+              "id": "squirrel.oak.2",
+              "who": "squirrel",
+              "pl": "Ułożymy od najmniejszego?",
+              "en": "Shall we start with the smallest?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "squirrel.fact.oak",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w gnieździe na wielkim drzewie",
+        "lines": [
+          {
+            "id": "squirrel.oak.gn",
+            "who": "squirrel",
+            "pl": "Może to moje drzewo? Dobranoc.",
+            "en": "Maybe that's my tree? Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "squirrel",
+      "gajno-wiewiorki",
+      "orzech-laskowy",
+      "kepka-trawy",
+      "acorn",
+      "mlody-dab-z-zoledzia",
+      "tree",
+      "bed",
+      "doghouse"
+    ],
+    "missing": [
+      {
+        "what": "kryjówka pod mchem (kępka mchu)",
+        "why": "cel dla orzeszka w wariancie nut",
+        "where": "nowy rysunek; na razie kepka-trawy"
+      }
+    ]
+  }
+}

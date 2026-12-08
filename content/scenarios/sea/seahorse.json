@@ -1,0 +1,268 @@
+{
+  "id": "seahorse",
+  "region": "sea",
+  "name": {
+    "pl": "Konik morski",
+    "en": "Seahorse"
+  },
+  "art": {
+    "library": "konik-morski",
+    "version": 5,
+    "home": "sea"
+  },
+  "voice": "cichy, nieśmiały, drobny (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "observation"
+  ],
+  "friends": [
+    "octopus",
+    "sea-otter",
+    "koala"
+  ],
+  "facts": [
+    {
+      "id": "seahorse.fact.tail",
+      "pl": "Konik morski chwyta się ogonkiem trawy morskiej, żeby prąd go nie porwał.",
+      "en": "A seahorse holds on to seagrass with its tail, so the current doesn't carry it away.",
+      "source": "https://www.ifaw.org/animals/seahorses",
+      "check": "pewne (zwykle trawa morska lub koral)"
+    },
+    {
+      "id": "seahorse.fact.dad",
+      "pl": "U koników morskich maluszkami opiekuje się tata.",
+      "en": "In seahorses, the dad looks after the babies.",
+      "source": "https://www.britannica.com/animal/sea-horse",
+      "check": "pewne (samiec nosi jaja w torbie); URL zwraca 403 przy pobraniu, treść potwierdzona innymi źródłami"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Ogonek na kotwicy",
+        "en": "Tail anchor"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seahorse.tail.1",
+              "who": "seahorse",
+              "pl": "Prąd mnie buja.",
+              "en": "The current rocks me."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "seahorse.tail.2",
+            "options": [
+              "kepka-trawy",
+              "fala",
+              "cloud"
+            ],
+            "answer": "kepka-trawy",
+            "hint": "seahorse.tail.4"
+          },
+          "lines": [
+            {
+              "id": "seahorse.tail.2",
+              "who": "owl",
+              "pl": "Czego złapie się konik ogonkiem?",
+              "en": "What will the seahorse hold with its tail?"
+            },
+            {
+              "id": "seahorse.tail.3",
+              "who": "seahorse",
+              "pl": "Tak! Trzymam się mocno.",
+              "en": "Yes! Holding tight."
+            },
+            {
+              "id": "seahorse.tail.4",
+              "who": "owl",
+              "pl": "Czegoś miękkiego i zielonego.",
+              "en": "Something soft and green."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seahorse.fact.tail",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ogonek zwinięty wokół trawy morskiej",
+        "lines": [
+          {
+            "id": "seahorse.tail.gn",
+            "who": "seahorse",
+            "pl": "Dobranoc… trzymam się.",
+            "en": "Goodnight… I'm holding on."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dad",
+      "title": {
+        "pl": "Tata konik",
+        "en": "Daddy seahorse"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seahorse.dad.1",
+              "who": "seahorse",
+              "pl": "Jestem tatą koników.",
+              "en": "I'm a seahorse dad."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "konik-morski",
+            "n": 4,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "seahorse.dad.2",
+              "who": "owl",
+              "pl": "Policzmy maluszki.",
+              "en": "Let's count the little ones."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seahorse.fact.dad",
+          "lines": [
+            {
+              "id": "seahorse.dad.3",
+              "who": "seahorse",
+              "pl": "Tata się nimi opiekuje.",
+              "en": "Dad takes care of them."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "ogonek zwinięty, obok trawy",
+        "lines": [
+          {
+            "id": "seahorse.dad.gn",
+            "who": "seahorse",
+            "pl": "Dobranoc, maluszki.",
+            "en": "Goodnight, little ones."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "hide",
+      "title": {
+        "pl": "Kto wyjrzał?",
+        "en": "Who peeked out?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "seahorse.hide.1",
+              "who": "seahorse",
+              "pl": "Wyglądam zza trawy.",
+              "en": "I peek out from the grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ogonek",
+            "options": [
+              "konik-morski",
+              "meduza"
+            ],
+            "answer": "konik-morski"
+          },
+          "lines": [
+            {
+              "id": "seahorse.hide.2",
+              "who": "owl",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            },
+            {
+              "id": "seahorse.hide.3",
+              "who": "seahorse",
+              "pl": "Tak, konik!",
+              "en": "Yes, a seahorse!"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "seahorse.hide.4",
+              "who": "seahorse",
+              "pl": "Mmm… spokojnie.",
+              "en": "Mmm… so calm."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "ogonek zwinięty wokół trawy",
+        "lines": [
+          {
+            "id": "seahorse.hide.gn",
+            "who": "seahorse",
+            "pl": "Dobranoc… cichutko.",
+            "en": "Goodnight… quietly."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "konik-morski",
+      "kepka-trawy",
+      "fala",
+      "cloud",
+      "meduza"
+    ],
+    "missing": [
+      {
+        "what": "trawa morska / zielone wodorosty (rekwizyt, teraz zastępuje kepka-trawy)",
+        "why": "kępka trawy to trawa lądowa",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "mały konik morski (maluszki)",
+        "why": "v2: liczenie maluszków",
+        "where": "można użyć pomniejszonego konik-morski"
+      }
+    ]
+  }
+}

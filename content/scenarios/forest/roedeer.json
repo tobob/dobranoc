@@ -1,0 +1,248 @@
+{
+  "id": "roedeer",
+  "region": "forest",
+  "name": {
+    "pl": "Sarna",
+    "en": "Roe deer"
+  },
+  "art": {
+    "library": "sarna",
+    "version": 1,
+    "home": "kepka-trawy",
+    "channel": "sarna z odcinka bob-pszczoly-slady"
+  },
+  "voice": "łagodna, cicha, płochliwa ale ufna wobec dziecka",
+  "age": "2+",
+  "learning": [
+    "tracks",
+    "animals",
+    "quietness"
+  ],
+  "friends": [
+    "hare",
+    "fox",
+    "reindeer"
+  ],
+  "facts": [
+    {
+      "id": "roedeer.fact.tracks",
+      "pl": "Sarna zostawia ślad jak dwie wąskie połówki.",
+      "en": "A roe deer leaves a print like two narrow halves.",
+      "source": "https://www.woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/",
+      "check": "pewne"
+    },
+    {
+      "id": "roedeer.fact.fawn",
+      "pl": "Mała sarenka leży cichutko w trawie. Mama jest niedaleko.",
+      "en": "A baby roe deer lies very still in the grass. Its mum is nearby.",
+      "source": "https://sussexwildlifetrust.org.uk/news/roe-deer-fawns",
+      "check": "do sprawdzenia: źródło potwierdza ukrycie w wysokiej trawie; 'mama niedaleko' pochodzi ze źródeł o jeleniowatych ogólnie"
+    },
+    {
+      "id": "roedeer.fact.food",
+      "pl": "Sarny jedzą trawę, liście i młode pędy.",
+      "en": "Roe deer eat grass, leaves and young shoots.",
+      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/roe-deer/",
+      "check": "do sprawdzenia: potwierdzić dokładne sformułowanie na stronie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tracks",
+      "title": {
+        "pl": "Dwie połówki",
+        "en": "Two halves"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "roedeer.tracks.1",
+            "options": [
+              {
+                "slug": "slady-sarny"
+              },
+              {
+                "slug": "slady-zajaca"
+              },
+              {
+                "slug": "slady-ptaszka"
+              }
+            ],
+            "answer": "slady-sarny",
+            "hint": "roedeer.tracks.2"
+          },
+          "lines": [
+            {
+              "id": "roedeer.tracks.1",
+              "who": "roedeer",
+              "pl": "Które ślady są sarny?",
+              "en": "Which tracks are the roe deer's?"
+            },
+            {
+              "id": "roedeer.tracks.2",
+              "who": "roedeer",
+              "pl": "Dwie wąskie połówki.",
+              "en": "Two narrow halves."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "roedeer.fact.tracks",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "leży na mchu, nóżki podwinięte",
+        "lines": [
+          {
+            "id": "roedeer.tracks.gn",
+            "who": "roedeer",
+            "pl": "Dobranoc, lesie.",
+            "en": "Goodnight, forest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fawn",
+      "title": {
+        "pl": "Cichutko w trawie",
+        "en": "Quiet in the grass"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "roedeer.fawn.1",
+              "who": "roedeer",
+              "pl": "Ćśś… mała sarenka śpi.",
+              "en": "Shh… the little fawn is sleeping."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "roedeer.fawn.2",
+              "who": "roedeer",
+              "pl": "Pogłaszczesz ją cichutko?",
+              "en": "Will you stroke her very softly?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "roedeer.fact.fawn",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "sarenka zwinięta w trawie",
+        "lines": [
+          {
+            "id": "roedeer.fawn.gn",
+            "who": "roedeer",
+            "pl": "Ćśś… dobranoc.",
+            "en": "Shh… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "meadow",
+      "title": {
+        "pl": "Co dziś zjemy?",
+        "en": "What shall we nibble?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "slug": "leaf"
+              },
+              {
+                "slug": "flower"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "roedeer.meadow.1",
+              "who": "roedeer",
+              "pl": "Co dziś pochrupiemy?",
+              "en": "What shall we nibble tonight?"
+            },
+            {
+              "id": "roedeer.meadow.2",
+              "who": "roedeer",
+              "pl": "Listek. Smaczny.",
+              "en": "A leaf. Tasty.",
+              "on": "leaf"
+            },
+            {
+              "id": "roedeer.meadow.3",
+              "who": "roedeer",
+              "pl": "Kwiatek. Pachnie.",
+              "en": "A flower. Smells nice.",
+              "on": "flower"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "roedeer.fact.food",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "leży na polanie, uszy opadają",
+        "lines": [
+          {
+            "id": "roedeer.meadow.gn",
+            "who": "roedeer",
+            "pl": "Pełna i śpiąca. Dobranoc.",
+            "en": "Full and sleepy. Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "sarna",
+      "slady-sarny",
+      "slady-zajaca",
+      "slady-ptaszka",
+      "leaf",
+      "flower",
+      "kepka-trawy"
+    ],
+    "missing": [
+      {
+        "what": "sarenka (młoda, w cętki)",
+        "why": "wariant fawn",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "polana / kępa wysokiej trawy z sarenką",
+        "why": "scena zasypiania",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

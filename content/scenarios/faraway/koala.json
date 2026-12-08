@@ -1,0 +1,298 @@
+{
+  "id": "koala",
+  "region": "faraway",
+  "name": {
+    "pl": "Koala",
+    "en": "Koala"
+  },
+  "art": {
+    "library": "koala",
+    "version": 2,
+    "home": "koala-maluch",
+    "channel": null
+  },
+  "voice": "miękki, senny, ziewający; maluch szepcze",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "counting",
+    "food"
+  ],
+  "friends": [
+    "sloth",
+    "kangaroo",
+    "bear"
+  ],
+  "facts": [
+    {
+      "id": "koala.fact.sleep",
+      "pl": "Koala śpi przez większość dnia, nawet osiemnaście godzin.",
+      "en": "A koala sleeps most of the day, up to eighteen hours.",
+      "source": "https://www.pbs.org/wnet/nature/cracking-the-koala-code-koala-fact-sheet/7681",
+      "check": "pewne: źródła podają 18-20 (PBS), a 18-22 (inne); używamy dolnej wartości"
+    },
+    {
+      "id": "koala.fact.leaves",
+      "pl": "Koala je liście eukaliptusa. Mają mało energii, więc koala dużo odpoczywa.",
+      "en": "A koala eats eucalyptus leaves. They give little energy, so a koala rests a lot.",
+      "source": "https://www.wildlife.vic.gov.au/__data/assets/pdf_file/0027/92439/Koala.pdf",
+      "check": "pewne (departament środowiska stanu Wiktoria)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "liscie",
+      "title": {
+        "pl": "Listki eukaliptusa",
+        "en": "Eucalyptus leaves"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "koala.liscie.1",
+              "who": "owl",
+              "pl": "W Australii koala szuka liści.",
+              "en": "In Australia a koala looks for leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "leaf",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "koala.liscie.2",
+              "who": "koala",
+              "pl": "Trzy listki eukaliptusa.",
+              "en": "Three eucalyptus leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "koala.fact.leaves",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "koala zwinięta w rozwidleniu eukaliptusa",
+        "lines": [
+          {
+            "id": "koala.liscie.gn",
+            "who": "koala",
+            "pl": "Ziiiew… dobranoc.",
+            "en": "Yaaawn… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "mama",
+      "title": {
+        "pl": "Koala i maluch",
+        "en": "Koala and her baby"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "koala.mama.1",
+              "who": "koala",
+              "pl": "Mój maluch jest przy mnie.",
+              "en": "My little one is right here."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                {
+                  "art": "koala-maluch"
+                },
+                {
+                  "art": "koala"
+                }
+              ],
+              [
+                {
+                  "art": "maluch-pandy"
+                },
+                {
+                  "art": "panda"
+                }
+              ],
+              [
+                {
+                  "art": "kangurek-z-mama"
+                },
+                {
+                  "art": "kangur"
+                }
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "koala.mama.2",
+              "who": "owl",
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose little one is whose?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "koala-maluch"
+          },
+          "lines": [
+            {
+              "id": "koala.mama.3",
+              "who": "owl",
+              "pl": "Poduszka dla malucha.",
+              "en": "A pillow for the little one."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "maluch przytulony do mamy na gałęzi",
+        "lines": [
+          {
+            "id": "koala.mama.gn",
+            "who": "koala",
+            "pl": "Dobranoc, maluszku.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "drzewo",
+      "title": {
+        "pl": "Gdzie śpi koala?",
+        "en": "Where does a koala sleep?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "koala.drzewo.1",
+              "who": "owl",
+              "pl": "Koala długo śpi. Gdzie?",
+              "en": "A koala sleeps for long. Where?"
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "koala.drzewo.3",
+            "options": [
+              {
+                "art": "tree"
+              },
+              {
+                "art": "pond"
+              }
+            ],
+            "answer": "tree",
+            "hint": "koala.drzewo.2"
+          },
+          "lines": [
+            {
+              "id": "koala.drzewo.3",
+              "who": "koala",
+              "pl": "Gdzie się położę?",
+              "en": "Where shall I lie down?"
+            },
+            {
+              "id": "koala.drzewo.2",
+              "who": "owl",
+              "pl": "Wysoko, na gałęzi.",
+              "en": "High up, on a branch."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "koala.drzewo.4",
+              "who": "koala",
+              "pl": "Pogłaszcz mnie. Ziew.",
+              "en": "Stroke me. Yawn."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "koala.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "koala śpi w rozwidleniu gałęzi",
+        "lines": [
+          {
+            "id": "koala.drzewo.gn",
+            "who": "koala",
+            "pl": "Zzz… dobranoc.",
+            "en": "Zzz… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "koala",
+      "koala-maluch",
+      "maluch-pandy",
+      "panda",
+      "kangurek-z-mama",
+      "kangur",
+      "pillow",
+      "tree",
+      "pond"
+    ],
+    "missing": [
+      {
+        "what": "eukaliptus (gałązka z liśćmi)",
+        "why": "count, scena",
+        "where": "drzewa i rośliny"
+      },
+      {
+        "what": "las eukaliptusowy o zmierzchu (tło)",
+        "why": "tło krainy",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "koala śpiąca w rozwidleniu gałęzi",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

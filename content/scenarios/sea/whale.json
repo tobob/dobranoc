@@ -1,0 +1,285 @@
+{
+  "id": "whale",
+  "region": "sea",
+  "name": {
+    "pl": "Wieloryb",
+    "en": "Whale"
+  },
+  "art": {
+    "library": "whale",
+    "version": 4,
+    "home": "sea",
+    "extra": [
+      "maly-wieloryb",
+      "banki-mydlane"
+    ]
+  },
+  "voice": "niski, powolny, ciepły; cichszy od Sowy (brak persony, do ustalenia)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "sounds",
+    "family",
+    "counting"
+  ],
+  "friends": [
+    "dolphin",
+    "sea-turtle",
+    "polarbear"
+  ],
+  "facts": [
+    {
+      "id": "whale.fact.upright",
+      "pl": "Kaszaloty śpią pionowo, tuż pod powierzchnią wody.",
+      "en": "Sperm whales sleep upright, just under the water's surface.",
+      "source": "https://news.st-andrews.ac.uk/archive/sperm-whales-blow-bubbles-to-achieve-restful-vertical-sleep/",
+      "check": "pewne (badanie Miller i in., Current Biology 2008; dotyczy kaszalotów)"
+    },
+    {
+      "id": "whale.fact.song",
+      "pl": "Humbaki śpiewają długie piosenki.",
+      "en": "Humpback whales sing long songs.",
+      "source": "https://sanctuaries.noaa.gov/news/sep22/mysteries-of-humpback-whale-song.html",
+      "check": "pewne (śpiewają samce; nie mówimy po co)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "song",
+      "title": {
+        "pl": "Piosenka wieloryba",
+        "en": "The whale's song"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "whale.song.1",
+              "who": "whale",
+              "pl": "Mmm… jestem śpiący.",
+              "en": "Mmm… I'm sleepy."
+            },
+            {
+              "id": "whale.song.2",
+              "who": "owl",
+              "pl": "Posłuchajmy piosenki.",
+              "en": "Let's hear a song."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "whale-song",
+            "options": [
+              "whale",
+              "mewa",
+              "krab"
+            ],
+            "answer": "whale",
+            "hint": "whale.song.5"
+          },
+          "lines": [
+            {
+              "id": "whale.song.3",
+              "who": "owl",
+              "pl": "Kto tak śpiewa?",
+              "en": "Who sings like this?"
+            },
+            {
+              "id": "whale.song.4",
+              "who": "whale",
+              "pl": "Tak, to ja! Mmmuuu…",
+              "en": "Yes, it's me! Mmmooo…"
+            },
+            {
+              "id": "whale.song.5",
+              "who": "owl",
+              "pl": "Ten, który śpiewa w głębinie.",
+              "en": "The one who sings in the deep."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "whale.fact.song",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pionowo tuż pod powierzchnią, oczy zamknięte",
+        "lines": [
+          {
+            "id": "whale.song.gn",
+            "who": "whale",
+            "pl": "Dobranoc… mmmm…",
+            "en": "Goodnight… mmmm…"
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "mama",
+      "title": {
+        "pl": "Mama i maluch",
+        "en": "Mama and baby"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "whale.mama.1",
+              "who": "whale",
+              "pl": "Gdzie jest moja mama?",
+              "en": "Where is my mama?"
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "whale",
+                "b": "maly-wieloryb"
+              },
+              {
+                "a": "foka",
+                "b": "foka-maluch"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "whale.mama.2",
+              "who": "owl",
+              "pl": "Połączmy mamy z maluchami.",
+              "en": "Let's match mamas and babies."
+            },
+            {
+              "id": "whale.mama.3",
+              "who": "whale",
+              "pl": "Są! Wszyscy razem.",
+              "en": "There! All together."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "whale.mama.4",
+              "who": "whale",
+              "pl": "Mmm… jak miło.",
+              "en": "Mmm… that's nice."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "pionowo, obok mamy",
+        "lines": [
+          {
+            "id": "whale.mama.gn",
+            "who": "whale",
+            "pl": "Dobranoc, mamo.",
+            "en": "Goodnight, Mama."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "bubbles",
+      "title": {
+        "pl": "Bąbelki na dobranoc",
+        "en": "Goodnight bubbles"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "whale.bubbles.1",
+              "who": "whale",
+              "pl": "Puszczę bąbelki.",
+              "en": "I'll blow some bubbles."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "banki-mydlane",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "whale.bubbles.2",
+              "who": "owl",
+              "pl": "Policzmy bąbelki.",
+              "en": "Let's count the bubbles."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "whale.fact.upright",
+          "lines": [
+            {
+              "id": "whale.bubbles.3",
+              "who": "whale",
+              "pl": "Teraz śpię pionowo.",
+              "en": "Now I sleep upright."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "pionowo tuż pod powierzchnią",
+        "lines": [
+          {
+            "id": "whale.bubbles.gn",
+            "who": "whale",
+            "pl": "Dobranoc… bul, bul.",
+            "en": "Goodnight… blub, blub."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "whale",
+      "maly-wieloryb",
+      "foka",
+      "foka-maluch",
+      "mewa",
+      "krab",
+      "banki-mydlane"
+    ],
+    "missing": [
+      {
+        "what": "nagranie pieśni humbaka (sound: whale-song), licencja wolna",
+        "why": "mechanika sound",
+        "where": "NOAA/NPS mają nagrania; sprawdzić licencję"
+      },
+      {
+        "what": "wieloryb pionowo, śpiący (poza snu)",
+        "why": "poza snu",
+        "where": "nowy rysunek (obrót istniejącego może wystarczyć)"
+      }
+    ]
+  }
+}

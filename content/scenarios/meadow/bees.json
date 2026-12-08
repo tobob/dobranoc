@@ -1,0 +1,449 @@
+{
+  "id": "bees",
+  "region": "meadow",
+  "name": {
+    "pl": "Pszczółki",
+    "en": "The little bees"
+  },
+  "art": {
+    "library": "bee",
+    "version": 4,
+    "home": "beehive",
+    "channel": "bee z odcinków bob-pszczoly*; beehive"
+  },
+  "voice": "cichy, ciepły chór; pszczółki Boba (persona z kanału), bzyczenie `buzz`",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "colors",
+    "animals",
+    "nature"
+  ],
+  "friends": [
+    "bob",
+    "butterfly",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "bees.fact.night",
+      "pl": "W nocy pszczoły odpoczywają w ulu.",
+      "en": "At night bees rest in their hive.",
+      "source": "https://www.britannica.com/animal/honeybee",
+      "check": "do sprawdzenia: kwestia z CONCEPT §3; źródło o odpoczynku nocnym w ulu do potwierdzenia przed nagraniem"
+    },
+    {
+      "id": "bees.fact.colors",
+      "pl": "Pszczoły widzą żółty, niebieski i fioletowy. Czerwony wygląda dla nich ciemno.",
+      "en": "Bees see yellow, blue and purple well. Red looks dark to them.",
+      "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
+      "check": "pewne (jak w odcinku bob-pszczoly-kolory)"
+    },
+    {
+      "id": "bees.fact.dance",
+      "pl": "Pszczoły tańczą, żeby pokazać, gdzie są kwiaty.",
+      "en": "Bees dance to show where the flowers are.",
+      "source": "https://www.nobelprize.org/prizes/medicine/1973/frisch/facts/",
+      "check": "pewne (taniec pszczół, Karl von Frisch, Nobel 1973)"
+    },
+    {
+      "id": "bees.fact.honey",
+      "pl": "Pszczoły robią miód z nektaru kwiatów.",
+      "en": "Bees make honey from the nectar of flowers.",
+      "source": "https://www.britannica.com/animal/honeybee",
+      "check": "pewne"
+    },
+    {
+      "id": "bees.fact.queen",
+      "pl": "W ulu mieszka jedna mama wszystkich pszczółek, królowa.",
+      "en": "One queen is the mother of all the bees in a hive.",
+      "source": "https://www.britannica.com/animal/honeybee",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "home",
+      "title": {
+        "pl": "Pszczółki wracają do ula",
+        "en": "The bees go home"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.home.1",
+              "who": "bees",
+              "pl": "Bzz… Pszczółki wracają do ula.",
+              "en": "Bzz… The bees are going home."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "bee",
+            "target": "beehive",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bees.home.2",
+              "who": "owl",
+              "pl": "Pomóżmy im wlecieć do ula.",
+              "en": "Let's help them fly into the hive."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bees.fact.night",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pszczółki przytulone w ulu",
+        "lines": [
+          {
+            "id": "bees.home.gn",
+            "who": "bees",
+            "pl": "Bzz… dobranoc.",
+            "en": "Bzz… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "colors",
+      "title": {
+        "pl": "Które kwiatki lubią pszczółki?",
+        "en": "Which flowers do the bees like?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.colors.1",
+              "who": "bees",
+              "pl": "Bzz… szukamy kwiatków.",
+              "en": "Bzz… we're looking for flowers."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "bees.colors.2",
+            "options": [
+              {
+                "slug": "slonecznik",
+                "color": "żółty"
+              },
+              {
+                "slug": "tulipan",
+                "color": "czerwony"
+              }
+            ],
+            "answer": "slonecznik",
+            "hint": "bees.colors.5"
+          },
+          "lines": [
+            {
+              "id": "bees.colors.2",
+              "who": "owl",
+              "pl": "Który kwiatek zobaczą pszczółki najlepiej?",
+              "en": "Which flower will the bees see best?"
+            },
+            {
+              "id": "bees.colors.3",
+              "who": "bees",
+              "pl": "Bzz! Żółty jest jak słońce.",
+              "en": "Bzz! Yellow is like the sun.",
+              "on": "right"
+            },
+            {
+              "id": "bees.colors.4",
+              "who": "bees",
+              "pl": "Hmm… ten jest dla nas ciemny.",
+              "en": "Hmm… that one looks dark to us.",
+              "on": "wrong"
+            },
+            {
+              "id": "bees.colors.5",
+              "who": "owl",
+              "pl": "Pszczółki lubią żółty, niebieski i fioletowy.",
+              "en": "Bees like yellow, blue and purple."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bees.fact.colors",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pszczółki odpoczywają na żółtym kwiatku",
+        "lines": [
+          {
+            "id": "bees.colors.gn",
+            "who": "bees",
+            "pl": "Bzz… dobranoc.",
+            "en": "Bzz… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dance",
+      "title": {
+        "pl": "Taniec pszczółki",
+        "en": "The bee's dance"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.dance.1",
+              "who": "bees",
+              "pl": "Wróciłam z kwiatków. Zatańczę!",
+              "en": "I'm back from the flowers. I'll dance!"
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "slug": "slonecznik"
+              },
+              {
+                "slug": "stokrotka"
+              }
+            ],
+            "mode": "bee_follows_choice"
+          },
+          "lines": [
+            {
+              "id": "bees.dance.2",
+              "who": "bees",
+              "pl": "Tam są kwiatki! Lecimy!",
+              "en": "The flowers are over there! Let's go!"
+            },
+            {
+              "id": "bees.dance.3",
+              "who": "bees",
+              "pl": "Zobaczcie, dokąd tańczę.",
+              "en": "Watch where I dance.",
+              "on": "slonecznik"
+            },
+            {
+              "id": "bees.dance.4",
+              "who": "bees",
+              "pl": "Zobaczcie, dokąd tańczę.",
+              "en": "Watch where I dance.",
+              "on": "stokrotka"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bees.fact.dance",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pszczółka zmęczona tańcem, kładzie się na plastrze",
+        "lines": [
+          {
+            "id": "bees.dance.gn",
+            "who": "bees",
+            "pl": "Bzz… dobranoc, tancerko.",
+            "en": "Bzz… goodnight, little dancer."
+          }
+        ]
+      },
+      "needs": [
+        "bee_dance_animation"
+      ]
+    },
+    {
+      "id": "honey",
+      "title": {
+        "pl": "Skąd się bierze miód?",
+        "en": "Where does honey come from?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.honey.1",
+              "who": "bees",
+              "pl": "Bzz… mamy nektar. Zrobimy miód.",
+              "en": "Bzz… we have nectar. Let's make honey."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "flower",
+              "pszczolka-na-kwiatku",
+              "kropla-miodu-na-lyzeczce"
+            ],
+            "labels": [
+              "kwiatek",
+              "pszczółka",
+              "miód"
+            ]
+          },
+          "lines": [
+            {
+              "id": "bees.honey.2",
+              "who": "owl",
+              "pl": "Co jest najpierw, a co potem?",
+              "en": "What comes first, and what next?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bees.fact.honey",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pszczółki obok plastra z miodem",
+        "lines": [
+          {
+            "id": "bees.honey.gn",
+            "who": "bees",
+            "pl": "Bzz… dobranoc, słodkich snów.",
+            "en": "Bzz… goodnight, sweet dreams."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "queen",
+      "title": {
+        "pl": "Kołderka dla ula",
+        "en": "A blanket for the hive"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.queen.1",
+              "who": "bees",
+              "pl": "Bzz… w ulu jest cicho.",
+              "en": "Bzz… it's quiet in the hive."
+            }
+          ]
+        },
+        {
+          "mechanic": "memory",
+          "params": {
+            "pairs": [
+              [
+                "bee",
+                "bee"
+              ],
+              [
+                "flower",
+                "flower"
+              ],
+              [
+                "beehive",
+                "beehive"
+              ]
+            ],
+            "cards": 6
+          },
+          "lines": [
+            {
+              "id": "bees.queen.2",
+              "who": "owl",
+              "pl": "Znajdźmy pary.",
+              "en": "Let's find the pairs."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "koc-piknikowy",
+            "target": "beehive"
+          },
+          "lines": [
+            {
+              "id": "bees.queen.3",
+              "who": "bees",
+              "pl": "Przykryjesz nasz ul?",
+              "en": "Will you tuck in our hive?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bees.fact.queen",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "ul przykryty kocykiem, w środku śpiące pszczółki",
+        "lines": [
+          {
+            "id": "bees.queen.gn",
+            "who": "bees",
+            "pl": "Bzz… dobranoc, ulu.",
+            "en": "Bzz… goodnight, hive."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "bee",
+      "beehive",
+      "flower",
+      "slonecznik",
+      "tulipan",
+      "stokrotka",
+      "pszczolka-na-kwiatku",
+      "kropla-miodu-na-lyzeczce",
+      "mala-pszczolka-w-ulu",
+      "koc-piknikowy"
+    ],
+    "missing": [
+      {
+        "what": "ul z kocykiem (nakładka na beehive)",
+        "why": "wariant 'queen' (tuck)",
+        "where": "można zrobić w silniku z koca-piknikowego"
+      },
+      {
+        "what": "ul w nocy, okienko z uśpionymi pszczółkami (mala-pszczolka-w-ulu jest, ale jedna)",
+        "why": "poza snu",
+        "where": ""
+      }
+    ]
+  }
+}

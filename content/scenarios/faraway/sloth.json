@@ -1,0 +1,293 @@
+{
+  "id": "sloth",
+  "region": "faraway",
+  "name": {
+    "pl": "Leniwiec",
+    "en": "Sloth"
+  },
+  "art": {
+    "library": "leniwiec",
+    "version": 1,
+    "home": "tree",
+    "channel": null
+  },
+  "voice": "bardzo wolny, ziewający, ciepły; mówi z długimi pauzami",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "slow-fast",
+    "counting"
+  ],
+  "friends": [
+    "monkey",
+    "koala",
+    "bear"
+  ],
+  "facts": [
+    {
+      "id": "sloth.fact.sleep",
+      "pl": "Leniwiec na wolności śpi około dziesięciu godzin na dobę.",
+      "en": "A wild sloth sleeps about ten hours a day.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2610152",
+      "check": "pewne: ok. 9,6 godz. (Rattenborg i in. 2008); w zoo śpią dłużej"
+    },
+    {
+      "id": "sloth.fact.hang",
+      "pl": "Leniwiec wisi na gałęzi i porusza się bardzo wolno.",
+      "en": "A sloth hangs from a branch and moves very slowly.",
+      "source": "https://slothconservation.org/",
+      "check": "do sprawdzenia: adres fundacji, nie pobrany w tej sesji"
+    }
+  ],
+  "variants": [
+    {
+      "id": "wolno",
+      "title": {
+        "pl": "Bardzo wolno",
+        "en": "Very slowly"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sloth.wolno.1",
+              "who": "owl",
+              "pl": "Leniwiec robi wszystko powoli.",
+              "en": "A sloth does everything slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "sloth.wolno.3",
+            "options": [
+              {
+                "art": "leniwiec"
+              },
+              {
+                "art": "malpka"
+              }
+            ],
+            "answer": "leniwiec",
+            "hint": "sloth.wolno.2"
+          },
+          "lines": [
+            {
+              "id": "sloth.wolno.3",
+              "who": "sloth",
+              "pl": "Kto idzie najwolniej?",
+              "en": "Who walks the slowest?"
+            },
+            {
+              "id": "sloth.wolno.2",
+              "who": "owl",
+              "pl": "Ten, który wisi na gałęzi.",
+              "en": "The one hanging from a branch."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "sloth.fact.hang",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leniwiec wisi na gałęzi do góry nogami",
+        "lines": [
+          {
+            "id": "sloth.wolno.gn",
+            "who": "sloth",
+            "pl": "Doobraaanoc…",
+            "en": "Gooodnight…"
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "liscie",
+      "title": {
+        "pl": "Trzy listki",
+        "en": "Three leaves"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sloth.liscie.1",
+              "who": "sloth",
+              "pl": "Mmm… liście są pyszne.",
+              "en": "Mmm… leaves are yummy."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "leaf",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "sloth.liscie.2",
+              "who": "owl",
+              "pl": "Zerwijmy trzy listki.",
+              "en": "Let's pick three leaves."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "sloth.liscie.3",
+              "who": "sloth",
+              "pl": "Pogłaszcz… bardzo powoli.",
+              "en": "Stroke… very slowly."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "sloth.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leniwiec wisi, ręce splecione na gałęzi",
+        "lines": [
+          {
+            "id": "sloth.liscie.gn",
+            "who": "sloth",
+            "pl": "Zzz… dobranoc.",
+            "en": "Zzz… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dzien-noc",
+      "title": {
+        "pl": "Dzień czy noc?",
+        "en": "Day or night?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "sloth.dzien-noc.1",
+              "who": "owl",
+              "pl": "Księżyc wschodzi. Czas spać.",
+              "en": "The moon is rising. Time for sleep."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "day",
+                "art": "sun"
+              },
+              {
+                "id": "night",
+                "art": "moon"
+              }
+            ],
+            "items": [
+              {
+                "art": "star",
+                "group": "night"
+              },
+              {
+                "art": "sun",
+                "group": "day"
+              },
+              {
+                "art": "moon",
+                "group": "night"
+              },
+              {
+                "art": "flower",
+                "group": "day"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "sloth.dzien-noc.2",
+              "who": "sloth",
+              "pl": "Co do dnia, co do nocy?",
+              "en": "What's for day, what's for night?"
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3
+          },
+          "lines": [
+            {
+              "id": "sloth.dzien-noc.3",
+              "who": "owl",
+              "pl": "Zgaśmy gwiazdki, jedna po drugiej.",
+              "en": "Let's dim the stars, one by one."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leniwiec zwinięty w kłębek na rozwidleniu gałęzi",
+        "lines": [
+          {
+            "id": "sloth.dzien-noc.gn",
+            "who": "sloth",
+            "pl": "Dobranoc… księżycu.",
+            "en": "Goodnight… moon."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "leniwiec",
+      "malpka",
+      "tree",
+      "leaf",
+      "sun",
+      "moon",
+      "star",
+      "flower"
+    ],
+    "missing": [
+      {
+        "what": "leniwiec zwinięty w kłębek na gałęzi (poza snu)",
+        "why": "poza snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      },
+      {
+        "what": "gałąź dżunglowa",
+        "why": "scena snu",
+        "where": "nowy rysunek do kolejki biblioteki"
+      }
+    ]
+  }
+}

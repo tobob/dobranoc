@@ -1,0 +1,319 @@
+{
+  "id": "pig",
+  "region": "farm",
+  "name": {
+    "pl": "Świnka",
+    "en": "Piggy"
+  },
+  "art": {
+    "library": "pig",
+    "version": 4,
+    "home": "barn",
+    "channel": null
+  },
+  "voice": "wesoły, trochę chrząkający, ciepły",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "observing",
+    "animals"
+  ],
+  "friends": [
+    "hedgehog",
+    "cow",
+    "fox"
+  ],
+  "facts": [
+    {
+      "id": "pig.fact.huddle",
+      "pl": "Świnki lubią spać blisko siebie.",
+      "en": "Pigs like to sleep close together.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_pig",
+      "check": "pewne (cytat: 'huddle to maintain physical contact')"
+    },
+    {
+      "id": "pig.fact.mud",
+      "pl": "Świnki nie pocą się. Chłodzą się w błocku albo w wodzie.",
+      "en": "Pigs can't sweat. They cool down in mud or water.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_pig",
+      "check": "pewne (cytat o gruczołach potowych i wallowing)"
+    },
+    {
+      "id": "pig.fact.nest",
+      "pl": "Mama świnka robi gniazdko ze słomy dla maluchów.",
+      "en": "Mama pig makes a cosy nest for her babies.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_pig",
+      "check": "pewne (loch buduje gniazdo przed porodem; 'ze słomy' to uproszczenie: gałązki i liście, do poprawki)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "piglets",
+      "title": {
+        "pl": "Trzy prosiaczki",
+        "en": "Three piglets"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "pig.piglets.1",
+              "who": "pig",
+              "pl": "Chrum… Gdzie moje maluchy?",
+              "en": "Oink… where are my little ones?"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "prosiaczek",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "pig.piglets.2",
+              "who": "owl",
+              "pl": "Przytulmy prosiaczki do mamy.",
+              "en": "Let's snuggle the piglets up to mum."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "pig.fact.huddle",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży z prosiaczkami, wszyscy blisko",
+        "lines": [
+          {
+            "id": "pig.piglets.gn",
+            "who": "pig",
+            "pl": "Chrum… dobranoc.",
+            "en": "Oink… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cool",
+      "title": {
+        "pl": "Gorąco świnkom",
+        "en": "Hot piggy"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "pig.cool.1",
+              "who": "pig",
+              "pl": "Uff… Ale gorąco.",
+              "en": "Phew… it's so hot."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "pond",
+              "sun",
+              "bed"
+            ],
+            "answer": "pond",
+            "question": "pig.cool.2",
+            "hint": "pig.cool.3"
+          },
+          "lines": [
+            {
+              "id": "pig.cool.2",
+              "who": "owl",
+              "pl": "Co ochłodzi świnkę?",
+              "en": "What will cool the piggy down?"
+            },
+            {
+              "id": "pig.cool.3",
+              "who": "owl",
+              "pl": "Coś mokrego.",
+              "en": "Something wet."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "pig.cool.4",
+              "who": "pig",
+              "pl": "Ach… chłodno. Chrum.",
+              "en": "Ahh… nice and cool. Oink."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "pig.fact.mud",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży rozluźniona, ochłodzona",
+        "lines": [
+          {
+            "id": "pig.cool.gn",
+            "who": "pig",
+            "pl": "Chrum… dobranoc.",
+            "en": "Oink… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "błoto"
+      ]
+    },
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Czyj to ogonek?",
+        "en": "Whose tail is that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "tail",
+            "options": [
+              "pig",
+              "cat",
+              "horse"
+            ],
+            "answer": "pig",
+            "question": "pig.tail.1"
+          },
+          "lines": [
+            {
+              "id": "pig.tail.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać kręcony ogonek.",
+              "en": "Who's hiding? There's a curly tail."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "pig.tail.2",
+              "who": "pig",
+              "pl": "Chrum! To ja.",
+              "en": "Oink! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "pig.fact.nest",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta w słomie",
+        "lines": [
+          {
+            "id": "pig.tail.gn",
+            "who": "pig",
+            "pl": "Chrum… dobranoc.",
+            "en": "Oink… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cuddle",
+      "title": {
+        "pl": "Przytulanka",
+        "en": "Cuddle time"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "pig.cuddle.1",
+              "who": "pig",
+              "pl": "Chrum… Przytulisz mnie?",
+              "en": "Oink… will you cuddle me?"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "pig.cuddle.2",
+              "who": "pig",
+              "pl": "Mmm… chrum.",
+              "en": "Mmm… oink."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "pig.fact.huddle",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "przytulona do prosiaczków",
+        "lines": [
+          {
+            "id": "pig.cuddle.gn",
+            "who": "pig",
+            "pl": "Dobranoc, chrum.",
+            "en": "Goodnight, oink."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "pig",
+      "prosiaczek",
+      "pond",
+      "sun",
+      "bed",
+      "cat",
+      "horse",
+      "hay",
+      "barn"
+    ],
+    "missing": [
+      {
+        "what": "błoto (kałuża błota)",
+        "why": "wariant cool",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "świnka leżąca w słomie z prosiaczkami",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

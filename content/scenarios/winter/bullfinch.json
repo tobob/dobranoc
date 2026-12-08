@@ -1,0 +1,318 @@
+{
+  "id": "bullfinch",
+  "region": "winter",
+  "name": {
+    "pl": "Gil",
+    "en": "Bullfinch"
+  },
+  "art": {
+    "library": "gil",
+    "version": 1,
+    "home": "krzak-z-czerwonymi-owocami",
+    "channel": "gile z odcinka bob-pszczoly-gile"
+  },
+  "voice": "cichy, ciepły, ptasi; persona gila z odcinka bob-pszczoly-gile",
+  "age": "2+",
+  "learning": [
+    "colors",
+    "birds",
+    "winter"
+  ],
+  "friends": [
+    "greattit",
+    "squirrel",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "bullfinch.fact.red",
+      "pl": "Gil-tatuś ma czerwoną pierś. Gil-mama jest szarawa.",
+      "en": "The male bullfinch has a red breast. The female is greyish.",
+      "source": "https://www.rspb.org.uk/birds-and-wildlife/bullfinch",
+      "check": "pewne"
+    },
+    {
+      "id": "bullfinch.fact.winter",
+      "pl": "Zimą gile łatwo zobaczyć, bo drzewa nie mają liści.",
+      "en": "In winter bullfinches are easy to spot, because trees have no leaves.",
+      "source": "https://www.national-geographic.pl/przyroda/to-piekny-ale-skryty-ptak-najlatwiej-zaobserwowac-go-zima/",
+      "check": "pewne"
+    },
+    {
+      "id": "bullfinch.fact.buds",
+      "pl": "Gile jedzą nasionka i pączki.",
+      "en": "Bullfinches eat seeds and buds.",
+      "source": "https://www.kentwildlifetrust.org.uk/wildlife-explorer/birds/finches-and-buntings/bullfinch",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "red",
+      "title": {
+        "pl": "Kto ma czerwoną pierś?",
+        "en": "Who has the red breast?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bullfinch.red.1",
+              "who": "bullfinch",
+              "pl": "Dobry wieczór! Siedzę na krzaku.",
+              "en": "Good evening! I'm sitting on the bush."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "bullfinch.red.2",
+            "options": [
+              "gil",
+              "gil-samica"
+            ],
+            "answer": "gil",
+            "hint": "bullfinch.red.3"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.red.2",
+              "who": "owl",
+              "pl": "Który gil ma czerwoną pierś?",
+              "en": "Which bullfinch has a red breast?"
+            },
+            {
+              "id": "bullfinch.red.3",
+              "who": "owl",
+              "pl": "Czerwoną pierś ma samiec.",
+              "en": "The male has the red breast."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bullfinch.fact.red",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "siedzi na gałązce krzaka, nastroszony",
+        "lines": [
+          {
+            "id": "bullfinch.red.gn",
+            "who": "bullfinch",
+            "pl": "Dobranoc… ćwir.",
+            "en": "Goodnight… tweet."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "berries",
+      "title": {
+        "pl": "Jagódki z krzaka",
+        "en": "Berries from the bush"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bullfinch.berries.1",
+              "who": "bullfinch",
+              "pl": "Zima. Na gałązce są jagódki.",
+              "en": "It's winter. There are berries on the twig."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "galazka-jarzebiny",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.berries.2",
+              "who": "owl",
+              "pl": "Policzmy gałązki dla gila.",
+              "en": "Let's count twigs for the bullfinch."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bullfinch.fact.buds",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "przytulony do gałązki z jagódkami",
+        "lines": [
+          {
+            "id": "bullfinch.berries.gn",
+            "who": "bullfinch",
+            "pl": "Pełny brzuszek. Dobranoc.",
+            "en": "A full tummy. Goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "scarf",
+      "title": {
+        "pl": "Szalik dla gila",
+        "en": "A scarf for the bullfinch"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bullfinch.scarf.1",
+              "who": "bullfinch",
+              "pl": "Brr… zimny dziobek.",
+              "en": "Brr… my beak is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cieply-szalik-w-paski",
+            "target": "gil"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.scarf.2",
+              "who": "owl",
+              "pl": "Otulmy gila szalikiem.",
+              "en": "Let's wrap the bullfinch in a scarf."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "bullfinch.scarf.3",
+              "who": "bullfinch",
+              "pl": "Ciepło… dziękuję.",
+              "en": "Warm… thank you."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bullfinch.fact.winter",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w szaliku, oczy zamknięte",
+        "lines": [
+          {
+            "id": "bullfinch.scarf.gn",
+            "who": "bullfinch",
+            "pl": "Dobranoc, Sowo.",
+            "en": "Goodnight, Owl."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "peek",
+      "title": {
+        "pl": "Kto wygląda zza gałęzi?",
+        "en": "Who is peeking?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bullfinch.peek.1",
+              "who": "owl",
+              "pl": "Ktoś wygląda zza gałęzi.",
+              "en": "Someone is peeking from behind a branch."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "czarna czapeczka",
+            "options": [
+              "gil",
+              "sikora-bogatka",
+              "wrobel"
+            ],
+            "answer": "gil"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.peek.2",
+              "who": "bullfinch",
+              "pl": "Mam czarną czapeczkę. Kto to?",
+              "en": "I have a black cap. Who am I?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bullfinch.peek.3",
+              "who": "bullfinch",
+              "pl": "To ja! Gil.",
+              "en": "It's me! The bullfinch."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "z główką pod skrzydełkiem",
+        "lines": [
+          {
+            "id": "bullfinch.peek.gn",
+            "who": "bullfinch",
+            "pl": "Dobranoc, przyjaciele.",
+            "en": "Goodnight, friends."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "gil",
+      "gil-samica",
+      "krzak-z-czerwonymi-owocami",
+      "galazka-jarzebiny",
+      "cieply-szalik-w-paski",
+      "sikora-bogatka",
+      "wrobel"
+    ],
+    "missing": [
+      {
+        "what": "gil z główką pod skrzydełkiem (pose snu)",
+        "why": "poza snu",
+        "where": "kanał: odcinek bob-pszczoly-gile"
+      }
+    ]
+  }
+}

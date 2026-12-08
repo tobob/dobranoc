@@ -1,0 +1,290 @@
+{
+  "id": "duck",
+  "region": "farm",
+  "name": {
+    "pl": "Kaczka",
+    "en": "Duck"
+  },
+  "art": {
+    "library": "duck",
+    "version": 4,
+    "home": "pond",
+    "channel": null
+  },
+  "voice": "wesoły, kwakający, miękki",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "homes",
+    "sounds"
+  ],
+  "friends": [
+    "frog",
+    "bees",
+    "fish"
+  ],
+  "facts": [
+    {
+      "id": "duck.fact.eye",
+      "pl": "Kaczka na brzegu stada śpi z jednym okiem otwartym.",
+      "en": "A duck at the edge of the flock sleeps with one eye open.",
+      "source": "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep",
+      "check": "pewne (Rattenborg i in., Nature 1999: połowa mózgu śpi, oko zwrócone na zewnątrz otwarte)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "ducklings",
+      "title": {
+        "pl": "Cztery kaczątka",
+        "en": "Four ducklings"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "duck.ducklings.1",
+              "who": "duck",
+              "pl": "Kwa kwa! Chodźcie za mamą.",
+              "en": "Quack quack! Follow mum."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "duckling",
+            "n": 4,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "duck.ducklings.2",
+              "who": "owl",
+              "pl": "Poprowadźmy kaczątka do stawu.",
+              "en": "Let's lead the ducklings to the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "duck.fact.eye",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na brzegu stawu, kaczątka przy niej",
+        "lines": [
+          {
+            "id": "duck.ducklings.gn",
+            "who": "duck",
+            "pl": "Kwa… dobranoc.",
+            "en": "Quack… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "homes",
+      "title": {
+        "pl": "Kto gdzie mieszka?",
+        "en": "Who lives where?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "duck.homes.1",
+              "who": "duck",
+              "pl": "Mój dom to staw. Kwa.",
+              "en": "My home is the pond. Quack."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "duck",
+                "pond"
+              ],
+              [
+                "dog",
+                "doghouse"
+              ],
+              [
+                "rabbit",
+                "hutch"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "duck.homes.2",
+              "who": "owl",
+              "pl": "Każdy ma swój domek.",
+              "en": "Everyone has a home."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "duck.fact.eye",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "kołysze się na wodzie",
+        "lines": [
+          {
+            "id": "duck.homes.gn",
+            "who": "duck",
+            "pl": "Kwa… dobranoc.",
+            "en": "Quack… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "quack",
+      "title": {
+        "pl": "Kto mówi kwa?",
+        "en": "Who says quack?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "duck",
+            "options": [
+              "duck",
+              "cat"
+            ],
+            "answer": "duck",
+            "question": "duck.quack.1"
+          },
+          "lines": [
+            {
+              "id": "duck.quack.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "duck.quack.2",
+              "who": "duck",
+              "pl": "Kwa! To ja.",
+              "en": "Quack! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "duck.fact.eye",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "z główką pod skrzydłem",
+        "lines": [
+          {
+            "id": "duck.quack.gn",
+            "who": "duck",
+            "pl": "Kwa… dobranoc.",
+            "en": "Quack… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk kaczki"
+      ]
+    },
+    {
+      "id": "grow",
+      "title": {
+        "pl": "Mały i duży",
+        "en": "Small to big"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "kurczatko-w-skorupce",
+              "duckling",
+              "duck"
+            ],
+            "question": "duck.grow.1"
+          },
+          "lines": [
+            {
+              "id": "duck.grow.1",
+              "who": "owl",
+              "pl": "Kto jest malutki, a kto duży?",
+              "en": "Who is tiny, and who is big?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "duck.grow.2",
+              "who": "duck",
+              "pl": "Rośniemy powoli. Kwa.",
+              "en": "We grow slowly. Quack."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "śpi na stawie",
+        "lines": [
+          {
+            "id": "duck.grow.gn",
+            "who": "duck",
+            "pl": "Kwa… dobranoc.",
+            "en": "Quack… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "duck",
+      "duckling",
+      "kaczuszka-z-mama",
+      "kaczka-na-stawie",
+      "pond",
+      "dog",
+      "doghouse",
+      "rabbit",
+      "hutch",
+      "kurczatko-w-skorupce",
+      "fish"
+    ],
+    "missing": [
+      {
+        "what": "kaczka śpiąca z głową pod skrzydłem",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

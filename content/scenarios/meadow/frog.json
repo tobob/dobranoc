@@ -1,0 +1,274 @@
+{
+  "id": "frog",
+  "region": "meadow",
+  "name": {
+    "pl": "Żabka",
+    "en": "Little frog"
+  },
+  "art": {
+    "library": "frog",
+    "version": 4,
+    "home": "zaba-na-lisciu-lilii",
+    "channel": ""
+  },
+  "voice": "cieniutki, miękki, wesoły; nowa persona 'frog' (do ustalenia, 'zaba-z-wielkimi-oczami' jako buźka)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "sounds",
+    "life cycle"
+  ],
+  "friends": [
+    "turtle",
+    "fish",
+    "duck"
+  ],
+  "facts": [
+    {
+      "id": "frog.fact.skin",
+      "pl": "Żaba pije skórą. Skóra musi być wilgotna.",
+      "en": "A frog drinks through its skin. Its skin has to stay damp.",
+      "source": "https://www.livescience.com/animals/frogs/how-do-frogs-breathe-and-drink-through-their-skin",
+      "check": "pewne"
+    },
+    {
+      "id": "frog.fact.tadpole",
+      "pl": "Z jajeczek wylęgają się kijanki. Potem rosną z nich żaby.",
+      "en": "Tadpoles hatch from eggs. Later they grow into frogs.",
+      "source": "https://australian.museum/learn/teachers/learning/frog-life-cycle/",
+      "check": "pewne (niektóre gatunki pomijają stadium kijanki, mówimy o typowej żabie)"
+    },
+    {
+      "id": "frog.fact.croak",
+      "pl": "Żaby kumkają. Kumkają głównie samce.",
+      "en": "Frogs croak. Mostly the males do.",
+      "source": "https://www.britannica.com/animal/frog",
+      "check": "do sprawdzenia: uprościć do 'Żaby kumkają', jeśli Bob nie chce o płci"
+    }
+  ],
+  "variants": [
+    {
+      "id": "kum",
+      "title": {
+        "pl": "Kto tak kumka?",
+        "en": "Who is croaking?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "frog.kum.1",
+              "who": "frog",
+              "pl": "Kum-kum… kto mnie woła?",
+              "en": "Ribbit… who is calling me?"
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "frog",
+            "options": [
+              "frog",
+              "cat"
+            ],
+            "answer": "frog"
+          },
+          "lines": [
+            {
+              "id": "frog.kum.2",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            },
+            {
+              "id": "frog.kum.3",
+              "who": "frog",
+              "pl": "Kum-kum! To ja, żabka.",
+              "en": "Ribbit! It's me, the little frog.",
+              "on": "frog"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "frog.fact.croak",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żabka na liściu lilii",
+        "lines": [
+          {
+            "id": "frog.kum.gn",
+            "who": "frog",
+            "pl": "Kum… dobranoc.",
+            "en": "Ribbit… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "tadpole",
+      "title": {
+        "pl": "Z kijanki żabka",
+        "en": "From tadpole to frog"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "frog.tadpole.1",
+              "who": "frog",
+              "pl": "Kiedyś byłam bardzo mała.",
+              "en": "Once I was very small."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "ikra",
+              "kijanka",
+              "frog"
+            ],
+            "labels": [
+              "jajeczka",
+              "kijanka",
+              "żabka"
+            ]
+          },
+          "lines": [
+            {
+              "id": "frog.tadpole.2",
+              "who": "owl",
+              "pl": "Co było najpierw?",
+              "en": "What came first?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "frog.fact.tadpole",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żabka na liściu lilii, stawek pod nią",
+        "lines": [
+          {
+            "id": "frog.tadpole.gn",
+            "who": "frog",
+            "pl": "Kum… dobranoc, stawie.",
+            "en": "Ribbit… goodnight, pond."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "dew",
+      "title": {
+        "pl": "Krople dla żabki",
+        "en": "Drops for the little frog"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "frog.dew.1",
+              "who": "frog",
+              "pl": "Moja skóra lubi być wilgotna.",
+              "en": "My skin likes to be damp."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "raindrop",
+            "target": "frog",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "frog.dew.2",
+              "who": "owl",
+              "pl": "Dodajmy trzy kropelki.",
+              "en": "Let's add three little drops."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "frog"
+          },
+          "lines": [
+            {
+              "id": "frog.dew.3",
+              "who": "frog",
+              "pl": "Przykryjesz mnie liściem?",
+              "en": "Will you cover me with a leaf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "frog.fact.skin",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żabka pod dużym liściem, wilgotna",
+        "lines": [
+          {
+            "id": "frog.dew.gn",
+            "who": "frog",
+            "pl": "Kum… dobranoc.",
+            "en": "Ribbit… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "frog",
+      "zaba-na-lisciu-lilii",
+      "raindrop",
+      "leaf",
+      "pond",
+      "zaba-z-wielkimi-oczami-2",
+      "zaba-z-parasolka"
+    ],
+    "missing": [
+      {
+        "what": "jajeczka żaby (ikra)",
+        "why": "wariant 'tadpole' (sequence)",
+        "where": ""
+      },
+      {
+        "what": "kijanka",
+        "why": "wariant 'tadpole' (sequence)",
+        "where": ""
+      },
+      {
+        "what": "żabka zwinięta śpiąca pod liściem",
+        "why": "poza snu",
+        "where": ""
+      }
+    ]
+  }
+}

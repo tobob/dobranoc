@@ -1,0 +1,295 @@
+{
+  "id": "rabbit",
+  "region": "farm",
+  "name": {
+    "pl": "Królik",
+    "en": "Rabbit"
+  },
+  "art": {
+    "library": "rabbit",
+    "version": 4,
+    "home": "hutch",
+    "channel": null
+  },
+  "voice": "cichutki, nieśmiały, bardzo miękki",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "food",
+    "observing"
+  ],
+  "friends": [
+    "hare",
+    "hedgehog",
+    "squirrel"
+  ],
+  "facts": [
+    {
+      "id": "rabbit.fact.burrow",
+      "pl": "Dzikie króliki mieszkają w norach pod ziemią.",
+      "en": "Wild rabbits live in burrows under the ground.",
+      "source": "https://en.wikipedia.org/wiki/European_rabbit",
+      "check": "pewne (warrens)"
+    },
+    {
+      "id": "rabbit.fact.dusk",
+      "pl": "Króliki są najbardziej aktywne o zmierzchu i o świcie.",
+      "en": "Rabbits are most active at dusk and dawn.",
+      "source": "https://en.wikipedia.org/wiki/Rabbit",
+      "check": "do sprawdzenia: popularna prawda (crepuscular), nie potwierdzona w pobranym tekście"
+    }
+  ],
+  "variants": [
+    {
+      "id": "carrots",
+      "title": {
+        "pl": "Trzy marchewki",
+        "en": "Three carrots"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "rabbit.carrots.1",
+              "who": "rabbit",
+              "pl": "Chrup… Jestem głodny.",
+              "en": "Crunch… I'm hungry."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "carrot",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "rabbit.carrots.2",
+              "who": "owl",
+              "pl": "Dajmy królikowi trzy marchewki.",
+              "en": "Let's give the rabbit three carrots."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "rabbit.fact.burrow",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w norce",
+        "lines": [
+          {
+            "id": "rabbit.carrots.gn",
+            "who": "rabbit",
+            "pl": "Dobranoc… cichutko.",
+            "en": "Goodnight… softly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "ears",
+      "title": {
+        "pl": "Czyje to długie uszy?",
+        "en": "Whose long ears?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ears",
+            "options": [
+              "rabbit",
+              "hedgehog",
+              "mouse"
+            ],
+            "answer": "rabbit",
+            "question": "rabbit.ears.1"
+          },
+          "lines": [
+            {
+              "id": "rabbit.ears.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać długie uszy.",
+              "en": "Who's hiding? Long ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "rabbit.ears.2",
+              "who": "rabbit",
+              "pl": "To ja. Cichutko.",
+              "en": "It's me. Quietly."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "rabbit.fact.dusk",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, uszy położone",
+        "lines": [
+          {
+            "id": "rabbit.ears.gn",
+            "who": "rabbit",
+            "pl": "Dobranoc… cichutko.",
+            "en": "Goodnight… softly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "food",
+      "title": {
+        "pl": "Kto co lubi?",
+        "en": "Who likes what?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "rabbit",
+                "carrot"
+              ],
+              [
+                "dog",
+                "bone"
+              ],
+              [
+                "krowa",
+                "hay"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "rabbit.food.1",
+              "who": "owl",
+              "pl": "Dopasujmy jedzenie do zwierzątek.",
+              "en": "Let's match food to animals."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "rabbit.food.2",
+              "who": "rabbit",
+              "pl": "Marchewka jest pyszna.",
+              "en": "Carrots are yummy."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "rabbit.fact.dusk",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w kulkę",
+        "lines": [
+          {
+            "id": "rabbit.food.gn",
+            "who": "rabbit",
+            "pl": "Dobranoc… cichutko.",
+            "en": "Goodnight… softly."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "soft",
+      "title": {
+        "pl": "Miękkie futerko",
+        "en": "Soft fur"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "rabbit.soft.1",
+              "who": "rabbit",
+              "pl": "Mam miękkie futerko.",
+              "en": "I have soft fur."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "rabbit.soft.2",
+              "who": "rabbit",
+              "pl": "Mmm… ciepło.",
+              "en": "Mmm… warm."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "rabbit.fact.burrow",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w norce, oczy zamknięte",
+        "lines": [
+          {
+            "id": "rabbit.soft.gn",
+            "who": "rabbit",
+            "pl": "Dobranoc… cichutko.",
+            "en": "Goodnight… softly."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "rabbit",
+      "kroliczek",
+      "hutch",
+      "carrot",
+      "bone",
+      "hay",
+      "krowa",
+      "dog",
+      "hedgehog",
+      "zajac"
+    ],
+    "missing": [
+      {
+        "what": "królik w norce pod ziemią",
+        "why": "tło/poza snu",
+        "where": "nowy rysunek (norka)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "id": "donkey",
+  "region": "farm",
+  "name": {
+    "pl": "Osiołek",
+    "en": "Donkey"
+  },
+  "art": {
+    "library": "osiolek",
+    "version": 6,
+    "home": "barn",
+    "channel": null
+  },
+  "voice": "powolny, dobroduszny, trochę zaspany",
+  "age": "2+",
+  "learning": [
+    "sounds",
+    "counting",
+    "observing"
+  ],
+  "friends": [
+    "horse",
+    "edyta",
+    "elephant"
+  ],
+  "facts": [
+    {
+      "id": "donkey.fact.ears",
+      "pl": "Osiołek ma długie uszy i słyszy nimi daleko.",
+      "en": "A donkey has long ears and hears from far away.",
+      "source": "https://en.wikipedia.org/wiki/Donkey",
+      "check": "pewne ('may pick up more distant sounds', ostrożnie: 'może')"
+    },
+    {
+      "id": "donkey.fact.friends",
+      "pl": "Osiołki lubią mieć przyjaciela obok.",
+      "en": "Donkeys like having a friend nearby.",
+      "source": "https://en.wikipedia.org/wiki/Donkey",
+      "check": "do sprawdzenia: tekst mówi o 'companionable partners'; potrzebne źródło o więzi osłów (np. The Donkey Sanctuary)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "ears",
+      "title": {
+        "pl": "Czyje to uszy?",
+        "en": "Whose ears?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ears",
+            "options": [
+              "osiolek",
+              "horse",
+              "krowa"
+            ],
+            "answer": "osiolek",
+            "question": "donkey.ears.1"
+          },
+          "lines": [
+            {
+              "id": "donkey.ears.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać bardzo długie uszy.",
+              "en": "Who's hiding? Very long ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "donkey.ears.2",
+              "who": "donkey",
+              "pl": "I-a! To ja.",
+              "en": "Hee-haw! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "donkey.fact.ears",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi, uszy opadają",
+        "lines": [
+          {
+            "id": "donkey.ears.gn",
+            "who": "donkey",
+            "pl": "I-a… dobranoc.",
+            "en": "Hee-haw… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "hay",
+      "title": {
+        "pl": "Trzy wiązki siana",
+        "en": "Three bundles of hay"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "donkey.hay.1",
+              "who": "donkey",
+              "pl": "I-a… Zjadłbym sianka.",
+              "en": "Hee-haw… some hay would be nice."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "hay",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "donkey.hay.2",
+              "who": "owl",
+              "pl": "Przyniesiemy trzy wiązki siana.",
+              "en": "Let's bring three bundles of hay."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "donkey.fact.friends",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na sianie",
+        "lines": [
+          {
+            "id": "donkey.hay.gn",
+            "who": "donkey",
+            "pl": "I-a… dobranoc.",
+            "en": "Hee-haw… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "heehaw",
+      "title": {
+        "pl": "Kto woła i-a?",
+        "en": "Who says hee-haw?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "donkey",
+            "options": [
+              "osiolek",
+              "horse"
+            ],
+            "answer": "osiolek",
+            "question": "donkey.heehaw.1"
+          },
+          "lines": [
+            {
+              "id": "donkey.heehaw.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "donkey.heehaw.2",
+              "who": "donkey",
+              "pl": "I-a! To ja.",
+              "en": "Hee-haw! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "donkey.fact.ears",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "stoi obok konika",
+        "lines": [
+          {
+            "id": "donkey.heehaw.gn",
+            "who": "donkey",
+            "pl": "I-a… dobranoc.",
+            "en": "Hee-haw… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk osła"
+      ]
+    },
+    {
+      "id": "blanket",
+      "title": {
+        "pl": "Kocyk dla osiołka",
+        "en": "A blanket for the donkey"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "donkey.blanket.1",
+              "who": "donkey",
+              "pl": "I-a… Trochę zimno.",
+              "en": "Hee-haw… a bit chilly."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "koc-piknikowy",
+            "target": "osiolek"
+          },
+          "lines": [
+            {
+              "id": "donkey.blanket.2",
+              "who": "donkey",
+              "pl": "Dziękuję. I-a.",
+              "en": "Thank you. Hee-haw."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "donkey.fact.friends",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "pod kocykiem w stodole",
+        "lines": [
+          {
+            "id": "donkey.blanket.gn",
+            "who": "donkey",
+            "pl": "I-a… dobranoc.",
+            "en": "Hee-haw… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "osiolek",
+      "hay",
+      "koc-piknikowy",
+      "horse",
+      "krowa",
+      "barn",
+      "elephant"
+    ],
+    "missing": [
+      {
+        "what": "osiołek śpiący",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

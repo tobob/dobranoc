@@ -1,0 +1,318 @@
+{
+  "id": "arcticfox",
+  "region": "winter",
+  "name": {
+    "pl": "Lis polarny",
+    "en": "Arctic fox"
+  },
+  "art": {
+    "library": "lis-polarny-zima",
+    "version": 1,
+    "home": "osniezony-szczyt",
+    "channel": "lis polarny z odcinka bob-pszczoly-gile"
+  },
+  "voice": "cichy, puszysty, lekko senny",
+  "age": "2+",
+  "learning": [
+    "seasons",
+    "colors",
+    "winter",
+    "animals"
+  ],
+  "friends": [
+    "polarbear",
+    "hare",
+    "fox"
+  ],
+  "facts": [
+    {
+      "id": "arcticfox.fact.coat",
+      "pl": "Lis polarny zimą ma białe futro, a latem brązowe.",
+      "en": "The Arctic fox has a white coat in winter and a brown one in summer.",
+      "source": "https://en.wikipedia.org/wiki/Arctic_fox",
+      "check": "pewne"
+    },
+    {
+      "id": "arcticfox.fact.tail",
+      "pl": "Lis polarny zwija się w kłębek i przykrywa się ogonem.",
+      "en": "The Arctic fox curls up and covers itself with its tail.",
+      "source": "https://en.wikipedia.org/wiki/Arctic_fox",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "seasons",
+      "title": {
+        "pl": "Zima i lato",
+        "en": "Winter and summer"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "arcticfox.seasons.1",
+              "who": "arcticfox",
+              "pl": "Zimą jestem biały.",
+              "en": "In winter I'm white."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "lis-polarny-zima",
+                "b": "snowflake"
+              },
+              {
+                "a": "lis-polarny-latem",
+                "b": "sun"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "arcticfox.seasons.2",
+              "who": "owl",
+              "pl": "Który lis do zimy, który do lata?",
+              "en": "Which fox goes with winter, which with summer?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "arcticfox.fact.coat",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w kłębek na śniegu",
+        "lines": [
+          {
+            "id": "arcticfox.seasons.gn",
+            "who": "arcticfox",
+            "pl": "Dobranoc, śnieżku.",
+            "en": "Goodnight, snow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Ogon jak kocyk",
+        "en": "Tail like a blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "arcticfox.tail.1",
+              "who": "arcticfox",
+              "pl": "Brr… zimno w nosek.",
+              "en": "Brr… my nose is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "arcticfox.tail.2",
+              "who": "owl",
+              "pl": "Pogłaszczmy puszysty ogon.",
+              "en": "Let's stroke the fluffy tail."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "arcticfox.fact.tail",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, ogon przykrywa nosek",
+        "lines": [
+          {
+            "id": "arcticfox.tail.gn",
+            "who": "arcticfox",
+            "pl": "Dobranoc… ciepło.",
+            "en": "Goodnight… warm."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "sort",
+      "title": {
+        "pl": "Zimowe i letnie futro",
+        "en": "Winter and summer coats"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "arcticfox.sort.1",
+              "who": "arcticfox",
+              "pl": "Mam kuzynkę pardwę.",
+              "en": "I have a cousin, the ptarmigan."
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "winter",
+                "slug": "snowflake",
+                "pl": "zima",
+                "en": "winter"
+              },
+              {
+                "id": "summer",
+                "slug": "sun",
+                "pl": "lato",
+                "en": "summer"
+              }
+            ],
+            "items": [
+              {
+                "slug": "lis-polarny-zima",
+                "group": "winter"
+              },
+              {
+                "slug": "pardwa-latem",
+                "group": "summer"
+              },
+              {
+                "slug": "pardwa-zima",
+                "group": "winter"
+              },
+              {
+                "slug": "lis-polarny-latem",
+                "group": "summer"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "arcticfox.sort.2",
+              "who": "owl",
+              "pl": "Co do zimy, co do lata?",
+              "en": "What goes to winter, what to summer?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "arcticfox.fact.coat",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty obok pardwy",
+        "lines": [
+          {
+            "id": "arcticfox.sort.gn",
+            "who": "arcticfox",
+            "pl": "Dobranoc, kuzynko.",
+            "en": "Goodnight, cousin."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "tailpeek",
+      "title": {
+        "pl": "Kto ma puszysty ogon?",
+        "en": "Who has a fluffy tail?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "arcticfox.tailpeek.1",
+              "who": "owl",
+              "pl": "Zza śniegu wystaje ogon.",
+              "en": "A tail pokes out of the snow."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "puszysty ogon",
+            "options": [
+              "lis-polarny-zima",
+              "rabbit",
+              "mouse"
+            ],
+            "answer": "lis-polarny-zima"
+          },
+          "lines": [
+            {
+              "id": "arcticfox.tailpeek.2",
+              "who": "arcticfox",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "arcticfox.tailpeek.3",
+              "who": "arcticfox",
+              "pl": "To ja! Lis polarny.",
+              "en": "It's me! The Arctic fox."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty, tylko nosek wystaje",
+        "lines": [
+          {
+            "id": "arcticfox.tailpeek.gn",
+            "who": "arcticfox",
+            "pl": "Dobranoc, przyjaciele.",
+            "en": "Goodnight, friends."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "lis-polarny-zima",
+      "lis-polarny-latem",
+      "pardwa-zima",
+      "pardwa-latem",
+      "snowflake",
+      "sun",
+      "rabbit",
+      "mouse"
+    ],
+    "missing": []
+  }
+}

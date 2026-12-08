@@ -1,0 +1,272 @@
+{
+  "id": "mouse",
+  "region": "forest",
+  "name": {
+    "pl": "Myszka",
+    "en": "Little mouse"
+  },
+  "art": {
+    "library": "mouse",
+    "version": 4,
+    "home": "lisc-jesienny",
+    "channel": ""
+  },
+  "voice": "cieniutki, nieśmiały głosik; mówi szeptem",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "size",
+    "sounds"
+  ],
+  "friends": [
+    "owl",
+    "hedgehog",
+    "ladybug"
+  ],
+  "facts": [
+    {
+      "id": "mouse.fact.night",
+      "pl": "Myszki leśne są aktywne głównie nocą.",
+      "en": "Wood mice are mostly active at night.",
+      "source": "https://www.mammal.org.uk/british-mammals/wood-mouse",
+      "check": "pewne"
+    },
+    {
+      "id": "mouse.fact.store",
+      "pl": "Myszka chowa nasionka blisko swojego gniazda.",
+      "en": "A mouse stores seeds near its nest.",
+      "source": "https://ptes.org/get-informed/facts-figures/wood-long-tailed-field-mouse/",
+      "check": "pewne"
+    },
+    {
+      "id": "mouse.fact.ears",
+      "pl": "Myszka ma duże uszy i duże oczy. Dzięki nim widzi i słyszy w ciemności.",
+      "en": "A mouse has big ears and big eyes. They help it see and hear in the dark.",
+      "source": "https://www.mammal.org.uk/british-mammals/wood-mouse",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "seeds",
+      "title": {
+        "pl": "Nasionka na zapas",
+        "en": "Seeds for later"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "nasionko",
+            "n": 4,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "mouse.seeds.1",
+              "who": "mouse",
+              "pl": "Schowam cztery nasionka.",
+              "en": "I'll hide four seeds."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "mouse.fact.store",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięta w gniazdku z liści",
+        "lines": [
+          {
+            "id": "mouse.seeds.gn",
+            "who": "mouse",
+            "pl": "Pi-pi… dobranoc.",
+            "en": "Squeak… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "size",
+      "title": {
+        "pl": "Mały, większy, największy",
+        "en": "Small, bigger, biggest"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "mouse",
+              "fox",
+              "bear"
+            ]
+          },
+          "lines": [
+            {
+              "id": "mouse.size.1",
+              "who": "mouse",
+              "pl": "Kto jest mały? Kto większy?",
+              "en": "Who is small? Who is bigger?"
+            },
+            {
+              "id": "mouse.size.2",
+              "who": "mouse",
+              "pl": "Od najmniejszego do największego.",
+              "en": "From smallest to biggest."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "mouse.fact.ears",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "malutka w gniazdku",
+        "lines": [
+          {
+            "id": "mouse.size.gn",
+            "who": "mouse",
+            "pl": "Mała, ale śpiąca. Dobranoc.",
+            "en": "Small but sleepy. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "squeak",
+      "title": {
+        "pl": "Kto piszczy?",
+        "en": "Who squeaks?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "mouse-squeak",
+            "options": [
+              {
+                "slug": "mouse"
+              },
+              {
+                "slug": "owl"
+              },
+              {
+                "slug": "hedgehog"
+              }
+            ],
+            "answer": "mouse"
+          },
+          "lines": [
+            {
+              "id": "mouse.squeak.1",
+              "who": "mouse",
+              "pl": "Pi-pi! Kto tak mówi?",
+              "en": "Squeak-squeak! Who says that?"
+            },
+            {
+              "id": "mouse.squeak.2",
+              "who": "mouse",
+              "pl": "To ja, myszka.",
+              "en": "It's me, the mouse."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "mouse.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "sound:mouse-squeak"
+      ],
+      "sleep": {
+        "pose": "w gniazdku, nosek schowany",
+        "lines": [
+          {
+            "id": "mouse.squeak.gn",
+            "who": "mouse",
+            "pl": "Dobranoc, nocna myszko.",
+            "en": "Goodnight, night mouse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leaf",
+      "title": {
+        "pl": "Listek jak kołderka",
+        "en": "A leaf for a blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "mouse.leaf.1",
+              "who": "mouse",
+              "pl": "Pi… zimno mi w ogonek.",
+              "en": "Squeak… my tail is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "mouse"
+          },
+          "lines": [
+            {
+              "id": "mouse.leaf.2",
+              "who": "mouse",
+              "pl": "Przykryjesz mnie listkiem?",
+              "en": "Will you cover me with a leaf?"
+            }
+          ]
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięta pod listkiem",
+        "lines": [
+          {
+            "id": "mouse.leaf.gn",
+            "who": "mouse",
+            "pl": "Ciepło. Dobranoc.",
+            "en": "Cosy. Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "mouse",
+      "nasionko",
+      "fox",
+      "bear",
+      "owl",
+      "hedgehog",
+      "leaf"
+    ],
+    "missing": [
+      {
+        "what": "gniazdko myszki z liści i trawy",
+        "why": "scena zasypiania",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

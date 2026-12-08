@@ -1,0 +1,250 @@
+{
+  "id": "hare",
+  "region": "forest",
+  "name": {
+    "pl": "Zając",
+    "en": "Hare"
+  },
+  "art": {
+    "library": "zajac",
+    "version": 3,
+    "home": "kepka-trawy",
+    "channel": "zając z odcinka bob-pszczoly-slady"
+  },
+  "voice": "cichy, uważny, lekko nieśmiały",
+  "age": "2+",
+  "learning": [
+    "tracks",
+    "animals",
+    "spotting"
+  ],
+  "friends": [
+    "fox",
+    "roedeer",
+    "snow-hare"
+  ],
+  "facts": [
+    {
+      "id": "hare.fact.form",
+      "pl": "Zając nie kopie nory. Odpoczywa w dołku w trawie.",
+      "en": "A hare doesn't dig a burrow. It rests in a dip in the grass.",
+      "source": "https://mammal.org.uk/british-mammals/brown-hare",
+      "check": "pewne"
+    },
+    {
+      "id": "hare.fact.eyes",
+      "pl": "Małe zajączki rodzą się z futerkiem i otwartymi oczami.",
+      "en": "Baby hares are born furry, with their eyes open.",
+      "source": "https://mammal.org.uk/british-mammals/brown-hare",
+      "check": "pewne"
+    },
+    {
+      "id": "hare.fact.ears",
+      "pl": "Zając kładzie uszy na grzbiet i prawie go nie widać.",
+      "en": "A hare lays its ears on its back and is hard to see.",
+      "source": "https://mammal.org.uk/british-mammals/brown-hare",
+      "check": "do sprawdzenia: sformułowanie z wyników wyszukiwania, potwierdzić na stronie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tracks",
+      "title": {
+        "pl": "Czyje to ślady?",
+        "en": "Whose tracks?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "hare.tracks.1",
+            "options": [
+              {
+                "slug": "slady-zajaca"
+              },
+              {
+                "slug": "slady-kota"
+              },
+              {
+                "slug": "slady-ptaszka"
+              }
+            ],
+            "answer": "slady-zajaca",
+            "hint": "hare.tracks.2"
+          },
+          "lines": [
+            {
+              "id": "hare.tracks.1",
+              "who": "hare",
+              "pl": "Które ślady są zająca?",
+              "en": "Which tracks are the hare's?"
+            },
+            {
+              "id": "hare.tracks.2",
+              "who": "hare",
+              "pl": "Dwa duże, dwa małe.",
+              "en": "Two big, two small."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hare.fact.form",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w dołku w trawie, uszy na grzbiecie",
+        "lines": [
+          {
+            "id": "hare.tracks.gn",
+            "who": "hare",
+            "pl": "Dobranoc, pole.",
+            "en": "Goodnight, meadow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ears",
+      "title": {
+        "pl": "Kto ma długie uszy?",
+        "en": "Who has long ears?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ears",
+            "options": [
+              {
+                "slug": "zajac"
+              },
+              {
+                "slug": "mouse"
+              },
+              {
+                "slug": "bear"
+              }
+            ],
+            "answer": "zajac",
+            "hint": "hare.ears.2"
+          },
+          "lines": [
+            {
+              "id": "hare.ears.1",
+              "who": "hare",
+              "pl": "Widać tylko uszy. Kto to?",
+              "en": "Only ears show. Who is it?"
+            },
+            {
+              "id": "hare.ears.2",
+              "who": "hare",
+              "pl": "Bardzo długie uszy.",
+              "en": "Very long ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hare.fact.ears",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "peek:ears"
+      ],
+      "sleep": {
+        "pose": "kuli się, uszy płasko",
+        "lines": [
+          {
+            "id": "hare.ears.gn",
+            "who": "hare",
+            "pl": "Prawie mnie nie widać. Dobranoc.",
+            "en": "Hard to see me. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "form",
+      "title": {
+        "pl": "Dołek w trawie",
+        "en": "A dip in the grass"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hare.form.1",
+              "who": "hare",
+              "pl": "Nie mam nory. Mam dołek.",
+              "en": "I have no burrow. I have a dip."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "kepka-trawy",
+            "target": "zajac"
+          },
+          "lines": [
+            {
+              "id": "hare.form.2",
+              "who": "hare",
+              "pl": "Przykryjesz mnie trawką?",
+              "en": "Will you cover me with grass?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hare.fact.eyes",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w trawie, otwarte oczka powoli się zamykają",
+        "lines": [
+          {
+            "id": "hare.form.gn",
+            "who": "hare",
+            "pl": "Dobranoc, trawko.",
+            "en": "Goodnight, grass."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "zajac",
+      "zajac-buzka",
+      "slady-zajaca",
+      "slady-kota",
+      "slady-ptaszka",
+      "mouse",
+      "bear",
+      "kepka-trawy"
+    ],
+    "missing": [
+      {
+        "what": "zając w dołku w trawie (poza snu)",
+        "why": "poza snu",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "wycięcie 'uszy' (peek) zająca",
+        "why": "mechanika hide",
+        "where": "silnik, z rysunku zajac"
+      }
+    ]
+  }
+}

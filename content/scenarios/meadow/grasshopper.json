@@ -1,0 +1,254 @@
+{
+  "id": "grasshopper",
+  "region": "meadow",
+  "name": {
+    "pl": "Konik polny",
+    "en": "Grasshopper"
+  },
+  "art": {
+    "library": "konik-polny",
+    "version": 1,
+    "home": "kepka-trawy",
+    "channel": ""
+  },
+  "voice": "wesoły, cienki, cykający; nowa persona 'grasshopper'",
+  "age": "2+",
+  "learning": [
+    "sounds",
+    "counting",
+    "animals"
+  ],
+  "friends": [
+    "firefly",
+    "ladybug",
+    "mouse"
+  ],
+  "facts": [
+    {
+      "id": "grasshopper.fact.song",
+      "pl": "Konik polny gra nóżką o skrzydełko. To jego piosenka.",
+      "en": "A grasshopper rubs its leg against its wing. That's its song.",
+      "source": "https://www.amentsoc.org/insects/glossary/terms/stridulation",
+      "check": "pewne"
+    },
+    {
+      "id": "grasshopper.fact.jump",
+      "pl": "Konik polny skacze na długich tylnych nóżkach.",
+      "en": "A grasshopper jumps on its long back legs.",
+      "source": "https://www.britannica.com/animal/grasshopper",
+      "check": "do sprawdzenia: URL"
+    },
+    {
+      "id": "grasshopper.fact.grass",
+      "pl": "Koniki polne jedzą trawę i liście.",
+      "en": "Grasshoppers eat grass and leaves.",
+      "source": "https://www.britannica.com/animal/grasshopper",
+      "check": "do sprawdzenia: URL"
+    }
+  ],
+  "variants": [
+    {
+      "id": "song",
+      "title": {
+        "pl": "Kto tak gra?",
+        "en": "Who is playing?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "grasshopper.song.1",
+              "who": "grasshopper",
+              "pl": "Cyk-cyk… gram wieczorną piosenkę.",
+              "en": "Chirp-chirp… I'm playing an evening song."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "grasshopper",
+            "options": [
+              "grasshopper",
+              "frog"
+            ],
+            "answer": "grasshopper"
+          },
+          "lines": [
+            {
+              "id": "grasshopper.song.2",
+              "who": "owl",
+              "pl": "Kto tak gra?",
+              "en": "Who is playing?"
+            },
+            {
+              "id": "grasshopper.song.3",
+              "who": "grasshopper",
+              "pl": "Cyk-cyk! To ja, konik.",
+              "en": "Chirp-chirp! It's me, the grasshopper.",
+              "on": "grasshopper"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "grasshopper.fact.song",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "konik na źdźble trawy",
+        "lines": [
+          {
+            "id": "grasshopper.song.gn",
+            "who": "grasshopper",
+            "pl": "Cyk… dobranoc.",
+            "en": "Chirp… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "jumps",
+      "title": {
+        "pl": "Skok, skok, skok",
+        "en": "Hop, hop, hop"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "grasshopper.jumps.1",
+              "who": "grasshopper",
+              "pl": "Skaczę po kępkach trawy.",
+              "en": "I hop across tufts of grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "target": "konik-polny",
+            "n": 3,
+            "gender": "m",
+            "note": "skoki z kępki na kępkę"
+          },
+          "lines": [
+            {
+              "id": "grasshopper.jumps.2",
+              "who": "owl",
+              "pl": "Policzmy skoki konika.",
+              "en": "Let's count the grasshopper's hops."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "grasshopper.fact.jump",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "konik wtulony w kępkę trawy",
+        "lines": [
+          {
+            "id": "grasshopper.jumps.gn",
+            "who": "grasshopper",
+            "pl": "Dobranoc, trawo.",
+            "en": "Goodnight, grass."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "match",
+      "title": {
+        "pl": "Co kto lubi",
+        "en": "Who likes what"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "grasshopper.match.1",
+              "who": "grasshopper",
+              "pl": "Ja lubię trawę.",
+              "en": "I like grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "konik-polny",
+                "kepka-trawy"
+              ],
+              [
+                "bee",
+                "flower"
+              ],
+              [
+                "snail",
+                "leaf"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "grasshopper.match.2",
+              "who": "owl",
+              "pl": "Dopasujmy do siebie.",
+              "en": "Let's match them up."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "grasshopper.fact.grass",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "konik polny pod źdźbłem trawy",
+        "lines": [
+          {
+            "id": "grasshopper.match.gn",
+            "who": "grasshopper",
+            "pl": "Cyk… dobranoc, łąko.",
+            "en": "Chirp… goodnight, meadow."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "konik-polny",
+      "kepka-trawy",
+      "bee",
+      "flower",
+      "snail",
+      "leaf",
+      "frog"
+    ],
+    "missing": [
+      {
+        "what": "konik polny w pozie snu (na źdźble)",
+        "why": "poza snu",
+        "where": ""
+      }
+    ]
+  }
+}

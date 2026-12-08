@@ -1,0 +1,313 @@
+{
+  "id": "hen",
+  "region": "farm",
+  "name": {
+    "pl": "Kura",
+    "en": "Hen"
+  },
+  "art": {
+    "library": "hen",
+    "version": 4,
+    "home": "nest",
+    "channel": null
+  },
+  "voice": "kwokliwy, troskliwy, miękki",
+  "age": "2+",
+  "learning": [
+    "sequences",
+    "counting",
+    "sounds"
+  ],
+  "friends": [
+    "frog",
+    "duck",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "hen.fact.egg",
+      "pl": "Kurczątko wykluwa się z jajka po trzech tygodniach.",
+      "en": "A chick hatches from the egg after three weeks.",
+      "source": "https://en.wikipedia.org/wiki/Chicken",
+      "check": "pewne (ok. 21 dni inkubacji)"
+    },
+    {
+      "id": "hen.fact.roost",
+      "pl": "Kury śpią na patyku, który nazywa się grzęda.",
+      "en": "Hens sleep on a perch called a roost.",
+      "source": "https://en.wikipedia.org/wiki/Roosting",
+      "check": "do sprawdzenia: ogólne zachowanie kur, ale w pobranym tekście nie potwierdzone; poszukać źródła rolniczego (np. uniwersyteckie extension)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "hatch",
+      "title": {
+        "pl": "Jajko, kurczątko, kura",
+        "en": "Egg, chick, hen"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hen.hatch.1",
+              "who": "hen",
+              "pl": "Kwok… Coś pika w jajku.",
+              "en": "Cluck… something is tapping in the egg."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "egg",
+              "kurczatko-w-skorupce",
+              "chick"
+            ],
+            "question": "hen.hatch.2"
+          },
+          "lines": [
+            {
+              "id": "hen.hatch.2",
+              "who": "owl",
+              "pl": "Co było najpierw? Ułóżmy po kolei.",
+              "en": "What came first? Let's put them in order."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hen.fact.egg",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "siedzi na gnieździe, kurczątka pod skrzydłem",
+        "lines": [
+          {
+            "id": "hen.hatch.gn",
+            "who": "hen",
+            "pl": "Kwok… dobranoc.",
+            "en": "Cluck… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "chicks",
+      "title": {
+        "pl": "Pięć kurczątek",
+        "en": "Five chicks"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hen.chicks.1",
+              "who": "hen",
+              "pl": "Kwok kwok! Chodźcie, maluszki.",
+              "en": "Cluck cluck! Come, little ones."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "chick",
+            "n": 5,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "hen.chicks.2",
+              "who": "owl",
+              "pl": "Schowajmy kurczątka pod skrzydło.",
+              "en": "Let's tuck the chicks under her wing."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hen.chicks.3",
+              "who": "hen",
+              "pl": "Wszystkie są. Kwok.",
+              "en": "They're all here. Cluck."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hen.fact.roost",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na grzędzie, kurczątka pod skrzydłem",
+        "lines": [
+          {
+            "id": "hen.chicks.gn",
+            "who": "hen",
+            "pl": "Kwok… dobranoc.",
+            "en": "Cluck… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "grzęda"
+      ]
+    },
+    {
+      "id": "crow",
+      "title": {
+        "pl": "Kto pieje rano?",
+        "en": "Who crows in the morning?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "kogut",
+            "options": [
+              "kogut",
+              "hen",
+              "duck"
+            ],
+            "answer": "kogut",
+            "question": "hen.crow.1"
+          },
+          "lines": [
+            {
+              "id": "hen.crow.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hen.crow.2",
+              "who": "hen",
+              "pl": "To kogut. Teraz już śpi.",
+              "en": "That's the rooster. He's asleep now."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hen.fact.egg",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na grzędzie obok koguta",
+        "lines": [
+          {
+            "id": "hen.crow.gn",
+            "who": "hen",
+            "pl": "Kwok… dobranoc.",
+            "en": "Cluck… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk koguta"
+      ]
+    },
+    {
+      "id": "comb",
+      "title": {
+        "pl": "Czyj to grzebyk?",
+        "en": "Whose comb is that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "comb",
+            "options": [
+              "hen",
+              "duck",
+              "cat"
+            ],
+            "answer": "hen",
+            "question": "hen.comb.1"
+          },
+          "lines": [
+            {
+              "id": "hen.comb.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać czerwony grzebyk.",
+              "en": "Who's hiding? There's a red comb."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "hen.comb.2",
+              "who": "hen",
+              "pl": "Kwok! To ja.",
+              "en": "Cluck! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "hen.fact.roost",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "śpi na grzędzie",
+        "lines": [
+          {
+            "id": "hen.comb.gn",
+            "who": "hen",
+            "pl": "Kwok… dobranoc.",
+            "en": "Cluck… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "hen",
+      "kogut",
+      "chick",
+      "egg",
+      "kurczatko-w-skorupce",
+      "piskle-w-jajku",
+      "nest",
+      "duck",
+      "cat"
+    ],
+    "missing": [
+      {
+        "what": "grzęda (patyk do spania)",
+        "why": "fakt roost i poza snu",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "kura z kurczątkami pod skrzydłem",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

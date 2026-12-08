@@ -1,0 +1,303 @@
+{
+  "id": "bear",
+  "region": "forest",
+  "name": {
+    "pl": "Niedźwiedź",
+    "en": "Bear"
+  },
+  "art": {
+    "library": "bear",
+    "version": 4,
+    "home": "tree",
+    "channel": "niedźwiedź z odcinka bob-pszczoly-sen-zimowy"
+  },
+  "voice": "niski, powolny, miły; ziewa dużo",
+  "age": "2+",
+  "learning": [
+    "counting",
+    "seasons",
+    "size"
+  ],
+  "friends": [
+    "squirrel",
+    "hedgehog",
+    "polarbear"
+  ],
+  "facts": [
+    {
+      "id": "bear.fact.winter",
+      "pl": "Niedźwiedzie przesypiają zimę w gawrze.",
+      "en": "Bears sleep through the winter in a den.",
+      "source": "https://www.nps.gov/katm/blogs/bear-hibernation.htm",
+      "check": "pewne"
+    },
+    {
+      "id": "bear.fact.berries",
+      "pl": "Jesienią niedźwiedź je dużo jagód i orzechów.",
+      "en": "In autumn a bear eats lots of berries and nuts.",
+      "source": "https://www.nps.gov/katm/blogs/bear-hibernation.htm",
+      "check": "do sprawdzenia: jagody i orzechy są w kanale (odcinek sen-zimowy), ale strona NPS Katmai mówi o rybach; dodać źródło dla niedźwiedzia brunatnego z Europy"
+    },
+    {
+      "id": "bear.fact.cubs",
+      "pl": "Małe niedźwiadki rodzą się zimą w gawrze.",
+      "en": "Bear cubs are born in the den, in winter.",
+      "source": "https://www.nps.gov/katm/blogs/birth-of-a-brown-bear.htm",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "berries",
+      "title": {
+        "pl": "Jagody przed snem",
+        "en": "Berries before bed"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "blueberries",
+            "n": 5,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bear.berries.1",
+              "who": "bear",
+              "pl": "Zjem pięć jagódek. Pomożesz?",
+              "en": "I'll eat five berries. Will you help?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bear.fact.berries",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w gawrze, brzuch pełny",
+        "lines": [
+          {
+            "id": "bear.berries.gn",
+            "who": "bear",
+            "pl": "Mmm… dobranoc.",
+            "en": "Mmm… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pillow",
+      "title": {
+        "pl": "Poduszka dla misia",
+        "en": "A pillow for the bear"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bear.pillow.1",
+              "who": "bear",
+              "pl": "Ooo… ziewam. Śpiący miś.",
+              "en": "Ooh… I'm yawning. Sleepy bear."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "bear"
+          },
+          "lines": [
+            {
+              "id": "bear.pillow.2",
+              "who": "bear",
+              "pl": "Podłożysz mi poduszkę?",
+              "en": "Will you put a pillow under me?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bear.fact.winter",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "wtulony w poduszkę w gawrze",
+        "lines": [
+          {
+            "id": "bear.pillow.gn",
+            "who": "bear",
+            "pl": "Dobranoc… do wiosny.",
+            "en": "Goodnight… until spring."
+          }
+        ]
+      }
+    },
+    {
+      "id": "honey",
+      "title": {
+        "pl": "Kto co lubi?",
+        "en": "Who likes what?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "bear",
+                "b": "honey"
+              },
+              {
+                "a": "squirrel",
+                "b": "orzech-laskowy"
+              },
+              {
+                "a": "hedgehog",
+                "b": "worm"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "bear.honey.1",
+              "who": "bear",
+              "pl": "Co lubi miś? Co lubi wiewiórka?",
+              "en": "What does a bear like? A squirrel?"
+            },
+            {
+              "id": "bear.honey.2",
+              "who": "bear",
+              "pl": "Połączymy każdego z jedzeniem.",
+              "en": "Let's match each one with its food."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bear.fact.berries",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "w gawrze, łapka pod policzkiem",
+        "lines": [
+          {
+            "id": "bear.honey.gn",
+            "who": "bear",
+            "pl": "Pyszne sny. Dobranoc.",
+            "en": "Tasty dreams. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "big",
+      "title": {
+        "pl": "Duże i małe",
+        "en": "Big and small"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "big",
+                "slug": "bear"
+              },
+              {
+                "id": "small",
+                "slug": "mouse"
+              }
+            ],
+            "items": [
+              {
+                "slug": "bear",
+                "group": "big"
+              },
+              {
+                "slug": "tree",
+                "group": "big"
+              },
+              {
+                "slug": "mouse",
+                "group": "small"
+              },
+              {
+                "slug": "acorn",
+                "group": "small"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "bear.big.1",
+              "who": "bear",
+              "pl": "Co jest duże, a co małe?",
+              "en": "What's big and what's small?"
+            },
+            {
+              "id": "bear.big.2",
+              "who": "bear",
+              "pl": "Ja duży, myszka mała.",
+              "en": "I'm big, the mouse is small."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bear.fact.cubs",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "duży miś zwinięty w gawrze",
+        "lines": [
+          {
+            "id": "bear.big.gn",
+            "who": "bear",
+            "pl": "Duży miś śpi. Dobranoc.",
+            "en": "Big bear sleeping. Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "bear",
+      "buzka-misia",
+      "blueberries",
+      "pillow",
+      "honey",
+      "squirrel",
+      "orzech-laskowy",
+      "worm",
+      "mouse",
+      "tree",
+      "acorn"
+    ],
+    "missing": [
+      {
+        "what": "gawra niedźwiedzia (wejście pod korzeniami)",
+        "why": "dom i scena zasypiania",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

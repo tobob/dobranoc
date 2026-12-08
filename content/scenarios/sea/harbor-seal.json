@@ -1,0 +1,281 @@
+{
+  "id": "harbor-seal",
+  "region": "sea",
+  "name": {
+    "pl": "Foka",
+    "en": "Seal"
+  },
+  "art": {
+    "library": "foka",
+    "version": 2,
+    "home": "sea",
+    "extra": [
+      "foka-maluch",
+      "foczka",
+      "fala",
+      "kamien"
+    ]
+  },
+  "voice": "miękki, mruczący, spokojny (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "sounds",
+    "counting"
+  ],
+  "friends": [
+    "walrus",
+    "sea-otter",
+    "polarbear"
+  ],
+  "facts": [
+    {
+      "id": "harbor-seal.fact.water",
+      "pl": "Foka może spać w wodzie. Co jakiś czas wynurza się po powietrze.",
+      "en": "A seal can sleep in the water. Now and then it comes up for air.",
+      "source": "https://www.fisheries.noaa.gov/species/harbor-seal",
+      "check": "pewne (foka pospolita; nie mówimy 'co 30 minut')"
+    },
+    {
+      "id": "harbor-seal.fact.shore",
+      "pl": "Foki odpoczywają na brzegu, na kamieniach i na lodzie.",
+      "en": "Seals rest on the shore, on rocks and on ice.",
+      "source": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-surprising-seals",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "float",
+      "title": {
+        "pl": "Kołysanie na fali",
+        "en": "Rocking on a wave"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "harbor-seal.float.1",
+              "who": "harbor-seal",
+              "pl": "Ufff… jestem śpiąca.",
+              "en": "Phew… I'm sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "fala",
+            "target": "foka"
+          },
+          "lines": [
+            {
+              "id": "harbor-seal.float.2",
+              "who": "harbor-seal",
+              "pl": "Przykryjesz mnie falą?",
+              "en": "Will you tuck me in with a wave?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "harbor-seal.fact.water",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na brzegu, oczy zamknięte",
+        "lines": [
+          {
+            "id": "harbor-seal.float.gn",
+            "who": "harbor-seal",
+            "pl": "Dobranoc… ufff.",
+            "en": "Goodnight… phew."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "pup",
+      "title": {
+        "pl": "Foczka i mama",
+        "en": "Seal and pup"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "harbor-seal.pup.1",
+              "who": "harbor-seal",
+              "pl": "Gdzie jest moja foczka?",
+              "en": "Where's my little seal?"
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "foka",
+                "b": "foka-maluch"
+              },
+              {
+                "a": "mors-2",
+                "b": "mors-maluch"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "harbor-seal.pup.2",
+              "who": "owl",
+              "pl": "Połączmy mamy z maluchami.",
+              "en": "Let's match mamas and babies."
+            },
+            {
+              "id": "harbor-seal.pup.3",
+              "who": "harbor-seal",
+              "pl": "Są razem. Dobrze.",
+              "en": "Together. Good."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "harbor-seal.pup.4",
+              "who": "harbor-seal",
+              "pl": "Mmm… miękko.",
+              "en": "Mmm… soft."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "obok maluszka",
+        "lines": [
+          {
+            "id": "harbor-seal.pup.gn",
+            "who": "harbor-seal",
+            "pl": "Dobranoc, maleńka.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "bark",
+      "title": {
+        "pl": "Kto tak szczeka?",
+        "en": "Who barks like this?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "harbor-seal.bark.1",
+              "who": "harbor-seal",
+              "pl": "Posłuchaj mnie.",
+              "en": "Listen to me."
+            }
+          ]
+        },
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "seal-bark",
+            "options": [
+              "foka",
+              "mewa",
+              "delfin"
+            ],
+            "answer": "foka",
+            "hint": "harbor-seal.bark.5"
+          },
+          "lines": [
+            {
+              "id": "harbor-seal.bark.2",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says this?"
+            },
+            {
+              "id": "harbor-seal.bark.3",
+              "who": "harbor-seal",
+              "pl": "Tak, to ja!",
+              "en": "Yes, it's me!"
+            },
+            {
+              "id": "harbor-seal.bark.5",
+              "who": "owl",
+              "pl": "Ma wąsy i pływa w morzu.",
+              "en": "It has whiskers and swims in the sea."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kamien",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "harbor-seal.bark.4",
+              "who": "owl",
+              "pl": "Policzmy kamienie na brzegu.",
+              "en": "Let's count the stones on the shore."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży na kamieniu",
+        "lines": [
+          {
+            "id": "harbor-seal.bark.gn",
+            "who": "harbor-seal",
+            "pl": "Dobranoc… hau.",
+            "en": "Goodnight… arf."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "foka",
+      "foka-maluch",
+      "foczka",
+      "fala",
+      "kamien",
+      "mors-2",
+      "mors-maluch",
+      "mewa",
+      "delfin"
+    ],
+    "missing": [
+      {
+        "what": "nagranie szczeku/pomruku foki (sound: seal-bark), licencja wolna",
+        "why": "v3",
+        "where": "do znalezienia (np. NOAA, public domain)"
+      }
+    ]
+  }
+}

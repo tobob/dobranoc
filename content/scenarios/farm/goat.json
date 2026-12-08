@@ -1,0 +1,320 @@
+{
+  "id": "goat",
+  "region": "farm",
+  "name": {
+    "pl": "Koza",
+    "en": "Goat"
+  },
+  "art": {
+    "library": "kozlatko",
+    "version": 2,
+    "home": "hay",
+    "channel": null
+  },
+  "voice": "żywy, ale cichutki wieczorem",
+  "age": "2+",
+  "learning": [
+    "sounds",
+    "sorting",
+    "counting"
+  ],
+  "friends": [
+    "edyta",
+    "squirrel",
+    "giraffe"
+  ],
+  "facts": [
+    {
+      "id": "goat.fact.pupil",
+      "pl": "Kozy mają poziome, wąskie źrenice.",
+      "en": "Goats have horizontal, slit-shaped pupils.",
+      "source": "https://en.wikipedia.org/wiki/Goat",
+      "check": "pewne"
+    },
+    {
+      "id": "goat.fact.cud",
+      "pl": "Kozy, tak jak krowy, przeżuwają jedzenie drugi raz.",
+      "en": "Goats, like cows, chew their food a second time.",
+      "source": "https://en.wikipedia.org/wiki/Goat",
+      "check": "pewne (przeżuwacze; sformułowanie 'drugi raz' do sprawdzenia w źródle rolniczym)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "bells",
+      "title": {
+        "pl": "Trzy dzwoneczki",
+        "en": "Three little bells"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "goat.bells.1",
+              "who": "goat",
+              "pl": "Mee… Dzwoneczki cichną.",
+              "en": "Meh… the little bells are quiet."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "dzwonek",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "goat.bells.2",
+              "who": "owl",
+              "pl": "Zdejmijmy trzy dzwoneczki.",
+              "en": "Let's take off three little bells."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "goat.fact.cud",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięte na sianie",
+        "lines": [
+          {
+            "id": "goat.bells.gn",
+            "who": "goat",
+            "pl": "Mee… dobranoc.",
+            "en": "Meh… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "meh",
+      "title": {
+        "pl": "Kto beczy mee?",
+        "en": "Who says meh?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "goat",
+            "options": [
+              "kozlatko",
+              "dog",
+              "duck"
+            ],
+            "answer": "kozlatko",
+            "question": "goat.meh.1"
+          },
+          "lines": [
+            {
+              "id": "goat.meh.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "goat.meh.2",
+              "who": "goat",
+              "pl": "Mee! To ja.",
+              "en": "Meh! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "goat.fact.pupil",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na sianie",
+        "lines": [
+          {
+            "id": "goat.meh.gn",
+            "who": "goat",
+            "pl": "Mee… dobranoc.",
+            "en": "Meh… goodnight."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk kozy",
+        "rysunek dorosłej kozy"
+      ]
+    },
+    {
+      "id": "food",
+      "title": {
+        "pl": "Co dla kogo?",
+        "en": "What's for whom?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "kozlatko",
+              "dog"
+            ],
+            "items": [
+              [
+                "hay",
+                "kozlatko"
+              ],
+              [
+                "bone",
+                "dog"
+              ],
+              [
+                "apple",
+                "kozlatko"
+              ],
+              [
+                "kennel-bowl",
+                "dog"
+              ]
+            ],
+            "question": "goat.food.1"
+          },
+          "lines": [
+            {
+              "id": "goat.food.1",
+              "who": "owl",
+              "pl": "Co lubi koza, a co pies?",
+              "en": "What does the goat like, and the dog?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "goat.food.2",
+              "who": "goat",
+              "pl": "Sianko jest pyszne. Mee.",
+              "en": "Hay is yummy. Meh."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "goat.fact.cud",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży z podwiniętymi nogami",
+        "lines": [
+          {
+            "id": "goat.food.gn",
+            "who": "goat",
+            "pl": "Mee… dobranoc.",
+            "en": "Meh… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "horns",
+      "title": {
+        "pl": "Czyje to różki?",
+        "en": "Whose little horns?"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "horns",
+            "options": [
+              "kozlatko",
+              "sheep",
+              "krowa",
+              "dog"
+            ],
+            "answer": "kozlatko",
+            "question": "goat.horns.1"
+          },
+          "lines": [
+            {
+              "id": "goat.horns.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać dwa różki.",
+              "en": "Who's hiding? Two little horns."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "goat.horns.2",
+              "who": "goat",
+              "pl": "Mee! To ja.",
+              "en": "Meh! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "goat.fact.pupil",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwija się przy mamie",
+        "lines": [
+          {
+            "id": "goat.horns.gn",
+            "who": "goat",
+            "pl": "Mee… dobranoc.",
+            "en": "Meh… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "kozlatko",
+      "dzwonek",
+      "hay",
+      "apple",
+      "bone",
+      "kennel-bowl",
+      "dog",
+      "duck",
+      "sheep",
+      "krowa"
+    ],
+    "missing": [
+      {
+        "what": "koza dorosła",
+        "why": "art główny (mamy tylko koźlątko)",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "koza leżąca na sianie",
+        "why": "poza snu",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

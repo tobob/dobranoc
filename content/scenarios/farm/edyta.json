@@ -1,0 +1,436 @@
+{
+  "id": "edyta",
+  "region": "farm",
+  "name": {
+    "pl": "Edyta",
+    "en": "Edyta the sheep"
+  },
+  "art": {
+    "library": "sheep",
+    "version": 2,
+    "home": "kepka-trawy",
+    "channel": "owca Edyta (reelEdyta, parasol w kopytku)"
+  },
+  "voice": "Edyta: ciepła, pogodna, zapominalska; 3–8 słów, 'Beee!', 'Ooo!', 'yyy…' (persona 'edyta')",
+  "age": "2+",
+  "learning": [
+    "colors",
+    "counting",
+    "sounds",
+    "memory"
+  ],
+  "friends": [
+    "cow",
+    "hedgehog",
+    "owl"
+  ],
+  "facts": [
+    {
+      "id": "edyta.fact.flock",
+      "pl": "Owce śpią blisko siebie. Tak jest cieplej.",
+      "en": "Sheep sleep close together. It's warmer that way.",
+      "source": "https://en.wikipedia.org/wiki/Sheep",
+      "check": "pewne (stado trzyma się razem; ciepło to wyjaśnienie z prototypu, do potwierdzenia przez Boba)"
+    },
+    {
+      "id": "edyta.fact.faces",
+      "pl": "Owce pamiętają twarze przyjaciół.",
+      "en": "Sheep remember the faces of their friends.",
+      "source": "https://en.wikipedia.org/wiki/Sheep",
+      "check": "pewne (badanie Nature 2001: pamiętają ok. 50 owiec przez ponad 2 lata)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "blanket",
+      "title": {
+        "pl": "Edyta pod kocykiem",
+        "en": "Edyta under a blanket"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.blanket.1",
+              "who": "edyta",
+              "pl": "Beee… Jestem śpiąca.",
+              "en": "Baaa… I'm sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "#F4A3B4",
+                "name": "różowy",
+                "id": "pink"
+              },
+              {
+                "color": "#A9CDE8",
+                "name": "niebieski",
+                "id": "blue"
+              },
+              {
+                "color": "#F6E08F",
+                "name": "żółty",
+                "id": "yellow"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "edyta.blanket.2",
+              "who": "edyta",
+              "pl": "Jaki kocyk dziś wybierzemy?",
+              "en": "Which blanket shall we pick tonight?"
+            },
+            {
+              "id": "edyta.blanket.3",
+              "who": "edyta",
+              "pl": "Ooo! Różowy!",
+              "en": "Ooh! Pink!",
+              "on": "pink"
+            },
+            {
+              "id": "edyta.blanket.4",
+              "who": "edyta",
+              "pl": "Ooo! Niebieski!",
+              "en": "Ooh! Blue!",
+              "on": "blue"
+            },
+            {
+              "id": "edyta.blanket.5",
+              "who": "edyta",
+              "pl": "Ooo! Żółty!",
+              "en": "Ooh! Yellow!",
+              "on": "yellow"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "blanket-chosen",
+            "target": "sheep"
+          },
+          "lines": [
+            {
+              "id": "edyta.blanket.6",
+              "who": "edyta",
+              "pl": "Przykryjesz mnie?",
+              "en": "Will you tuck me in?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "edyta.fact.flock",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży pod kocykiem, głowa na poduszce",
+        "lines": [
+          {
+            "id": "edyta.blanket.gn",
+            "who": "edyta",
+            "pl": "Dobranoc… beee…",
+            "en": "Goodnight… baaa…"
+          }
+        ]
+      },
+      "needs": [
+        "kocyki w 3 kolorach rysuje silnik"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "title": {
+        "pl": "Gdzie jest parasol?",
+        "en": "Where is the umbrella?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.umbrella.1",
+              "who": "edyta",
+              "pl": "Idę spać… yyy… Czegoś szukam.",
+              "en": "I'm going to sleep… um… I'm looking for something."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "ball",
+              "umbrella",
+              "bucket"
+            ],
+            "answer": "umbrella",
+            "question": "edyta.umbrella.2",
+            "hint": "edyta.umbrella.3"
+          },
+          "lines": [
+            {
+              "id": "edyta.umbrella.2",
+              "who": "owl",
+              "pl": "Co Edyta trzyma w kopytku?",
+              "en": "What is Edyta holding in her hoof?"
+            },
+            {
+              "id": "edyta.umbrella.3",
+              "who": "owl",
+              "pl": "Coś na deszcz.",
+              "en": "Something for the rain."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.umbrella.4",
+              "who": "edyta",
+              "pl": "Ooo! Jaki grzeczny parasol!",
+              "en": "Ooh! What a good umbrella!"
+            },
+            {
+              "id": "edyta.umbrella.5",
+              "who": "edyta",
+              "pl": "Sam do mnie przyszedł.",
+              "en": "It came to me by itself."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "edyta.fact.faces",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta w kłębek, parasol obok",
+        "lines": [
+          {
+            "id": "edyta.umbrella.gn",
+            "who": "edyta",
+            "pl": "Dziękuję. Dobranoc.",
+            "en": "Thank you. Goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "fence",
+      "title": {
+        "pl": "Owieczki przez płotek",
+        "en": "Sheep over the fence"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.fence.1",
+              "who": "edyta",
+              "pl": "Policzymy razem owieczki?",
+              "en": "Shall we count sheep together?"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "lamb",
+            "n": 5,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "edyta.fence.2",
+              "who": "owl",
+              "pl": "Niech skoczą przez płotek.",
+              "en": "Let them hop over the fence."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.fence.3",
+              "who": "edyta",
+              "pl": "Pięć owieczek. Ooo!",
+              "en": "Five little sheep. Ooh!"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży na wzgórzu, owieczki wokół",
+        "lines": [
+          {
+            "id": "edyta.fence.gn",
+            "who": "edyta",
+            "pl": "Beee… dobranoc.",
+            "en": "Baaa… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "wool",
+      "title": {
+        "pl": "Miękka wełenka",
+        "en": "Soft wool"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.wool.1",
+              "who": "edyta",
+              "pl": "Moja wełna jest miękka.",
+              "en": "My wool is soft."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "edyta.wool.2",
+              "who": "edyta",
+              "pl": "Mmm… tak miło.",
+              "en": "Mmm… that's nice."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "edyta.fact.flock",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży spokojnie, oczy zamknięte",
+        "lines": [
+          {
+            "id": "edyta.wool.gn",
+            "who": "edyta",
+            "pl": "Dobranoc, beee…",
+            "en": "Goodnight, baaa…"
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "who-says",
+      "title": {
+        "pl": "Kto tak mówi?",
+        "en": "Who says that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "sheep",
+            "options": [
+              "sheep",
+              "cow",
+              "dog"
+            ],
+            "answer": "sheep",
+            "question": "edyta.who-says.1"
+          },
+          "lines": [
+            {
+              "id": "edyta.who-says.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "edyta.who-says.2",
+              "who": "edyta",
+              "pl": "Beee! To ja!",
+              "en": "Baaa! That's me!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "edyta.fact.faces",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży przy płotku",
+        "lines": [
+          {
+            "id": "edyta.who-says.gn",
+            "who": "edyta",
+            "pl": "Dobranoc, przyjacielu.",
+            "en": "Goodnight, friend."
+          }
+        ]
+      },
+      "needs": [
+        "dźwięk owcy"
+      ]
+    }
+  ],
+  "assets": {
+    "have": [
+      "sheep",
+      "lamb",
+      "umbrella",
+      "ball",
+      "bucket",
+      "kepka-trawy",
+      "klebek-welny",
+      "owl",
+      "owieczka-po-strzyzeniu"
+    ],
+    "missing": [
+      {
+        "what": "płotek (do liczenia owieczek)",
+        "why": "skok przez płotek w wariancie fence i w finale wieczoru",
+        "where": "brak w bibliotece"
+      },
+      {
+        "what": "kocyki w 3 kolorach",
+        "why": "wariant blanket (prototyp rysuje je w kodzie)",
+        "where": "src/scenes/edyta-blanket/blanket.tsx"
+      },
+      {
+        "what": "owca śpiąca (zamknięte oczy, pod kocykiem)",
+        "why": "poza snu",
+        "where": "kanał: miny sleepy"
+      }
+    ]
+  }
+}

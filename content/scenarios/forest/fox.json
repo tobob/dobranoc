@@ -1,0 +1,311 @@
+{
+  "id": "fox",
+  "region": "forest",
+  "name": {
+    "pl": "Lis",
+    "en": "Fox"
+  },
+  "art": {
+    "library": "fox",
+    "version": 6,
+    "home": "tree",
+    "channel": "fox z odcinka bob-pszczoly-slady"
+  },
+  "voice": "cichy, łagodny, trochę ciekawski; persona do dopisania w personas.json",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "tracks",
+    "mother-baby"
+  ],
+  "friends": [
+    "hare",
+    "owl",
+    "arcticfox"
+  ],
+  "facts": [
+    {
+      "id": "fox.fact.tail",
+      "pl": "Lis zwija się w kłębek i przykrywa nos puszystym ogonem.",
+      "en": "A fox curls up and covers its nose with its fluffy tail.",
+      "source": "https://www.wildlifeonline.me.uk/animals/article/red-fox-dens-earths-resting-sites",
+      "check": "pewne"
+    },
+    {
+      "id": "fox.fact.line",
+      "pl": "Lis stawia łapy w jednej linii, ślad za śladem.",
+      "en": "A fox puts its paws in a straight line, one print after another.",
+      "source": "https://www.woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/",
+      "check": "pewne"
+    },
+    {
+      "id": "fox.fact.family",
+      "pl": "Lisiątka mieszkają z mamą w norze.",
+      "en": "Fox cubs live with their mum in a den.",
+      "source": "https://www.wildlifeonline.me.uk/animals/article/red-fox-dens-earths-resting-sites",
+      "check": "do sprawdzenia: źródło mówi o norach i lisicy z młodymi, doczytać dokładne zdanie"
+    }
+  ],
+  "variants": [
+    {
+      "id": "tail",
+      "title": {
+        "pl": "Puszysty ogon",
+        "en": "Fluffy tail"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "fox.tail.1",
+              "who": "fox",
+              "pl": "Pogłaszczesz mój ogon?",
+              "en": "Will you stroke my tail?"
+            },
+            {
+              "id": "fox.tail.2",
+              "who": "fox",
+              "pl": "Ooo… jak ciepło.",
+              "en": "Ooh… so warm."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fox.fact.tail",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kłębek, nos pod ogonem",
+        "lines": [
+          {
+            "id": "fox.tail.gn",
+            "who": "fox",
+            "pl": "Dobranoc… ogonku.",
+            "en": "Goodnight… little tail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tracks",
+      "title": {
+        "pl": "Czyje to ślady?",
+        "en": "Whose tracks are these?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "fox.tracks.1",
+            "options": [
+              {
+                "slug": "slady-lisa"
+              },
+              {
+                "slug": "slady-kota"
+              },
+              {
+                "slug": "slady-sarny"
+              }
+            ],
+            "answer": "slady-lisa",
+            "hint": "fox.tracks.2"
+          },
+          "lines": [
+            {
+              "id": "fox.tracks.1",
+              "who": "fox",
+              "pl": "Które ślady są lisa?",
+              "en": "Which tracks are the fox's?"
+            },
+            {
+              "id": "fox.tracks.2",
+              "who": "fox",
+              "pl": "Moje idą w jednej linii.",
+              "en": "Mine go in a straight line."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fox.fact.line",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "zwinięty w kłębek na liściach",
+        "lines": [
+          {
+            "id": "fox.tracks.gn",
+            "who": "fox",
+            "pl": "Dobranoc, śladki.",
+            "en": "Goodnight, little tracks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cub",
+      "title": {
+        "pl": "Mama i lisiątko",
+        "en": "Mum and cub"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "fox",
+                "b": "mlode-lisiatko"
+              },
+              {
+                "a": "hedgehog",
+                "b": "jezyk"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "fox.cub.1",
+              "who": "fox",
+              "pl": "Kto jest czyj? Połączymy?",
+              "en": "Who belongs to whom? Shall we match?"
+            },
+            {
+              "id": "fox.cub.2",
+              "who": "fox",
+              "pl": "Mama i maluch razem.",
+              "en": "Mum and little one together."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "fox.fact.family",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "lisica przytula lisiątko",
+        "lines": [
+          {
+            "id": "fox.cub.gn",
+            "who": "fox",
+            "pl": "Dobranoc, maluszku.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "peek",
+      "title": {
+        "pl": "Kto się schował?",
+        "en": "Who is hiding?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ears",
+            "options": [
+              {
+                "slug": "fox"
+              },
+              {
+                "slug": "hedgehog"
+              },
+              {
+                "slug": "bear"
+              }
+            ],
+            "answer": "fox",
+            "hint": "fox.peek.2"
+          },
+          "lines": [
+            {
+              "id": "fox.peek.1",
+              "who": "fox",
+              "pl": "Widać tylko uszka. Kto to?",
+              "en": "Only ears peek out. Who is it?"
+            },
+            {
+              "id": "fox.peek.2",
+              "who": "fox",
+              "pl": "Rude i spiczaste.",
+              "en": "Red and pointy."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "fox.peek.3",
+              "who": "fox",
+              "pl": "Tak, to ja! Dobranoc.",
+              "en": "Yes, it's me! Goodnight."
+            }
+          ]
+        }
+      ],
+      "needs": [
+        "peek:ears"
+      ],
+      "sleep": {
+        "pose": "zwinięty w kłębek, ogon na nosie",
+        "lines": [
+          {
+            "id": "fox.peek.gn",
+            "who": "fox",
+            "pl": "Ćśś… śpię.",
+            "en": "Shh… I'm sleeping."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "fox",
+      "mlode-lisiatko",
+      "slady-lisa",
+      "slady-kota",
+      "slady-sarny",
+      "hedgehog",
+      "jezyk",
+      "bear"
+    ],
+    "missing": [
+      {
+        "what": "nora lisa (wejście w pagórku)",
+        "why": "dom lisa, scena zasypiania",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "lisica zwinięta w kłębek (poza snu)",
+        "why": "poza snu",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "wycięcie 'uszy' (peek) lisa",
+        "why": "mechanika hide",
+        "where": "silnik, z rysunku fox"
+      }
+    ]
+  }
+}

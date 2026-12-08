@@ -1,0 +1,311 @@
+{
+  "id": "cow",
+  "region": "farm",
+  "name": {
+    "pl": "Krowa",
+    "en": "Cow"
+  },
+  "art": {
+    "library": "krowa",
+    "version": 1,
+    "home": "hay",
+    "channel": null
+  },
+  "voice": "niski, łagodny, powolny",
+  "age": "2+",
+  "learning": [
+    "sounds",
+    "mothers and babies",
+    "food"
+  ],
+  "friends": [
+    "horse",
+    "edyta",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "cow.fact.lie",
+      "pl": "Krowy śpią głęboko, kiedy leżą.",
+      "en": "Cows sleep deeply when they lie down.",
+      "source": "https://en.wikipedia.org/wiki/Cattle",
+      "check": "pewne (cytat: 'lie down to sleep deeply', średnio ok. 4 h snu na dobę)"
+    },
+    {
+      "id": "cow.fact.cud",
+      "pl": "Krowy przeżuwają trawę po raz drugi.",
+      "en": "Cows chew their food a second time.",
+      "source": "https://en.wikipedia.org/wiki/Cattle",
+      "check": "pewne (przeżuwanie, 'chewing the cud')"
+    }
+  ],
+  "variants": [
+    {
+      "id": "hay",
+      "title": {
+        "pl": "Sianko pod bok",
+        "en": "Hay to lie on"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cow.hay.1",
+              "who": "cow",
+              "pl": "Muu… Pora się położyć.",
+              "en": "Moo… Time to lie down."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "hay",
+            "target": "krowa"
+          },
+          "lines": [
+            {
+              "id": "cow.hay.2",
+              "who": "cow",
+              "pl": "Posłałoby się sianko…",
+              "en": "Some hay would be nice…"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cow.fact.lie",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży na sianie, podwinięte nogi",
+        "lines": [
+          {
+            "id": "cow.hay.gn",
+            "who": "cow",
+            "pl": "Muu… dobranoc.",
+            "en": "Moo… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "moo",
+      "title": {
+        "pl": "Kto mówi muu?",
+        "en": "Who says moo?"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "cow",
+            "options": [
+              "krowa",
+              "dog"
+            ],
+            "answer": "krowa",
+            "question": "cow.moo.1"
+          },
+          "lines": [
+            {
+              "id": "cow.moo.1",
+              "who": "owl",
+              "pl": "Kto tak mówi?",
+              "en": "Who says that?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cow.moo.2",
+              "who": "cow",
+              "pl": "Muu! To ja.",
+              "en": "Moo! That's me."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cow.fact.cud",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży i spokojnie przeżuwa",
+        "lines": [
+          {
+            "id": "cow.moo.gn",
+            "who": "cow",
+            "pl": "Muu… śpij dobrze.",
+            "en": "Moo… sleep well."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "mamas",
+      "title": {
+        "pl": "Mama i maluch",
+        "en": "Mum and baby"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cow.mamas.1",
+              "who": "cow",
+              "pl": "Gdzie moje cielątko?",
+              "en": "Where's my little calf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "krowa",
+                "cielatko"
+              ],
+              [
+                "hen",
+                "chick"
+              ],
+              [
+                "pig",
+                "prosiaczek"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "cow.mamas.2",
+              "who": "owl",
+              "pl": "Każda mama ma swojego malucha.",
+              "en": "Every mum has her little one."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cow.mamas.3",
+              "who": "cow",
+              "pl": "Jesteśmy razem. Muu…",
+              "en": "We're together. Moo…"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży, cielątko tuż obok",
+        "lines": [
+          {
+            "id": "cow.mamas.gn",
+            "who": "cow",
+            "pl": "Dobranoc, maleńkie.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "milk",
+      "title": {
+        "pl": "Co pije cielątko?",
+        "en": "What does the calf drink?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "apple",
+              "milk",
+              "carrot"
+            ],
+            "answer": "milk",
+            "question": "cow.milk.1",
+            "hint": "cow.milk.2"
+          },
+          "lines": [
+            {
+              "id": "cow.milk.1",
+              "who": "owl",
+              "pl": "Co pije małe cielątko?",
+              "en": "What does a little calf drink?"
+            },
+            {
+              "id": "cow.milk.2",
+              "who": "owl",
+              "pl": "Coś białego.",
+              "en": "Something white."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "cow.milk.3",
+              "who": "cow",
+              "pl": "Mleko od mamy. Muu.",
+              "en": "Mum's milk. Moo."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "cow.fact.lie",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "leży, cielątko śpi przy niej",
+        "lines": [
+          {
+            "id": "cow.milk.gn",
+            "who": "cow",
+            "pl": "Śpij, maleńkie. Muu…",
+            "en": "Sleep, little one. Moo…"
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "krowa",
+      "cielatko",
+      "hay",
+      "milk",
+      "apple",
+      "carrot",
+      "chick",
+      "prosiaczek",
+      "dog"
+    ],
+    "missing": [
+      {
+        "what": "krowa leżąca",
+        "why": "poza snu (leży na sianie)",
+        "where": "nowa poza"
+      }
+    ]
+  }
+}

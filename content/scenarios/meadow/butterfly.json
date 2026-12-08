@@ -1,0 +1,308 @@
+{
+  "id": "butterfly",
+  "region": "meadow",
+  "name": {
+    "pl": "Motyl",
+    "en": "Butterfly"
+  },
+  "art": {
+    "library": "butterfly",
+    "version": 3,
+    "home": "motyl-na-kwiatku",
+    "channel": "odcinek bob-pszczoly-motyle (cykl życia, pawik)"
+  },
+  "voice": "lekki, miękki, trochę marzycielski; nowa persona 'butterfly'",
+  "age": "2+",
+  "learning": [
+    "life cycle",
+    "colors",
+    "animals"
+  ],
+  "friends": [
+    "bees",
+    "ladybug",
+    "rabbit"
+  ],
+  "facts": [
+    {
+      "id": "butterfly.fact.feet",
+      "pl": "Motyl smakuje nóżkami.",
+      "en": "A butterfly tastes with its feet.",
+      "source": "https://carleton.ca/biology/cu-faq/do-butterflies-really-taste-through-their-feet/",
+      "check": "pewne"
+    },
+    {
+      "id": "butterfly.fact.life",
+      "pl": "Motyl był kiedyś gąsienicą, a potem poczwarką.",
+      "en": "A butterfly was once a caterpillar, and then a chrysalis.",
+      "source": "https://www.britannica.com/animal/butterfly",
+      "check": "pewne"
+    },
+    {
+      "id": "butterfly.fact.nectar",
+      "pl": "Motyle piją nektar z kwiatków.",
+      "en": "Butterflies drink nectar from flowers.",
+      "source": "https://www.usda.gov/media/blog/2012/06/07/butterflies-and-pollination",
+      "check": "do sprawdzenia: URL wskazać przy nagraniu (alternatywa: odcinek bob-pszczoly-motyle, USDA Forest Service)"
+    },
+    {
+      "id": "butterfly.fact.rest",
+      "pl": "Na noc motyle siadają na liściach ze złożonymi skrzydłami.",
+      "en": "At night butterflies rest on leaves with their wings folded.",
+      "source": "https://www.britannica.com/animal/butterfly",
+      "check": "do sprawdzenia: odpoczynek nocny, źródło do potwierdzenia"
+    }
+  ],
+  "variants": [
+    {
+      "id": "life",
+      "title": {
+        "pl": "Z gąsienicy motyl",
+        "en": "From caterpillar to butterfly"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "butterfly.life.1",
+              "who": "butterfly",
+              "pl": "Kiedyś byłam gąsienicą.",
+              "en": "Once I was a caterpillar."
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "gasienica",
+              "poczwarka-motyla",
+              "butterfly"
+            ],
+            "labels": [
+              "gąsienica",
+              "poczwarka",
+              "motyl"
+            ]
+          },
+          "lines": [
+            {
+              "id": "butterfly.life.2",
+              "who": "owl",
+              "pl": "Co było najpierw?",
+              "en": "What came first?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "butterfly.fact.life",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "motyl ze złożonymi skrzydłami na liściu",
+        "lines": [
+          {
+            "id": "butterfly.life.gn",
+            "who": "butterfly",
+            "pl": "Dobranoc, listku.",
+            "en": "Goodnight, little leaf."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "colors",
+      "title": {
+        "pl": "Motyle w kolorach",
+        "en": "Butterflies in colours"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "butterfly.colors.1",
+              "who": "butterfly",
+              "pl": "Na łące jest nas dużo.",
+              "en": "There are many of us in the meadow."
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "slug": "bielinek",
+                "color": "biały"
+              },
+              {
+                "slug": "cytrynek",
+                "color": "żółty"
+              },
+              {
+                "slug": "modraszek",
+                "color": "niebieski"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "butterfly.colors.2",
+              "who": "owl",
+              "pl": "Którego motyla spotkamy?",
+              "en": "Which butterfly shall we meet?"
+            },
+            {
+              "id": "butterfly.colors.3",
+              "who": "butterfly",
+              "pl": "Biały! Jak chmurka.",
+              "en": "White! Like a little cloud.",
+              "on": "bielinek"
+            },
+            {
+              "id": "butterfly.colors.4",
+              "who": "butterfly",
+              "pl": "Cytrynowy! Jak słońce.",
+              "en": "Lemon yellow! Like the sun.",
+              "on": "cytrynek"
+            },
+            {
+              "id": "butterfly.colors.5",
+              "who": "butterfly",
+              "pl": "Niebieski! Jak niebo.",
+              "en": "Blue! Like the sky.",
+              "on": "modraszek"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "butterfly.fact.nectar",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "motyl na kwiatku z zamkniętymi skrzydłami",
+        "lines": [
+          {
+            "id": "butterfly.colors.gn",
+            "who": "butterfly",
+            "pl": "Dobranoc, kwiatku.",
+            "en": "Goodnight, little flower."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "feet",
+      "title": {
+        "pl": "Nóżki, które smakują",
+        "en": "Feet that taste"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "butterfly.feet.1",
+              "who": "butterfly",
+              "pl": "Siadam na kwiatku. Smakuję nóżkami.",
+              "en": "I land on a flower. I taste with my feet."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              [
+                "gasienica",
+                "leaf"
+              ],
+              [
+                "butterfly",
+                "flower"
+              ]
+            ]
+          },
+          "lines": [
+            {
+              "id": "butterfly.feet.2",
+              "who": "owl",
+              "pl": "Kto lubi co?",
+              "en": "Who likes what?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "butterfly"
+          },
+          "lines": [
+            {
+              "id": "butterfly.feet.3",
+              "who": "butterfly",
+              "pl": "Przykryjesz mnie listkiem?",
+              "en": "Will you cover me with a leaf?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "butterfly.fact.feet",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "motyl pod listkiem",
+        "lines": [
+          {
+            "id": "butterfly.feet.gn",
+            "who": "butterfly",
+            "pl": "Dobranoc… cicho.",
+            "en": "Goodnight… hush."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "butterfly",
+      "gasienica",
+      "poczwarka-motyla",
+      "bielinek",
+      "cytrynek",
+      "modraszek",
+      "motyl-na-kwiatku",
+      "motylek-w-kropki",
+      "leaf",
+      "flower",
+      "rusalka-pawik"
+    ],
+    "missing": [
+      {
+        "what": "motyl ze złożonymi skrzydłami na liściu (pose snu)",
+        "why": "poza snu",
+        "where": ""
+      },
+      {
+        "what": "jajeczka motyla jako osobny krok (jest jajeczka-motyla-na-lisciu)",
+        "why": "opcja czwartego kroku sequence",
+        "where": "jest w bibliotece"
+      }
+    ]
+  }
+}

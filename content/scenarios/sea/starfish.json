@@ -1,0 +1,290 @@
+{
+  "id": "starfish",
+  "region": "sea",
+  "name": {
+    "pl": "Rozgwiazda",
+    "en": "Starfish"
+  },
+  "art": {
+    "library": "rozgwiazda",
+    "version": 4,
+    "home": "sea",
+    "extra": [
+      "star",
+      "moon",
+      "sun",
+      "fala"
+    ]
+  },
+  "voice": "ciche, bardzo powolne, szeptane (brak persony)",
+  "age": "3+",
+  "learning": [
+    "shapes",
+    "counting",
+    "sorting",
+    "day-night"
+  ],
+  "friends": [
+    "crab",
+    "jellyfish",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "starfish.fact.eyes",
+      "pl": "Rozgwiazda nie ma mózgu, ale na końcach ramion ma maleńkie oczka.",
+      "en": "A starfish has no brain, but tiny eyes at the tips of its arms.",
+      "source": "https://www.nationalgeographic.com/science/article/140107-starfish-sea-star-eyes-coral-reef-ocean-animal-science",
+      "check": "do sprawdzenia: badanie dotyczy gatunku Linckia laevigata; plus: wiele rozgwiazd ma 5 ramion, ale nie wszystkie (inne gatunki mają więcej) - potwierdzić przed nagraniem, czy mówimy 'rozgwiazdy'"
+    },
+    {
+      "id": "starfish.fact.five",
+      "pl": "Wiele rozgwiazd ma pięć ramion.",
+      "en": "Many starfish have five arms.",
+      "source": "https://oceanconservancy.org/blog/2019/01/03/7-facts-sea-stars-world/",
+      "check": "do sprawdzenia: URL niezweryfikowany (nie otwierany); fakt używany w kroku count"
+    }
+  ],
+  "variants": [
+    {
+      "id": "arms",
+      "title": {
+        "pl": "Pięć ramion",
+        "en": "Five arms"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "starfish.arms.1",
+              "who": "starfish",
+              "pl": "Mam ramiona jak gwiazda.",
+              "en": "I have arms like a star."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "rozgwiazda",
+            "n": 5,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "starfish.arms.2",
+              "who": "owl",
+              "pl": "Policzmy ramiona.",
+              "en": "Let's count the arms."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "starfish.fact.eyes",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "rozłożona na piasku",
+        "lines": [
+          {
+            "id": "starfish.arms.gn",
+            "who": "starfish",
+            "pl": "Dobranoc… ramiona odpoczywają.",
+            "en": "Goodnight… my arms are resting."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stars",
+      "title": {
+        "pl": "Gwiazdy w morzu i na niebie",
+        "en": "Stars in the sea and sky"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "starfish.stars.1",
+              "who": "starfish",
+              "pl": "Jestem gwiazdą w morzu.",
+              "en": "I'm a star in the sea."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "rozgwiazda",
+                "b": "star"
+              },
+              {
+                "a": "moon",
+                "b": "sun"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "starfish.stars.2",
+              "who": "owl",
+              "pl": "Kto jest do kogo podobny?",
+              "en": "Who looks like whom?"
+            }
+          ]
+        },
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              "niebo",
+              "morze"
+            ],
+            "items": [
+              {
+                "art": "star",
+                "group": "niebo"
+              },
+              {
+                "art": "moon",
+                "group": "niebo"
+              },
+              {
+                "art": "rozgwiazda",
+                "group": "morze"
+              },
+              {
+                "art": "fala",
+                "group": "morze"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "starfish.stars.3",
+              "who": "owl",
+              "pl": "Co świeci na niebie, a co leży w morzu?",
+              "en": "What shines in the sky, what lies in the sea?"
+            },
+            {
+              "id": "starfish.stars.4",
+              "who": "starfish",
+              "pl": "Dobrze. Każde na swoim miejscu.",
+              "en": "Good. Each in its place."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "rozłożona na piasku",
+        "lines": [
+          {
+            "id": "starfish.stars.gn",
+            "who": "starfish",
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, little stars."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "peek",
+      "title": {
+        "pl": "Ramię wyjrzało",
+        "en": "An arm peeks out"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "starfish.peek.1",
+              "who": "starfish",
+              "pl": "Chowam się w piasku.",
+              "en": "I'm hiding in the sand."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "ramię",
+            "options": [
+              "rozgwiazda",
+              "krab"
+            ],
+            "answer": "rozgwiazda"
+          },
+          "lines": [
+            {
+              "id": "starfish.peek.2",
+              "who": "owl",
+              "pl": "Kto się schował?",
+              "en": "Who is hiding?"
+            },
+            {
+              "id": "starfish.peek.3",
+              "who": "starfish",
+              "pl": "Tak, rozgwiazda!",
+              "en": "Yes, a starfish!"
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "starfish.peek.4",
+              "who": "starfish",
+              "pl": "Mmm… przyjemnie.",
+              "en": "Mmm… lovely."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zakopana lekko w piasku",
+        "lines": [
+          {
+            "id": "starfish.peek.gn",
+            "who": "starfish",
+            "pl": "Dobranoc… cicho.",
+            "en": "Goodnight… quietly."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "rozgwiazda",
+      "star",
+      "moon",
+      "sun",
+      "fala",
+      "krab"
+    ],
+    "missing": [
+      {
+        "what": "rozgwiazda zakopana w piasku (poza snu)",
+        "why": "v3",
+        "where": "nowy rysunek lub silnik przycina"
+      }
+    ]
+  }
+}

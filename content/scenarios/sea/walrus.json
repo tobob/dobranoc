@@ -1,0 +1,254 @@
+{
+  "id": "walrus",
+  "region": "sea",
+  "name": {
+    "pl": "Mors",
+    "en": "Walrus"
+  },
+  "art": {
+    "library": "mors",
+    "version": 3,
+    "home": "iceberg",
+    "extra": [
+      "mors-2",
+      "mors-maluch"
+    ]
+  },
+  "voice": "gruby, cichy, niski pomruk (brak persony)",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "counting",
+    "family"
+  ],
+  "friends": [
+    "harbor-seal",
+    "penguin",
+    "reindeer"
+  ],
+  "facts": [
+    {
+      "id": "walrus.fact.together",
+      "pl": "Morsy odpoczywają razem, blisko siebie, na lodzie albo na brzegu.",
+      "en": "Walruses rest together, close to each other, on ice or on the shore.",
+      "source": "https://ocean.si.edu/ocean-life/marine-mammals/walrus-ice",
+      "check": "pewne"
+    },
+    {
+      "id": "walrus.fact.tusks",
+      "pl": "Mors potrafi oprzeć kły o lód i odpoczywać w wodzie.",
+      "en": "A walrus can rest its tusks on the ice and nap in the water.",
+      "source": "https://www.livescience.com/62041-walrus-hooks-teeth-on-ice.html",
+      "check": "do sprawdzenia: opis jednego obserwowanego morsa (USGS); lepsze źródło naukowe do potwierdzenia"
+    }
+  ],
+  "variants": [
+    {
+      "id": "together",
+      "title": {
+        "pl": "Razem na lodzie",
+        "en": "Together on the ice"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "walrus.together.1",
+              "who": "walrus",
+              "pl": "Brrr… chodźcie obok.",
+              "en": "Brrr… come close."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "mors",
+            "n": 4,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "walrus.together.2",
+              "who": "owl",
+              "pl": "Policzmy morsy.",
+              "en": "Let's count the walruses."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "walrus.fact.together",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "na lodzie, obok innych morsów",
+        "lines": [
+          {
+            "id": "walrus.together.gn",
+            "who": "walrus",
+            "pl": "Dobranoc, kumple.",
+            "en": "Goodnight, friends."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "tusks",
+      "title": {
+        "pl": "Kły i lód",
+        "en": "Tusks and ice"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "walrus.tusks.1",
+              "who": "walrus",
+              "pl": "Mam dwa duże kły.",
+              "en": "I have two big tusks."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "kły",
+            "options": [
+              "mors",
+              "foka",
+              "pingwin"
+            ],
+            "answer": "mors"
+          },
+          "lines": [
+            {
+              "id": "walrus.tusks.2",
+              "who": "owl",
+              "pl": "Kto ma takie kły?",
+              "en": "Who has tusks like these?"
+            },
+            {
+              "id": "walrus.tusks.3",
+              "who": "walrus",
+              "pl": "Tak, mors!",
+              "en": "Yes, a walrus!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "walrus.fact.tusks",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "w wodzie, kły oparte na lodzie",
+        "lines": [
+          {
+            "id": "walrus.tusks.gn",
+            "who": "walrus",
+            "pl": "Dobranoc… nie odpłynę.",
+            "en": "Goodnight… I won't float away."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "pup",
+      "title": {
+        "pl": "Maluch i kocyk",
+        "en": "Pup and blanket"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "walrus.pup.1",
+              "who": "walrus",
+              "pl": "Mój maluszek jest śpiący.",
+              "en": "My little one is sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "mors",
+                "b": "mors-maluch"
+              },
+              {
+                "a": "foka",
+                "b": "foka-maluch"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "walrus.pup.2",
+              "who": "owl",
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose baby is whose?"
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "koc-piknikowy",
+            "target": "mors-maluch"
+          },
+          "lines": [
+            {
+              "id": "walrus.pup.3",
+              "who": "walrus",
+              "pl": "Przykryjesz maluszka?",
+              "en": "Will you tuck the baby in?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "pod kocykiem obok maluszka",
+        "lines": [
+          {
+            "id": "walrus.pup.gn",
+            "who": "walrus",
+            "pl": "Dobranoc, maluszku.",
+            "en": "Goodnight, little one."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "mors",
+      "mors-2",
+      "mors-maluch",
+      "foka",
+      "foka-maluch",
+      "pingwin",
+      "koc-piknikowy"
+    ],
+    "missing": [
+      {
+        "what": "mors w wodzie z kłami na lodzie",
+        "why": "v2 (poza)",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

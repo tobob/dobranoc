@@ -1,0 +1,372 @@
+{
+  "id": "owl",
+  "region": "forest",
+  "name": {
+    "pl": "Pan Sowa",
+    "en": "Mr Owl"
+  },
+  "art": {
+    "library": "owl",
+    "version": 4,
+    "home": "tree",
+    "channel": "owl, Pan Sowa z kanału (bob-pszczoly-sen-zimowy)"
+  },
+  "voice": "sowa-michael, ciepły, spokojny; Pan Sowa przewodnik (CONCEPT §3)",
+  "age": "2+",
+  "learning": [
+    "day-night",
+    "counting",
+    "sounds",
+    "sequence"
+  ],
+  "friends": [
+    "bat",
+    "hedgehog",
+    "frog"
+  ],
+  "facts": [
+    {
+      "id": "owl.fact.night",
+      "pl": "Sowy są aktywne nocą. W dzień odpoczywają.",
+      "en": "Owls are active at night. They rest by day.",
+      "source": "https://kids.britannica.com/students/article/owl/332197",
+      "check": "pewne"
+    },
+    {
+      "id": "owl.fact.silent",
+      "pl": "Sowy latają prawie bezgłośnie, bo mają miękkie piórka.",
+      "en": "Owls fly almost silently, thanks to their soft feathers.",
+      "source": "https://www.audubon.org/magazine/silent-flight-of-owls-explained",
+      "check": "pewne"
+    },
+    {
+      "id": "owl.fact.eyes",
+      "pl": "Sowa nie rusza oczami, więc kręci głową.",
+      "en": "An owl can't move its eyes, so it turns its head.",
+      "source": "https://www.adfg.alaska.gov/index.cfm?adfg=owls.features",
+      "check": "pewne"
+    },
+    {
+      "id": "owl.fact.ears",
+      "pl": "Sowa ma bardzo dobry słuch.",
+      "en": "An owl has very good hearing.",
+      "source": "https://www.adfg.alaska.gov/index.cfm?adfg=owls.features",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "watch",
+      "title": {
+        "pl": "Czuwanie",
+        "en": "Keeping watch"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "owl.watch.1",
+              "who": "owl",
+              "pl": "Uuu-hu… Wszyscy już śpią?",
+              "en": "Hoo-hoo… is everyone asleep?"
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "owl.watch.2",
+              "who": "owl",
+              "pl": "Zapalimy trzy gwiazdki dla lasu.",
+              "en": "Let's light three stars for the forest."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "owl.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "siedzi na gałęzi z otwartymi oczami; czuwa",
+        "lines": [
+          {
+            "id": "owl.watch.gn",
+            "who": "owl",
+            "pl": "Ja popilnuję. Dobranoc, lesie.",
+            "en": "I'll keep watch. Goodnight, forest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hoo",
+      "title": {
+        "pl": "Kto tak mówi?",
+        "en": "Who says that?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sound",
+          "params": {
+            "sound": "owl-hoot",
+            "options": [
+              {
+                "slug": "owl"
+              },
+              {
+                "slug": "mouse"
+              },
+              {
+                "slug": "bird"
+              }
+            ],
+            "answer": "owl"
+          },
+          "lines": [
+            {
+              "id": "owl.hoo.1",
+              "who": "owl",
+              "pl": "Uuu-hu! Kto tak mówi?",
+              "en": "Hoo-hoo! Who says that?"
+            },
+            {
+              "id": "owl.hoo.2",
+              "who": "owl",
+              "pl": "Tak, to ja. Uuu-hu.",
+              "en": "Yes, it's me. Hoo-hoo."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "owl.fact.ears",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "sound:owl-hoot"
+      ],
+      "sleep": {
+        "pose": "na gałęzi, jedno oko mruga",
+        "lines": [
+          {
+            "id": "owl.hoo.gn",
+            "who": "owl",
+            "pl": "Cichutko… dobranoc.",
+            "en": "Quietly… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "daynight",
+      "title": {
+        "pl": "Dzień i noc",
+        "en": "Day and night"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "sort",
+          "params": {
+            "groups": [
+              {
+                "id": "day",
+                "slug": "sun"
+              },
+              {
+                "id": "night",
+                "slug": "moon"
+              }
+            ],
+            "items": [
+              {
+                "slug": "squirrel",
+                "group": "day"
+              },
+              {
+                "slug": "bird",
+                "group": "day"
+              },
+              {
+                "slug": "owl",
+                "group": "night"
+              },
+              {
+                "slug": "hedgehog",
+                "group": "night"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "owl.daynight.1",
+              "who": "owl",
+              "pl": "Kto lubi dzień, a kto noc?",
+              "en": "Who likes the day, and who the night?"
+            },
+            {
+              "id": "owl.daynight.2",
+              "who": "owl",
+              "pl": "Wiewiórka dzień, jeżyk noc.",
+              "en": "Squirrel likes day, hedgehog night."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "owl.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "na gałęzi pod księżycem",
+        "lines": [
+          {
+            "id": "owl.daynight.gn",
+            "who": "owl",
+            "pl": "Dobranoc, dniu. Dzień dobry, nocy.",
+            "en": "Goodnight, day. Hello, night."
+          }
+        ]
+      }
+    },
+    {
+      "id": "head",
+      "title": {
+        "pl": "Kręcę głową",
+        "en": "Turning my head"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "owl.head.1",
+              "who": "owl",
+              "pl": "Pogłaskasz mnie po piórkach?",
+              "en": "Will you stroke my feathers?"
+            },
+            {
+              "id": "owl.head.2",
+              "who": "owl",
+              "pl": "Mmm… jakie miękkie.",
+              "en": "Mmm… so soft."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "owl.fact.eyes",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "kręci głową, potem mruga powoli",
+        "lines": [
+          {
+            "id": "owl.head.gn",
+            "who": "owl",
+            "pl": "Uuu… dobranoc.",
+            "en": "Hoo… goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sky",
+      "title": {
+        "pl": "Co po kolei na niebie?",
+        "en": "What comes next in the sky?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "sun",
+              "moon",
+              "star"
+            ]
+          },
+          "lines": [
+            {
+              "id": "owl.sky.1",
+              "who": "owl",
+              "pl": "Co wchodzi na niebo po kolei?",
+              "en": "What comes up in the sky, one by one?"
+            },
+            {
+              "id": "owl.sky.2",
+              "who": "owl",
+              "pl": "Słońce, księżyc, gwiazdy.",
+              "en": "Sun, moon, stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "owl.fact.silent",
+          "lines": []
+        }
+      ],
+      "needs": [],
+      "sleep": {
+        "pose": "na gałęzi, gwiazdy nad głową",
+        "lines": [
+          {
+            "id": "owl.sky.gn",
+            "who": "owl",
+            "pl": "Gwiazdy już są. Dobranoc.",
+            "en": "The stars are out. Goodnight."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "owl",
+      "sowa-buzka",
+      "tree",
+      "star",
+      "moon",
+      "sun",
+      "bird",
+      "squirrel",
+      "hedgehog",
+      "mouse"
+    ],
+    "missing": [
+      {
+        "what": "dziupla w drzewie dla Sowy",
+        "why": "dom Sowy, scena zasypiania",
+        "where": "nowy rysunek"
+      },
+      {
+        "what": "dźwięk owl-hoot (nagranie, nie rysunek)",
+        "why": "wariant hoo",
+        "where": "potok dźwięku"
+      }
+    ]
+  }
+}

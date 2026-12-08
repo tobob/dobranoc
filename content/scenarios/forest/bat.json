@@ -1,0 +1,289 @@
+{
+  "id": "bat",
+  "region": "forest",
+  "name": {
+    "pl": "Nietoperz",
+    "en": "Bat"
+  },
+  "art": {
+    "library": "bird",
+    "version": null,
+    "home": "star",
+    "channel": "nietoperze w jaskini z odcinka bob-pszczoly-sen-zimowy",
+    "stand_in": "bird (nietoperz: zastępczo ptaszek, do czasu rysunku nietoperza)"
+  },
+  "voice": "szeptem, delikatny",
+  "age": "2+",
+  "learning": [
+    "night",
+    "counting",
+    "respect-for-animals"
+  ],
+  "friends": [
+    "owl",
+    "firefly",
+    "hedgehog"
+  ],
+  "facts": [
+    {
+      "id": "bat.fact.night",
+      "pl": "Nietoperze budzą się o zmroku i latają nocą.",
+      "en": "Bats wake at dusk and fly at night.",
+      "source": "https://www.bats.org.uk/about-bats",
+      "check": "pewne"
+    },
+    {
+      "id": "bat.fact.hang",
+      "pl": "Nietoperze śpią zawieszone głową w dół.",
+      "en": "Bats sleep hanging upside down.",
+      "source": "https://www.bats.org.uk/about-bats",
+      "check": "pewne"
+    },
+    {
+      "id": "bat.fact.winter",
+      "pl": "Zimą nietoperze śpią w jaskiniach i piwnicach. Nie budzimy ich.",
+      "en": "In winter bats sleep in caves and cellars. We don't wake them.",
+      "source": "https://www.bats.org.uk/about-bats",
+      "check": "pewne (treść jak w odcinku sen-zimowy, decyzja Boba 2026-11-28; doczytać stronę)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "dusk",
+      "title": {
+        "pl": "Zmierzch",
+        "en": "Dusk"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bat.dusk.1",
+              "who": "bat",
+              "pl": "Już zmierzch. Budzę się.",
+              "en": "It's dusk. I'm waking up."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on"
+          },
+          "lines": [
+            {
+              "id": "bat.dusk.2",
+              "who": "bat",
+              "pl": "Zapalimy trzy gwiazdki.",
+              "en": "Let's light three stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bat.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:nietoperz"
+      ],
+      "sleep": {
+        "pose": "wisi głową w dół, skrzydła owinięte",
+        "lines": [
+          {
+            "id": "bat.dusk.gn",
+            "who": "bat",
+            "pl": "Dobranoc… do zmroku.",
+            "en": "Goodnight… until dusk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "count",
+      "title": {
+        "pl": "Gwiazdki dla nietoperza",
+        "en": "Stars for the bat"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "star",
+            "n": 4,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bat.count.1",
+              "who": "bat",
+              "pl": "Policzymy cztery gwiazdki.",
+              "en": "Let's count four stars."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bat.fact.hang",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:nietoperz"
+      ],
+      "sleep": {
+        "pose": "wisi głową w dół",
+        "lines": [
+          {
+            "id": "bat.count.gn",
+            "who": "bat",
+            "pl": "Cztery gwiazdki. Dobranoc.",
+            "en": "Four stars. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "light",
+      "title": {
+        "pl": "Co świeci w nocy?",
+        "en": "What shines at night?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "bat.light.1",
+            "options": [
+              {
+                "slug": "sun"
+              },
+              {
+                "slug": "moon"
+              },
+              {
+                "slug": "flower"
+              }
+            ],
+            "answer": "moon",
+            "hint": "bat.light.2"
+          },
+          "lines": [
+            {
+              "id": "bat.light.1",
+              "who": "bat",
+              "pl": "Co świeci, gdy się budzę?",
+              "en": "What shines when I wake up?"
+            },
+            {
+              "id": "bat.light.2",
+              "who": "bat",
+              "pl": "Jest ciemno. Patrz wysoko.",
+              "en": "It's dark. Look up high."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bat.fact.night",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:nietoperz"
+      ],
+      "sleep": {
+        "pose": "wisi w ciemnej kryjówce",
+        "lines": [
+          {
+            "id": "bat.light.gn",
+            "who": "bat",
+            "pl": "Księżyc świeci. Dobranoc.",
+            "en": "The moon is shining. Goodnight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hush",
+      "title": {
+        "pl": "Cichutko w zimie",
+        "en": "Hush in winter"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bat.hush.1",
+              "who": "bat",
+              "pl": "Ćśś… śpię do wiosny.",
+              "en": "Shh… I'm asleep until spring."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "bat.hush.2",
+              "who": "bat",
+              "pl": "Pogłaszczesz powietrze obok?",
+              "en": "Will you stroke the air beside me?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "bat.fact.winter",
+          "lines": []
+        }
+      ],
+      "needs": [
+        "art:nietoperz"
+      ],
+      "sleep": {
+        "pose": "w jaskini, głową w dół",
+        "lines": [
+          {
+            "id": "bat.hush.gn",
+            "who": "bat",
+            "pl": "Ćśś… do wiosny.",
+            "en": "Shh… until spring."
+          }
+        ]
+      }
+    }
+  ],
+  "assets": {
+    "have": [
+      "star",
+      "sun",
+      "moon",
+      "flower"
+    ],
+    "missing": [
+      {
+        "what": "nietoperz (wiszący głową w dół, i lecący)",
+        "why": "brak w bibliotece",
+        "where": "zlecenie w Pastelkach; w odcinku sen-zimowy są nietoperze w jaskini (kod sceny)"
+      },
+      {
+        "what": "jaskinia",
+        "why": "dom, scena snu",
+        "where": "nowy rysunek"
+      }
+    ]
+  }
+}

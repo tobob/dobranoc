@@ -1,0 +1,279 @@
+{
+  "id": "jellyfish",
+  "region": "sea",
+  "name": {
+    "pl": "Meduza",
+    "en": "Jellyfish"
+  },
+  "art": {
+    "library": "meduza",
+    "version": 4,
+    "home": "sea"
+  },
+  "voice": "cichy, szeptany (brak persony)",
+  "age": "2+",
+  "learning": [
+    "colors",
+    "animals",
+    "night"
+  ],
+  "friends": [
+    "starfish",
+    "seahorse",
+    "firefly"
+  ],
+  "facts": [
+    {
+      "id": "jellyfish.fact.sleep",
+      "pl": "Meduza nie ma mózgu, a mimo to śpi.",
+      "en": "A jellyfish has no brain, but it still sleeps.",
+      "source": "https://www.nature.com/news/jellyfish-caught-snoozing-give-clues-to-origin-of-sleep-1.22654",
+      "check": "pewne (badanie na meduzie Cassiopea, Caltech 2017; część naukowców dyskutuje definicję snu; mówimy 'niektóre meduzy')"
+    },
+    {
+      "id": "jellyfish.fact.water",
+      "pl": "Meduza jest prawie cała z wody.",
+      "en": "A jellyfish is almost all water.",
+      "source": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+      "check": "pewne (ok. 95 procent)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "glow",
+      "title": {
+        "pl": "Zgaś światełka",
+        "en": "Lights out"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "jellyfish.glow.1",
+              "who": "jellyfish",
+              "pl": "Płynę, płynę, wolno.",
+              "en": "Floating, floating, slow."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3
+          },
+          "lines": [
+            {
+              "id": "jellyfish.glow.2",
+              "who": "owl",
+              "pl": "Zgaśmy gwiazdki po kolei.",
+              "en": "Let's switch off the stars one by one."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "jellyfish.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "unosi się wolno, dzwon obniżony",
+        "lines": [
+          {
+            "id": "jellyfish.glow.gn",
+            "who": "jellyfish",
+            "pl": "Dobranoc… plum.",
+            "en": "Goodnight… plop."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "colors",
+      "title": {
+        "pl": "Kolorowa meduza",
+        "en": "A colourful jellyfish"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "jellyfish.colors.1",
+              "who": "jellyfish",
+              "pl": "Jaki kolor dziś?",
+              "en": "Which colour tonight?"
+            }
+          ]
+        },
+        {
+          "mechanic": "choose",
+          "params": {
+            "options": [
+              {
+                "color": "różowy",
+                "id": "pink"
+              },
+              {
+                "color": "niebieski",
+                "id": "blue"
+              },
+              {
+                "color": "fioletowy",
+                "id": "purple"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "jellyfish.colors.2",
+              "who": "owl",
+              "pl": "Wybierzmy kolor meduzy.",
+              "en": "Let's choose the jellyfish's colour."
+            },
+            {
+              "id": "jellyfish.colors.3",
+              "who": "jellyfish",
+              "pl": "Różowy. Miło.",
+              "en": "Pink. Nice.",
+              "on": "pink"
+            },
+            {
+              "id": "jellyfish.colors.4",
+              "who": "jellyfish",
+              "pl": "Niebieski. Spokojnie.",
+              "en": "Blue. Calm.",
+              "on": "blue"
+            },
+            {
+              "id": "jellyfish.colors.5",
+              "who": "jellyfish",
+              "pl": "Fioletowy. Pięknie.",
+              "en": "Purple. Lovely.",
+              "on": "purple"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "jellyfish.fact.water",
+          "lines": [
+            {
+              "id": "jellyfish.colors.6",
+              "who": "jellyfish",
+              "pl": "Prawie cała jestem z wody.",
+              "en": "I'm almost all water."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "unosi się, dzwon opuszczony",
+        "lines": [
+          {
+            "id": "jellyfish.colors.gn",
+            "who": "jellyfish",
+            "pl": "Dobranoc, kolory.",
+            "en": "Goodnight, colours."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "peek",
+      "title": {
+        "pl": "Kto się kołysze?",
+        "en": "Who is swaying?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "jellyfish.peek.1",
+              "who": "jellyfish",
+              "pl": "Kołyszę się cichutko.",
+              "en": "I sway ever so softly."
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "czułki",
+            "options": [
+              "meduza",
+              "octopus",
+              "konik-morski"
+            ],
+            "answer": "meduza"
+          },
+          "lines": [
+            {
+              "id": "jellyfish.peek.2",
+              "who": "owl",
+              "pl": "Kto się kołysze?",
+              "en": "Who is swaying?"
+            },
+            {
+              "id": "jellyfish.peek.3",
+              "who": "jellyfish",
+              "pl": "Tak! Meduza.",
+              "en": "Yes! A jellyfish."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cloud",
+            "target": "meduza"
+          },
+          "lines": [
+            {
+              "id": "jellyfish.peek.4",
+              "who": "jellyfish",
+              "pl": "Przykryjesz mnie chmurką?",
+              "en": "Will you tuck me in with a cloud?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "unosi się przy dnie",
+        "lines": [
+          {
+            "id": "jellyfish.peek.gn",
+            "who": "jellyfish",
+            "pl": "Dobranoc… szszsz.",
+            "en": "Goodnight… shhh."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "meduza",
+      "star",
+      "octopus",
+      "konik-morski",
+      "cloud"
+    ],
+    "missing": [
+      {
+        "what": "meduza w 2 kolorach (różowa, fioletowa)",
+        "why": "v2",
+        "where": "silnik może tintować rysunek"
+      }
+    ]
+  }
+}

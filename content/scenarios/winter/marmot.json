@@ -1,0 +1,259 @@
+{
+  "id": "marmot",
+  "region": "winter",
+  "name": {
+    "pl": "Świstak",
+    "en": "Marmot"
+  },
+  "art": {
+    "library": "squirrel",
+    "version": 4,
+    "home": "osniezony-szczyt",
+    "channel": null,
+    "stand_in": "squirrel (zastępczo, brak rysunku świstaka)"
+  },
+  "voice": "gruby, przytulny, bardzo śpiący, ziewa przy każdej kwestii",
+  "age": "2+",
+  "learning": [
+    "seasons",
+    "sleep",
+    "counting",
+    "mountains"
+  ],
+  "friends": [
+    "hedgehog",
+    "bear",
+    "ermine"
+  ],
+  "facts": [
+    {
+      "id": "marmot.fact.sleep",
+      "pl": "Świstaki przesypiają prawie całą zimę w norze, pod ziemią.",
+      "en": "Marmots sleep through most of the winter in a burrow underground.",
+      "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
+      "check": "pewne"
+    },
+    {
+      "id": "marmot.fact.together",
+      "pl": "W norze świstaki śpią razem, przytulone.",
+      "en": "In the burrow marmots sleep together, snuggled up.",
+      "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
+      "check": "pewne"
+    },
+    {
+      "id": "marmot.fact.tatra",
+      "pl": "Świstak mieszka wysoko w górach, także w Tatrach.",
+      "en": "Marmots live high up in the mountains, including the Tatras.",
+      "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
+      "check": "pewne"
+    }
+  ],
+  "variants": [
+    {
+      "id": "hay",
+      "title": {
+        "pl": "Siano do nory",
+        "en": "Hay for the burrow"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "marmot.hay.1",
+              "who": "marmot",
+              "pl": "Zima idzie. Ziewam…",
+              "en": "Winter is coming. Yawn…"
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "marmot.hay.2",
+              "who": "owl",
+              "pl": "Przynieśmy trzy kępki trawy.",
+              "en": "Let's bring three tufts of grass."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "marmot.fact.sleep",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w norze w trawie",
+        "lines": [
+          {
+            "id": "marmot.hay.gn",
+            "who": "marmot",
+            "pl": "Dobranoc… do wiosny.",
+            "en": "Goodnight… until spring."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "seasons",
+      "title": {
+        "pl": "Kiedy się obudzę?",
+        "en": "When will I wake up?"
+      },
+      "age": "4+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "marmot.seasons.1",
+              "who": "marmot",
+              "pl": "Zasnę jesienią. A potem?",
+              "en": "I'll fall asleep in autumn. And then?"
+            }
+          ]
+        },
+        {
+          "mechanic": "sequence",
+          "params": {
+            "steps": [
+              "jablon-jesien",
+              "jablon-zima",
+              "jablon-wiosna"
+            ]
+          },
+          "lines": [
+            {
+              "id": "marmot.seasons.2",
+              "who": "owl",
+              "pl": "Jesień, zima… a potem?",
+              "en": "Autumn, winter… and then?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "marmot.seasons.3",
+              "who": "marmot",
+              "pl": "Obudzę się wiosną!",
+              "en": "I'll wake up in spring!"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w kłębek pod ziemią",
+        "lines": [
+          {
+            "id": "marmot.seasons.gn",
+            "who": "marmot",
+            "pl": "Dobranoc, jabłonko.",
+            "en": "Goodnight, little apple tree."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cuddle",
+      "title": {
+        "pl": "Przytulone świstaki",
+        "en": "Snuggled marmots"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "marmot.cuddle.1",
+              "who": "marmot",
+              "pl": "Śpię z całą rodziną.",
+              "en": "I sleep with my whole family."
+            }
+          ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "pillow",
+            "target": "squirrel"
+          },
+          "lines": [
+            {
+              "id": "marmot.cuddle.2",
+              "who": "owl",
+              "pl": "Dajmy świstakowi poduszkę.",
+              "en": "Let's give the marmot a pillow."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "marmot.cuddle.3",
+              "who": "marmot",
+              "pl": "Ciepło… razem.",
+              "en": "Warm… together."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "marmot.fact.together",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "przytulony do rodziny w norze",
+        "lines": [
+          {
+            "id": "marmot.cuddle.gn",
+            "who": "marmot",
+            "pl": "Dobranoc, mamo.",
+            "en": "Goodnight, mum."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "squirrel",
+      "kepka-trawy",
+      "jablon-jesien",
+      "jablon-zima",
+      "jablon-wiosna",
+      "pillow",
+      "osniezony-szczyt"
+    ],
+    "missing": [
+      {
+        "what": "świstak",
+        "why": "bohater",
+        "where": "brak w bibliotece (stand-in: squirrel)"
+      },
+      {
+        "what": "nora świstaka (przekrój)",
+        "why": "dom",
+        "where": "brak w bibliotece"
+      }
+    ]
+  }
+}
