@@ -6,6 +6,7 @@
  *   2. a `Pose` shared value recomputed every frame: restPose → scene values (moods, mouth) → lifeIdle → applyMood;
  *   3. <Character rig pose /> and <Particles /> inside a Skia <Canvas>.
  */
+export * from './acting';
 export * from './ease';
 export * from './face';
 export * from './life';

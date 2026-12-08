@@ -1,0 +1,327 @@
+/**
+ * Acting: the reactions and moves a character makes on top of its idle life — the app's take on the channel's
+ * `LAYER_ANIMS` (pastelki frontend/src/video/anims.ts: `walk`, `hop`, `jump` landing, `nod`, `lean`, `settle`),
+ * written as pure worklets of "seconds since it started" so a scene only stores when something began.
+ *
+ * Every move follows the same principles, always slow and calm (a bedtime app, Bob 2026-12-08):
+ *   - anticipation: a small move the other way first (a crouch before a hop, a breath in before a yawn);
+ *   - follow-through: the body arrives, the head and tail a moment later, and everything settles with a heavily
+ *     damped wobble (`settle`, never more than one visible swing);
+ *   - gentle squash and stretch: volume kept (sx goes the other way, ~0.7 ×), at most 7 %.
+ * A picture without parts (no head, no tail) gets the same move on the whole body (lean, tilt, squash).
+ *
+ * Order in a scene: restPose → travel → reactions → lifeIdle → applyMood.
+ *
+ * Worklets capture the functions they call when the module runs: define a helper above its first user.
+ */
+import { clamp, smooth, springEase } from './ease';
+import type { Pose } from './life';
+import type { Rig } from './rig';
+import { partNodes, unionBox } from './rig';
+
+const TAU = Math.PI * 2;
+
+/** which parts a picture has (rigParts) */
+export type RigSet = Record<string, boolean>;
+
+/** a damped wobble after an arrival (anims.ts `settle`): 0 at u = 0, dies out over a few `tau` */
+export function settle(u: number, hz = 1.6, tau = 0.2): number {
+  'worklet';
+  return u <= 0 ? 0 : Math.exp(-u / tau) * Math.sin(TAU * hz * u);
+}
+
+/** 0 → 1 → 0 over `dur` with eased edges of `e` seconds (anims.ts `edge`) */
+export function edge(local: number, dur: number, e = 0.35): number {
+  'worklet';
+  if (local <= 0 || local >= dur) return 0;
+  const w = Math.max(0.01, Math.min(e, dur / 2));
+  return smooth(0, 1, Math.min(local, dur - local) / w);
+}
+
+/** squash (q > 0) or stretch (q < 0) from the feet, keeping the volume */
+function squash(s: Pose, q: number): void {
+  'worklet';
+  s.sy *= 1 - q;
+  s.sx *= 1 + q * 0.7;
+}
+
+/**
+ * Which way the picture is drawn: 1 = looking right (or straight at us), −1 = left. From where the head (or the eyes)
+ * sits in the 100-unit box: a head right of the middle looks right. Used so an animal walks in head first.
+ */
+export function facingOf(rig: Rig | null): 1 | -1 {
+  if (!rig) return 1;
+  const b = unionBox(partNodes(rig, 'head').map((n) => n.box!).filter(Boolean)) ?? unionBox(partNodes(rig, 'eyes').map((n) => n.box!).filter(Boolean));
+  const body = rig.root.box;
+  if (!b || !body) return 1;
+  const mid = body.x + body.width / 2;
+  return b.x + b.width / 2 < mid - body.width * 0.08 ? -1 : 1;
+}
+
+// ── reactions ───────────────────────────────────────────────────────────────────────────────────────────────
+
+/** how long a happy bounce lasts, its settle included */
+export const HOP_DUR = 1.5;
+
+/**
+ * A happy bounce (anims.ts `hop`, softer): a crouch (anticipation), up with a little stretch, a soft landing squash
+ * that settles; the head dips in the crouch and lags behind in the air, the tail lifts, wings open a little.
+ */
+export function happyHop(s: Pose, local: number, rig: RigSet, k = 1): void {
+  'worklet';
+  if (local <= 0 || local >= HOP_DUR || k <= 0) return;
+  const C = 0.26; // crouch until
+  const L = 0.7; // lands at
+  const h = 0.06 * s.size * k;
+  let q = 0;
+  let head = 0;
+  if (local < C) {
+    const c = smooth(0, C, local);
+    q = 0.065 * c;
+    head = 4 * c;
+  } else if (local < L) {
+    const v = (local - C) / (L - C);
+    s.y -= h * 4 * v * (1 - v);
+    // released out of the crouch into a little stretch, round again by the landing (continuous at both ends)
+    const out = 1 - smooth(0, 0.18, v);
+    q = 0.065 * out * out - 0.04 * Math.sin(Math.PI * v) * (1 - out);
+    head = 4 * (1 - smooth(0, 0.3, v)) - 5 * Math.sin(Math.PI * v);
+    if (rig.tail) s.parts.tail -= 12 * Math.sin(Math.PI * v) * k;
+    if (rig.armL || rig.armR) {
+      const a = 10 * Math.sin(Math.PI * v) * k;
+      s.parts.armL -= a;
+      s.parts.armR += a;
+    }
+  } else {
+    const u = local - L;
+    // a soft landing: the squash comes in over 70 ms and settles with one damped swing
+    q = 0.055 * smooth(0, 0.07, u) * Math.exp(-u / 0.22) * Math.cos(TAU * 1.1 * u);
+    head = 6 * settle(u, 1.1, 0.25);
+  }
+  squash(s, q * k);
+  if (rig.head) s.parts.head += head * k;
+  else s.rot += head * 0.25 * k;
+}
+
+export const TILT_DUR = 2.4;
+
+/**
+ * Curious head tilt (a cocked head, "ooh?"): a tiny dip the other way, then the head tips over with one damped
+ * swing, holds, and comes back slowly; the body leans after it a little. No head part: the whole body tilts.
+ */
+export function curiousTilt(s: Pose, local: number, rig: RigSet, side: 1 | -1 = 1, k = 1): void {
+  'worklet';
+  if (local <= 0 || local >= TILT_DUR || k <= 0) return;
+  const back = TILT_DUR - 0.8;
+  let v: number;
+  if (local < 0.16) v = -0.15 * Math.sin((Math.PI * local) / 0.16);
+  else if (local < back) v = springEase((local - 0.16) / 0.9, 0.62, 1.1);
+  else v = 1 - smooth(back, TILT_DUR, local);
+  const deg = 9 * v * side * k;
+  if (rig.head) {
+    s.parts.head -= deg;
+    s.rot -= deg * 0.18;
+  } else s.rot -= deg * 0.4;
+  s.parts.gazeY -= 0.15 * Math.max(0, v) * k;
+  // a tiny lift: perked up
+  s.sy *= 1 + 0.015 * Math.max(0, v) * k;
+}
+
+export const THINK_DUR = 2.8;
+
+/**
+ * "Hmm…" thinking: a small breath in (stretch up), the weight goes back on the heels, the head tips up and aside and
+ * sways slowly once, then everything comes back. The face (applyMood `think`) looks up-aside at the same time.
+ */
+export function thinkHmm(s: Pose, local: number, rig: RigSet, side: 1 | -1 = 1, k = 1): void {
+  'worklet';
+  if (local <= 0 || local >= THINK_DUR || k <= 0) return;
+  const e = edge(local, THINK_DUR, 0.7);
+  const sway = Math.sin(TAU * 0.4 * Math.max(0, local - 0.5)) * smooth(0.5, 1.1, local);
+  s.rot += (-1.6 * e + 0.7 * sway * e) * side * k;
+  s.x -= s.size * 0.008 * e * side * k;
+  s.sy *= 1 + 0.018 * e * k;
+  s.sx *= 1 - 0.008 * e * k;
+  if (rig.head) s.parts.head += (6 * e + 2.5 * sway * e) * side * k;
+  if (rig.tail) s.parts.tail += 6 * sway * e * k;
+}
+
+/** the timeline of falling asleep, seconds after it began */
+export const SLEEP_T = {
+  /** yawn: breath in from 0, the mouth opens from `mouth`, widest at `peak`, shut by `shut` */
+  mouth: 0.5,
+  peak: 1.5,
+  shut: 2.9,
+  /** heavy lids: half-shut, fight once, close for good at `closed` */
+  closed: 6.2,
+  /** the head sinks until `sunk`; slow sleeping breath fully in by `deep` */
+  sunk: 8.5,
+  deep: 9,
+} as const;
+
+/**
+ * Falling asleep (`local` = seconds since the scene said "sleep"): a proper yawn — breath in with the head going back
+ * and the body stretching up (anticipation), the mouth opening slow and round, eyes squeezed shut at its top, wings
+ * or arms stretching out; then the breath out and a sag. Then slow eyelids: they droop, open once more a little,
+ * and close for good (the closed arcs ‿ from `asleep`). The head sinks forward and the body settles lower.
+ * Returns the sleep weight 0 … 1 for lifeIdle's slow breathing.
+ */
+export function fallAsleep(s: Pose, local: number, rig: RigSet, k = 1): number {
+  'worklet';
+  if (local < 0) return 0;
+  const v = s.parts;
+  const T = SLEEP_T;
+  // the yawn
+  if (local < T.shut + 0.8) {
+    const inhale = smooth(0, T.peak, local) * (1 - smooth(T.peak + 0.2, T.shut + 0.6, local));
+    s.sy *= 1 + 0.045 * inhale * k;
+    s.sx *= 1 - 0.018 * inhale * k;
+    s.rot -= 1.2 * inhale * k;
+    if (rig.head) v.head -= 11 * inhale * k;
+    else s.rot -= 2 * inhale * k;
+    if (rig.armL || rig.armR) {
+      v.armL -= 14 * inhale * k;
+      v.armR += 14 * inhale * k;
+    }
+    if (rig.tail) v.tail -= 10 * inhale * k;
+    const m = smooth(T.mouth, T.peak, local) * (1 - smooth(T.peak + 0.5, T.shut, local));
+    if (m > 0) {
+      v.mouth = Math.max(v.mouth, 0.95 * m);
+      v.mouthW = 0.12;
+    }
+    // eyes squeezed shut while the yawn is wide open
+    v.blink = Math.max(v.blink, smooth(T.peak - 0.5, T.peak, local) * (1 - smooth(T.peak + 0.5, T.shut + 0.2, local)));
+    // breath out: a little sag
+    const sag = smooth(T.peak + 0.4, T.shut + 0.4, local) * (1 - smooth(T.shut + 0.4, T.shut + 1.6, local));
+    s.sy *= 1 - 0.02 * sag * k;
+  }
+  // slow, heavy eyelids: droop, open a little once more, then close for good
+  const lids =
+    local < T.shut ? 0 : local < 4.3 ? 0.8 * smooth(T.shut, 4.3, local) : local < 4.9 ? 0.8 - 0.25 * smooth(4.3, 4.9, local) : 0.55 + 0.45 * smooth(4.9, T.closed, local);
+  v.sleepy = Math.max(v.sleepy, Math.min(1, lids * 1.6));
+  v.blink = Math.max(v.blink, lids);
+  v.asleep = local >= T.closed ? 1 : 0;
+  v.gazeY = v.gazeY * (1 - lids) + 0.3 * lids;
+  // the head sinks, the body settles lower and leans a touch forward
+  const sink = smooth(4.6, T.sunk, local);
+  if (rig.head) v.head += 9 * sink * k;
+  s.rot += (rig.head ? 1 : 2.4) * sink * k;
+  s.sy *= 1 - 0.03 * sink * k;
+  s.sx *= 1 + 0.012 * sink * k;
+  return smooth(5, T.deep, local);
+}
+
+/** waking up (seconds since the sleep ended): the lids open slowly, a stretch up, a blink */
+export function wakeUp(s: Pose, local: number, rig: RigSet): void {
+  'worklet';
+  if (local < 0 || local > 1.8) return;
+  const open = smooth(0, 1.1, local);
+  s.parts.blink = Math.max(s.parts.blink, 1 - open);
+  const st = Math.sin(Math.PI * clamp(local / 1.4, 0, 1));
+  s.sy *= 1 + 0.03 * st;
+  s.sx *= 1 - 0.012 * st;
+  if (rig.head) s.parts.head -= 5 * st;
+}
+
+/** 0 … 1 at an even speed in the middle with eased ends (`e` = the share each end takes); continuous slope */
+export function evenEase(x: number, e: number): number {
+  'worklet';
+  const t = clamp(x, 0, 1);
+  const a = clamp(e, 0.01, 0.5);
+  const v = 1 / (1 - a); // top speed
+  if (t < a) return (v * t * t) / (2 * a);
+  if (t > 1 - a) return 1 - (v * (1 - t) * (1 - t)) / (2 * a);
+  return (v * a) / 2 + v * (t - a);
+}
+
+// ── travel: walking, hopping or flying into the scene and out ───────────────────────────────────────────────
+
+export type Gait = 'walk' | 'hop' | 'fly';
+
+/** how a picture gets about: legs walk, wings fly, everything else hops */
+export function gaitOf(rig: RigSet, winged: boolean): Gait {
+  'worklet';
+  if (winged) return 'fly';
+  if (rig.legL || rig.legR) return 'walk';
+  return 'hop';
+}
+
+/** seconds a trip of `dist` points takes for a picture `size` points big (slow and calm) */
+export function travelDur(dist: number, size: number, gait: Gait): number {
+  'worklet';
+  const sp = gait === 'fly' ? 0.75 : gait === 'hop' ? 0.6 : 0.55; // sizes per second
+  return clamp(Math.abs(dist) / Math.max(1, size * sp), 2.2, 4.2);
+}
+
+/**
+ * A trip of `dx` points that ends (arrive) or starts (leave) on the pose's spot. `local` = seconds since it began;
+ * after `dur` the body carries on a little and settles (follow-through), for one more second.
+ * `arrive`: the pose comes from x − dx to x; else it goes from x to x + dx. Returns 1 while moving, else 0 (stillness).
+ */
+export function travel(s: Pose, local: number, dur: number, dx: number, arrive: boolean, gait: Gait, rig: RigSet): number {
+  'worklet';
+  if (local < 0) {
+    if (arrive) s.x -= dx;
+    return 0;
+  }
+  const dir = Math.sign(dx) || 1;
+  if (local >= dur) {
+    if (!arrive) {
+      s.x += dx;
+      s.visible = false;
+      return 0;
+    }
+    const u = local - dur;
+    if (u < 1.2) {
+      // stops: the body carries on a little and settles; a soft squash for a landing
+      const w = settle(u, 1.3, 0.22);
+      s.rot += dir * 2.2 * w;
+      if (rig.head) s.parts.head += dir * 4 * settle(u - 0.08, 1.3, 0.25);
+      if (rig.tail) s.parts.tail -= dir * 10 * settle(u - 0.12, 1.2, 0.3);
+      if (gait !== 'walk') squash(s, 0.05 * smooth(0, 0.06, u) * Math.exp(-u / 0.2));
+    }
+    return 0;
+  }
+  // even speed in the middle, eased start and stop
+  const p = evenEase(local / dur, 0.22);
+  s.x += arrive ? -dx * (1 - p) : dx * p;
+  const env = edge(local, dur, 0.45);
+  if (gait === 'walk') {
+    const hz = 1.7;
+    const ph = Math.sin(TAU * (hz / 2) * local);
+    const step = Math.abs(ph);
+    s.y -= step * s.size * 0.028 * env;
+    s.rot += ph * 2.4 * env + dir * 2.5 * env;
+    const contact = (1 - step) ** 6;
+    s.sy *= (1 - 0.035 * contact * env) * (1 + 0.015 * step * env);
+    s.sx *= 1 + 0.022 * contact * env;
+    const swing = ph * 20 * env;
+    s.parts.legL += swing;
+    s.parts.legR -= swing;
+    s.parts.armL -= swing * 0.6;
+    s.parts.armR += swing * 0.6;
+    if (rig.head) s.parts.head += Math.sin(TAU * (hz / 2) * local - 0.6) * 2 * env;
+    if (rig.tail) s.parts.tail += Math.sin(TAU * (hz / 2) * local - 1.2) * 9 * env;
+  } else if (gait === 'hop') {
+    // n soft hops, the same shape as the happy hop: crouch, up, land
+    const n = Math.max(2, Math.round(dur / 0.75));
+    const x = (local / dur) * n;
+    const u = x - Math.floor(x);
+    const h = s.size * 0.07 * env;
+    if (u < 0.2) squash(s, 0.06 * Math.sin((Math.PI * u) / 0.2) * env);
+    else if (u < 0.8) {
+      const v = (u - 0.2) / 0.6;
+      s.y -= h * 4 * v * (1 - v);
+      squash(s, -0.04 * Math.sin(Math.PI * v) * env);
+      s.rot += dir * 3 * (1 - 2 * v) * env;
+    } else squash(s, 0.05 * Math.sin((Math.PI * (u - 0.8)) / 0.2) * env);
+    if (rig.tail) s.parts.tail += 8 * Math.sin(TAU * x) * env;
+  } else {
+    // flying: a gentle arc down from the sky with a slow bob and the wings beating
+    const lift = arrive ? 1 - p : p;
+    s.y -= s.size * 0.9 * lift * lift + Math.sin(TAU * 0.9 * local) * s.size * 0.025 * env;
+    s.rot += dir * 4 * env;
+    s.parts.flap = Math.max(s.parts.flap, (0.5 + 0.5 * Math.sin(TAU * 2.2 * local)) * env);
+  }
+  return 1;
+}

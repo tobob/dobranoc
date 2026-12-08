@@ -339,11 +339,17 @@ Port silnika z filmów (`pastelki/frontend/src/video`) do `src/engine/` — szcz
   `motes`; rysowane jako miękkie krążki (kształty iskierki/nutki z kanału jeszcze nie);
 - `rig.ts` + `Character.tsx` — rysowanie obrazka z biblioteki z częściami `pk-*` w Skii (zamiast DOM-owego SVG
   z kanału): `partTransform`, `wingBeat`, `eyeShift`, łuki oczu, otwierane usta;
-- `tools/art/rig.mjs` — SVG z biblioteki → rig (TypeScript).
+- `tools/art/rig.mjs` — SVG z biblioteki → rig (TypeScript);
+- `acting.ts` (2026-12-08) — gra postaci według `LAYER_ANIMS` z kanału: przejście `walk` (nogi), `hop` (bez nóg)
+  albo lot (skrzydła) przy wejściu i wyjściu, radosny podskok, ciekawskie przechylenie głowy, „hmm” (myślenie),
+  ziewnięcie z głową w tył, powolne powieki, opadająca głowa i wolny oddech we śnie. Zasady: wyprzedzenie, podążanie
+  i łagodne zgniecenie/rozciągnięcie (najwyżej 7 %), sprężyny mocno tłumione. Obrazek bez części rusza się cały.
+  `life.ts` dostał przesuwanie ciężaru ciała, głowę za spojrzeniem, leniwy ogon, poruszenie skrzydeł i oddech we śnie.
+  Rysunek się nie zmienia: ruszają się tylko transformacje i części `pk-*`.
 
-Nie przeniesione (niepotrzebne w aplikacji albo na później): oś czasu i presety animacji (`LAYER_ANIMS`: move, walk,
-hop…), kamera i przejścia, nakładki tekstowe, montaż, eksport wideo, `follow`, spirale „dizzy” są w `face.ts`, ale
-bez rysowania. Pierwszy kandydat do przeniesienia: `walk`/`hop` (zwierzątka podchodzą do łóżka).
+Nie przeniesione (niepotrzebne w aplikacji albo na później): oś czasu, kamera i przejścia, nakładki tekstowe, montaż,
+eksport wideo; spirale „dizzy” są w `face.ts`, ale bez rysowania. Rigi z biblioteki nie mają części uszu, więc uszy
+ruszają się razem z głową.
 
 ## 11. Pytania do Boba
 

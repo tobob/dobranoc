@@ -105,20 +105,69 @@ export interface Life {
   rig: Record<string, boolean>;
 }
 
+/** Options a scene passes to lifeIdle every frame (app addition; the channel reads them from its timeline). */
+export interface LifeNow {
+  /** overrides Life.calm: 1 standing still … 0 moving (walking in) */
+  calm?: number;
+  /** 0 awake … 1 fast asleep: slow, deep, uneven breathing; glances, sway and tail fade out */
+  sleep?: number;
+}
+
+/** A slow sleeping breath, −1 … 1: a quicker breath in (40 %) and a long breath out, ≈ 4.6–5.4 s. */
+export function sleepBreath(seed: number, t: number): number {
+  'worklet';
+  const period = 4.6 + 0.8 * rand(seed, 0, 21);
+  const u = (((t / period + rand(seed, 0, 22)) % 1) + 1) % 1;
+  return u < 0.4 ? -1 + 2 * smooth(0, 0.4, u) : 1 - 2 * smooth(0.4, 1, u);
+}
+
+/**
+ * App addition: a slow weight shift every 7–11 s — the body moves its weight onto the other foot over 1.4 s
+ * (a little sideways, a little lean), with a soft dip as it settles. −1 … 1, plus the dip 0 … 1.
+ */
+export function weightShift(seed: number, t: number): { w: number; dip: number } {
+  'worklet';
+  const SLOT = 9;
+  const n = Math.floor(t / SLOT);
+  const at = (m: number) => m * SLOT + 1 + 5 * rand(seed, m, 31);
+  const val = (m: number) => (m < 0 ? 0 : (m % 2 ? 1 : -1) * (0.45 + 0.55 * rand(seed, m, 32)));
+  // the shift of slot n starts at at(n); before that the body still holds slot n − 1's value
+  let w: number;
+  let dip = 0;
+  if (t < at(n)) {
+    const u = t - at(n - 1);
+    w = val(n - 2) + (val(n - 1) - val(n - 2)) * smooth(0, 1.4, u);
+    dip = u > 0 && u < 1.8 ? Math.sin((Math.PI * u) / 1.8) : 0;
+  } else {
+    const u = t - at(n);
+    w = val(n - 1) + (val(n) - val(n - 1)) * smooth(0, 1.4, u);
+    dip = u < 1.8 ? Math.sin((Math.PI * u) / 1.8) : 0;
+  }
+  return { w, dip };
+}
+
 /**
  * Life without effort: calm breathing, natural blinks (eyes as parts; otherwise a tiny squash), and when standing
  * still a slow weight shift and sway (head and tail too, when the picture has them). A pure function of t.
+ * App additions (marked): the head follows the glances a little, a slow weight shift onto the other foot, an
+ * uneven tail, a wing ruffle now and then, arms that breathe, a whole-body nod for pictures without a head, and
+ * falling asleep (`now.sleep`): slow deep breaths, no glances, the sway almost gone.
  */
-export function lifeIdle(s: Pose, l: Life, t: number): void {
+export function lifeIdle(s: Pose, l: Life, t: number, now?: LifeNow): void {
   'worklet';
   const life = clamp(l.life, 0, 2);
   if (!life || !s.visible) return;
+  const sleep = clamp(now?.sleep ?? 0, 0, 1);
+  const awake = 1 - sleep;
   const seed = seedOf(l.id);
   const ph = rand(seed, 0, 2) * TAU;
   const b = Math.sin((TAU * t) / (2.6 + 0.9 * rand(seed, 0, 1)) + ph);
-  s.sy *= 1 + 0.016 * life * b;
-  s.sx *= 1 - 0.007 * life * b;
-  const bl = blinkAt(seed, t);
+  // app: asleep, the breath crossfades into a slow deep one (a blend, so the phase never jumps)
+  const sb = sleep > 0 ? sleepBreath(seed, t) : 0;
+  s.sy *= 1 + life * (0.016 * b * awake + 0.024 * sb * sleep);
+  s.sx *= 1 - life * (0.007 * b * awake + 0.01 * sb * sleep);
+  if (sleep > 0 && l.rig.head) s.parts.head += 1.6 * sb * sleep * life;
+  const bl = awake > 0.5 ? blinkAt(seed, t) : 0;
   if (bl) {
     if (l.rig.eyes) s.parts.blink = Math.max(s.parts.blink, bl);
     else {
@@ -129,23 +178,50 @@ export function lifeIdle(s: Pose, l: Life, t: number): void {
   if (l.rig.eyes) {
     const gl = glanceAt(seed, t);
     const busy = s.parts.gazeX || s.parts.gazeY ? 0.4 : 1;
-    s.parts.gazeX += gl.x * busy * Math.min(1, life);
-    s.parts.gazeY += gl.y * busy * Math.min(1, life);
+    const k = busy * Math.min(1, life) * awake;
+    s.parts.gazeX += gl.x * k;
+    s.parts.gazeY += gl.y * k;
+    // app: the head follows a glance a little, a moment later (its own glance track, delayed 0.15 s)
+    if (l.rig.head) {
+      const lag = glanceAt(seed, t - 0.15);
+      s.parts.head += (lag.x * 5 + lag.y * 3) * k;
+    }
   }
-  const calm = clamp(l.calm, 0, 1);
+  const calm = clamp(now?.calm ?? l.calm, 0, 1);
   const wings = WINGS[l.slug];
   if (wings && (l.rig.armL || l.rig.armR)) {
     const hz = wings === 'buzz' ? 6 : wings === 'flutter' ? 1.6 : 2.4;
     const sitting = wings === 'buzz' ? 0.5 : wings === 'flutter' ? 0.35 : 0;
-    const amt = (sitting + (1 - sitting) * (1 - calm)) * Math.min(1, life);
+    const amt = (sitting * awake + (1 - sitting) * (1 - calm)) * Math.min(1, life);
     if (amt > 0.01) s.parts.flap = Math.max(s.parts.flap, amt * (0.5 + 0.5 * Math.sin(TAU * hz * t + ph)));
+    // app: a sitting bird ruffles its wings now and then (a slow half-beat, once per slot)
+    if (wings === 'flap' && calm > 0.5) {
+      const m = Math.floor(t / 7.5);
+      const u = t - (m * 7.5 + 2 + 3 * rand(seed, m, 41));
+      if (rand(seed, m, 42) < 0.6 && u > 0 && u < 1.1) s.parts.flap = Math.max(s.parts.flap, 0.35 * Math.sin((Math.PI * u) / 1.1) * awake);
+    }
+  } else if (l.rig.armL || l.rig.armR) {
+    // app: arms breathe with the body (a degree or two, out on the breath in)
+    s.parts.armL -= 1.8 * b * awake * life;
+    s.parts.armR += 1.8 * b * awake * life;
   }
-  const still = calm * life;
+  const still = calm * life * (1 - 0.85 * sleep);
   if (still <= 0) return;
   s.rot += Math.sin((TAU * t) / (5.2 + 1.6 * rand(seed, 0, 3)) + ph * 1.7) * 1.1 * still;
   s.x += Math.sin((TAU * t) / (6.5 + 2 * rand(seed, 0, 4)) + ph) * s.size * 0.006 * still;
+  // app: the weight goes onto the other foot now and then, with a soft dip
+  const ws = weightShift(seed, t);
+  s.x += ws.w * s.size * 0.007 * still;
+  s.rot += ws.w * 0.8 * still;
+  s.sy *= 1 - 0.008 * ws.dip * still;
   if (l.rig.head) s.parts.head += Math.sin((TAU * t) / (4.1 + rand(seed, 0, 5)) + ph) * 2.5 * still;
-  if (l.rig.tail) s.parts.tail += Math.sin((TAU * t) / 1.9 + ph) * 7 * still;
+  // app: no head part — the whole body nods and tilts slowly instead
+  else s.rot += Math.sin((TAU * t) / (4.4 + rand(seed, 0, 5)) + ph * 0.7) * 0.9 * still;
+  if (l.rig.tail) {
+    // app: an uneven, lazy tail (two slow waves; channel: one 1.9 s wave)
+    const w = 0.75 * Math.sin((TAU * t) / 1.9 + ph) + 0.25 * Math.sin((TAU * t) / 3.3 + ph * 2.3);
+    s.parts.tail += w * 7 * still;
+  }
 }
 
 /**

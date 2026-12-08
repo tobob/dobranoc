@@ -8,6 +8,7 @@ import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } f
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { sfx } from '@/audio';
 import { RADIUS } from '@/constants/ui';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
@@ -33,6 +34,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
     setCount(c);
     hint.set(withTiming(0, { duration: 500 }));
     tapHaptic();
+    sfx('stroke');
     api.glow(x, y);
     api.verbs.stroked(c / n);
     if (c >= n) {

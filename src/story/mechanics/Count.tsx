@@ -1,15 +1,20 @@
 /**
- * `count`: N things (1–5, long evenings up to 10) to gather one by one — tap each, or drag it to where it goes
- * (the step's `target`, e.g. the hive, or else the animal). Each one floats there and the voice counts in the
- * right gender ("jedna, dwie, trzy…" for owieczki). Any order; nothing to miss.
+ * `count`: N things (1–5, long evenings up to 10) to gather one by one — drag each to where it goes (the step's
+ * `target`, e.g. the hive, or else the animal), or just tap it. Dragged: it lifts and the animal watches it; let go
+ * near the goal (or anywhere up out of the tray) and it snaps there, shrinks and is gathered in; let go in the tray
+ * and it floats back. The voice counts in the right gender ("jedna, dwie, trzy…" for owieczki). Any order; nothing
+ * to miss.
  */
 import { useRef, useState } from 'react';
+import { useSharedValue } from 'react-native-reanimated';
+
+import { sfx } from '@/audio';
 
 import { Card } from '../stage/Card';
 import { grid, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
-import { useAnswer, useAutoplay } from './common';
+import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
 
 export function Count({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(10, step.n ?? 3));
@@ -26,9 +31,14 @@ export function Count({ step, api, onDone }: MechanicProps) {
     : L.tray;
   const { pts, cell } = grid(n, box, Math.min(L.cell, 128), 12);
   const goal = tAt ?? { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.35 };
+  // where a drop counts: round the goal, or anywhere above the tray (towards the animal)
+  const goalZone: Rect = tAt ? { x: tAt.x - tSize * 0.75, y: tAt.y - tSize * 0.75, w: tSize * 1.5, h: tSize * 1.5 } : { x: 0, y: 0, w: L.width, h: L.tray.y - 8 };
+  const hover = useSharedValue(-1);
   const [taken, setTaken] = useState<number[]>([]);
   const takenRef = useRef<number[]>([]);
   const ans = useAnswer(api, step);
+  const { drag, demo } = useDemo(api);
+  const feel = dragFeel(api);
 
   const take = (i: number) => {
     const was = takenRef.current;
@@ -37,8 +47,10 @@ export function Count({ step, api, onDone }: MechanicProps) {
     takenRef.current = next;
     setTaken(next);
     tapHaptic();
+    sfx('snap');
+    api.later(350, () => sfx('count', { n: next.length }));
     api.verbs.lookAt(goal.x, goal.y);
-    api.sparkle(goal.x, goal.y);
+    api.later(500, () => api.sparkle(goal.x, goal.y));
     if (next.length < n) api.say([countLine(next.length, step.gender ?? 'm')]);
     else
       api
@@ -46,15 +58,27 @@ export function Count({ step, api, onDone }: MechanicProps) {
         .then(() => ans.right())
         .then(() => api.later(400, onDone));
   };
+  const dropAt = (i: number, x: number, y: number) => {
+    const z = goalZone;
+    const inside = x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
+    if (inside || y < L.tray.y - 8) {
+      take(i);
+      return true;
+    }
+    return false;
+  };
 
-  useAutoplay(api, () => pts.map((p, i) => [i ? 1500 : 1600, () => (api.glow(p.x, p.y), take(i))] as [number, () => void]));
+  // DEV autoplay: the first two are dragged over, the rest tapped
+  useAutoplay(api, () =>
+    pts.map((p, i) => [i ? (i < 2 ? 2100 : 1500) : 1600, () => (i < 2 ? drag(`i-${i}`, p, goal) : (api.glow(p.x, p.y), take(i)))] as [number, () => void]),
+  );
 
   return (
     <>
-      {target && tAt ? <Card key="target" pic={target} x={tAt.x} y={tAt.y} size={tSize} clock={api.clock} lang={api.lang} bare /> : null}
+      {target && tAt ? <Card key="target" pic={target} x={tAt.x} y={tAt.y} size={tSize} clock={api.clock} lang={api.lang} bare target={{ hover, i: 0 }} /> : null}
       {pts.map((p, i) => (
         <Card
-          key={i}
+          key={`i-${i}`}
           pic={item}
           x={p.x}
           y={p.y}
@@ -67,10 +91,11 @@ export function Count({ step, api, onDone }: MechanicProps) {
           toScale={0.35}
           vanish
           onTap={() => take(i)}
-          onDrop={() => {
-            take(i);
-            return true;
-          }}
+          onDrop={(x, y) => dropAt(i, x, y)}
+          zones={tAt ? [goalZone] : undefined}
+          hover={tAt ? hover : undefined}
+          demo={demo(`i-${i}`)}
+          {...feel}
         />
       ))}
     </>

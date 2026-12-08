@@ -25,7 +25,7 @@ import { useSpeech } from '../voice';
 import type { StageApi } from './api';
 import { Bubble } from './Bubble';
 import { stageLayout } from './layout';
-import { animalVerbs, StoryAnimal, useAnimalCtl } from './StoryAnimal';
+import { animalVerbs, arrivalTime, StoryAnimal, useAnimalCtl } from './StoryAnimal';
 
 export interface PlayedStory {
   facts: Fact[];
@@ -54,7 +54,11 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const L = useMemo(() => stageLayout(width, height, insets), [width, height, insets]);
-  const ctl = useAnimalCtl();
+  // the animal walks (hops, flies) in from off screen, head first
+  const offL = L.animal.x + L.animal.size * 0.7;
+  const offR = L.width - L.animal.x + L.animal.size * 0.7;
+  const ctl = useAnimalCtl({ left: offL, right: offR });
+  const arrival = useMemo(() => arrivalTime(who.pic, L.animal.size, Math.max(offL, offR)), [who.pic, L.animal.size, offL, offR]);
   const verbs = useMemo(() => animalVerbs(ctl, clock), [ctl, clock]);
   const glow = useTouchGlow(clock);
   const [cover, setCover] = useState<{ pic: Pic; chosen?: string } | null>(null);
@@ -100,6 +104,7 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
       animal: { id: who.id, pic: who.pic },
       head: { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.55 },
       verbs,
+      follow: ctl.follow,
       say: speech.say,
       hush: speech.hush,
       glow: glow.add,
@@ -111,7 +116,7 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
       },
       setCover,
     }),
-    [L, lang, clock, auto, who.id, who.pic, verbs, speech.say, speech.hush, glow.add, sparkle, later],
+    [L, lang, clock, auto, who.id, who.pic, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
   );
 
   // ── the script ─────────────────────────────────────────────────────────────────────────────────────────
@@ -123,7 +128,8 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
     let n = 0;
     const facts: Fact[] = [];
     (async () => {
-      await wait(900);
+      apiRef.current.verbs.enter();
+      await wait(Math.round(arrival * 1000) - 600);
       if (opening?.length) await apiRef.current.say(opening);
       for (const st of variant.steps) {
         if (!alive.current) return;
@@ -151,7 +157,8 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
         ...e,
         { id: 'fireflies', type: 'fireflies', start: ffAt, dur: 3600, rate: 0.9, area: { x: 0, y: L.horizon - L.height * 0.1, w: L.width, h: L.height * 0.4 } },
       ]);
-      await wait(awake ? 600 : 3600);
+      // asleep: the yawn, the slow eyelids and the head sinking (engine SLEEP_T) before the goodnight line
+      await wait(awake ? 600 : 5600);
       if (variant.sleep.length) await apiRef.current.say(variant.sleep);
       await wait(2200);
       if (alive.current) onFinished({ facts, learning: variant.learning });
@@ -169,7 +176,13 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
   const homeSize = L.animal.size * 0.42;
 
   return (
-    <View style={styles.root} onTouchStart={(e) => glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY)}>
+    <View
+      style={styles.root}
+      onTouchStart={(e) => {
+        glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY);
+        verbs.touched(e.nativeEvent.pageX, e.nativeEvent.pageY);
+      }}
+    >
       <Canvas style={StyleSheet.absoluteFill}>
         <DuskMeadow layout={L} t={clock} night={night} breathId={who.id} palette={palette} />
         {who.home ? (

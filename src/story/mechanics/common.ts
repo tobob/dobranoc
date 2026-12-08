@@ -6,6 +6,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { sfx } from '@/audio';
+
 import { ENGINE_LINES } from '../text';
 import type { CanonStep, Pic } from '../types';
 import { softHaptic, tapHaptic, type StageApi } from '../stage/api';
@@ -13,6 +15,8 @@ import { softHaptic, tapHaptic, type StageApi } from '../stage/api';
 export function useAnswer(api: StageApi, step: CanonStep) {
   const [tries, setTries] = useState(0);
   const busy = useRef(false);
+  /** busy only because the gentle "hmm…" is being said: a right answer may still come in (and hushes it) */
+  const hinting = useRef(false);
   const triesRef = useRef(0);
   const reset = useCallback(() => {
     triesRef.current = 0;
@@ -21,18 +25,25 @@ export function useAnswer(api: StageApi, step: CanonStep) {
   const wrong = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
+    hinting.current = true;
     tapHaptic();
+    sfx('hint');
     api.verbs.think();
     const n = ++triesRef.current;
     setTries(n);
     const lines = n >= 2 ? [step.hint ?? ENGINE_LINES.look] : step.wrong?.length ? step.wrong : [ENGINE_LINES.another];
     await api.say(lines);
-    busy.current = false;
+    if (hinting.current) {
+      hinting.current = false;
+      busy.current = false;
+    }
   }, [api, step]);
   const right = useCallback(
     async (opt?: Pic) => {
+      hinting.current = false;
       busy.current = true;
       softHaptic();
+      sfx('right');
       api.verbs.joy();
       api.hush();
       const lines = opt?.line ? [opt.line] : step.right ?? [];
@@ -40,7 +51,16 @@ export function useAnswer(api: StageApi, step: CanonStep) {
     },
     [api, step],
   );
-  return { tries, glow: tries >= 2, wrong, right, busy, reset };
+  /** no answer is taken now (a right one is being celebrated); during a hint a right answer is still welcome */
+  const blocked = useCallback(() => busy.current && !hinting.current, []);
+  /** one part done (a picture in its slot): a "hmm…" still being said stops, the tries start again */
+  const partDone = useCallback(() => {
+    if (hinting.current) api.hush();
+    hinting.current = false;
+    busy.current = false;
+    reset();
+  }, [api, reset]);
+  return { tries, glow: tries >= 2, wrong, right, busy, blocked, reset, partDone };
 }
 
 export const isAnswer = (step: CanonStep, o: Pic | undefined) => !!o && (step.answers ?? []).includes(o.key);
@@ -66,4 +86,35 @@ export function mixedOrder(n: number, salt: number): number[] {
   const r = 1 + (salt % (n - 1));
   const out = base.map((i) => (i + r) % n);
   return n === 2 ? [1, 0] : out.reverse();
+}
+
+/** what every draggable card of a mechanic shares: the animal watches it and tilts its head when it is picked up */
+export function dragFeel(api: StageApi) {
+  return { follow: api.follow, onLift: () => api.verbs.curious() };
+}
+
+export type Demo = { x: number; y: number; n: number } | null;
+
+/**
+ * DEV autoplay drags: `drag(key, from, to)` makes the card `key` drag itself to `to` (Card `demo`), with touch glows
+ * where the finger would start and let go. `demo(key)` is the card's `demo` prop.
+ */
+export function useDemo(api: StageApi) {
+  const [demos, setDemos] = useState<Record<string, Demo>>({});
+  const n = useRef(0);
+  const drag = useCallback(
+    (key: string, from: { x: number; y: number }, to: { x: number; y: number }) => {
+      api.glow(from.x, from.y);
+      api.later(1650, () => api.glow(to.x, to.y));
+      setDemos((d) => ({ ...d, [key]: { x: to.x, y: to.y, n: ++n.current } }));
+    },
+    [api],
+  );
+  const demo = (key: string): Demo => demos[key] ?? null;
+  return { drag, demo };
+}
+
+/** the index of the rect a point is in (−1 for none) */
+export function zoneAt(zones: { x: number; y: number; w: number; h: number }[], x: number, y: number): number {
+  return zones.findIndex((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
 }

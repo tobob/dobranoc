@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { Card } from '../stage/Card';
 import { grid, trayRows } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
-import { isAnswer, useAnswer, useAutoplay } from './common';
+import { dragFeel, isAnswer, useAnswer, useAutoplay } from './common';
 
 export function Find({ step, api, onDone }: MechanicProps) {
   const opts = (step.options ?? []).slice(0, 4);
@@ -71,6 +71,7 @@ export function Find({ step, api, onDone }: MechanicProps) {
           glow={found === i || (found == null && ans.glow && isAnswer(step, o))}
           dim={found != null && found !== i}
           onTap={() => pick(i)}
+          {...dragFeel(api)}
           onDrop={(x, y) => {
             if (!overAnimal(api.L, x, y)) return false;
             pick(i);

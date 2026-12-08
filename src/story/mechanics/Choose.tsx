@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Card } from '../stage/Card';
 import { grid } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
-import { useAnswer, useAutoplay } from './common';
+import { dragFeel, useAnswer, useAutoplay } from './common';
 
 export function Choose({ step, api, onDone }: MechanicProps) {
   const opts = (step.options ?? []).slice(0, 4);
@@ -42,6 +42,7 @@ export function Choose({ step, api, onDone }: MechanicProps) {
           glow={picked === i}
           dim={picked != null && picked !== i}
           onTap={() => pick(i)}
+          {...dragFeel(api)}
           onDrop={(x, y) => {
             if (!overAnimal(api.L, x, y)) return false;
             pick(i);

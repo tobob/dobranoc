@@ -114,11 +114,15 @@ function LivingRig({ rig, x, y, size, clock, life, id, flip, joy, asleep }: { ri
 /** an SVG or a prop, breathing slowly from its bottom middle */
 function Breathing({ x, y, size, clock, life, seed, children }: { x: number; y: number; size: number; clock: SharedValue<number>; life: number; seed: number; children: ReactNode }) {
   const transform = useDerivedValue(() => {
-    const b = Math.sin((Math.PI * 2 * clock.get()) / (3 + seed * 0.8) + seed * 6);
+    const t = clock.get();
+    const b = Math.sin((Math.PI * 2 * t) / (3 + seed * 0.8) + seed * 6);
+    // a gentle sway from the feet on a longer wave (pictures without parts still look alive)
+    const sway = Math.sin((Math.PI * 2 * t) / (5.5 + seed * 1.5) + seed * 3) * 0.014 * life;
     const k = size / 100;
     return [
       { translateX: x + size / 2 },
       { translateY: y + size },
+      { rotate: sway },
       { scaleX: k * (1 - 0.006 * life * b) },
       { scaleY: k * (1 + 0.014 * life * b) },
       { translateX: -50 },

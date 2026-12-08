@@ -8,6 +8,8 @@ import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } f
 import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { sfx } from '@/audio';
+
 import { Card } from '../stage/Card';
 import { grid } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
@@ -39,6 +41,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     const c = ++countRef.current;
     setCount(c);
     tapHaptic();
+    sfx('light', { n: c });
     lits[i]!.set(withTiming(on ? 1 : 0, { duration: 700 }));
     api.verbs.lookAt(pts[i]!.x, pts[i]!.y);
     const say = api.say([countLine(c, step.gender ?? 'f')]);

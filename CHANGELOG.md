@@ -12,6 +12,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ### Added
 
+- Animals walk, hop or fly in, and act every reaction with anticipation and follow-through (a happy bounce, a curious head tilt, a "hmm", a real yawn and slow falling asleep); their eyes follow a dragged card. Every drag lifts, follows the finger, snaps in softly or floats back, and putting pictures in order is now a drag-to-arrange game with numbered slots.
 - Our own music and sounds, all synthesised (no samples): four calm looping pieces in F pentatonic (dusk, story, night and an original lullaby that slowly sinks to silence), a gentle goodnight melody, and soft effects for every touch, chime, count, star, yawn and sleep. Music crossfades, ducks under voices, follows the silent switch and starts only after the first touch; grown-ups can turn music or sounds off.
 - The goodnight ending rises into a living pastel sky (nebulae, Milky Way, twinkling and spiked stars, a falling star, puffy parallax clouds, a sleepy moon that peeks), the evening's night stages share it step by step, and the background follows a very gentle tilt parallax (grown-ups switch, off with Reduce Motion).
 - Story engine that plays any scenario file: an evening that branches (Pan Sowa offers 2–3 sleepy animals, each sleeping animal recommends friends), 3 or 5 animals, then counting sheep with Edyta or lighting the stars, then the app falls asleep.

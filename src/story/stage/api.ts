@@ -10,7 +10,7 @@ import type { Lang } from '@/i18n';
 
 import type { CanonLine, CanonStep, Pic } from '../types';
 import type { StageLayout } from './layout';
-import type { AnimalVerbs } from './StoryAnimal';
+import type { AnimalVerbs, Look } from './StoryAnimal';
 
 export interface StageApi {
   L: StageLayout;
@@ -22,6 +22,8 @@ export interface StageApi {
   /** the animal's head, on screen (things fly there) */
   head: { x: number; y: number };
   verbs: AnimalVerbs;
+  /** the animal's eyes follow this while a card is dragged (cards write it on the UI thread) */
+  follow: SharedValue<Look>;
   say: (lines: CanonLine[]) => Promise<void>;
   hush: () => void;
   /** a soft touch glow at a screen point (autoplay shows its "taps" with it) */

@@ -36,10 +36,10 @@ The story engine plays the whole evening from data:
 
 - **An evening that branches.** At sunset Pan Sowa offers 2–3 sleepy animals (picked by the date, preferring ones the child has not met, always one from another land). Each animal plays one of its short variants, says a true fact about how it sleeps, yawns and falls asleep, and the sky gets one step darker. Then it recommends 2 friends (Sowa adds a third). After 3 (short) or 5 (long) animals comes a calm ending, counting sheep with Edyta or lighting the stars, alternating, and the app falls asleep. There is no "again?".
 - **66 animals in 6 lands, 220+ variants** written as JSON files (`content/scenarios/<land>/<animal>.json`, format in [`docs/scenarios/WORLD.md`](docs/scenarios/WORLD.md)).
-- **A library of mini-game mechanics,** each one component driven only by its parameters: `say`, `tuck`, `choose`, `find`, `count`, `match`, `sort`, `sequence`, `hide`, `stroke`, `lights` (`sound` and `memory` are played as `find` for now). Every one works by tap and by drag, with targets of at least 2 × 2 cm, at most 4 choices, no losing: after two tries the right answer glows softly.
+- **A library of mini-game mechanics,** each one component driven only by its parameters: `say`, `tuck`, `choose`, `find`, `count`, `match`, `sort`, `sequence`, `hide`, `stroke`, `lights` (`sound` and `memory` are played as `find` for now). Every one works by tap and by drag, with targets of at least 2 × 2 cm, at most 4 choices, no losing: after two tries the right answer glows softly. A dragged card lifts with a soft shadow, follows the finger while the animal watches it, lights up the place under the finger, and snaps in with a damped spring or floats gently back. `sequence` is a drag-to-arrange game with numbered slots.
 - **Dolina Snów,** a map of the six lands: every animal the child helped sleeps there, the others wait in a light mist and can be met any time. No points, badges, counters or locks.
 - **For grown-ups** (behind the parental gate): "Czego dziś się dowiedzieliśmy" (tonight's facts and the skills practised), short or long evenings, and a reset. Everything is stored only on the device (`expo-sqlite/kv-store`).
-- **Living characters:** 210 library pictures are converted into rigs, so every animal breathes, blinks, looks at what the child holds, smiles, talks and closes its eyes when it falls asleep.
+- **Living characters:** 210 library pictures are converted into rigs, so every animal walks (hops, flies) in, breathes, shifts its weight, blinks, looks at what the child holds, bounces happily, tilts its head, thinks, talks, yawns and slowly falls asleep. [Clip: drag to arrange](docs/media/sequence-drag.mp4), [clip: falling asleep](docs/media/falling-asleep.mp4).
 
 The look is "like being inside a cloud": milky translucent layers, drifting pastel gradients in each land's colours, soft glows and light motes, and an environment that breathes slowly in step with the characters (`src/feel/`).
 
@@ -79,6 +79,7 @@ A port of the Pastelki video engine (`frontend/src/video` in the Pastelki repo) 
 | `face.ts` | `face.ts` | moods (joy, wow, think, sleepy, sad), happy eye arcs, open mouth, lip-sync track, glances, plus sleeping eyes |
 | `life.ts` | `anims.ts`, `model.ts` | poses, idle life, blinks, wind gusts, wing kinds |
 | `rig.ts`, `Character.tsx` | `scene.ts` | how each `pk-*` part moves, drawn with Skia |
+| `acting.ts` | `anims.ts` `LAYER_ANIMS` | walking, hopping or flying in and out; a happy bounce, a curious head tilt, "hmm", a yawn and falling asleep, with anticipation, follow-through and gentle squash |
 | `particles.ts`, `ParticleLayer.tsx` | `particles.ts` | the emitter model (sparkles, notes), plus fireflies and light motes |
 
 ## Run it locally

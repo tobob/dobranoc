@@ -1,14 +1,16 @@
 /**
  * `tuck` (the Edyta prototype, generalised): one item — the blanket in the colour picked just before, a pillow, a
- * leaf… Drag it onto the animal, or just tap it: it floats over and settles (heavily damped, no bounce), lies on
- * the animal under its face and breathes with it, with a light haptic. After a quiet while the item glows a little
- * (a hint without words).
+ * leaf… Drag it onto the animal (it lifts, the animal watches it come), or just tap it: it floats over and settles
+ * (heavily damped, no bounce), lies on the animal under its face and breathes with it, with a light haptic. Let go
+ * somewhere else and it floats back. After a quiet while the item glows a little (a hint without words).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import { sfx } from '@/audio';
 
 import { Card } from '../stage/Card';
 import { overAnimal, softHaptic, type MechanicProps } from '../stage/api';
-import { useAutoplay } from './common';
+import { dragFeel, useAutoplay, useDemo } from './common';
 
 export function Tuck({ step, api, onDone }: MechanicProps) {
   const item = step.item ?? { key: 'blanket', prop: 'blanket' as const };
@@ -18,18 +20,24 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
   const y = L.tray.y + L.tray.h / 2;
   const size = Math.min(L.tray.h, L.cell * 1.5);
   const [done, setDone] = useState(false);
+  const doneRef = useRef(false);
   const [idle, setIdle] = useState(false);
   const [gone, setGone] = useState(false);
+  const { drag, demo } = useDemo(api);
+  const feel = dragFeel(api);
+  const onAnimal = { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.26 };
   useEffect(() => {
     api.verbs.lookAt(x, y);
     api.later(6000, () => setIdle(true));
   }, [api, x, y]);
 
   const tuck = () => {
-    if (done) return;
+    if (doneRef.current) return;
+    doneRef.current = true;
     setDone(true);
     softHaptic();
-    api.later(700, () => {
+    api.later(800, () => {
+      sfx('snap');
       setGone(true);
       api.setCover({ pic: item, chosen });
       api.verbs.covered();
@@ -40,7 +48,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
     });
   };
 
-  useAutoplay(api, () => [[1800, () => (api.glow(x, y), tuck())]]);
+  useAutoplay(api, () => [[1800, () => drag('item', { x, y }, onAnimal)]]);
 
   if (gone) return null;
   return (
@@ -53,7 +61,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
       clock={api.clock}
       lang={api.lang}
       glow={idle && !done}
-      to={done ? { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.26 } : null}
+      to={done ? onAnimal : null}
       toScale={(L.animal.size * 0.86) / size}
       bare={done}
       onTap={tuck}
@@ -62,6 +70,8 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
         tuck();
         return true;
       }}
+      demo={demo('item')}
+      {...feel}
     />
   );
 }
