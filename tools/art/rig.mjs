@@ -295,7 +295,8 @@ if (process.argv.includes('--content')) {
   for (const slug of want) {
     const v = lib.get(slug);
     if (!v) continue;
-    if (existsSync(join(SRC, `${slug}.svg`)) && SOURCES[slug] === v) continue;
+    // never downgrade: a newer local copy (e.g. a revision waiting for Bob in the library queue) wins
+    if (existsSync(join(SRC, `${slug}.svg`)) && (SOURCES[slug] ?? -1) >= v) continue;
     const from = [join(cache, slug, `${slug}-v${v}.svg`), join(seed, `${slug}.svg`)].find(existsSync);
     if (!from) {
       missing.push(slug);
