@@ -14,32 +14,34 @@ export interface Palette {
   hillFront: string;
   /** the valley map's tint for the land */
   tint: string;
+  /** which land's scenery DuskMeadow draws (src/feel/Scenery.tsx) */
+  land?: Region;
 }
 
 export const REGION_INFO: Record<Region, { name: Texts; palette: Palette }> = {
   farm: {
     name: { pl: 'Zagroda', en: 'The farm' },
-    palette: { sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.peach.soft], hillBack: MEADOW.hillBack, hillFront: MEADOW.hillFront, tint: ACCENTS.peach.soft },
+    palette: { land: 'farm', sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.peach.soft], hillBack: MEADOW.hillBack, hillFront: MEADOW.hillFront, tint: ACCENTS.peach.soft },
   },
   forest: {
     name: { pl: 'Las', en: 'The forest' },
-    palette: { sky: [ACCENTS.plum.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: mix(ACCENTS.leaf.DEFAULT, ACCENTS.leaf.soft, 0.55), hillFront: ACCENTS.leaf.soft, tint: ACCENTS.leaf.soft },
+    palette: { land: 'forest', sky: [ACCENTS.plum.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: mix(ACCENTS.leaf.DEFAULT, ACCENTS.leaf.soft, 0.55), hillFront: ACCENTS.leaf.soft, tint: ACCENTS.leaf.soft },
   },
   meadow: {
     name: { pl: 'Łąka i staw', en: 'Meadow and pond' },
-    palette: { sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.sun.soft], hillBack: ACCENTS.leaf.soft, hillFront: ACCENTS.leaf.tint, tint: ACCENTS.sun.soft },
+    palette: { land: 'meadow', sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.sun.soft], hillBack: ACCENTS.leaf.soft, hillFront: ACCENTS.leaf.tint, tint: ACCENTS.sun.soft },
   },
   winter: {
     name: { pl: 'Zimowe wzgórze', en: 'Winter hill' },
-    palette: { sky: [ACCENTS.sky.soft, ACCENTS.plum.tint, ACCENTS.rose.tint], hillBack: ACCENTS.sky.tint, hillFront: CREAM[50], tint: ACCENTS.sky.tint },
+    palette: { land: 'winter', sky: [ACCENTS.sky.soft, ACCENTS.plum.tint, ACCENTS.rose.tint], hillBack: ACCENTS.sky.tint, hillFront: CREAM[50], tint: ACCENTS.sky.tint },
   },
   sea: {
     name: { pl: 'Morze', en: 'The sea' },
-    palette: { sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.sky.tint], hillBack: ACCENTS.sky.soft, hillFront: mix(ACCENTS.sky.tint, CREAM[300], 0.35), tint: ACCENTS.sky.soft },
+    palette: { land: 'sea', sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.sky.tint], hillBack: ACCENTS.sky.soft, hillFront: mix(ACCENTS.peach.tint, ACCENTS.sun.soft, 0.35), tint: ACCENTS.sky.soft },
   },
   faraway: {
     name: { pl: 'Daleka podróż', en: 'Far away' },
-    palette: { sky: [ACCENTS.rose.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: ACCENTS.sun.soft, hillFront: ACCENTS.peach.tint, tint: ACCENTS.peach.tint },
+    palette: { land: 'faraway', sky: [ACCENTS.rose.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: ACCENTS.sun.soft, hillFront: ACCENTS.peach.tint, tint: ACCENTS.peach.tint },
   },
 };
 
