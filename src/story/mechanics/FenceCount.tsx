@@ -24,6 +24,7 @@ import { isNode, type RigNode } from '@/engine/rig';
 import { Character, clamp, evenEase, lifeIdle, restPose, rigParts, settle, smooth, applyMood, type Life, type Pose, type Rig } from '@/engine';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
+import { HandHint, useHint } from '../stage/HandHint';
 import type { Look } from '../stage/StoryAnimal';
 import { countLine } from '../text';
 import { useAnswer, useAutoplay } from './common';
@@ -133,6 +134,8 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
   const pending = useRef(0);
   const next = useRef(0);
   const ans = useAnswer(api, step);
+  // a hand taps the front lamb at the start and whenever the counting waits (Bob 2026-12-09: a hint for every action)
+  const handShow = useHint(landed < n && !api.auto, landed, { idleMs: 7000 });
 
   const launch = () => {
     const i = next.current;
@@ -219,6 +222,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
           <Hint on={!tapped} x={queueX(0) - a.x} y={S * 1.6 - S * 0.5} S={S} />
         </Pressable>
       ) : null}
+      {landed < n ? <HandHint show={handShow} from={{ x: g.ox + queueX(0), y: g.oy + g.ground - S * 0.5 }} delay={2000} /> : null}
     </>
   );
 }

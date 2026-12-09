@@ -13,7 +13,7 @@ import { RADIUS } from '@/constants/ui';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { useAnswer, useAutoplay } from './common';
-import { HandHint, useIdleHand } from '../stage/HandHint';
+import { HandHint, useHint } from '../stage/HandHint';
 
 export function Stroke({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(6, step.strokes ?? 3));
@@ -23,7 +23,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
   const [count, setCount] = useState(0);
   const countRef = useRef(0);
   const ans = useAnswer(api, step);
-  const hand = useIdleHand(count < n && !api.auto);
+  const handShow = useHint(count < n && !api.auto, count);
   const hint = useSharedValue(0);
   const dist = useSharedValue(0);
   useEffect(() => {
@@ -33,7 +33,6 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
   const stroke = (x: number, y: number) => {
     if (countRef.current >= n) return;
     const c = ++countRef.current;
-    hand.touched();
     setCount(c);
     hint.set(withTiming(0, { duration: 500 }));
     tapHaptic();
@@ -74,7 +73,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
         {count < n ? <Animated.View pointerEvents="none" style={[styles.hint, { borderRadius: RADIUS.card * 3 }, hintStyle]} /> : null}
       </Animated.View>
     </GestureDetector>
-    <HandHint show={hand.show} from={{ x: a.x - a.size * 0.22, y: backY }} to={{ x: a.x + a.size * 0.22, y: backY - a.size * 0.04 }} delay={1800} />
+    <HandHint show={handShow} from={{ x: a.x - a.size * 0.22, y: backY }} to={{ x: a.x + a.size * 0.22, y: backY - a.size * 0.04 }} delay={1800} />
     </>
   );
 }

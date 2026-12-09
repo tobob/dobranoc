@@ -44,18 +44,21 @@ export function stageLayout(W: number, H: number, insets: Insets): StageLayout {
   const bubbleTop = insets.top + 62; // under the corner buttons (grown-ups, valley)
   const bubbleH = 96;
   let cell = TOUCH_2CM + 8;
+  // the tray keeps clear of the bottom edge: a drag that starts there upwards is the system's "go home" swipe
+  // (Bob 2026-12-09) — at least 32 pt above the home indicator / gesture bar, and ≥ 56 pt from the screen's edge
+  const bottomGap = Math.max(insets.bottom + 32, 56);
   let tray: Rect;
   let animal: StageLayout['animal'];
   if (!wide) {
     const trayH = Math.min(2 * cell + gap + 24, H * 0.36);
     cell = Math.max(96, Math.min(cell, (trayH - gap - 24) / 2));
-    tray = { x: insets.left + 12, y: H - insets.bottom - 12 - trayH, w: W - insets.left - insets.right - 24, h: trayH };
+    tray = { x: insets.left + 12, y: H - bottomGap - trayH, w: W - insets.left - insets.right - 24, h: trayH };
     const feet = tray.y - 14;
     const size = Math.min(W * 0.66, (feet - bubbleTop - bubbleH - 8) / 0.92, 520);
     animal = { x: W / 2, feet, size };
   } else {
     const trayW = Math.min(W * 0.48, 3 * cell + 2 * gap + 32);
-    tray = { x: W - insets.right - 16 - trayW, y: bubbleTop + bubbleH + 4, w: trayW, h: H - insets.bottom - 16 - (bubbleTop + bubbleH + 4) };
+    tray = { x: W - insets.right - 16 - trayW, y: bubbleTop + bubbleH + 4, w: trayW, h: H - bottomGap - (bubbleTop + bubbleH + 4) };
     cell = Math.max(96, Math.min(cell, (tray.h - gap - 16) / 2));
     const feet = H - insets.bottom - Math.max(24, H * 0.07);
     const left = insets.left + 16;

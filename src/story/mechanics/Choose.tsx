@@ -6,6 +6,7 @@
 import { useState } from 'react';
 
 import { Card } from '../stage/Card';
+import { HandHint, useHint } from '../stage/HandHint';
 import { grid } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
 import { dragFeel, useAnswer, useAutoplay } from './common';
@@ -15,6 +16,8 @@ export function Choose({ step, api, onDone }: MechanicProps) {
   const { pts, cell } = grid(opts.length, api.L.tray, api.L.cell, api.L.gap);
   const [picked, setPicked] = useState<number | null>(null);
   const ans = useAnswer(api, step);
+  const handShow = useHint(picked == null && !api.auto);
+  const handAt = pts[Math.floor((opts.length - 1) / 2)];
 
   const pick = (i: number) => {
     if (picked != null || !opts[i]) return;
@@ -50,6 +53,7 @@ export function Choose({ step, api, onDone }: MechanicProps) {
           }}
         />
       ))}
+      {handAt ? <HandHint show={handShow} from={handAt} delay={2200} /> : null}
     </>
   );
 }

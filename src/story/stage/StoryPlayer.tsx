@@ -29,6 +29,7 @@ import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
 import { useSpeech } from '../voice';
 import type { StageApi } from './api';
 import { Bubble } from './Bubble';
+import { noteTouch } from './HandHint';
 import { stageLayout } from './layout';
 import { animalVerbs, arrivalTime, StoryAnimal, useAnimalCtl } from './StoryAnimal';
 
@@ -236,6 +237,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       style={styles.root}
       onTouchStart={(e) => {
         skipBeat.current?.();
+        noteTouch();
         glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY);
         verbs.touched(e.nativeEvent.pageX, e.nativeEvent.pageY);
       }}

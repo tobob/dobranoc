@@ -2,7 +2,8 @@
  * `lights`: put out (or light up) N lights — windows, fireflies, stars. Tap each, or sweep a finger across them.
  * The voice counts them. The endings use it too: the stars that play the lullaby.
  *
- * Lighting up (`mode: 'on'`): the waiting lights already shimmer softly (never a grey "disabled" outline) and the next
+ * Both ways, if nothing is touched for a few seconds the next light glows and a hand taps it (Bob 2026-12-09: putting
+ * the window lights out had no hint). Lighting up (`mode: 'on'`): the waiting lights already shimmer softly (never a grey "disabled" outline) and the next
  * one breathes; a tapped light flares and floats up into the sky beside the animal. If nothing is touched for a few
  * seconds the next light glows with a touch glow on it (a finger shows where), and once the owl says „Popatrz…”.
  */
@@ -73,7 +74,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   const lastTouch = useRef(0);
   const saidLook = useRef(false);
   useEffect(() => {
-    if (!on || api.auto) return;
+    if (api.auto) return;
     if (!lastTouch.current) lastTouch.current = Date.now();
     const id = setInterval(() => {
       if (countRef.current >= n) return;
@@ -142,7 +143,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
           bare
           lit={lits[i]}
           dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
-          glow={on && (hintAt === i || ans.glow) && !doneList.includes(i)}
+          glow={(on ? hintAt === i || ans.glow : hintAt === i) && !doneList.includes(i)}
           to={on && doneList.includes(i) ? sky[i] : null}
           toScale={on ? skySize / cell : undefined}
         />
@@ -156,7 +157,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
             ),
           )
         : null}
-      {on && hintAt >= 0 && pts[hintAt] ? <HandHint key={`hand-${hintAt}`} show from={pts[hintAt]!} delay={0} /> : null}
+      {hintAt >= 0 && pts[hintAt] ? <HandHint key={`hand-${hintAt}`} show from={pts[hintAt]!} delay={0} /> : null}
       <GestureDetector gesture={gesture}>
         <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h }]} />
       </GestureDetector>

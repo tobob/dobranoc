@@ -19,7 +19,7 @@ import { Card } from '../stage/Card';
 import { trayRows, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo, zoneAt } from './common';
-import { HandHint } from '../stage/HandHint';
+import { HandHint, useHint } from '../stage/HandHint';
 
 export function Sequence({ step, api, onDone }: MechanicProps) {
   const steps = (step.steps ?? []).slice(0, 4);
@@ -47,6 +47,8 @@ export function Sequence({ step, api, onDone }: MechanicProps) {
   const [placed, setPlaced] = useState<boolean[]>(() => steps.map(() => false));
   const placedRef = useRef<boolean[]>(steps.map(() => false));
   const [hinted, setHinted] = useState<number | null>(null);
+  const nextSlot = placed.findIndex((p) => !p);
+  const handShow = useHint(nextSlot >= 0 && !api.auto, nextSlot);
   const hover = useSharedValue(-1);
   const ans = useAnswer(api, step);
   const { drag, demo } = useDemo(api);
@@ -124,7 +126,7 @@ export function Sequence({ step, api, onDone }: MechanicProps) {
           {...feel}
         />
       ))}
-      <HandHint show={!placed.some(Boolean) && !api.auto} from={at(0)} to={slots[0]!} delay={2500} />
+      {nextSlot >= 0 ? <HandHint key={`hand-${nextSlot}`} show={handShow} from={at(nextSlot)} to={slots[nextSlot]!} delay={2500} /> : null}
     </>
   );
 }

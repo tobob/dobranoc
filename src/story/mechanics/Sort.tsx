@@ -15,13 +15,15 @@ import type { MechanicProps } from '../stage/api';
 import { tx } from '../text';
 import type { Pic } from '../types';
 import { dragFeel, useAnswer, useAutoplay, useDemo, zoneAt } from './common';
-import { HandHint } from '../stage/HandHint';
+import { HandHint, useHint } from '../stage/HandHint';
 
 export function Sort({ step, api, onDone }: MechanicProps) {
   const groups = (step.groups ?? []).slice(0, 2);
   const items = step.items ?? [];
   const [k, setK] = useState(0);
   const [placed, setPlaced] = useState<number | null>(null);
+  // every round: at the start of the first one, then whenever the child waits
+  const handShow = useHint(placed == null && !api.auto, k, { fromStart: k === 0 });
   const placedRef = useRef<number | null>(null);
   const ans = useAnswer(api, step);
   const { drag, demo } = useDemo(api);
@@ -122,7 +124,7 @@ export function Sort({ step, api, onDone }: MechanicProps) {
         demo={demo(`item-${k}`)}
         {...feel}
       />
-      <HandHint show={k === 0 && placed == null && !api.auto} from={top} to={{ x: top.x, y: rows.bottom.y + rows.bottom.h / 2 }} delay={2500} />
+      <HandHint show={handShow} from={top} to={{ x: top.x, y: rows.bottom.y + rows.bottom.h / 2 }} delay={2500} />
     </>
   );
 }

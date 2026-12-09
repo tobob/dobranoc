@@ -16,7 +16,7 @@ import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
 import { FenceCount } from './FenceCount';
-import { HandHint } from '../stage/HandHint';
+import { HandHint, useHint } from '../stage/HandHint';
 
 export function Count(props: MechanicProps) {
   // counting sheep over the fence (the sheep ending)
@@ -45,6 +45,8 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
   const hover = useSharedValue(-1);
   const [taken, setTaken] = useState<number[]>([]);
   const takenRef = useRef<number[]>([]);
+  const nextFree = pts.findIndex((_, i) => !taken.includes(i));
+  const handShow = useHint(nextFree >= 0 && taken.length < n && !api.auto, taken.length);
   const ans = useAnswer(api, step);
   const { drag, demo } = useDemo(api);
   const feel = dragFeel(api);
@@ -107,7 +109,7 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
           {...feel}
         />
       ))}
-      {pts[0] ? <HandHint show={taken.length === 0 && !api.auto} from={pts[0]} to={goal} delay={2200} /> : null}
+      {nextFree >= 0 && pts[nextFree] ? <HandHint key={`hand-${nextFree}`} show={handShow} from={pts[nextFree]!} to={goal} delay={2200} /> : null}
     </>
   );
 }

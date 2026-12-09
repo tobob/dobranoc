@@ -9,6 +9,7 @@
 import { useEffect, useState } from 'react';
 
 import { Card } from '../stage/Card';
+import { HandHint, useHint } from '../stage/HandHint';
 import { grid, trayRows } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
 import { dragFeel, isAnswer, useAnswer, useAutoplay } from './common';
@@ -49,6 +50,8 @@ export function Find({ step, api, onDone }: MechanicProps) {
 
   const right = Math.max(0, opts.findIndex((o) => isAnswer(step, o)));
   const wrongI = opts.findIndex((o) => !isAnswer(step, o));
+  const idleHand = useHint(found == null && !api.auto, 0, { fromStart: false, idleMs: 9000 });
+  const handShow = found == null && !api.auto && (idleHand || ans.glow);
   useAutoplay(api, () => [
     ...(wrongI >= 0 ? ([[1500, () => (api.glow(pts[wrongI]!.x, pts[wrongI]!.y), pick(wrongI))]] as [number, () => void][]) : []),
     [wrongI >= 0 ? 3200 : 1500, () => (api.glow(pts[right]!.x, pts[right]!.y), pick(right))],
@@ -91,6 +94,7 @@ export function Find({ step, api, onDone }: MechanicProps) {
           }}
         />
       ))}
+      {pts[right] ? <HandHint show={handShow} from={pts[right]!} delay={ans.glow ? 600 : 0} /> : null}
     </>
   );
 }

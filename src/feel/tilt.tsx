@@ -12,7 +12,7 @@
  */
 import { useEffect, useState } from 'react';
 import { AppState, Platform, Settings } from 'react-native';
-import { SensorType, useAnimatedSensor, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { makeMutable, SensorType, useAnimatedSensor, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
 import { useMemory } from '@/story/memory';
 
@@ -21,11 +21,15 @@ export type Tilt = { x: number; y: number; m?: number };
 
 /** how far each depth slides at full tilt, in points */
 // Bob 2026-12-09: the first values (stars 8 pt) were too subtle to notice — about 2.5× now
-export const TILT_PX = { cosmos: 24, stars: 22, moon: 18, farClouds: 15, glow: 12, nearClouds: 10, mist: 6, backHill: 4, dust: 30 } as const;
+// Bob 2026-12-09 (b): "a pane of glass into another world" — both axes, and the front hill moves the OTHER way (negative),
+// so the scene pivots round the characters' plane instead of only the sky sliding
+export const TILT_PX = { cosmos: 24, stars: 22, moon: 18, farClouds: 15, glow: 12, nearClouds: 10, mist: 6, backHill: 4, frontHill: -7, dust: 30 } as const;
+/** vertical parallax reads weaker than horizontal on a tall screen: a little more of it */
+const Y_GAIN = 1.35;
 
 const SMOOTH = 0.6; // s, low-pass of the reading
 const RECENTER = 10; // s, how slowly the rest pose follows
-const FULL = 0.15; // a change of ≈ 13° of gravity direction = full tilt
+const FULL = 0.15; // ≈ 9° of roll (sideways) or pitch (forwards/back) = full tilt
 
 const fakeSweep = __DEV__ && Platform.OS === 'ios' && Settings.get('dobranocTilt') === 'sweep';
 
@@ -38,9 +42,15 @@ function useAppActive() {
   return active;
 }
 
+/** one tilt for the whole app: the meadow writes it, the glass sheen over the characters (Vignette) reads it */
+const SHARED_TILT = makeMutable<Tilt>({ x: 0, y: 0, m: 0 });
+export function sharedTilt(): SharedValue<Tilt> {
+  return SHARED_TILT;
+}
+
 /** the shared tilt (−1 … 1 per axis, already smoothed); stays at 0 when tilt is off */
 export function useTilt(): { tilt: SharedValue<Tilt>; on: boolean } {
-  const tilt = useSharedValue<Tilt>({ x: 0, y: 0, m: 0 });
+  const tilt = SHARED_TILT;
   const reduced = useReducedMotion();
   const mem = useMemory();
   const active = useAppActive();
@@ -53,8 +63,14 @@ export function useTilt(): { tilt: SharedValue<Tilt>; on: boolean } {
 
 type Filter = { fx: number; fy: number; bx: number; by: number; init: number; px: number; py: number; m: number };
 
-function step(f: Filter, gx: number, gy: number, dt: number): Tilt {
+/** gx: sideways gravity (≈ roll); pitch: the forwards/back angle in radians (unwrapped against the filter) */
+function step(f: Filter, gx: number, pitch: number, dt: number): Tilt {
   'worklet';
+  let gy = pitch;
+  if (f.init) {
+    while (gy - f.fy > Math.PI) gy -= 2 * Math.PI;
+    while (gy - f.fy < -Math.PI) gy += 2 * Math.PI;
+  }
   if (!f.init) {
     f.fx = f.bx = gx;
     f.fy = f.by = gy;
@@ -90,7 +106,9 @@ function RealTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
     const m = Math.hypot(g.x, g.y, g.z);
     if (m < 0.01) return;
     const st = { ...f.get() };
-    tilt.set(step(st, g.x / m, g.y / m, Math.min(0.1, (fr.timeSincePreviousFrame ?? 16) / 1000)));
+    // pitch as an angle: held upright, tipping the phone forwards barely changes g.y (it changes g.z) — the first
+    // version only felt the sideways tilt (Bob 2026-12-09)
+    tilt.set(step(st, g.x / m, Math.atan2(g.y, g.z), Math.min(0.1, (fr.timeSincePreviousFrame ?? 16) / 1000)));
     f.set(st);
   });
   return null;
@@ -113,5 +131,5 @@ function FakeTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
 /** a translate for a layer at depth `px` (moves against the tilt) */
 export function tiltShift(t: Tilt, px: number): { x: number; y: number } {
   'worklet';
-  return { x: -t.x * px, y: t.y * px };
+  return { x: -t.x * px, y: t.y * px * Y_GAIN };
 }

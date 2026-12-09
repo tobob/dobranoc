@@ -29,7 +29,7 @@ import { SleepyMoon } from './Moon';
 import { FirstStars, Floaters, Ray, ShootingStar, SkyGlow, Sparkles, TiltGlints, TwinkleStars } from './NightSky';
 import type { SkyPlan } from './skyMood';
 import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
-import { TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
+import { sharedTilt, TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
 
 const TAU = Math.PI * 2;
 
@@ -169,13 +169,13 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
 
   const hills = useMemo(() => {
     const far = Skia.Path.MakeFromSVGString(
-      `M${-W * 0.05} ${horizon + H * 0.01} C${W * 0.2} ${horizon - H * 0.075} ${W * 0.6} ${horizon - H * 0.02} ${W * 1.05} ${horizon - H * 0.06} L${W * 1.05} ${H} L${-W * 0.05} ${H} Z`,
+      `M${-W * 0.05} ${horizon + H * 0.01} C${W * 0.2} ${horizon - H * 0.075} ${W * 0.6} ${horizon - H * 0.02} ${W * 1.05} ${horizon - H * 0.06} L${W * 1.05} ${H + 48} L${-W * 0.05} ${H + 48} Z`,
     )!;
     const back = Skia.Path.MakeFromSVGString(
-      `M${-W * 0.05} ${horizon + H * 0.02} C${W * 0.25} ${horizon - H * 0.05} ${W * 0.55} ${horizon - H * 0.035} ${W * 1.05} ${horizon + H * 0.01} L${W * 1.05} ${H} L${-W * 0.05} ${H} Z`,
+      `M${-W * 0.05} ${horizon + H * 0.02} C${W * 0.25} ${horizon - H * 0.05} ${W * 0.55} ${horizon - H * 0.035} ${W * 1.05} ${horizon + H * 0.01} L${W * 1.05} ${H + 48} L${-W * 0.05} ${H + 48} Z`,
     )!;
     const front = Skia.Path.MakeFromSVGString(
-      `M${-W * 0.05} ${ground + H * 0.03} C${W * 0.3} ${ground - H * 0.025} ${W * 0.7} ${ground - H * 0.02} ${W * 1.05} ${ground + H * 0.035} L${W * 1.05} ${H} L${-W * 0.05} ${H} Z`,
+      `M${-W * 0.05} ${ground + H * 0.03} C${W * 0.3} ${ground - H * 0.025} ${W * 0.7} ${ground - H * 0.02} ${W * 1.05} ${ground + H * 0.035} L${W * 1.05} ${H + 48} L${-W * 0.05} ${H + 48} Z`,
     )!;
     return { far, back, front };
   }, [W, H, horizon, ground]);
@@ -351,7 +351,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const farHillT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.backHill + 1.5);
   const backT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.backHill);
   const mistT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.mist);
-  const groundT = useShift(H, lift, LIFT.ground, tilt, 0);
+  // the front hill moves a little WITH the tilt (the sky against it): the scene pivots round the characters' plane
+  const groundT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.frontHill);
   const nebN = dream ? NEBULA_LAYERS.length : 3;
   const grassy = land === 'meadow' || land === 'farm' || land === 'faraway';
 
@@ -518,13 +519,48 @@ export function Vignette({ layout, night }: { layout: MeadowLayout; night: Share
     return [rgba(INK.deep, 0), interpolateColor(n, [0, 1], [rgba(VIG_DUSK, 0.08), rgba(INK.deep, 0.08)]), interpolateColor(n, [0, 1], [rgba(VIG_DUSK, 0.5), rgba(INK.deep, 0.5)])];
   });
   return (
+    <Group>
+      <Rect x={0} y={0} width={W} height={H} opacity={opacity}>
+        <RadialGradient
+          c={vec(W / 2, H * 0.48)}
+          r={Math.hypot(W, H) * 0.62}
+          colors={colors}
+          positions={[0, 0.55, 1]}
+        />
+      </Rect>
+      <GlassSheen W={W} H={H} night={night} />
+    </Group>
+  );
+}
+
+const SHEEN = ['rgba(255, 252, 246, 0)', 'rgba(255, 252, 246, 0.55)', 'rgba(255, 252, 246, 1)', 'rgba(255, 252, 246, 0.55)', 'rgba(255, 252, 246, 0)'];
+const SHEEN_POS = [0, 0.4, 0.5, 0.6, 1];
+
+/**
+ * The screen as a pane of glass (Bob 2026-12-09): a faint diagonal reflection over the whole scene, characters too,
+ * that slides across as the phone tilts either way and fades when it is held still — with the sky moving behind and
+ * the front hill moving the other way it reads as looking through a window into another world.
+ */
+function GlassSheen({ W, H, night }: { W: number; H: number; night: SharedValue<number> }) {
+  const tilt = sharedTilt();
+  const start = useDerivedValue(() => {
+    const k = tilt.get();
+    const o = -k.x * 0.45 + k.y * 0.3;
+    return vec(W * (-0.35 + o), H * (-0.05 + o * 0.4));
+  });
+  const end = useDerivedValue(() => {
+    const k = tilt.get();
+    const o = -k.x * 0.45 + k.y * 0.3;
+    return vec(W * (0.75 + o), H * (0.7 + o * 0.4));
+  });
+  const opacity = useDerivedValue(() => {
+    const k = tilt.get();
+    const lean = Math.min(1, Math.hypot(k.x, k.y));
+    return (0.02 + 0.08 * lean + 0.04 * (k.m ?? 0)) * (1 - 0.45 * night.value);
+  });
+  return (
     <Rect x={0} y={0} width={W} height={H} opacity={opacity}>
-      <RadialGradient
-        c={vec(W / 2, H * 0.48)}
-        r={Math.hypot(W, H) * 0.62}
-        colors={colors}
-        positions={[0, 0.55, 1]}
-      />
+      <LinearGradient start={start} end={end} colors={SHEEN} positions={SHEEN_POS} />
     </Rect>
   );
 }
