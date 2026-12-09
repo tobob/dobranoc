@@ -35,13 +35,22 @@ export function moonEye(seed: number, t: number): number {
   return 0.9 * (1 - smooth(3, 4.6, x));
 }
 
-export function SleepyMoon({ x, y, size, t, vis, seed = 5 }: { x: number; y: SharedValue<number>; size: number; t: SharedValue<number>; vis: SharedValue<number>; seed?: number }) {
+const SMILE = 'M30.5 60.6 Q33.6 64.2 36.8 60.2';
+
+/**
+ * `eye` (optional) scripts the eye instead of the random peeks (the goodnight sky's hero moment: the moon slowly
+ * opens one eye, smiles, and goes back to sleep); `smile` (0 … 1) fades in a small soft smile beside the cheek.
+ */
+export function SleepyMoon({ x, y, size, t, vis, seed = 5, eye: eyeScript, smile }: {
+  x: number; y: SharedValue<number>; size: number; t: SharedValue<number>; vis: SharedValue<number>; seed?: number;
+  eye?: SharedValue<number>; smile?: SharedValue<number>;
+}) {
   const transform = useDerivedValue(() => {
     const tt = t.get();
     const s = (size / 100) * (1 + 0.012 * Math.sin(tt / 2.9));
     return [{ translateX: x }, { translateY: y.get() + size * 0.02 * Math.sin(tt / 5.3) }, { rotate: 0.05 * Math.sin(tt / 7.7) }, { scale: s }, { translateX: -50 }, { translateY: -50 }];
   });
-  const eye = useDerivedValue(() => moonEye(seed, t.get()));
+  const eye = useDerivedValue(() => (eyeScript ? eyeScript.get() : moonEye(seed, t.get())));
   const closedOpacity = useDerivedValue(() => 1 - smooth(0.05, 0.3, eye.get()));
   const openOpacity = useDerivedValue(() => smooth(0.02, 0.15, eye.get()));
   const eyeT = useDerivedValue(() => [{ translateX: EYE.x }, { translateY: EYE.y }, { scaleY: Math.max(0.05, eye.get()) }, { translateX: -EYE.x }, { translateY: -EYE.y }]);
@@ -59,6 +68,7 @@ export function SleepyMoon({ x, y, size, t, vis, seed = 5 }: { x: number; y: Sha
         <Circle cx={EYE.x + 0.9} cy={EYE.y - 1.2} r={1} color={CREAM[50]} />
       </Group>
       <Circle cx={25} cy={60} r={3} color={ACCENTS.rose.DEFAULT} opacity={0.6} />
+      {smile ? <Path path={SMILE} color={rgba(INK.DEFAULT, 0.65)} style="stroke" strokeWidth={2.2} strokeCap="round" opacity={smile} /> : null}
     </Group>
   );
 }

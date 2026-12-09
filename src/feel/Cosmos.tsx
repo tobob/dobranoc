@@ -16,9 +16,10 @@ import { ACCENTS, CREAM, INK } from '@/constants/ui';
 import { rand, smooth } from '@/engine';
 
 import { mix, rgba } from './color';
+import { TEAL, TEAL_SOFT } from './skyMood';
 
 const TAU = Math.PI * 2;
-const LINEAR = { filter: FilterMode.Linear, mipmap: MipmapMode.None };
+export const LINEAR = { filter: FilterMode.Linear, mipmap: MipmapMode.None };
 
 const SKSL = `
 uniform float2 res;
@@ -161,6 +162,51 @@ half4 main(float2 xy) {
     float3 col = ramp(clamp(h / 0.6, 0.0, 1.0));
     return half4(half3(col * a), half(a));
   }
+  if (kind > 5.5 && kind < 6.5) {
+    // aurora v2 (goodnight): a curtain of fine vertical rays rising from a gently wandering hem — brightest just
+    // above the hem, reaching up to different heights along its length, the colour climbing the ramp with height
+    float x = e.x;
+    float hem = 0.76 + 0.09 * sin(x * 2.3 + seed) + 0.035 * sin(x * 6.0 + seed * 2.0) + 0.04 * (fbm(float2(x * 1.4, seed)) - 0.5);
+    float h = hem - e.y;
+    float rx = x * 46.0 + 4.0 * fbm(float2(x * 2.2, e.y * 0.9 + seed));
+    float rays = smoothstep(0.25, 0.85, fbm(float2(rx, seed + 4.0)));
+    float fold = fbm(float2(x * 3.0 + seed, 0.3));
+    float reach = 0.06 + 0.34 * fold * fold;
+    float up = exp(-max(h, 0.0) / reach);
+    float down = exp(min(h, 0.0) / 0.018);
+    float a = up * down * (0.3 + 0.7 * rays) * (0.5 + 0.9 * fold);
+    a = clamp(a, 0.0, 0.95);
+    a *= smoothstep(0.0, 0.22, x) * smoothstep(1.0, 0.78, x) * smoothstep(0.0, 0.15, e.y);
+    float3 col = ramp(clamp(h / (reach * 2.2), 0.0, 1.0));
+    col = mix(col, hiCol, up * down * 0.2);
+    return half4(half3(col * a), half(a));
+  }
+  if (kind > 6.5 && kind < 7.5) {
+    // the Milky Way as an arch (goodnight): a band along an ellipse from the lower left corner over the sky to the
+    // lower right (centre core.y heights below the bottom, apex scale heights above the centre), clumpy star
+    // clouds, a dark lane, a warm inner glow and many stars
+    float2 c = e - float2(0.5, 1.0 + core.y);
+    c.x /= 0.5;
+    c.y /= scale;
+    float r = length(c);
+    float ang = atan(c.x, -c.y);
+    float n = fbm(uv * 3.0);
+    float d = (r - 1.0) * scale - 0.014 * sin(ang * 6.0 + n * 3.0);
+    float w = 0.075 + 0.03 * sin(ang * 3.0 + n * 2.5);
+    float band = exp(-(d * d) / (w * w));
+    float inner = exp(-(d * d) / (w * w * 0.16));
+    float clumps = 0.35 + 0.9 * fbm(uv * 8.0 + float2(n, 2.0));
+    float laneD = d + 0.008 * sin(ang * 11.0 + n * 5.0);
+    float lane = exp(-(laneD * laneD) / (0.012 * 0.012)) * smoothstep(0.3, 0.62, fbm(uv * 5.0 + float2(7.0, 3.0)));
+    float bright = (band * 0.55 + inner * 0.45) * clumps * (1.0 - 0.75 * lane);
+    float stars = step(0.9955 - 0.025 * band, hash(floor(xy) + seed)) * (0.2 + 0.8 * band);
+    float3 col = ramp(0.5 + ang * 0.32 + 0.18 * (n - 0.5));
+    col = mix(col, hiCol, inner * 0.2);
+    float fade = smoothstep(0.0, 0.08, e.y) * smoothstep(1.0, 0.9, e.y) * smoothstep(0.0, 0.06, e.x) * smoothstep(1.0, 0.94, e.x);
+    float a = clamp(bright * 0.85 + stars * 0.85, 0.0, 1.0) * fade;
+    col = mix(col, hiCol, stars);
+    return half4(half3(col * a), half(a));
+  }
   // sparkle dust: sparse soft points of light
   float2 cell = floor(xy / 22.0);
   float2 f = fract(xy / 22.0) - 0.5;
@@ -180,11 +226,10 @@ const rgb = (hex: string) => {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
 
-export const TEAL = mix(ACCENTS.sky.DEFAULT, ACCENTS.leaf.DEFAULT, 0.45);
-export const TEAL_SOFT = mix(ACCENTS.sky.soft, ACCENTS.leaf.soft, 0.45);
+export { TEAL, TEAL_SOFT };
 const DUST = mix(INK.deep, ACCENTS.plum.deep, 0.25);
 
-type Ramp = [string, string, string, string];
+export type Ramp = [string, string, string, string];
 /** colour ramps of the nebula layers, far → near (luminous pastels; the darkest stops sink into the plum-ink sky) */
 const RAMPS: Ramp[] = [
   // lavender base mist
@@ -209,7 +254,7 @@ export const NEBULA_LAYERS = [
   { scale: 1.15, thresh: 0.37, gain: 0.4, res: 0.28, maskLo: 0.46, core: [0.5, 0.5], coreAmt: 0.0, seed: 9.4 },
 ] as const;
 
-interface Bake {
+export interface Bake {
   kind: number;
   seed: number;
   w: number;
@@ -226,7 +271,7 @@ interface Bake {
 }
 
 /** a texture rendered once from the sky shader */
-function useBaked(b: Bake) {
+export function useBaked(b: Bake) {
   const tw = Math.max(8, Math.round(b.w * b.res));
   const th = Math.max(8, Math.round(b.h * b.res));
   const ramp = b.ramp ?? RAMPS[0]!;

@@ -21,10 +21,12 @@ import { ACCENTS, CREAM, INK, MEADOW } from '@/constants/ui';
 import { flutterAt, GUST, gustAt, smooth, worldBreath } from '@/engine';
 
 import { CloudBank, CloudLayer } from './Clouds';
+import { GoodnightSky } from './GoodnightSky';
 import { AuroraCurtain, Clusters, ColorCycle, FarStars, Galaxies, GodRays, MilkyWay, NEBULA_LAYERS, NebulaLayer, revealAt, SpikeStars } from './Cosmos';
 import { mix, rgba } from './color';
 import { SleepyMoon } from './Moon';
 import { Ray, ShootingStar, SkyGlow, Sparkles, TwinkleStars } from './NightSky';
+import type { SkyPlan } from './skyMood';
 import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
 import { TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
 
@@ -107,6 +109,12 @@ type MeadowProps = P & {
   skyT?: SharedValue<number>;
   onTwinkle?: () => void;
   onFall?: () => void;
+  /** tonight's goodnight sky (skyMood.ts): with `dream`, the mood's sky replaces the generic deep sky */
+  sky?: SkyPlan;
+  /** the goodnight rise's start and length (local seconds), for the sky's reveal beats */
+  rise?: { at: number; dur: number };
+  /** low-power mode: fewer layers and particles */
+  lite?: boolean;
 };
 
 const LANDS: Land[] = ['meadow', 'farm', 'forest', 'winter', 'sea', 'faraway'];
@@ -120,7 +128,7 @@ const LAND_HUE: Record<Land, string> = {
   faraway: ACCENTS.peach.DEFAULT,
 };
 
-export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE, lift, dream, reveal, skyT, onTwinkle, onFall }: MeadowProps) {
+export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE, lift, dream, reveal, skyT, onTwinkle, onFall, sky, rise, lite }: MeadowProps) {
   const pal = palette;
   const land: Land = LANDS.includes(pal.land as Land) ? (pal.land as Land) : 'meadow';
   const { width: W, height: H, horizon, ground } = layout;
@@ -169,6 +177,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
 
   // ── the sky: a three-stop gradient, dusk → night → deep night (→ the dream sky), drifting slowly ─────────────
   const breath = useDerivedValue(() => worldBreath(breathId, t.get()));
+  const mood = dream && sky ? sky : null;
+  const dreamSky = mood ? mood.palette.sky : DREAM;
   const skyColors = useDerivedValue(() => {
     const n = night.get();
     const b = breath.get();
@@ -179,7 +189,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
     // the hue drifts a little with the breath: the middle leans towards rose and back
     const midB = interpolateColor(0.5 + 0.5 * b, [0, 1], [mid, interpolateColor(n, [0, 0.6, 1], [ACCENTS.rose.tint, ACCENTS.plum.soft, mix(ACCENTS.plum.DEFAULT, ACCENTS.rose.deep, 0.3)])]);
     if (q <= 0) return [top, midB, low];
-    return [interpolateColor(q, [0, 1], [top, DREAM[0]]), interpolateColor(q, [0, 1], [midB, DREAM[1]]), interpolateColor(q, [0, 1], [low, DREAM[2]])];
+    const to = dreamSky;
+    return [interpolateColor(q, [0, 1], [top, to[0]]), interpolateColor(q, [0, 1], [midB, to[1]]), interpolateColor(q, [0, 1], [low, to[2]])];
   });
   const skyStart = useDerivedValue(() => vec(W * (0.5 + 0.12 * Math.sin((TAU * t.get()) / 23)), 0));
   const skyEnd = useDerivedValue(() => vec(W * (0.5 - 0.12 * Math.sin((TAU * t.get()) / 23)), horizon + H * 0.05 * breath.get() + p.get() * (H - horizon)));
@@ -293,72 +304,78 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
       <Rect x={-16} y={-16} width={W + 32} height={H + 32}>
         <LinearGradient start={skyStart} end={skyEnd} colors={skyColors} />
       </Rect>
-      {dream ? (
-        <Group transform={glowT}>
-          <SkyGlow W={W} H={H} t={t} vis={glowVis} breathId={breathId} />
-        </Group>
-      ) : null}
-
-      {/* the deep sky: nebula layers at their own depths (baked textures), slowly colour-cycled, the Milky Way */}
-      <Group layer>
-        {Array.from({ length: nebN }, (_, i) => (
-          <Group key={i} transform={nebT[i]}>
-            <NebulaLayer i={i} W={W} H={H} tall={tall} t={t} vis={nebVis[i]!} />
+      {mood ? (
+        <GoodnightSky part="back" W={W} H={H} plan={mood} t={t} tau={skyT ?? t} lift={lift ?? p} tilt={tilt} lite={!!lite} rise={rise ?? { at: 2.6, dur: 11 }} onTwinkle={onTwinkle} onFall={onFall} />
+      ) : (
+        <>
+        {dream ? (
+          <Group transform={glowT}>
+            <SkyGlow W={W} H={H} t={t} vis={glowVis} breathId={breathId} />
           </Group>
-        ))}
-        <ColorCycle W={W} H={H} tall={tall} t={t} vis={cycleVis} />
-      </Group>
-      <Group transform={milkyT}>
-        <MilkyWay W={W} H={H} tall={tall} t={t} vis={milkyVis} />
-      </Group>
+        ) : null}
 
-      {/* stars in depth: a far field, clusters with bloom, galaxies, spiked and hero stars, single twinkles */}
-      <Group transform={starsT}>
-        <FarStars W={W} H={H} tall={tall} vis={farStarsVis} n={dream ? 140 : 90} />
-        <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} />
-        <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} />
-        <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} />
-        {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
-        <TwinkleStars W={W} band={starBand} n={dream ? 36 : 18} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
-      </Group>
+        {/* the deep sky: nebula layers at their own depths (baked textures), slowly colour-cycled, the Milky Way */}
+        <Group layer>
+          {Array.from({ length: nebN }, (_, i) => (
+            <Group key={i} transform={nebT[i]}>
+              <NebulaLayer i={i} W={W} H={H} tall={tall} t={t} vis={nebVis[i]!} />
+            </Group>
+          ))}
+          <ColorCycle W={W} H={H} tall={tall} t={t} vis={cycleVis} />
+        </Group>
+        <Group transform={milkyT}>
+          <MilkyWay W={W} H={H} tall={tall} t={t} vis={milkyVis} />
+        </Group>
 
-      {/* the sun: a warm radial glow and a soft disc, sinking behind the hill */}
-      <Circle c={sunC} r={short * 0.62} opacity={sunGlow}>
-        <RadialGradient c={sunC} r={short * 0.62} colors={[rgba(ACCENTS.sun.tint, 0.95), rgba(ACCENTS.peach.soft, 0.45), rgba(ACCENTS.rose.soft, 0)]} />
-      </Circle>
-      <Circle c={sunC} r={short * 0.085} color={ACCENTS.sun.soft} opacity={sunVis}>
-        <BlurMask blur={short * 0.012} style="normal" />
-      </Circle>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Ray key={i} i={i} n={5} from={sun} len={Math.hypot(W, H) * 0.95} spread={1.3} color={CREAM[50]} vis={sunVis} t={t} breathId={breathId} />
-      ))}
+        {/* stars in depth: a far field, clusters with bloom, galaxies, spiked and hero stars, single twinkles */}
+        <Group transform={starsT}>
+          <FarStars W={W} H={H} tall={tall} vis={farStarsVis} n={dream ? 140 : 90} />
+          <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} />
+          <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} />
+          <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} />
+          {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
+          <TwinkleStars W={W} band={starBand} n={dream ? 36 : 18} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
+        </Group>
 
-      {/* the moon: god-rays through the mist, a bloom, moonbeams, the channel's sleepy crescent that peeks */}
-      <Group transform={moonT}>
-        <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} />
-        <Circle c={moonC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
-          <RadialGradient c={moonC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
+        {/* the sun: a warm radial glow and a soft disc, sinking behind the hill */}
+        <Circle c={sunC} r={short * 0.62} opacity={sunGlow}>
+          <RadialGradient c={sunC} r={short * 0.62} colors={[rgba(ACCENTS.sun.tint, 0.95), rgba(ACCENTS.peach.soft, 0.45), rgba(ACCENTS.rose.soft, 0)]} />
         </Circle>
-        {[0, 1, 2].map((i) => (
-          <Ray key={i} i={i} n={3} from={moon} len={Math.hypot(W, H) * 0.8} spread={0.5} color={ACCENTS.plum.tint} vis={beams} t={t} breathId={breathId} flip />
+        <Circle c={sunC} r={short * 0.085} color={ACCENTS.sun.soft} opacity={sunVis}>
+          <BlurMask blur={short * 0.012} style="normal" />
+        </Circle>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Ray key={i} i={i} n={5} from={sun} len={Math.hypot(W, H) * 0.95} spread={1.3} color={CREAM[50]} vis={sunVis} t={t} breathId={breathId} />
         ))}
-        <SleepyMoon x={moon.x} y={moonY} size={moonSize} t={t} vis={moonVis} />
-      </Group>
 
-      {/* an aurora curtain over the far horizon (behind the hills in the evening, above the cloud bank at the end) */}
-      <Group transform={auroraT}>
-        <AuroraCurtain W={W} H={H} y={horizon + H * 0.01} t={t} vis={auroraVis} />
-      </Group>
+        {/* the moon: god-rays through the mist, a bloom, moonbeams, the channel's sleepy crescent that peeks */}
+        <Group transform={moonT}>
+          <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} />
+          <Circle c={moonC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
+            <RadialGradient c={moonC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
+          </Circle>
+          {[0, 1, 2].map((i) => (
+            <Ray key={i} i={i} n={3} from={moon} len={Math.hypot(W, H) * 0.8} spread={0.5} color={ACCENTS.plum.tint} vis={beams} t={t} breathId={breathId} flip />
+          ))}
+          <SleepyMoon x={moon.x} y={moonY} size={moonSize} t={t} vis={moonVis} />
+        </Group>
 
-      {/* clouds: two depths drifting at their own pace */}
-      <Group transform={farT}>
-        <CloudLayer W={W} H={H} t={t} seed={7} n={dream ? 6 : 3} band={farBand} size={[0.32, 0.48]} speed={0.006} colors={cloudColors} breathId={breathId} />
-      </Group>
-      {dream ? <Sparkles W={W} H={H} t={t} vis={dustVis} n={10} /> : null}
-      <Group transform={nearT} opacity={0.85}>
-        <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} />
-      </Group>
-      {dream ? <ShootingStar W={W} H={H} t={skyT ?? t} active={fallOn} onFall={onFall} /> : null}
+        {/* an aurora curtain over the far horizon (behind the hills in the evening, above the cloud bank at the end) */}
+        <Group transform={auroraT}>
+          <AuroraCurtain W={W} H={H} y={horizon + H * 0.01} t={t} vis={auroraVis} />
+        </Group>
+
+        {/* clouds: two depths drifting at their own pace */}
+        <Group transform={farT}>
+          <CloudLayer W={W} H={H} t={t} seed={7} n={dream ? 6 : 3} band={farBand} size={[0.32, 0.48]} speed={0.006} colors={cloudColors} breathId={breathId} />
+        </Group>
+        {dream ? <Sparkles W={W} H={H} t={t} vis={dustVis} n={10} /> : null}
+        <Group transform={nearT} opacity={0.85}>
+          <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} />
+        </Group>
+        {dream ? <ShootingStar W={W} H={H} t={skyT ?? t} active={fallOn} onFall={onFall} /> : null}
+        </>
+      )}
 
       {/* hills in atmospheric perspective: far (into the sky), back, mist, front; each land's signature between */}
       <Group transform={farHillT}>
@@ -392,7 +409,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         <LandFlowers land={land} layout={layout} t={t} night={night} />
         <LandAir land={land} layout={layout} t={t} night={night} />
       </Group>
-      {dream ? <CloudBank W={W} H={H} t={t} opacity={dreamVis} colors={bankColors} /> : null}
+      {mood ? <GoodnightSky part="front" W={W} H={H} plan={mood} t={t} tau={skyT ?? t} lift={lift ?? p} tilt={tilt} lite={!!lite} rise={rise ?? { at: 2.6, dur: 11 }} onTwinkle={onTwinkle} onFall={onFall} /> : dream ? <CloudBank W={W} H={H} t={t} opacity={dreamVis} colors={bankColors} /> : null}
     </Group>
   );
 }

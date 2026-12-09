@@ -4,6 +4,9 @@
  * view, the stars, the sleepy moon and puffy clouds come down to meet us at their own depths, and we float in a calm
  * pastel sky above a cloud bank — a star twinkles now and then, a soft falling star glides by, the moon peeks and
  * closes its eye again. The lullaby plays and the screen sinks slowly to almost dark. No "again?" — the evening ends.
+ *
+ * The sky up there is different every evening (Bob, 2026-12-09): tonight's mood comes from src/feel/skyMood.ts
+ * (the date plus the animals met tonight) and is drawn by src/feel/GoodnightSky.tsx (lighter in low-power mode).
  */
 import { Canvas, Group } from 'react-native-skia';
 import { useCallback, useEffect, useMemo } from 'react';
@@ -15,8 +18,11 @@ import { music, sfx } from '@/audio';
 import { INK } from '@/constants/ui';
 import { Particles, type Emitter } from '@/engine';
 import { DuskMeadow, LIFT, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
+import { useSkyLite } from '@/feel/power';
+import { pickSky } from '@/feel/skyMood';
 import { useLang } from '@/i18n';
 
+import { eveningDate, getMemory } from './memory';
 import { Bubble } from './stage/Bubble';
 import { useAnimalCtl, StoryAnimal, animalVerbs } from './stage/StoryAnimal';
 import { ENGINE_LINES } from './text';
@@ -34,6 +40,14 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
   const speech = useSpeech(lang, (w, s) => (w === 'owl' ? verbs.talk(s) : undefined));
   const size = Math.min(width * 0.3, height * 0.2);
   const owl = { x: width * 0.72, feet: height * 0.62 };
+  // tonight's sky: the date plus the animals that fell asleep tonight
+  const plan = useMemo(() => {
+    const date = eveningDate();
+    const tonight = getMemory().tonight;
+    return pickSky(date, tonight?.date === date ? tonight.animals.map((a) => a.id) : []);
+  }, []);
+  const lite = useSkyLite();
+  const rise = useMemo(() => ({ at: GOODNIGHT.rise, dur: GOODNIGHT.riseDur }), []);
   const dark = useSharedValue(0);
   const lift = useSharedValue(0);
   // the deep sky blooms in over the rise and the first seconds after it
@@ -69,7 +83,7 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
   return (
     <View style={styles.root}>
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} lift={lift} reveal={reveal} dream skyT={local} onTwinkle={twinkle} onFall={fall} />
+        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} lift={lift} reveal={reveal} dream skyT={local} onTwinkle={twinkle} onFall={fall} sky={plan} rise={rise} lite={lite} />
         <Group transform={groundT}>
           <StoryAnimal id="owl" pic="owl" x={owl.x} feet={owl.feet} size={size} clock={clock} ctl={ctl} cover={null} />
           <Particles t={clock} emitters={emitters} short={Math.min(width, height)} />
