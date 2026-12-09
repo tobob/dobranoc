@@ -297,6 +297,7 @@ let level = 0; // smoothed master music level (duck, dip, lullaby fade, settings
 let ducks = 0;
 let duckSafety: ReturnType<typeof setTimeout> | undefined;
 let dipUntil = 0;
+let calmK = 0; // the evening's wind-down (0 … 1): the music gets softer as it goes (music.calm)
 let timer: ReturnType<typeof setInterval> | undefined;
 let lastTick = 0;
 
@@ -345,7 +346,7 @@ function applyScene() {
 
 function targetLevel(now: number): number {
   if (!getAudioSettings().music) return 0;
-  let l = ducks > 0 ? MUSIC_UNDER_VOICE : MUSIC_VOLUME;
+  let l = (ducks > 0 ? MUSIC_UNDER_VOICE : MUSIC_VOLUME) * (1 - 0.35 * calmK);
   if (now < dipUntil) l = Math.min(l, MUSIC_VOLUME * 0.45);
   if (wanted === 'lullaby') {
     const t = (now - wantedAt) / 1000 - LULLABY_FADE.after;
@@ -404,6 +405,15 @@ export const music = {
       if (name === wanted) return;
       wanted = name;
       wantedAt = Date.now();
+      applyScene();
+    } catch {
+      // never throws
+    }
+  },
+  /** The evening's wind-down level (0 … 1): the music level eases down to 65 % by the ending. */
+  calm(k: number): void {
+    calmK = Math.max(0, Math.min(1, k));
+    try {
       applyScene();
     } catch {
       // never throws

@@ -161,5 +161,8 @@ export interface CatalogEntry {
   demo: boolean;
   friends: string[];
   learning: string[];
-  variants: { id: string; title: Texts; age: string }[];
+  /** drawn with a stand-in picture (art.stand_in): never in a release build */
+  standIn?: boolean;
+  /** `mech`: the mechanics of the variant's steps, in order (say included) */
+  variants: { id: string; title: Texts; age: string; mech: string[] }[];
 }

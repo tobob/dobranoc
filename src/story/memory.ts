@@ -25,7 +25,13 @@ export interface Memory {
   lastRegion?: string;
   lastEnding?: 'sheep' | 'stars';
   tonight?: { date: string; animals: TonightAnimal[] };
-  settings: { length: 'short' | 'long'; /** the gentle tilt parallax of the sky (src/feel/tilt.tsx); undefined = on */ tilt?: boolean };
+  settings: {
+    length: 'short' | 'long';
+    /** the gentle tilt parallax of the sky (src/feel/tilt.tsx); undefined = on */
+    tilt?: boolean;
+    /** read-only mirror of the low-power mode (src/engine/power.ts owns it; kept in sync by syncLowPower) */
+    lowPower?: boolean;
+  };
 }
 
 const EMPTY: Memory = { met: {}, settings: { length: 'short' } };
@@ -73,6 +79,16 @@ export function useMemory(): Memory {
 export function eveningDate(now = new Date()): string {
   const d = new Date(now.getTime() - 6 * 3600 * 1000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** mirror the low-power mode into the settings (the sky reads it from here too) */
+export function syncLowPower(on: boolean) {
+  if (current.settings.lowPower !== on) setMemory((m) => ({ ...m, settings: { ...m.settings, lowPower: on } }));
+}
+
+/** the animals that fell asleep tonight, in order (the goodnight sky may show them; empty on a new evening) */
+export function tonightAnimals(m: Memory = current): TonightAnimal[] {
+  return m.tonight?.date === eveningDate() ? m.tonight.animals : [];
 }
 
 /** an animal fell asleep tonight: remember it for the valley, the next picks and the grown-ups */

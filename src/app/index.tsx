@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { Platform, Settings } from 'react-native';
+import { Platform, Settings, TurboModuleRegistry } from 'react-native';
 
 import { EveningScreen, type DevStart } from '@/story/EveningScreen';
 
@@ -16,7 +16,10 @@ import { EveningScreen, type DevStart } from '@/story/EveningScreen';
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocAuto goodnight           # straight to the goodnight sky
  *   add `-dobranocNight 0.7` to start the sky that dark, `-dobranocTilt sweep` to fake a slow tilt (no sensor)
  *   xcrun simctl launch <udid> com.tobob.dobranoc -dobranocScreen valley              # or grown-ups (gate skipped)
- *   add `-dobranocLang pl` to any of them to force the language
+ *   add `-dobranocLang pl` to any of them to force the language, `-dobranocRelease 1` to play only the release set
+ *   (src/story/release.ts), `-dobranocAnimals 4` for that many animals tonight, `-dobranocPace 2.5` for a child's pace
+ *   in the autoplay and `-dobranocNoHMR 1` to switch hot reloading off for a long timing run (EveningScreen
+ *   logs `[dobranoc timing]` at the end of an auto-played evening; edits elsewhere would otherwise reload it)
  * (`-dobranocAuto none` with an animal: open it without auto-play; `-dobranocAuto full` = the old Edyta prototype)
  * or the same as a link: dobranoc://?auto=evening, dobranoc://?devAnimal=edyta&variant=blanket.
  */
@@ -30,6 +33,7 @@ export default function Evening() {
     let variant = params.variant ?? arg('dobranocVariant');
     const ending = params.ending ?? arg('dobranocEnding');
     const nightArg = Number(arg('dobranocNight'));
+    const animalsArg = Number(arg('dobranocAnimals'));
     if (auto === 'full' || auto === 'pick') [auto, animal, variant] = ['story', 'edyta', 'blanket'];
     const out: DevStart = {
       auto: auto === 'evening' || auto === 'choose' || auto === 'goodnight' ? auto : (animal || ending) && auto !== 'none' ? 'story' : null,
@@ -37,11 +41,13 @@ export default function Evening() {
       variant: variant || undefined,
       ending: ending === 'sheep' || ending === 'stars' ? ending : undefined,
       night: nightArg >= 0 && nightArg <= 1 && arg('dobranocNight') != null ? nightArg : undefined,
+      animals: animalsArg >= 1 && animalsArg <= 10 ? animalsArg : undefined,
     };
     return out.auto || out.animal || out.ending || out.night != null ? out : undefined;
   }, [params.auto, params.devAnimal, params.variant, params.ending]);
   useEffect(() => {
     if (!__DEV__ || Platform.OS !== 'ios') return;
+    if (Settings.get('dobranocNoHMR') === '1') TurboModuleRegistry.get<{ setHotLoadingEnabled: (on: boolean) => void } & import('react-native').TurboModule>('DevSettings')?.setHotLoadingEnabled(false);
     const screen = Settings.get('dobranocScreen') as string | undefined;
     if (screen === 'valley' || screen === 'grown-ups') setTimeout(() => router.push(`/${screen}`), 600);
   }, []);

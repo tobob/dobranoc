@@ -1,8 +1,9 @@
 /**
  * The two calm endings (WORLD.md §2 step 6), alternating from evening to evening, built from the same mechanics:
  *   sheep — the lambs hop over a little fence one by one while Edyta and the child count them (`count` with
- *           `mode: "fence"`, owieczki, 5 short / 10 long); each falls asleep on the far side, then Edyta sleeps;
- *   stars — Pan Sowa asks to touch the stars (`lights`, 7 stars light up one by one) and stays awake to watch.
+ *           `mode: "fence"`, owieczki, 4 short / 5 long); each falls asleep on the far side, then Edyta sleeps;
+ *   stars — Pan Sowa asks to touch the stars (`lights`, 5 stars light up one by one) and stays awake to watch.
+ * Short on purpose (Bob, 2026-12-09): the ending must not drag, the evening is 8–10 minutes in all.
  * The stars' lullaby notes (CONCEPT §6: one note per star) come with the music files; for now the stars only glow.
  */
 import { ENGINE_LINES } from './text';
@@ -25,7 +26,7 @@ export function endingPlan(which: Ending, long: boolean): EndingPlan {
       variant: {
         learning: ['counting'],
         // the lambs hop one by one over a little fence beside Edyta and fall asleep on the far side (mechanics/FenceCount)
-        steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: long ? 10 : 5, gender: 'f' }],
+        steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: long ? 5 : 4, gender: 'f' }],
         sleep: [{ id: 'edyta.goodnight', who: 'edyta', pl: 'Dobranoc…', en: 'Goodnight…' }],
       },
     };
@@ -35,7 +36,7 @@ export function endingPlan(which: Ending, long: boolean): EndingPlan {
     awake: true,
     variant: {
       learning: ['counting'],
-      steps: [{ mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 7, mode: 'on', gender: 'f' }],
+      steps: [{ mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 5, mode: 'on', gender: 'f' }],
       sleep: [ENGINE_LINES.watch],
     },
   };

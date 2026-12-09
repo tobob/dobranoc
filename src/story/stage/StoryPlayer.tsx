@@ -18,6 +18,7 @@ import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
 import { useLang } from '@/i18n';
 
 import { Picture } from '../art/Picture';
+import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
 import { factLine } from '../text';
 import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
@@ -38,6 +39,8 @@ interface Props {
   variant: Pick<CanonVariant, 'steps' | 'sleep' | 'learning'>;
   palette: MeadowPalette;
   clock: SharedValue<number>;
+  /** the ambient clock (sky, clouds, grass), slowing down with the wind-down (calm.ts) */
+  ambient?: SharedValue<number>;
   night: SharedValue<number>;
   nightTo: number;
   auto: boolean;
@@ -49,7 +52,7 @@ interface Props {
   children?: ReactNode;
 }
 
-export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto, awake, opening, onFinished, children }: Props) {
+export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, onFinished, children }: Props) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -133,9 +136,19 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
       if (opening?.length) await apiRef.current.say(opening);
       for (const st of variant.steps) {
         if (!alive.current) return;
-        if (st.intro.length) await apiRef.current.say(st.intro);
+        if (st.mechanic === 'hide' && MECHANIC_VIEWS.hide) {
+          // "who is hiding?": hide first, then ask — never the question while the answer still stands on the stage
+          const found = new Promise<void>((done) => setCurrent({ step: st, n: ++n, done }));
+          await wait(1600);
+          if (st.intro.length && alive.current) await apiRef.current.say(st.intro);
+          await found;
+          setCurrent(null);
+          await wait(500);
+        } else {
+          if (st.intro.length) await apiRef.current.say(st.intro);
+        }
         if (!alive.current) return;
-        if (st.mechanic !== 'say' && MECHANIC_VIEWS[st.mechanic]) {
+        if (st.mechanic !== 'say' && st.mechanic !== 'hide' && MECHANIC_VIEWS[st.mechanic]) {
           await new Promise<void>((done) => setCurrent({ step: st, n: ++n, done }));
           setCurrent(null);
           await wait(500);
@@ -155,12 +168,14 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
       const ffAt = clock.get() + 2.5;
       setEmitters((e) => [
         ...e,
-        { id: 'fireflies', type: 'fireflies', start: ffAt, dur: 3600, rate: 0.9, area: { x: 0, y: L.horizon - L.height * 0.1, w: L.width, h: L.height * 0.4 } },
+        { id: 'fireflies', type: 'fireflies', start: ffAt, dur: 3600, rate: 0.9 * particleScale(), area: { x: 0, y: L.horizon - L.height * 0.1, w: L.width, h: L.height * 0.4 } },
       ]);
       // asleep: the yawn, the slow eyelids and the head sinking (engine SLEEP_T) before the goodnight line
-      await wait(awake ? 600 : 5600);
+      // the later in the evening, the longer the quiet moments around falling asleep (calm.ts wind-down)
+      const hush = calmTarget();
+      await wait(awake ? 600 : 5600 + 2000 * hush);
       if (variant.sleep.length) await apiRef.current.say(variant.sleep);
-      await wait(2200);
+      await wait(2200 + 3000 * hush);
       if (alive.current) onFinished({ facts, learning: variant.learning });
     })();
     // the script runs once per story
@@ -168,7 +183,7 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
   }, []);
 
   const motes: Emitter = useMemo(
-    () => ({ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4, area: { x: L.width * 0.1, y: L.height * 0.08, w: L.width * 0.8, h: L.horizon * 0.85 } }),
+    () => ({ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4 * particleScale(), area: { x: L.width * 0.1, y: L.height * 0.08, w: L.width * 0.8, h: L.horizon * 0.85 } }),
     [L],
   );
   const all = useMemo(() => [motes, ...emitters], [motes, emitters]);
@@ -184,7 +199,7 @@ export function StoryPlayer({ who, variant, palette, clock, night, nightTo, auto
       }}
     >
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={L} t={clock} night={night} breathId={who.id} palette={palette} />
+        <DuskMeadow layout={L} t={ambient ?? clock} night={night} breathId={who.id} palette={palette} />
         {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
         {who.home && current?.step.mechanic !== 'hide' ? (
           <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />

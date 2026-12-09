@@ -199,6 +199,41 @@ const nGuess = canon.reduce((n, x) => n + x.guesses.length, 0);
 const playable = canon.reduce((n, x) => n + x.c.variants.filter((v) => v.playable).length, 0);
 console.log(`normalised: ${playable} playable variants, ${nGuess} interpretations (see "guess:" lines)`);
 
+// ── the release set (content/release-1.0.json, docs/RELEASE-1.0.md): every listed animal and variant must exist, be
+// playable, have real art (no stand_in) and no missing pictures (no soft placeholder clouds in a release)
+const RELEASE_FILE = join(ROOT, 'content/release-1.0.json');
+if (existsSync(RELEASE_FILE)) {
+  const rel = [];
+  let set = null;
+  try {
+    set = JSON.parse(readFileSync(RELEASE_FILE, 'utf8'));
+  } catch (e) {
+    rel.push(`JSON: ${e.message}`);
+  }
+  const hasMissing = (x) => (Array.isArray(x) ? x.some(hasMissing) : isObj(x) ? x.missing === true || Object.values(x).some(hasMissing) : false);
+  let nv = 0;
+  for (const [id, vids] of Object.entries(set?.animals ?? {})) {
+    const x = canon.find((k) => k.c.id === id);
+    if (!x) {
+      rel.push(`${id}: no such animal (or its file failed)`);
+      continue;
+    }
+    if (x.p.sc.art?.stand_in) rel.push(`${id}: drawn with a stand-in (art.stand_in), it cannot ship`);
+    for (const vid of vids.length ? vids : x.c.variants.map((v) => v.id)) {
+      const v = x.c.variants.find((k) => k.id === vid);
+      nv++;
+      if (!v) rel.push(`${id}.${vid}: no such variant`);
+      else if (!v.playable) rel.push(`${id}.${vid}: not playable`);
+      else if (hasMissing(v.steps)) rel.push(`${id}.${vid}: uses a picture that is not in the library (placeholder cloud)`);
+    }
+  }
+  if (rel.length) {
+    nErr += rel.length;
+    console.log('✗ content/release-1.0.json');
+    rel.forEach((e) => console.log(`    error: ${e}`));
+  } else console.log(`release ${set.version}: ${Object.keys(set.animals).length} animals, ${nv} variants`);
+}
+
 if (!args.has('--check')) {
   const SC_DIR = join(OUT_DIR, 'scenarios');
   rmSync(SC_DIR, { recursive: true, force: true });
@@ -219,7 +254,10 @@ if (!args.has('--check')) {
   }
   const catalog = canon.map(({ p, c }) => ({
     id: c.id, region: c.region, name: c.name, pic: c.pic, demo: p.f.dir.startsWith('_'), friends: c.friends, learning: c.learning,
-    variants: c.variants.filter((v) => v.playable).map((v) => ({ id: v.id, title: v.title, age: v.age })),
+    // stand-in art (art.stand_in): hidden in release builds until the real drawing exists (src/story/release.ts)
+    ...(p.sc.art?.stand_in ? { standIn: true } : {}),
+    // the mechanics of each variant (the evening's wind-down prefers calm ones later, src/story/evening.ts)
+    variants: c.variants.filter((v) => v.playable).map((v) => ({ id: v.id, title: v.title, age: v.age, mech: v.steps.map((s) => s.mechanic) })),
   }));
   const loaders = canon.map(({ c }) => `  ${JSON.stringify(c.id)}: () => require(${JSON.stringify(`./scenarios/${c.id}.json`)}),`).join('\n');
   const rel = (p) => relative(OUT_DIR, p).split('\\').join('/');

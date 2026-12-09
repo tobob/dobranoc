@@ -7,15 +7,17 @@ import { setAudioSettings, useAudioSettings } from '@/audio';
 import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
 import { ACCENTS, CREAM, INK, RADIUS } from '@/constants/ui';
+import { isLowPower, setPowerMode, usePowerMode, type PowerMode } from '@/engine/power';
 import { useLang, useT } from '@/i18n';
 import { animal } from '@/story/content';
+import { EVENING_LENGTH } from '@/story/evening';
 import { learningWords } from '@/story/learning';
-import { eveningDate, resetMemory, setMemory, useMemory } from '@/story/memory';
+import { eveningDate, resetMemory, setMemory, syncLowPower, useMemory } from '@/story/memory';
 import { tx } from '@/story/text';
 
 /**
  * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" (tonight's facts and skills, kept only
- * on this device), the evening length (3 or 5 animals), the gentle tilt parallax of the sky and a reset. More settings (lullaby, second language, lock
+ * on this device), the evening length (2 or 4 animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second language, lock
  * until morning — docs/CONCEPT.md §7) come later.
  */
 export default function GrownUps() {
@@ -31,6 +33,7 @@ export default function GrownUps() {
   const setLength = (length: 'short' | 'long') => setMemory((m) => ({ ...m, settings: { ...m.settings, length } }));
   const setTilt = (tilt: boolean) => setMemory((m) => ({ ...m, settings: { ...m.settings, tilt } }));
   const tiltOn = mem.settings.tilt !== false;
+  const power = usePowerMode();
 
   return (
     <SafeAreaView style={styles.root}>
@@ -68,7 +71,7 @@ export default function GrownUps() {
                     onPress={() => setLength(l)}
                     style={[styles.pill, mem.settings.length === l && styles.pillOn]}
                   >
-                    <AppText style={[styles.pillText, mem.settings.length === l && styles.pillTextOn]}>{t(l === 'short' ? 'grownups.short' : 'grownups.long')}</AppText>
+                    <AppText style={[styles.pillText, mem.settings.length === l && styles.pillTextOn]}>{t(l === 'short' ? 'grownups.short' : 'grownups.long', { n: EVENING_LENGTH[l] })}</AppText>
                   </Pressable>
                 ))}
               </View>
@@ -91,6 +94,27 @@ export default function GrownUps() {
                 ))}
               </View>
               <AppText style={styles.note}>{t('grownups.tiltNote')}</AppText>
+            </View>
+
+            <View style={styles.card}>
+              <AppText style={styles.title}>{t('grownups.power')}</AppText>
+              <View style={styles.row}>
+                {(['auto', 'on', 'off'] as PowerMode[]).map((m) => (
+                  <Pressable
+                    key={m}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: power === m }}
+                    onPress={() => {
+                      setPowerMode(m);
+                      syncLowPower(isLowPower());
+                    }}
+                    style={[styles.pill, power === m && styles.pillOn]}
+                  >
+                    <AppText style={[styles.pillText, power === m && styles.pillTextOn]}>{t(m === 'auto' ? 'grownups.auto' : m === 'on' ? 'grownups.on' : 'grownups.off')}</AppText>
+                  </Pressable>
+                ))}
+              </View>
+              <AppText style={styles.note}>{t('grownups.powerNote')}</AppText>
             </View>
 
             <View style={styles.card}>

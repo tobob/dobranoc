@@ -236,14 +236,7 @@
         {
           "mechanic": "say",
           "fact": "whale.fact.upright",
-          "lines": [
-            {
-              "id": "whale.bubbles.3",
-              "who": "whale",
-              "pl": "Teraz śpię pionowo.",
-              "en": "Now I sleep upright."
-            }
-          ]
+          "lines": []
         }
       ],
       "sleep": {

@@ -290,15 +290,15 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "koc-piknikowy",
+            "item": "blanket-chosen",
             "target": "bazant"
           },
           "lines": [
             {
               "id": "bob.feathers.6",
               "who": "bob",
-              "pl": "Przykryjesz mój ogon?",
-              "en": "Will you cover my tail?"
+              "pl": "Kocyk w kolorze piórka. Przykryjesz mnie?",
+              "en": "A blanket the colour of the feather. Will you tuck me in?"
             }
           ]
         },

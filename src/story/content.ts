@@ -3,11 +3,15 @@
  * src/story/generated). Engine samples (content/scenarios/_*) only show up in DEV.
  */
 import { CATALOG, LOADERS, REPORT, VOICES } from './generated';
+import { released, releasedVariant } from './release';
 import { REGIONS, type CanonScenario, type CatalogEntry, type Region } from './types';
 
 export { REPORT, VOICES };
 
-export const ANIMALS: CatalogEntry[] = CATALOG.filter((e) => e.variants.length > 0 && (!e.demo || __DEV__) && (REGIONS as readonly string[]).includes(e.region));
+/** the animals of this build: everything in DEV, the release set (src/story/release.ts) in release builds */
+export const ANIMALS: CatalogEntry[] = CATALOG.filter((e) => released(e.id, e.standIn))
+  .map((e) => ({ ...e, variants: e.variants.filter((v) => releasedVariant(e.id, v.id)) }))
+  .filter((e) => e.variants.length > 0 && (!e.demo || __DEV__) && (REGIONS as readonly string[]).includes(e.region));
 const BY_ID = new Map(ANIMALS.map((a) => [a.id, a]));
 
 export const animal = (id: string): CatalogEntry | undefined => BY_ID.get(id);
@@ -17,8 +21,9 @@ const cache = new Map<string, CanonScenario>();
 /** the full scenario (loaded on first use) */
 export function scenario(id: string): CanonScenario | undefined {
   let s = cache.get(id);
-  if (!s && LOADERS[id]) {
-    s = LOADERS[id]();
+  if (!s && LOADERS[id] && BY_ID.has(id)) {
+    const full = LOADERS[id]();
+    s = { ...full, variants: full.variants.filter((v) => releasedVariant(id, v.id)) };
     cache.set(id, s);
   }
   return s;

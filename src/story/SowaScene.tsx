@@ -15,6 +15,8 @@ import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
 import { useLang, useT } from '@/i18n';
 
+import { particleScale } from './calm';
+import { AUTO_PACE } from './mechanics/common';
 import { animal } from './content';
 import { Card } from './stage/Card';
 import { Bubble } from './stage/Bubble';
@@ -47,6 +49,8 @@ interface Props {
   by: string | null;
   first: boolean;
   clock: SharedValue<number>;
+  /** the ambient clock (sky, clouds, grass), slowing down with the wind-down (calm.ts) */
+  ambient?: SharedValue<number>;
   night: SharedValue<number>;
   palette: MeadowPalette;
   auto: 'evening' | 'choose' | null;
@@ -55,7 +59,7 @@ interface Props {
   children?: React.ReactNode;
 }
 
-export function SowaScene({ mode, options, by, first, clock, night, palette, auto, onWake, onPick, children }: Props) {
+export function SowaScene({ mode, options, by, first, clock, ambient, night, palette, auto, onWake, onPick, children }: Props) {
   const lang = useLang();
   const t = useT();
   const { width, height } = useWindowDimensions();
@@ -107,7 +111,7 @@ export function SowaScene({ mode, options, by, first, clock, night, palette, aut
   useEffect(() => {
     if (mode !== 'choose') return;
     ask();
-    if (auto === 'evening') later(3800, () => autoPick());
+    if (auto === 'evening') later(3800 * AUTO_PACE, () => autoPick());
   }, [mode, key, auto, later]);
 
   useEffect(() => {
@@ -123,13 +127,13 @@ export function SowaScene({ mode, options, by, first, clock, night, palette, aut
   const hintStyle = useAnimatedStyle(() => ({ opacity: hint.get() }));
 
   const layout = { width, height, horizon: S.horizon, ground: S.ground };
-  const motes: Emitter[] = useMemo(() => [{ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4, area: { x: width * 0.1, y: height * 0.06, w: width * 0.8, h: S.horizon * 0.85 } }], [width, height, S.horizon]);
+  const motes: Emitter[] = useMemo(() => [{ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4 * particleScale(), area: { x: width * 0.1, y: height * 0.06, w: width * 0.8, h: S.horizon * 0.85 } }], [width, height, S.horizon]);
   const owlBox = { left: S.owl.x - S.owl.size * 0.6, top: S.owl.feet - S.owl.size * 1.05, width: S.owl.size * 1.2, height: S.owl.size * 1.15 };
 
   return (
     <View style={styles.root} onTouchStart={(e) => glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY)}>
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={layout} t={clock} night={night} breathId="owl" palette={palette} />
+        <DuskMeadow layout={layout} t={ambient ?? clock} night={night} breathId="owl" palette={palette} />
         <StoryAnimal id="owl" pic="owl" x={S.owl.x} feet={S.owl.feet} size={S.owl.size} clock={clock} ctl={ctl} cover={null} />
         <Particles t={clock} emitters={motes} short={Math.min(width, height)} />
         <Vignette layout={layout} night={night} />

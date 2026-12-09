@@ -8,7 +8,7 @@
   "art": {
     "library": "cat",
     "version": 4,
-    "home": "kot-drzemie",
+    "home": "klebek-welny",
     "channel": null
   },
   "voice": "mruczący, cichutki, miękki",
@@ -158,8 +158,8 @@
     {
       "id": "nap",
       "title": {
-        "pl": "Poduszka dla kotka",
-        "en": "A pillow for the cat"
+        "pl": "Kocyk dla kotka",
+        "en": "A blanket for the cat"
       },
       "age": "2+",
       "steps": [
@@ -177,15 +177,15 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "pillow",
+            "item": "blanket",
             "target": "kot-drzemie"
           },
           "lines": [
             {
               "id": "cat.nap.2",
               "who": "cat",
-              "pl": "Poduszka… mruu.",
-              "en": "A pillow… purr."
+              "pl": "Kocyk… mruu.",
+              "en": "A blanket… purr."
             }
           ]
         },

@@ -26,6 +26,7 @@ export const RIGS: Record<string, () => Rig> = {
   "cat": () => require('./cat').CAT,
   "cheese": () => require('./cheese').CHEESE,
   "chick": () => require('./chick').CHICK,
+  "choinka": () => require('./choinka').CHOINKA,
   "ciastko": () => require('./ciastko').CIASTKO,
   "cielatko": () => require('./cielatko').CIELATKO,
   "ciepla-czapka-dla-misia": () => require('./ciepla-czapka-dla-misia').CIEPLACZAPKADLAMISIA,

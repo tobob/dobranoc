@@ -5,6 +5,7 @@
  * touch glows.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform, Settings } from 'react-native';
 
 import { sfx } from '@/audio';
 
@@ -65,13 +66,23 @@ export function useAnswer(api: StageApi, step: CanonStep) {
 
 export const isAnswer = (step: CanonStep, o: Pic | undefined) => !!o && (step.answers ?? []).includes(o.key);
 
+/**
+ * DEV autoplay pace: the gaps between the scripted "taps" are multiplied by this (`-dobranocPace 2.5` on iOS). 1 is
+ * a quick screenshot run; about 2.5 is how long a 3–5-year-old takes to look, think and reach (the timing report).
+ */
+export const AUTO_PACE: number = (() => {
+  if (!__DEV__ || Platform.OS !== 'ios') return 1;
+  const p = Number(Settings.get('dobranocPace'));
+  return p > 0 && p < 10 ? p : 1;
+})();
+
 /** DEV autoplay: a list of [delay ms, action] run once, each action shown as a touch glow at its point */
 export function useAutoplay(api: StageApi, script: () => [number, () => void][], deps: unknown[] = []) {
   useEffect(() => {
     if (!api.auto) return;
     let t = 0;
     for (const [ms, f] of script()) {
-      t += ms;
+      t += ms * AUTO_PACE;
       api.later(t, f);
     }
     // run once per step

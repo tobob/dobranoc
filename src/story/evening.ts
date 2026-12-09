@@ -26,7 +26,7 @@ export type Phase =
 export interface Evening {
   date: string;
   seed: number;
-  /** how many animals tonight: 3 (short) or 5 (long) */
+  /** how many animals tonight: 2 (short) or 4 (long) */
   total: number;
   done: { animal: string; variant: string }[];
   phase: Phase;
@@ -39,11 +39,18 @@ export type EveningEvent =
   | { e: 'storyDone' }
   | { e: 'endingDone' };
 
+/**
+ * Animals per evening (Bob, 2026-12-09: the whole evening 8–10 min; short ≈ 6–8, long ≈ 9–10). Measured with the DEV
+ * timing report (docs/RELEASE-1.0.md "Długość wieczoru").
+ */
+export const EVENING_LENGTH = { short: 2, long: 4 } as const;
+export const eveningLength = (l: 'short' | 'long') => EVENING_LENGTH[l] ?? EVENING_LENGTH.short;
+
 export function startEvening(date: string, mem: Memory): Evening {
   return {
     date,
     seed: seedOf(date),
-    total: mem.settings.length === 'long' ? 5 : 3,
+    total: eveningLength(mem.settings.length),
     done: [],
     phase: { k: 'sunset' },
     ending: mem.lastEnding === 'sheep' ? 'stars' : 'sheep',
@@ -55,6 +62,40 @@ export function nightOf(ev: Evening): number {
   return 0.06 + 0.8 * Math.min(1, ev.done.length / ev.total);
 }
 
+// ── the wind-down (Bob, 2026-12-09) ─────────────────────────────────────────────────────────────────────────────
+// The evening calms down as it goes: the first animal may be the most interactive, every next one prefers calmer
+// variants (stroke, tuck, say, lights) over puzzles, and the last one needs no effort. Data-driven: a variant's
+// effort comes from the mechanics in its steps, no content edits.
+
+/** how much thinking and doing a mechanic asks for (0 = just listen) */
+export const EFFORT: Record<string, number> = {
+  say: 0,
+  stroke: 0.4,
+  lights: 0.5,
+  tuck: 0.5,
+  choose: 0.8,
+  count: 1.4,
+  hide: 2,
+  find: 2,
+  match: 2.6,
+  sort: 2.8,
+  sequence: 3,
+};
+/** a variant's effort: its hardest step plus a little for every further step that asks for something */
+export function effortOf(mech: readonly string[]): number {
+  const e = mech.map((m) => EFFORT[m] ?? 1.5).sort((a, b) => b - a);
+  return (e[0] ?? 0) + 0.35 * e.slice(1).reduce((s, x) => s + x, 0);
+}
+/** where we are in the evening: 0 for the first animal … 1 for the last */
+export function windDown(ev: Pick<Evening, 'done' | 'total'>): number {
+  return ev.total <= 1 ? 1 : Math.min(1, ev.done.length / (ev.total - 1));
+}
+/** how strongly the evening position pulls towards calm variants (weight = e^(−k·position·effort)) */
+const CALM_PULL = 1.6;
+const calmWeight = (pos: number, effort: number) => Math.exp(-CALM_PULL * pos * effort);
+/** the calmest variant an animal has (used to prefer calm animals later in the evening) */
+const calmestOf = (a: CatalogEntry) => Math.min(...a.variants.map((v) => effortOf(v.mech)));
+
 const daysSince = (date: string, now: string) => Math.max(0, (Date.parse(now) - Date.parse(date)) / 86400000);
 
 /** how much Pan Sowa wants to offer an animal tonight (higher = sooner) */
@@ -62,7 +103,9 @@ function appeal(a: CatalogEntry, ev: Evening, mem: Memory, salt: number): number
   const met = mem.met[a.id];
   const fresh = !met ? 3 : Math.min(2, daysSince(met.last, ev.date) / 7);
   const newVariants = met ? a.variants.filter((v) => !met.variants.includes(v.id)).length / Math.max(1, a.variants.length) : 1;
-  return fresh + newVariants + 1.6 * rand(ev.seed, salt, seedOf(a.id) % 997);
+  // later in the evening Pan Sowa leans towards animals that have a calm story
+  const calm = -1.2 * windDown(ev) * calmestOf(a);
+  return fresh + newVariants + calm + 1.6 * rand(ev.seed, salt, seedOf(a.id) % 997);
 }
 
 /** 2–3 animals for Pan Sowa's choice, never one already asleep tonight */
@@ -104,14 +147,28 @@ export function friendOptions(ev: Evening, mem: Memory, from: string): string[] 
   return [...picked, ...more].slice(0, 3);
 }
 
-/** the variant to play: one the child has not seen yet when there is one, chosen by the seed */
+/**
+ * The variant to play: preferring ones the child has not seen yet, weighted towards calm ones as the evening goes on
+ * (the last animal gets the calmest), chosen by the seed.
+ */
 export function pickVariant(ev: Evening, mem: Memory, id: string): string | null {
   const a = animal(id);
   if (!a || !a.variants.length) return null;
   const seen = mem.met[id]?.variants ?? [];
-  const fresh = a.variants.filter((v) => !seen.includes(v.id));
-  const pool = fresh.length ? fresh : a.variants;
-  return pool[Math.floor(rand(ev.seed, ev.done.length + 5, seedOf(id) % 991) * pool.length)]!.id;
+  const pos = windDown(ev);
+  if (pos >= 1) {
+    // the last animal: the calmest story, an unseen one when two are equally calm
+    const calmest = [...a.variants].sort((x, y) => effortOf(x.mech) - effortOf(y.mech) || Number(seen.includes(x.id)) - Number(seen.includes(y.id)));
+    return calmest[0]!.id;
+  }
+  const weights = a.variants.map((v) => calmWeight(pos, effortOf(v.mech)) * (seen.includes(v.id) ? 0.35 : 1));
+  const sum = weights.reduce((s, w) => s + w, 0);
+  let r = rand(ev.seed, ev.done.length + 5, seedOf(id) % 991) * sum;
+  for (let i = 0; i < a.variants.length; i++) {
+    r -= weights[i]!;
+    if (r <= 0) return a.variants[i]!.id;
+  }
+  return a.variants[a.variants.length - 1]!.id;
 }
 
 export function step(ev: Evening, mem: Memory, ev2: EveningEvent): Evening {

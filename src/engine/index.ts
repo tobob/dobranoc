@@ -11,6 +11,7 @@ export * from './ease';
 export * from './face';
 export * from './life';
 export * from './particles';
+export * from './power';
 export * from './rig';
 export * from './seeded';
 export { Character } from './Character';

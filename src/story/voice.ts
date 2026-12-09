@@ -24,8 +24,12 @@ function audioMode() {
 
 export const voiceOf = (lang: Lang, id: string): number | undefined => VOICES[lang]?.[id];
 
-/** how long a bubble stays when there is no recording: a calm reading pace */
-export const readMs = (text: string) => Math.min(5200, 1300 + 62 * text.length);
+/**
+ * How long a line takes when there is no recording yet: the pace of a calm bedtime voice (≈ 13 characters a second
+ * plus a breath; the Pastelki voices read 11–15), so the bubbles — and the DEV timing report — last as long as the
+ * recorded evening will.
+ */
+export const readMs = (text: string) => Math.max(1500, 700 + 75 * text.length);
 
 export interface Said {
   line: CanonLine;

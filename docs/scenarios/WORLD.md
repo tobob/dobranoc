@@ -31,12 +31,21 @@ z kanału. Inne zwierzątka mogą się z nimi przyjaźnić.
    z biblioteki (§3). Na koniec jest fakt, ziewnięcie, sen, a niebo ciemnieje o krok.
 4. **Rozgałęzienie:** zasypiające zwierzątko poleca **2 przyjaciół** (pole `friends`, także z innych krain),
    np. „Mój przyjaciel jeżyk też jest śpiący… a może żabka?”. Dziecko wybiera, a Sowa może dorzucić trzecią opcję.
-5. Kroki 3–4 powtarzają się **3 razy (krótko) albo 5 razy (długo)**. Ustawienie rodzica.
+5. Kroki 3–4 powtarzają się **2 razy (krótko) albo 4 razy (długo)**. Ustawienie rodzica. Cały wieczór trwa
+   8–10 minut (Bob, 2026-12-09; pomiary w `docs/RELEASE-1.0.md`).
+   **Wyciszanie (Bob, 2026-12-09):** wieczór uspokaja się z każdym krokiem. Pierwsze zwierzątko może być najbardziej
+   interaktywne, każde następne woli spokojniejsze warianty (głaskanie, otulanie, światełka, samo słuchanie) niż
+   zagadki, a ostatnie i zakończenie nie wymagają wysiłku. Silnik liczy „wysiłek” wariantu z jego mechanik
+   (`src/story/evening.ts`), więc treści nie trzeba zmieniać. Każdy krok robi też ekran cieplejszym i ciemniejszym,
+   z mniejszą liczbą świetlików i wolniejszym ruchem, a muzyka jest cichsza i wolniejsza. Wielkie magiczne niebo
+   jest nagrodą zakończenia.
 6. **Zakończenie (zawsze spokojne):** liczenie owieczek z Edytą albo gwiazdy grają kołysankę (na zmianę).
    Potem aplikacja zasypia. Nie ma „jeszcze raz?”.
 
 **Dolina Snów (mapa):** każde zwierzątko, któremu dziecko pomogło, śpi potem w swoim miejscu na mapie. Nowe
-zwierzątka czekają w lekkiej mgiełce. Dziecko widzi, że jest jeszcze wiele do odkrycia. **Bez punktów, odznak,
+zwierzątka czekają w lekkiej mgiełce. Dolinę widać **tylko na początku wieczoru** (przed pierwszym zwierzątkiem),
+nigdy po zakończeniu: bez etykiet „nowe!” i bez niczego, co woła „jeszcze jeden wieczór”. Po zakończeniu aplikacja
+tylko zasypia (Bob, 2026-12-09). **Bez punktów, odznak,
 serii dni i liczników.** Mgiełka nie jest kłódką: każde zwierzątko można spotkać w każdej chwili.
 
 **Dla rodzica (strefa za bramką):** „Czego dziś się dowiedzieliśmy”, czyli fakty i umiejętności z dzisiejszego

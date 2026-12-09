@@ -1,0 +1,24 @@
+{
+  "$comment": "Release 1.0 (Bob, 2026-12-09): the animals and the 1-2 polished variants each that release builds play. DEV builds show everything. Why each one: docs/RELEASE-1.0.md. Stand-in art is never released, whatever this list says.",
+  "version": "1.0",
+  "animals": {
+    "edyta": ["blanket", "wool"],
+    "cat": ["ears", "nap"],
+    "horse": ["foal", "doze"],
+    "owl": ["watch", "head"],
+    "hedgehog": ["leaves", "stroke"],
+    "squirrel": ["home", "count"],
+    "bees": ["colors", "home"],
+    "bob": ["tail", "feathers"],
+    "snail": ["peek", "stroke"],
+    "firefly": ["daynight", "light"],
+    "bullfinch": ["red", "scarf"],
+    "snowman": ["warm-cold", "stars"],
+    "arcticfox": ["seasons", "tail"],
+    "whale": ["mama", "bubbles"],
+    "octopus": ["colors"],
+    "seahorse": ["tail", "hide"],
+    "koala": ["drzewo", "liscie"],
+    "kangaroo": ["torba", "skoki"]
+  }
+}

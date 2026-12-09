@@ -8,22 +8,27 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music, wakeAudio } from '@/audio';
 import { ACCENTS, INK } from '@/constants/ui';
 import { DEFAULT_PALETTE } from '@/feel/DuskMeadow';
+import { gpuOk, useLowPower } from '@/engine/power';
 import { useT } from '@/i18n';
 
+import { ambientSpeed, CALM, calmOf, setCalm } from './calm';
 import { animal, scenario } from './content';
 import { endingPlan } from './endings';
 import { nightOf, startEvening, step, type Evening, type EveningEvent } from './evening';
-import { Goodnight } from './Goodnight';
-import { eveningDate, getMemory, rememberAnimal, setMemory } from './memory';
+import { GpuFallback } from './GpuFallback';
+import { Goodnight, GOODNIGHT } from './Goodnight';
+import { eveningDate, getMemory, rememberAnimal, setMemory, syncLowPower } from './memory';
 import { regionInfo } from './regions';
 import { SowaScene } from './SowaScene';
+import { CalmGrade } from './stage/CalmGrade';
 import { StoryPlayer, type PlayedStory } from './stage/StoryPlayer';
+import { readMs } from './voice';
 
 export interface DevStart {
   /** auto-play: everything ('evening'), only up to the first choice ('choose'), or the story/ending given */
@@ -33,6 +38,8 @@ export interface DevStart {
   ending?: 'sheep' | 'stars';
   /** start the sky this dark (0 dusk … 1 night) to look at the night stages */
   night?: number;
+  /** DEV timing: this many animals tonight instead of the grown-ups' setting */
+  animals?: number;
 }
 
 export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) {
@@ -40,19 +47,27 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   const insets = useSafeAreaInsets();
   const [ev, setEv] = useState<Evening>(() => {
     let e = startEvening(eveningDate(), getMemory());
+    if (dev?.animals) e = { ...e, total: dev.animals };
     if (dev?.animal) e = step(e, getMemory(), { e: 'pick', animal: dev.animal, variant: dev.variant });
     if (dev?.ending) e = { ...e, phase: { k: 'ending', which: dev.ending } };
     if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
+  const lowPower = useLowPower();
+  useEffect(() => syncLowPower(lowPower), [lowPower]);
   const send = useCallback((x: EveningEvent) => setEv((e) => step(e, getMemory(), x)), []);
 
-  // one clock for the whole evening (seconds), from the frame timestamps
+  // one clock for the whole evening (seconds), from the frame timestamps, and the ambient clock of the world around
+  // (sky, clouds, grass, breathing) that slows down as the evening winds down (calm.ts)
   const clock = useSharedValue(0);
+  const ambient = useSharedValue(0);
   const t0 = useSharedValue(-1);
   useFrameCallback((f) => {
     if (t0.get() < 0) t0.set(f.timestamp);
-    clock.set((f.timestamp - t0.get()) / 1000);
+    const now = (f.timestamp - t0.get()) / 1000;
+    const dt = Math.min(0.1, Math.max(0, now - clock.get()));
+    clock.set(now);
+    ambient.set(ambient.get() + dt * ambientSpeed(CALM.get()));
   });
   const night = useSharedValue(dev?.night ?? (ev.phase.k === 'goodnight' ? 0.97 : nightOf(ev)));
 
@@ -86,7 +101,45 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
 
   const autoStory = !!dev && (dev.auto === 'evening' || dev.auto === 'story');
   const ph = ev.phase;
-  useEffect(() => music.scene(ph.k === 'story' ? 'story' : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'), [ph.k]);
+  // the wind-down: one step calmer per animal asleep (a warmer, darker grade, fewer particles, slower world, softer
+  // music); the later stories get the slower night piece
+  const calm = calmOf(ev);
+  useEffect(() => {
+    setCalm(calm);
+    music.calm(calm);
+  }, [calm]);
+  useEffect(() => () => setCalm(0, 0), []);
+  const gradeK = useSharedValue(1);
+  useEffect(() => {
+    gradeK.set(withTiming(ev.phase.k === 'goodnight' ? 0.45 : 1, { duration: 8000 }));
+  }, [ev.phase.k, gradeK]);
+  const late = calm >= 0.5;
+  useEffect(
+    () => music.scene(ph.k === 'story' ? (late ? 'night' : 'story') : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'),
+    [ph.k, late],
+  );
+
+  // DEV timing report: when each phase starts, and the whole evening at realistic speed (the bubbles stay as long as
+  // a calm voice takes to say the line, voice.ts readMs) — run with `-dobranocAuto evening`
+  const timing = useRef<{ t0: number; marks: string[] }>({ t0: 0, marks: [] });
+  useEffect(() => {
+    if (!__DEV__) return;
+    const T = timing.current;
+    if (!T.t0) T.t0 = Date.now();
+    const s = ((Date.now() - T.t0) / 1000).toFixed(0);
+    const mark = `${s}s ${ph.k}${ph.k === 'story' ? ` ${ph.animal}.${ph.variant}` : ph.k === 'ending' ? ` ${ph.which}` : ''}`;
+    if (T.marks.length) console.log(`[dobranoc timing] ${T.marks[T.marks.length - 1]} → ${mark}`);
+    T.marks.push(mark);
+    if (ph.k !== 'goodnight') return;
+    // the evening is over when the screen has sunk to dark on the goodnight sky
+    const id = setTimeout(() => {
+      const total = (Date.now() - T.t0) / 1000;
+      console.log(`[dobranoc timing] ${ev.total} animals, ${Math.floor(total / 60)} min ${Math.round(total % 60)} s (${total.toFixed(0)} s; voice pace ${readMs('x'.repeat(40))} ms per 40 chars) | ${T.marks.join(' → ')}`);
+    }, (GOODNIGHT.dimAt + GOODNIGHT.dimDur * 0.5) * 1000);
+    return () => clearTimeout(id);
+    // one mark per phase change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ph]);
   const overlay = (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
       <Pressable
@@ -100,7 +153,8 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
         <View style={styles.dot} />
         <View style={styles.dot} />
       </Pressable>
-      {ph.k === 'choose' || ph.k === 'sunset' ? (
+      {/* Dolina Snów only at the start of the evening: the new animals never call after the first one (Bob, 2026-12-09) */}
+      {(ph.k === 'choose' || ph.k === 'sunset') && ev.done.length === 0 ? (
         <Pressable
           onPress={() => router.push('/valley')}
           accessibilityRole="button"
@@ -124,6 +178,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
           by={ph.k === 'choose' ? ph.by : null}
           first={ev.done.length === 0}
           clock={clock}
+          ambient={ambient}
           night={night}
           palette={DEFAULT_PALETTE}
           auto={dev?.auto === 'evening' ? 'evening' : dev?.auto === 'choose' ? 'choose' : null}
@@ -143,6 +198,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
           variant={v}
           palette={regionInfo(sc.region).palette}
           clock={clock}
+          ambient={ambient}
           night={night}
           nightTo={nightOf({ ...ev, done: [...ev.done, { animal: sc.id, variant: v.id }] })}
           auto={autoStory}
@@ -163,6 +219,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
           awake={plan.awake}
           palette={regionInfo('meadow').palette}
           clock={clock}
+          ambient={ambient}
           night={night}
           nightTo={0.97}
           auto={autoStory}
@@ -179,14 +236,18 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     );
     // the overlay is rebuilt with the phase anyway
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ev, clock, night, finished, endingDone, send, autoStory, dev?.auto]);
+  }, [ev, clock, ambient, night, finished, endingDone, send, autoStory, dev?.auto]);
 
   const sceneKey = ph.k === 'story' ? `story-${ph.animal}` : ph.k === 'ending' ? `ending-${ph.which}` : ph.k === 'goodnight' ? 'goodnight' : 'sowa';
+  // no GPU for Skia (react-native-skia 3 on a device without Vulkan 1.1): every canvas would stay blank
+  const [gpu] = useState(gpuOk);
+  if (!gpu) return <GpuFallback>{overlay}</GpuFallback>;
   return (
     <View style={styles.root} onTouchStart={wakeAudio}>
       <Animated.View key={sceneKey} entering={FadeIn.duration(1200)} exiting={FadeOut.duration(900)} style={StyleSheet.absoluteFill}>
         {body}
       </Animated.View>
+      <CalmGrade k={gradeK} />
     </View>
   );
 }
