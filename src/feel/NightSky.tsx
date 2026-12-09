@@ -251,3 +251,40 @@ function Glow({ c, r, color, ph, t, vis, breathId }: { c: ReturnType<typeof vec>
     </Circle>
   );
 }
+
+/**
+ * Magic dust that answers the phone's movement (Bob, 2026-12-09): tiny star glints spread over the sky that sit almost
+ * unseen while the phone is still and flare up and slide (the deepest parallax) when it is tilted or rocked.
+ */
+export function TiltGlints({ W, H, t, tilt, vis, n = 16, seed = 71, px = 30 }: { W: number; H: number; t: SharedValue<number>; tilt: SharedValue<{ x: number; y: number; m?: number }>; vis: SharedValue<number>; n?: number; seed?: number; px?: number }) {
+  const short = Math.min(W, H);
+  return (
+    <Group>
+      {Array.from({ length: n }, (_, i) => (
+        <Glint key={i} i={i} W={W} H={H} t={t} tilt={tilt} vis={vis} seed={seed} short={short} px={px} />
+      ))}
+    </Group>
+  );
+}
+
+function Glint({ i, W, H, t, tilt, vis, seed, short, px }: { i: number; W: number; H: number; t: SharedValue<number>; tilt: SharedValue<{ x: number; y: number; m?: number }>; vis: SharedValue<number>; seed: number; short: number; px: number }) {
+  const x0 = rand(seed, i, 1) * W;
+  const y0 = rand(seed, i, 2) * H * 0.62;
+  const depth = 0.5 + rand(seed, i, 3);
+  const per = 2.4 + 2.6 * rand(seed, i, 4);
+  const r = short * (0.006 + 0.007 * rand(seed, i, 5));
+  const transform = useDerivedValue(() => {
+    const k = tilt.get();
+    return [{ translateX: x0 - k.x * px * depth }, { translateY: y0 + k.y * px * depth }, { rotate: t.get() * 0.4 + i }, { scale: r * (1 + 0.6 * (k.m ?? 0)) }];
+  });
+  const opacity = useDerivedValue(() => {
+    const tw = Math.max(0, Math.sin((TAU * t.get()) / per + i * 1.7)) ** 3;
+    return vis.get() * Math.min(1, 0.12 * tw + (tilt.get().m ?? 0) * (0.35 + 0.65 * tw) * 1.4);
+  });
+  return (
+    <Group transform={transform} opacity={opacity}>
+      <Circle cx={0} cy={0} r={2.2} color={rgba(ACCENTS.plum.tint, 0.3)} />
+      <Path path={SPARKLE} color={i % 3 ? ACCENTS.sun.tint : ACCENTS.rose.tint} />
+    </Group>
+  );
+}

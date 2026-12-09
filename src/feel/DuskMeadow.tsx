@@ -26,7 +26,7 @@ import { GoodnightSky } from './GoodnightSky';
 import { AuroraCurtain, Clusters, ColorCycle, FarStars, Galaxies, GodRays, MilkyWay, NEBULA_LAYERS, NebulaLayer, revealAt, SpikeStars } from './Cosmos';
 import { mix, rgba } from './color';
 import { SleepyMoon } from './Moon';
-import { Ray, ShootingStar, SkyGlow, Sparkles, TwinkleStars } from './NightSky';
+import { Ray, ShootingStar, SkyGlow, Sparkles, TiltGlints, TwinkleStars } from './NightSky';
 import type { SkyPlan } from './skyMood';
 import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
 import { TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
@@ -234,6 +234,10 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const auroraVis = useDerivedValue(() => (D ? revealAt(r.get(), 6, 7) : smooth(0.8, 1, night.get()) * 0.7));
   const dustVis = useDerivedValue(() => revealAt(r.get(), 6, 7));
   const glowVis = useDerivedValue(() => revealAt(r.get(), 1, 7));
+  // the stories' sky has its own touch of magic (Bob, 2026-12-09: "too plain while it is not dark yet"): soft pastel
+  // glows and drifting sparkles at dusk that quieten as the night deepens, and magic dust that answers the tilt
+  const duskGlowVis = useDerivedValue(() => 0.75 - 0.4 * smooth(0, 1, night.get()));
+  const duskDustVis = useDerivedValue(() => 1 - 0.35 * smooth(0.4, 1, night.get()));
   const fallOn = useDerivedValue(() => smooth(0.85, 1, p.get()) * night.get());
   const cloudColors = useDerivedValue(() => {
     const n = night.get();
@@ -309,11 +313,9 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         <GoodnightSky part="back" W={W} H={H} plan={mood} t={t} tau={skyT ?? t} lift={lift ?? p} tilt={tilt} lite={!!lite} rise={rise ?? { at: 2.6, dur: 11 }} onTwinkle={onTwinkle} onFall={onFall} />
       ) : (
         <>
-        {dream ? (
-          <Group transform={glowT}>
-            <SkyGlow W={W} H={H} t={t} vis={glowVis} breathId={breathId} />
-          </Group>
-        ) : null}
+        <Group transform={glowT}>
+          <SkyGlow W={W} H={H} t={t} vis={dream ? glowVis : duskGlowVis} breathId={breathId} />
+        </Group>
 
         {/* the deep sky (nebulae, colour cycling, the Milky Way) is the goodnight's reward only (Bob, 2026-12-09):
             the stories keep a calm dusk-to-night sky with stars and the moon */}
@@ -377,7 +379,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         <Group transform={farT}>
           <CloudLayer W={W} H={H} t={t} seed={7} n={dream ? 6 : 3} band={farBand} size={[0.32, 0.48]} speed={0.006} colors={cloudColors} breathId={breathId} />
         </Group>
-        {dream ? <Sparkles W={W} H={H} t={t} vis={dustVis} n={10} /> : null}
+        <Sparkles W={W} H={H} t={t} vis={dream ? dustVis : duskDustVis} n={dream ? 10 : 9} />
+        {lite ? null : <TiltGlints W={W} H={H} t={t} tilt={tilt} vis={dream ? dustVis : duskDustVis} n={dream ? 14 : 18} px={TILT_PX.dust} />}
         <Group transform={nearT} opacity={0.85}>
           <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} />
         </Group>
