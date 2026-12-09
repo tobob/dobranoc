@@ -49,9 +49,11 @@ export interface CloudLayerProps {
   /** [lit top, underside] colours (rgba), shared by the layer */
   colors: SharedValue<string[]>;
   breathId: string;
+  /** an optional luminous halo behind each cloud (rgba, added): the low sun / moon lighting its edges */
+  glow?: SharedValue<string>;
 }
 
-function Cloud({ W, H, t, seed, i, n, band, size, speed, colors, breathId }: CloudLayerProps & { i: number }) {
+function Cloud({ W, H, t, seed, i, n, band, size, speed, colors, breathId, glow }: CloudLayerProps & { i: number }) {
   const short = Math.min(W, H);
   const cw = short * (size[0] + (size[1] - size[0]) * rand(seed, i, 1));
   const ch = cw * (0.42 + 0.1 * rand(seed, i, 2));
@@ -70,6 +72,11 @@ function Cloud({ W, H, t, seed, i, n, band, size, speed, colors, breathId }: Clo
   });
   return (
     <Group transform={transform}>
+      {glow ? (
+        <Path path={path} color={glow} blendMode="plus" transform={[{ translateY: -ch * 0.05 }]}>
+          <BlurMask blur={ch * 0.3} style="normal" />
+        </Path>
+      ) : null}
       <Path path={path}>
         <LinearGradient start={vec(0, ch * 0.08)} end={vec(0, ch * 0.92)} colors={colors} />
         <BlurMask blur={ch * 0.12} style="normal" />

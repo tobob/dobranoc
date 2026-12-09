@@ -288,3 +288,99 @@ function Glint({ i, W, H, t, tilt, vis, seed, short, px }: { i: number; W: numbe
     </Group>
   );
 }
+
+/**
+ * Soft floating lights (Bob, 2026-12-09: the stories' sky must be "very, very inviting"): fireflies over the meadow
+ * and big out-of-focus bokeh discs in the dusk air. Each light wanders on a slow Lissajous path and glows up and down
+ * on its own long breath (5–9 s) — never a blink. A light is one unit circle with a radial gradient, moved and scaled
+ * by a transform, so a frame costs one transform and one opacity per light.
+ */
+export function Floaters({ W, t, vis, n, seed, band, size, colors, positions, wander, pulse = [5, 9], blend }: {
+  W: number; t: SharedValue<number>; vis: SharedValue<number>; n: number; seed: number;
+  /** the band of the lights' centres (y, px) */
+  band: [number, number];
+  /** radius range, px */
+  size: [number, number];
+  colors: string[]; positions?: number[];
+  /** how far a light wanders, px */
+  wander: number;
+  pulse?: [number, number];
+  blend?: 'plus' | 'screen';
+}) {
+  return (
+    <Group blendMode={blend}>
+      {Array.from({ length: n }, (_, i) => (
+        <Floater key={i} i={i} W={W} t={t} vis={vis} seed={seed} band={band} size={size} colors={colors} positions={positions} wander={wander} pulse={pulse} />
+      ))}
+    </Group>
+  );
+}
+
+function Floater({ i, W, t, vis, seed, band, size, colors, positions, wander, pulse }: {
+  i: number; W: number; t: SharedValue<number>; vis: SharedValue<number>; seed: number; band: [number, number]; size: [number, number];
+  colors: string[]; positions?: number[]; wander: number; pulse: [number, number];
+}) {
+  // spread evenly (golden-ratio steps) with a little jitter, so the lights never bunch up
+  const x = (((i * 0.618 + rand(seed, i, 1) * 0.3) % 1) * 0.92 + 0.04) * W;
+  const y = band[0] + rand(seed, i, 2) * (band[1] - band[0]);
+  const r = size[0] + (size[1] - size[0]) * rand(seed, i, 3);
+  const ax = wander * (0.6 + 0.8 * rand(seed, i, 4));
+  const ay = wander * (0.3 + 0.4 * rand(seed, i, 5));
+  const fx = 1 / (11 + 9 * rand(seed, i, 6));
+  const fy = 1 / (8 + 7 * rand(seed, i, 7));
+  const per = pulse[0] + (pulse[1] - pulse[0]) * rand(seed, i, 8);
+  const transform = useDerivedValue(() => {
+    const tt = t.get();
+    return [{ translateX: x + ax * Math.sin(TAU * tt * fx + i * 1.3) }, { translateY: y + ay * Math.sin(TAU * tt * fy + i * 2.7) }, { scale: r }];
+  });
+  const opacity = useDerivedValue(() => {
+    const s = 0.5 + 0.5 * Math.sin((TAU * t.get()) / per + i * 2.1);
+    return vis.get() * (0.2 + 0.8 * s * s);
+  });
+  return (
+    <Group transform={transform} opacity={opacity}>
+      <Circle cx={0} cy={0} r={1}>
+        <RadialGradient c={vec(0, 0)} r={1} colors={colors} positions={positions} />
+      </Circle>
+    </Group>
+  );
+}
+
+/**
+ * The first stars of the evening: a few bright, soft four-point stars already out in the golden dusk (the evening
+ * star and her friends), each slowly swelling and settling on its own 5–8 s breath. They stay as the night's
+ * brightest stars.
+ */
+const FIRST_STARS = [
+  { x: 0.1, y: 0.17, s: 1 },
+  { x: 0.56, y: 0.065, s: 1.25 },
+  { x: 0.72, y: 0.2, s: 0.8 },
+  { x: 0.43, y: 0.25, s: 0.7 },
+  { x: 0.88, y: 0.1, s: 0.75 },
+];
+export function FirstStars({ W, H, t, vis, n = FIRST_STARS.length }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; n?: number }) {
+  const short = Math.min(W, H);
+  return (
+    <Group>
+      {FIRST_STARS.slice(0, n).map((s, i) => (
+        <FirstStar key={i} i={i} x={s.x * W} y={s.y * H} r={short * 0.02 * s.s} t={t} vis={vis} />
+      ))}
+    </Group>
+  );
+}
+
+function FirstStar({ i, x, y, r, t, vis }: { i: number; x: number; y: number; r: number; t: SharedValue<number>; vis: SharedValue<number> }) {
+  const per = 5 + 3 * rand(61, i, 1);
+  const s = useDerivedValue(() => 0.5 + 0.5 * Math.sin((TAU * t.get()) / per + i * 2.4));
+  const transform = useDerivedValue(() => [{ translateX: x }, { translateY: y }, { rotate: 0.12 * Math.sin((TAU * t.get()) / (per * 2) + i) }, { scale: r * (0.82 + 0.28 * s.get()) }]);
+  const opacity = useDerivedValue(() => vis.get() * (0.6 + 0.4 * s.get()));
+  return (
+    <Group transform={transform} opacity={opacity}>
+      <Circle cx={0} cy={0} r={3.2}>
+        <RadialGradient c={vec(0, 0)} r={3.2} colors={[rgba(ACCENTS.sun.tint, 0.55), rgba(ACCENTS.rose.tint, 0.18), rgba(ACCENTS.rose.tint, 0)]} />
+      </Circle>
+      <Path path={SPARKLE} color={rgba(CREAM[50], 0.95)} />
+      <Circle cx={0} cy={0} r={0.22} color={CREAM[50]} />
+    </Group>
+  );
+}
