@@ -58,6 +58,9 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
 - [x] Kangur: „domek” był kangurzycą z maluchem, czyli podpowiedzią do zagadki „Kto w torbie?”. Teraz kamień.
 - [x] Bob `feathers`: wybrany kolor piórka niczego nie zmieniał, a kocyk był w kratkę. Teraz kocyk ma kolor wybranego
       piórka („Kocyk w kolorze piórka. Przykryjesz mnie?”).
+- [x] Świetlik `daynight`: koszyki „dzień” i „noc” były pustymi mglistymi plamami z drobnym podpisem (dziecko nie
+      czyta). Teraz koszyki to słońce i księżyc, a do rozłożenia są pszczółka, motyl, świetlik i gwiazdka (wcześniej
+      słońce i księżyc, czyli rzeczy identyczne z koszykami).
 - [x] Wieloryb `bubbles`: wieloryb mówił „Teraz śpię pionowo”, a fakt jest o kaszalotach. Kwestia usunięta, fakt
       mówi Sowa.
 

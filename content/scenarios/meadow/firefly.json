@@ -127,21 +127,35 @@
           "mechanic": "sort",
           "params": {
             "groups": [
-              "dzień",
-              "noc"
+              {
+                "id": "dzień",
+                "art": "sun",
+                "label": {
+                  "pl": "dzień",
+                  "en": "day"
+                }
+              },
+              {
+                "id": "noc",
+                "art": "moon",
+                "label": {
+                  "pl": "noc",
+                  "en": "night"
+                }
+              }
             ],
             "items": [
               {
-                "slug": "sun",
+                "slug": "bee",
                 "group": "dzień"
-              },
-              {
-                "slug": "moon",
-                "group": "noc"
               },
               {
                 "slug": "swietlik",
                 "group": "noc"
+              },
+              {
+                "slug": "butterfly",
+                "group": "dzień"
               },
               {
                 "slug": "star",
