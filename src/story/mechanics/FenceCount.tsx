@@ -7,14 +7,20 @@
  * up. Nothing to get wrong.
  *
  * The fence is drawn like a library picture: flat wood fill, the ink outline (#4B4453, width 4 in 100 units).
+ *
+ * Bob 2026-12-09: the flock is not identical — one black lamb, and the others differ a little (a cream fleece, a
+ * darker fringe, a cool grey one), recoloured from the library lamb (same shapes and ink). The lambs are drawn on a
+ * full-screen canvas so a jump or the waiting line is never cut off at the tray's edge, and when the counting ends
+ * the whole scene (lambs and fence) fades out softly before the story goes on.
  */
 import { Canvas, Group, Path, Skia } from 'react-native-skia';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
+import { Pressable, StyleSheet } from 'react-native';
+import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
 
 import { RIGS } from '@/art/rigs';
 import { sfx } from '@/audio';
+import { isNode, type RigNode } from '@/engine/rig';
 import { Character, clamp, evenEase, lifeIdle, restPose, rigParts, settle, smooth, applyMood, type Life, type Pose, type Rig } from '@/engine';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
@@ -25,6 +31,39 @@ import { useAnswer, useAutoplay } from './common';
 const INK = '#4B4453';
 const WOOD = '#D9A877';
 const TAU = Math.PI * 2;
+
+/** fleece variants: body wool, the fringe on the head, the face and ears (library lamb: #FAF7F0 / #FAF7F0 / #E3D6CC) */
+type Fleece = { body: string; fringe: string; face: string };
+const FLEECE: Record<string, Fleece> = {
+  white: { body: '#FAF7F0', fringe: '#FAF7F0', face: '#E3D6CC' },
+  fringe: { body: '#FAF7F0', fringe: '#E6D3BE', face: '#E3D6CC' },
+  cream: { body: '#F6EAD3', fringe: '#EBD9BB', face: '#E3D0C2' },
+  grey: { body: '#ECE6EE', fringe: '#D9CFDD', face: '#E0D4CF' },
+  black: { body: '#5E5768', fringe: '#6E6677', face: '#E3D6CC' },
+};
+/** which lamb wears which fleece: the third one is the black lamb (or the last one in a short flock) */
+function fleeceOf(i: number, n: number): Fleece {
+  if (i === Math.min(2, n - 1)) return FLEECE.black!;
+  return [FLEECE.white!, FLEECE.fringe!, FLEECE.cream!, FLEECE.white!, FLEECE.grey!][i % 5]!;
+}
+const LIB = FLEECE.white!;
+/** the library lamb with another fleece (only fill colours change) */
+function recolor(rig: Rig, f: Fleece): Rig {
+  if (f === LIB) return rig;
+  const paint = (n: RigNode, inHead: boolean): RigNode => ({
+    ...n,
+    items: n.items.map((it) => {
+      if (isNode(it)) return paint(it, inHead || it.part === 'head');
+      const fill = (it as { fill?: string }).fill;
+      if (!fill) return it;
+      const up = fill.toUpperCase();
+      if (up === LIB.body) return { ...it, fill: inHead ? f.fringe : f.body };
+      if (up === LIB.face) return { ...it, fill: f.face };
+      return it;
+    }),
+  });
+  return { ...rig, root: paint(rig.root, false) };
+}
 
 /** the fence in its 100-unit box: two posts with round tops, two rails */
 const FENCE = {
@@ -57,24 +96,32 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
   const rig = useMemo(() => RIGS[step.item?.slug ?? 'lamb']?.() ?? RIGS.lamb!(), [step.item?.slug]);
   const a = L.tray;
   const S = Math.round(Math.min(a.h * 0.4, a.w * 0.24, 124));
-  const top = a.y - S * 1.1;
+  // the canvas covers the whole screen (no clipping at the tray's edge); the scene itself sits in the tray
   const g: Geo = useMemo(() => {
-    const ground = a.y + a.h * 0.66 - top;
-    const fx = a.w * 0.44;
-    return { ox: a.x, oy: top, w: a.w, h: a.y + a.h - top, ground, S, fx, fw: S * 0.95, fh: S * 0.6, takeoff: fx - S * 0.8, landing: fx + S * 0.8 };
-  }, [a.x, a.y, a.w, a.h, top, S]);
+    const ground = a.y + a.h * 0.66;
+    const fx = a.x + a.w * 0.44;
+    return { ox: 0, oy: 0, w: L.width, h: L.height, ground, S, fx, fw: S * 0.95, fh: S * 0.6, takeoff: fx - S * 0.8, landing: fx + S * 0.8 };
+  }, [a.x, a.y, a.w, a.h, S, L.width, L.height]);
+  const rigs = useMemo(() => Array.from({ length: n }, (_, i) => recolor(rig, fleeceOf(i, n))), [rig, n]);
+  // the soft goodbye: everything fades out before the story goes on
+  const fade = useSharedValue(1);
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.get() }));
+  const finish = () => {
+    fade.set(withTiming(0, { duration: 1400, easing: Easing.inOut(Easing.quad) }));
+    api.later(1450, onDone);
+  };
 
   // where each lamb waits (front first): the line runs back to the left and on off the screen (more lambs coming)
   const queueX = (q: number) => g.takeoff - S * 0.4 - q * S * 0.55;
   // where each lamb sleeps: a growing flock on the far side, row behind row up the meadow
   const beds = useMemo(() => {
-    const x0 = Math.min(g.landing + S * 0.5, g.w - S * 1.25);
+    const x0 = Math.min(g.landing + S * 0.5, a.x + a.w - S * 1.25);
     return Array.from({ length: n }, (_, i) => {
       const row = Math.floor(i / 2);
       const col = i % 2;
       return { x: x0 + col * S * 0.62 + (row % 2) * S * 0.28, y: g.ground - row * S * 0.2, k: Math.pow(0.93, row) };
     });
-  }, [n, g, S]);
+  }, [n, g, S, a.x, a.w]);
 
   const clock = api.clock;
   const startAt = useRef<number[]>(Array.from({ length: n }, () => -1));
@@ -105,7 +152,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
       tapHaptic();
       api.verbs.stroked((c / n) * 0.9);
       const line = api.say([countLine(c, step.gender ?? 'f')]);
-      if (c >= n) line.then(() => api.later(Math.round((T.land + T.walk + T.lie) * f * 1000), () => ans.right().then(() => api.later(300, onDone))));
+      if (c >= n) line.then(() => api.later(Math.round((T.land + T.walk + T.lie) * f * 1000), () => ans.right().then(() => api.later(300, finish))));
     });
     // the next one may go once this one has landed and walked on a little
     api.later(Math.round((LAND_AT + 0.5) * f * 1000), () => {
@@ -140,7 +187,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
 
   return (
     <>
-      <View pointerEvents="none" style={[styles.abs, { left: g.ox, top: g.oy, width: g.w, height: g.h }]}>
+      <Animated.View pointerEvents="none" style={[styles.abs, { left: g.ox, top: g.oy, width: g.w, height: g.h }, fadeStyle]}>
         <Canvas style={StyleSheet.absoluteFill}>
           {/* the far (sleeping) side first, then the fence, then the waiting line and the jumper on top */}
           <Group transform={[{ translateX: g.fx - g.fw / 2 }, { translateY: g.ground - g.fh * 1.02 }, { scaleX: fk }, { scaleY: (g.fh / 100) * 1.02 }]}>
@@ -158,18 +205,18 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
             ))}
           </Group>
           {Array.from({ length: n }, (_, k) => n - 1 - k).map((i) => (
-            <Lamb key={i} i={i} n={n} rig={rig} g={g} clock={clock} starts={starts} started={started} queueX={queueX} bed={beds[i]!} follow={api.follow} />
+            <Lamb key={i} i={i} n={n} rig={rigs[i]!} g={g} clock={clock} starts={starts} started={started} queueX={queueX} bed={beds[i]!} follow={api.follow} />
           ))}
         </Canvas>
-      </View>
+      </Animated.View>
       {landed < n ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="🐑"
           onPress={tap}
-          style={[styles.abs, { left: g.ox, top: g.oy + g.ground - S * 1.6, width: Math.max(queueRight, 122), height: Math.max(S * 1.9, 122) }]}
+          style={[styles.abs, { left: a.x, top: g.oy + g.ground - S * 1.6, width: Math.max(queueRight - a.x, 122), height: Math.max(S * 1.9, 122) }]}
         >
-          <Hint on={!tapped} x={queueX(0)} y={S * 1.6 - S * 0.5} S={S} />
+          <Hint on={!tapped} x={queueX(0) - a.x} y={S * 1.6 - S * 0.5} S={S} />
         </Pressable>
       ) : null}
     </>

@@ -70,7 +70,7 @@ export interface CardProps {
   to?: { x: number; y: number } | null;
   /** shrink while moving to `to` (an item going into a basket or onto an animal) */
   toScale?: number;
-  /** fade away once it has arrived at `to` (a counted thing gathered in) */
+  /** fade away on the way to `to`, gone before it arrives (a thing given to the animal, a counted thing gathered in) */
   vanish?: boolean;
   glow?: boolean;
   /** a quiet card: no frost (props lying on the meadow) */
@@ -130,12 +130,14 @@ export function Card(p: CardProps) {
     if (p.to) {
       dx.set(withSpring(p.to.x - x, SNAP));
       dy.set(withSpring(p.to.y - y, SNAP));
-      k.set(withSpring(p.toScale ?? 1, SNAP));
+      // a thing given to the animal (`vanish`) shrinks a little more and fades out in flight, so it never sticks to
+      // the body (Bob, 2026-12-09); a card that lands in a slot keeps its size
+      k.set(withSpring((p.toScale ?? 1) * (p.vanish ? 0.6 : 1), SNAP));
       lift.set(withSpring(0, LIFT));
       tilt.set(withSpring(0, LIFT));
       // it lands: a soft squash that settles
       land.set(withDelay(480, withSequence(withTiming(1, { duration: 150, easing: Easing.out(Easing.quad) }), withSpring(0, { duration: 700, dampingRatio: 0.75 }))));
-      if (p.vanish) fade.set(withDelay(750, withTiming(0, { duration: 500 })));
+      if (p.vanish) fade.set(withDelay(100, withTiming(0, { duration: 600, easing: Easing.in(Easing.quad) })));
     } else {
       fade.set(withTiming(1, { duration: 300 }));
       dx.set(withSpring(0, BACK));
