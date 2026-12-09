@@ -1,8 +1,12 @@
 /**
  * `lights`: put out (or light up) N lights — windows, fireflies, stars. Tap each, or sweep a finger across them.
  * The voice counts them. The endings use it too: the stars that play the lullaby.
+ *
+ * Lighting up (`mode: 'on'`): the waiting lights already shimmer softly (never a grey "disabled" outline) and the next
+ * one breathes; a tapped light flares and floats up into the sky beside the animal. If nothing is touched for a few
+ * seconds the next light glows with a touch glow on it (a finger shows where), and once the owl says „Popatrz…”.
  */
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
@@ -11,12 +15,37 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { sfx } from '@/audio';
 
 import { Card } from '../stage/Card';
-import { grid } from '../stage/layout';
+import { grid, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
-import { countLine } from '../text';
+import { countLine, ENGINE_LINES } from '../text';
 import { useAnswer, useAutoplay } from './common';
 
 const MAX = 8;
+/** how bright a waiting light is before it is lit (a faint shimmer, so it reads as "touch me", not as switched off) */
+const WAITING = 0.35;
+/** quiet time before the first hint, and between hints (ms) */
+const IDLE_FIRST = 4500;
+const IDLE_AGAIN = 4000;
+
+/** spots in the sky beside the animal (two columns, left and right of it) where lit lights float up to */
+function skySpots(n: number, L: StageLayout, size: number): { x: number; y: number }[] {
+  const half = L.animal.size * 0.4;
+  const leftEdge = L.insets.left + 12;
+  const rightEdge = L.wide ? L.tray.x - 8 : L.width - L.insets.right - 12;
+  const lx = Math.max(leftEdge + size / 2, (leftEdge + L.animal.x - half) / 2);
+  const rx = Math.min(rightEdge - size / 2, (L.animal.x + half + rightEdge) / 2);
+  const top = L.bubbleTop + 96 + size * 0.6;
+  const bottom = Math.max(top + size, Math.min(L.wide ? L.animal.feet - L.animal.size * 0.3 : L.tray.y - size * 0.6, L.horizon + size));
+  const perSide = Math.ceil(n / 2);
+  const step = (bottom - top) / Math.max(1, perSide - 1 || 1);
+  return Array.from({ length: n }, (_, i) => {
+    const right = i % 2 === 1;
+    const j = Math.floor(i / 2);
+    const y = perSide === 1 ? top + (right ? size * 0.5 : 0) : top + step * j + (right ? step * 0.45 : 0);
+    const wobble = ((i * 37) % 7) - 3;
+    return { x: (right ? rx : lx) + wobble * 3, y: Math.min(bottom, y) };
+  });
+}
 
 export function Lights({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(MAX, step.n ?? 3));
@@ -24,19 +53,48 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   const item = step.item ?? { key: 'star', prop: 'star' as const };
   const { L } = api;
   const { pts, cell } = grid(n, L.tray, Math.min(L.cell, 128), 12);
+  const off = on ? WAITING : 1;
   const lits: SharedValue<number>[] = [
-    useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1),
-    useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1), useSharedValue(on ? 0 : 1),
+    useSharedValue(off), useSharedValue(off), useSharedValue(off), useSharedValue(off),
+    useSharedValue(off), useSharedValue(off), useSharedValue(off), useSharedValue(off),
   ];
+  const skySize = Math.round(Math.min(cell * 0.62, 84));
+  const sky = useMemo(() => (on ? skySpots(n, L, skySize) : []), [on, n, L, skySize]);
   const done = useRef<boolean[]>([]);
   const [count, setCount] = useState(0);
   const [doneList, setDoneList] = useState<number[]>([]);
   const countRef = useRef(0);
   const ans = useAnswer(api, step);
+  /** lighting up: the light the hint points at (the next one waiting), or −1 */
+  const [hintAt, setHintAt] = useState(-1);
+  const lastTouch = useRef(0);
+  const saidLook = useRef(false);
+  useEffect(() => {
+    if (!on || api.auto) return;
+    if (!lastTouch.current) lastTouch.current = Date.now();
+    const id = setInterval(() => {
+      if (countRef.current >= n) return;
+      const quiet = Date.now() - lastTouch.current;
+      if (quiet < (hintAt < 0 ? IDLE_FIRST : IDLE_AGAIN)) return;
+      const next = pts.findIndex((_, i) => !done.current[i]);
+      if (next < 0) return;
+      lastTouch.current = Date.now();
+      setHintAt(next);
+      api.glow(pts[next]!.x, pts[next]!.y);
+      if (!saidLook.current) {
+        saidLook.current = true;
+        void api.say([ENGINE_LINES.look]);
+      }
+    }, 500);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on, n, hintAt]);
 
   const toggle = (i: number) => {
     if (i < 0 || done.current[i] || countRef.current >= n) return;
     done.current[i] = true;
+    lastTouch.current = Date.now();
+    setHintAt(-1);
     setDoneList((d) => [...d, i]);
     const c = ++countRef.current;
     setCount(c);
@@ -60,7 +118,22 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   return (
     <>
       {pts.map((p, i) => (
-        <Card key={i} pic={item} x={p.x} y={p.y} size={cell} clock={api.clock} lang={api.lang} delay={i * 80} bare lit={lits[i]} dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))} />
+        <Card
+          key={i}
+          pic={item}
+          x={p.x}
+          y={p.y}
+          size={cell}
+          clock={api.clock}
+          lang={api.lang}
+          delay={i * 80}
+          bare
+          lit={lits[i]}
+          dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
+          glow={on && (hintAt === i || ans.glow) && !doneList.includes(i)}
+          to={on && doneList.includes(i) ? sky[i] : null}
+          toScale={on ? skySize / cell : undefined}
+        />
       ))}
       <GestureDetector gesture={gesture}>
         <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h }]} />
