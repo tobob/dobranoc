@@ -23,8 +23,8 @@ sama „zasypia”.
 - **To nie jest quiz.** Bez punktów, nagród, serii, „wróć jutro”, liczników czasu. Nie da się nic zrobić źle.
 - **Nauka po cichu:** liczenie (pszczółki, owieczki), kolory (kocyk Edyty), zwierzęta i to, co robią w nocy.
 - **Zawsze spokojne zakończenie** (manifest: bez sztuczek). Wieczór ma koniec, nie ma „jeszcze raz?”.
-- **Za darmo, bez żadnej monetyzacji** (decyzja Boba). Teksty publiczne nigdy nie obiecują „za darmo na zawsze” ani
-  „bez zakupów” (BRAND §3).
+- **Za darmo, bez żadnej monetyzacji** (decyzja Boba). Wolno to mówić w tekstach publicznych („za darmo”, „bez reklam i bez
+  zakupów w aplikacji”; Bob 2026-12-09, zastępuje dawny zakaz z BRAND §3).
 - **Offline, bez uprawnień,** bez reklam, analityki, śledzenia i raportowania awarii. Dane dziecka zostają na
   urządzeniu (zapisujemy tylko ustawienia i datę ostatniego wieczoru, lokalnie).
 - **17 języków,** głosy nagrane wcześniej w potoku głosów studia (bez TTS na urządzeniu).
@@ -304,7 +304,7 @@ lokalnie (`expo-sqlite/kv-store`, jak w Kolorowankach).
       udostępniania”, IARC, zgodność z polityką Families (brak niezatwierdzonych SDK).
 - [ ] Nowe konto Google Play wymaga weryfikacji i 12 testerów × 14 dni (zob. `docs/GOOGLE_PLAY_TESTERS.md`) — do
       zaplanowania wcześniej.
-- [ ] Opisy w sklepach wg BRAND §3: spokojnie, konkretnie, bez „za darmo na zawsze” / „bez zakupów”, ostatnia
+- [ ] Opisy w sklepach wg BRAND §3: spokojnie, konkretnie (wolno „za darmo” / „bez zakupów”, Bob 2026-12-09), ostatnia
       linijka = link do kodu (publiczne repo MIT). Dane kontaktowe do App Review tylko w App Store Connect, nigdy w
       `store.config.json`.
 - [ ] Głosy syntezowane — powiedzieć o tym w opisie (BRAND §3), AI pomaga, człowiek zatwierdza.
