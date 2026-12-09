@@ -34,10 +34,10 @@
     },
     {
       "id": "bob.fact.tail",
-      "pl": "Bażant ma długi ogon. Ma go samiec.",
-      "en": "The pheasant has a long tail. The male has it.",
-      "source": "https://www.allaboutbirds.org/guide/Ring-necked_Pheasant/id",
-      "check": "do sprawdzenia: kwestia o długim ogonie samca; źródło sprawdzić przed nagraniem"
+      "pl": "Bażant-tata ma bardzo długi ogon. Bażantka ma krótszy.",
+      "en": "A daddy pheasant has a very long tail. A mummy pheasant's is shorter.",
+      "source": "https://en.wikipedia.org/wiki/Common_pheasant",
+      "check": "pewne (Wikipedia, Common pheasant: ogon samca ok. 50 cm, samicy ok. 20 cm)"
     },
     {
       "id": "bob.fact.nectar",
@@ -109,9 +109,50 @@
           ]
         },
         {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "tree",
+              "pond",
+              "bed"
+            ],
+            "answer": "tree"
+          },
+          "lines": [
+            {
+              "id": "bob.tail.5",
+              "who": "owl",
+              "pl": "Gdzie bażant śpi w nocy?",
+              "en": "Where does a pheasant sleep at night?"
+            },
+            {
+              "id": "bob.tail.6",
+              "who": "bob",
+              "pl": "Na drzewie! Tam jest bezpiecznie.",
+              "en": "In a tree! It's safe up there.",
+              "on": "right"
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "bob.fact.tail",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "blanket",
+            "target": "bazant"
+          },
+          "lines": [
+            {
+              "id": "bob.tail.7",
+              "who": "bob",
+              "pl": "Kocyk dla Boba? Uważam… już nie.",
+              "en": "A blanket for Bob? I'm watching… not any more."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -303,9 +344,40 @@
           ]
         },
         {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bob.feathers.7",
+              "who": "owl",
+              "pl": "Zapalmy trzy gwiazdki nad łąką.",
+              "en": "Let's light three stars over the meadow."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "bob.fact.roost",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "bob.feathers.8",
+              "who": "bob",
+              "pl": "Pogłaszczesz moje piórka?",
+              "en": "Will you stroke my feathers?"
+            }
+          ]
         }
       ],
       "sleep": {

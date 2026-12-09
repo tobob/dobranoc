@@ -7,9 +7,9 @@
 > żeby każde zwierzątko z listy istniało, każdy wariant był grywalny, bez rysunku zastępczego (`stand_in`) i bez
 > brakujących obrazków (miękkich chmurek-zaślepek).
 
-## 1. Zestaw 1.0: 18 zwierzątek, 35 wariantów
+## 1. Zestaw 1.0: 17 zwierzątek, 33 warianty
 
-Zasady wyboru: postacie z kanału (Edyta, Pan Sowa, bażant Bob, pszczółki), tylko prawdziwe rysunki z biblioteki,
+Zasady wyboru: postacie z kanału (Edyta, bażant Bob, pszczółki; Pan Sowa prowadzi wieczór, ale nie jest kartą do wyboru), tylko prawdziwe rysunki z biblioteki,
 fakty `pewne` (wyjątki opisane), różne mechaniki. Na zwierzątko 1–2 warianty: zwykle jeden z główkowaniem albo
 liczeniem i jeden spokojny (głaskanie, otulanie, światełka), żeby wyciszanie wieczoru (§3) miało z czego wybierać.
 **Pominięte celowo:** warianty `sound` („Kto tak mówi?”), bo bez plików dźwięków pytanie nie ma sensu, `memory`
@@ -21,7 +21,6 @@ nieznane mechaniki (pingwin `huddle`, wydra `hold`) i wszystkie zwierzątka z ry
 | Zagroda | **Edyta** (owca) | `blanket` (wybór koloru + otulanie), `wool` (głaskanie) | postać z kanału, prototyp aplikacji; kocyk w wybranym kolorze to najlepsza scena |
 | Zagroda | Kotek | `ears` (kto się schował: uszka), `nap` (otulanie kocykiem) | znane każdemu dziecku; fakt o 12–16 godzinach snu |
 | Zagroda | Konik | `foal` (mama i maluch), `doze` (głaskanie) | najlepszy fakt o śnie: drzemie na stojąco |
-| Las | **Pan Sowa** | `watch` (zapalamy gwiazdki), `head` (głaskanie) | przewodnik wieczoru; zostaje czuwać |
 | Las | Jeżyk | `leaves` (liczenie listków), `stroke` (głaskanie) | sen zimowy, gniazdo z liści, bardzo czuły |
 | Las | Wiewiórka | `home` (gdzie śpię: gajno), `count` (orzeszki do spiżarni) | nowe słowo „gajno”, liczenie do pięciu |
 | Łąka | **Pszczółki Boba** | `colors` (który kwiatek widzą), `home` (liczenie do ula) | postacie z kanału; fakt o kolorach z odcinka |
@@ -37,9 +36,33 @@ nieznane mechaniki (pingwin `huddle`, wydra `hold`) i wszystkie zwierzątka z ry
 | Daleko | Koala | `drzewo` (gdzie śpi + głaskanie), `liscie` (listki eukaliptusa) | rekordzista snu, 18 godzin |
 | Daleko | Kangur | `torba` (kto w torbie), `skoki` (liczenie skoków) | maluch wielkości fasolki w torbie mamy |
 
-Fakty `do sprawdzenia` w zestawie: **2** (pszczółki `home`: „W nocy pszczoły odpoczywają w ulu” i Bob `tail`:
-„Bażant ma długi ogon. Ma go samiec”). Oba są prawdziwe, ale w pliku brakuje źródła. Trzeba je dopisać przed
-nagraniem albo wymienić te warianty (pszczółki `dance`, Bob `jar`).
+Fakty `do sprawdzenia` w zestawie: **0**. Pszczółki `home` mówią teraz fakt o królowej (Britannica, `pewne`)
+zamiast „W nocy pszczoły odpoczywają w ulu” (bez źródła, zostaje poza wydaniem). Fakt Boba `tail` ma źródło
+(Wikipedia, Common pheasant: ogon samca ok. 50 cm, samicy ok. 20 cm) i brzmi teraz: „Bażant-tata ma bardzo długi
+ogon. Bażantka ma krótszy.”
+
+**Pan Sowa nie jest kartą wyboru** (Bob, 2026-12-09): `GUIDE` w `src/story/evening.ts`, nigdy w propozycjach Sowy
+ani przyjaciół. Prowadzi wieczór i czuwa w zakończeniu z gwiazdkami. Jego historyjki (`watch`, `head`) są poza
+wydaniem.
+
+**Dłuższe historyjki** (Bob, 2026-12-09): każdy z 33 wariantów dostał 1–2 nowe kroki (generator:
+`content/scenarios/*`, kwestie z nowymi id `<zwierzątko>.<wariant>.<n>`), zawsze coś do zrobienia albo prawdziwy
+fakt, bez pustych przerw:
+- druga mała czynność pasująca do historyjki (kropelki rosy dla ślimaka, siano dla konika, jarzębina dla gila,
+  muszelki dla ośmiornicy, trawa dla kangura, „Gdzie bażant śpi w nocy?”, „Który kwiatek pszczółki widzą
+  najlepiej?”);
+- rytuał na dobranoc dopasowany do zwierzątka (głaskanie, kocyk albo listek jak kołderka, szalik, gaszenie światła
+  w zagrodzie albo w stajni, zapalanie gwiazdek nad krainą);
+- tam, gdzie brakowało faktu: wiewiórka `count` (chowa orzechy na zimę), wieloryb `mama` („Mama śpiewa mi
+  piosenkę”, fakt o śpiewie humbaków), konik morski `hide` (tata opiekuje się maluszkami), świetlik `light`
+  (jego światło prawie nie grzeje).
+Spokojne warianty dostały spokojne kroki (głaskanie, otulanie, światełka), żeby wyciszanie (§3) dalej działało.
+Do tego **wspólny rytuał silnika**: po każdej historyjce Sowa i dziecko zapalają jedną gwiazdkę („Zapalmy gwiazdkę
+na dobranoc.”, `sowa.star`), chyba że historyjka już kończy się światełkami.
+
+**Domki w morzu:** od kiedy morskie zwierzątka pływają pod wodą (agent nieba), obrazek „morze” obok nich wyglądał
+jak ikonka fali. Teraz: wieloryb, foka, krab, wydra i żółw morski mają kamień, ośmiornica, delfin, meduza
+i rozgwiazda muszelkę, konik morski kępkę trawy (morskiej). Rysunku `wodorost` w bibliotece nie ma.
 
 ## 2. Dopracowanie wariantów (checklista)
 
@@ -73,8 +96,7 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
       i przykrywamy chmurką. Historyjka się nie klei.
 
 **Zostaje do decyzji albo do narysowania (wydanie działa i bez tego):**
-- [ ] Morskie zwierzątka (wieloryb, konik morski, ośmiornica) stoją na piasku plaży. Potrzebna scena „w wodzie”:
-      tło podwodne albo linia wody przed zwierzątkiem (zadanie dla agenta nieba i scenerii) albo pozy w wodzie.
+- [x] Morskie zwierzątka pływają w scenie podwodnej (agent nieba, commit 2f37540). Ich domki są dopasowane.
 - [ ] Otulanie umie tylko „na brzuszek”: kocyk, szalik i chmurka wyglądają dobrze, a czapka, poduszka i orzech
       nie. Miejsce na głowie albo pod głową to funkcja silnika na później (wtedy wrócą `snowman.hat`,
       `squirrel.nut`, `koala.mama`, `kangaroo.kocyk`).
@@ -82,13 +104,12 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
       pięknie, bo fakt mówi właśnie o zmianie kolorów we śnie.
 - [ ] Kangur `skoki`: „Policzmy skoki” liczy przeciągane obrazki kangurów, a nie skoki. Lepiej byłoby liczyć
       podskoki kangura po stuknięciu (funkcja silnika).
-- [ ] Wieloryb `mama`: brak faktu na końcu. Można dopisać prawdziwy fakt o maluchu wieloryba (ze źródłem).
-- [ ] Pan Sowa bywa na kartach wyboru („Kto jest śpiący?”), stojąc nad nimi. To urocze albo dziwne, decyzja Boba:
-      zostawić czy pokazywać Sowę tylko jako przewodnika.
+- [x] Wieloryb `mama`: ma teraz fakt (śpiew humbaków).
+- [x] Pan Sowa nie pojawia się już na kartach wyboru.
 - [ ] Głosy: dopóki nie ma nagrań, kwestie są w dymkach. Wydanie potrzebuje nagrań pl i en (§7).
 
 Sprawdzone i w porządku: Edyta (kocyk w wybranym kolorze, wełna), kotek (uszka, kocyk), konik (źrebaczek,
-drzemka), Pan Sowa (gwiazdki, piórka; zostaje czuwać), jeżyk, pszczółki, Bob (ogon, kocyk w kolorze piórka),
+drzemka), jeżyk, pszczółki, Bob (ogon, kocyk w kolorze piórka),
 ślimak, świetlik, gil, lis polarny, koala, kangur `torba`, konik morski.
 
 ## 3. Wyciszanie wieczoru
@@ -123,27 +144,23 @@ dziecku 2,5 raza więcej czasu na każdy ruch niż szybki autoplay do zrzutów e
 Pomiary (2026-12-09, symulator iPhone 17 Pro, zestaw 1.0, tempo dziecka 2,5, głos ok. 13 znaków/s; czas do
 przygaśnięcia ekranu na niebie dobranocnym):
 
-| Wieczór | Zwierzątka (wariant) | Zakończenie | Czas |
-|---|---|---|---|
-| Krótko (2) | bałwanek `warm-cold` → Edyta `wool` | gwiazdki | **3 min 17 s** |
-| Długo (4) | wiewiórka `home` → pszczółki `colors` → Bob `tail` → Edyta `wool` | owieczki | **5 min 17 s** |
-| Próba: 6 | jak wyżej → jeżyk `stroke` → Pan Sowa `head` | gwiazdki | **5 min 57 s** |
-| Szybki autoplay, 2 (Android) | Bob `jar` → ślimak `stroke` | owieczki | 2 min 58 s |
+| Wieczór | Zwierzątka (wariant) | Zakończenie | Przed | Po wydłużeniu |
+|---|---|---|---|---|
+| Krótko (2) | Bob `feathers` → ślimak `stroke` | gwiazdki | 3 min 17 s | **4 min 18 s** |
+| Długo (4) | bałwanek `warm-cold` → Edyta `wool` → jeżyk `stroke` → wiewiórka `count` | owieczki | 5 min 17 s | **7 min 32 s** |
 
-Pojedyncze historyjki trwają 21–38 s przy szybkim autoplayu, czyli ok. 35–60 s w tempie dziecka. Każde zwierzątko
-razem z wyborem dodaje do wieczoru ok. 45–50 s. Stałe części: zachód słońca i pierwszy wybór ok. 20 s, zakończenie
-35 s (gwiazdki) albo 75 s (owieczki), niebo dobranocne ok. 37 s.
+Historyjki trwają teraz ok. 60–85 s w tempie dziecka (wcześniej 35–60 s), np. bałwanek `warm-cold` 84 s,
+Bob `feathers` 82 s, ślimak `stroke` 75 s, jeżyk `stroke` i wiewiórka `count` po 72 s, Edyta `wool` 59 s. Każde zwierzątko razem
+z wyborem dodaje do wieczoru ok. 1½ minuty. Stałe części: zachód słońca i pierwszy wybór ok. 20 s, zakończenie
+35 s (gwiazdki) albo 65–75 s (owieczki), niebo dobranocne ok. 37 s.
 
-Wyciszanie działa w pomiarach: pierwsze zwierzątka dostają zagadki (`home`, `colors`, `tail`), ostatnie zawsze
-najspokojniejszy wariant (`wool`, `stroke`, `head`), a przerwy wokół zasypiania rosną z każdym krokiem.
+Wyciszanie działa w pomiarach: pierwsze zwierzątka dostają zagadki, ostatnie zawsze najspokojniejszy wariant,
+a przerwy wokół zasypiania rosną z każdym krokiem.
 
-**Wniosek, decyzja dla Boba:** przy dzisiejszych historyjkach 2 i 4 zwierzątka nie dają 6–8 i 9–10 minut, tylko
-ok. 3½ i 5½ minuty. Nagrane głosy i młodsze dzieci (2–3 lata) mogą to wydłużyć o jakieś 30–50 %, ale nadal za mało.
-Pustymi przerwami tego nie nadrabiam, bo dziecko by się nudziło. Możliwości:
-1. Zostawić 2/4 i krótszy wieczór (3½ / 5½ min, z głosami pewnie ok. 5 / 8 min).
-2. Krótko = 4, długo = 6 (ok. 5½ / 6 min teraz, z głosami pewnie ok. 7–8 / 9 min). Wystarczy zmienić
-   `EVENING_LENGTH` w `src/story/evening.ts`, zestaw 18 zwierzątek to udźwignie.
-3. Dłuższe historyjki (3–4 kroki zamiast 2–3) w zestawie 1.0. To praca nad treścią, więcej nagrań.
+**Do celu (krótko 6–8, długo 9–10 min) wciąż brakuje.** Krótki wieczór ma ok. 4⅓ min, długi 7 min 32 s. Nagrane
+głosy z naturalnymi pauzami i młodsze dzieci (2–3 lata) wydłużą to pewnie o 20–40 %, czyli ok. 5–6 i 8–9½ min.
+Brakujące ok. 30–40 s na historyjkę dałby trzeci nowy krok w każdym wariancie albo dłuższa chwila zasypiania
+z kołysanką. Pustych przerw nie dodaję. Decyzja dla Boba.
 
 ## 5. Do narysowania
 
@@ -172,20 +189,21 @@ zakończeniu aplikacja tylko zasypia.
 
 ## 7. Nagrania (pl i en)
 
-Dla samego zestawu 1.0 trzeba nagrać **188 kwestii w każdym języku** (pl i en): 134 kwestie wariantów i reakcji,
-30 faktów (mówi Sowa), 14 kwestii silnika (`sowa.*`, `hint.*`, `edyta.*`) i 10 liczebników (`count.f.1–5`,
-`count.m.1–5`). Razem ok. 4,8 tys. znaków po polsku i 5,2 tys. po angielsku, czyli mniej więcej 8 minut nagrań na
-język. Zestaw ma kwestie dla 17 głosów, ale 91 z nich mówi Pan Sowa.
+Dla samego zestawu 1.0 trzeba nagrać **254 kwestie w każdym języku** (pl i en): 194 kwestie wariantów i reakcji,
+32 fakty (mówi Sowa), 15 kwestii silnika (`sowa.*` z nowym `sowa.star`, `hint.*`, `edyta.*`) i 13 liczebników
+(`count.f.1–5`, `count.m.1–5`, `count.n.1–3`). Razem ok. 6,6 tys. znaków po polsku i 7,3 tys. po angielsku, czyli
+mniej więcej 11 minut nagrań na język. 123 kwestie mówi Pan Sowa.
 
 | Kto mówi | Kwestii |
 |---|---|
-| Pan Sowa (kwestie, fakty, liczebniki, silnik) | 91 |
-| Edyta (warianty i zakończenie) | 12 |
-| Bażant Bob | 9 |
-| Konik morski | 7 |
-| Pszczółki, wiewiórka, ślimak, wieloryb | po 6 |
-| Kotek, konik, jeżyk, gil, koala | po 5 |
-| Świetlik, bałwanek, lis polarny, ośmiornica, kangur | po 4 |
+| Pan Sowa (kwestie, fakty, liczebniki, silnik) | 123 |
+| Edyta (warianty i zakończenie) | 15 |
+| Bażant Bob | 12 |
+| Jeżyk, pszczółki | po 9 |
+| Wiewiórka, ślimak, wieloryb, konik morski | po 8 |
+| Kotek, świetlik | po 7 |
+| Konik, gil, bałwanek, koala, kangur | po 6 |
+| Lis polarny, ośmiornica | po 5 |
 
 ## 8. Test na urządzeniach
 
@@ -195,8 +213,9 @@ język. Zestaw ma kwestie dla 17 głosów, ale 91 z nich mówi Pan Sowa.
   `settings.lowPower` w pamięci (lustro tej flagi).
 - **Brak GPU** (`Skia.gpu.isAvailable` false, np. Android bez Vulkan 1.1): zamiast pustego ekranu spokojna noc
   ze zwykłych widoków RN (gradient, księżyc, gwiazdki, „Dobranoc. Kolorowych snów.”, kołysanka) i róg dla dorosłych
-  (`src/story/GpuFallback.tsx`). Uwaga: biblioteka Skia deklaruje w manifeście Vulkan 1.1 jako wymagany, więc Google
-  Play i tak nie pokaże aplikacji takim telefonom, chyba że usuniemy tę deklarację wtyczką konfiguracji.
+  (`src/story/GpuFallback.tsx`). Wymaganie Vulkan 1.1 w manifeście zostaje (decyzja Boba,
+  2026-12-09), więc Google Play nie pokaże aplikacji takim telefonom. Fallback zostaje na wszelki wypadek (utrata GPU,
+  instalacja spoza sklepu).
 - **Android (emulator Pixel 9, API 36, 16 KB):** `npx expo run:android --port 8098` buduje się (ok. 10 min za
   pierwszym razem) i gra cały wieczór: zachód, wybór, dwie historyjki, owieczki, niebo dobranocne. Skia rysuje przez
   Vulkan (Dawn). Uwagi: pierwsze 1–3 s po starcie ekran jest ciemny (ładowanie i kompilacja shaderów), emulator

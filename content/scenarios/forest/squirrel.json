@@ -134,6 +134,25 @@
               "en": "Five. All hidden."
             }
           ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "squirrel.fact.nuts",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "squirrel.count.3",
+              "who": "squirrel",
+              "pl": "Ogon jak kołderka. Pogłaszczesz?",
+              "en": "My tail is like a duvet. Will you stroke it?"
+            }
+          ]
         }
       ],
       "needs": [],
@@ -194,6 +213,36 @@
           "mechanic": "say",
           "fact": "squirrel.fact.drey",
           "lines": []
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "orzech-laskowy",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "squirrel.home.3",
+              "who": "owl",
+              "pl": "Trzy orzeszki na zimę.",
+              "en": "Three nuts for the winter."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "squirrel.home.4",
+              "who": "squirrel",
+              "pl": "Pogłaszczesz mój puszysty ogon?",
+              "en": "Will you stroke my fluffy tail?"
+            }
+          ]
         }
       ],
       "needs": [],

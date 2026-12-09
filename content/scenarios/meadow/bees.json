@@ -99,9 +99,48 @@
           ]
         },
         {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "slonecznik",
+              "roza"
+            ],
+            "answer": "slonecznik"
+          },
+          "lines": [
+            {
+              "id": "bees.home.3",
+              "who": "owl",
+              "pl": "Który kwiatek pszczółki widzą najlepiej?",
+              "en": "Which flower can the bees see best?"
+            },
+            {
+              "id": "bees.home.4",
+              "who": "bees",
+              "pl": "Żółty! Bzz.",
+              "en": "The yellow one! Bzz.",
+              "on": "right"
+            }
+          ]
+        },
+        {
           "mechanic": "say",
-          "fact": "bees.fact.night",
+          "fact": "bees.fact.queen",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "bees.home.5",
+              "who": "bees",
+              "pl": "Pogłaszczesz pszczółkę? Delikatnie.",
+              "en": "Will you stroke a bee? Gently."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -186,6 +225,34 @@
           "mechanic": "say",
           "fact": "bees.fact.colors",
           "lines": []
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "bee",
+            "n": 3,
+            "gender": "f",
+            "target": "beehive"
+          },
+          "lines": [
+            {
+              "id": "bees.colors.6",
+              "who": "owl",
+              "pl": "Pomóżmy pszczółkom wrócić do ula.",
+              "en": "Let's help the bees back to the hive."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "bees.colors.7",
+              "who": "bees",
+              "pl": "Bzz… w ulu jest ciepło i cicho.",
+              "en": "Bzz… the hive is warm and quiet."
+            }
+          ]
         }
       ],
       "sleep": {

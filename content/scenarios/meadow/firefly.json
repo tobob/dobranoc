@@ -87,6 +87,28 @@
           "mechanic": "say",
           "fact": "firefly.fact.belly",
           "lines": []
+        },
+        {
+          "mechanic": "say",
+          "fact": "firefly.fact.cold",
+          "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "mode": "off",
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "firefly.light.3",
+              "who": "firefly",
+              "pl": "A teraz gasimy, jedno po drugim.",
+              "en": "And now we put them out, one by one."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -176,6 +198,37 @@
           "mechanic": "say",
           "fact": "firefly.fact.night",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "mode": "on",
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "firefly.daynight.3",
+              "who": "firefly",
+              "pl": "Zapalmy światełka na noc.",
+              "en": "Let's light our little lights for the night."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "firefly.daynight.4",
+              "who": "firefly",
+              "pl": "Pogłaszczesz świetlika? Mruga.",
+              "en": "Will you stroke the firefly? It's blinking."
+            }
+          ]
         }
       ],
       "sleep": {

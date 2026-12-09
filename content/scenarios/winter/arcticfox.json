@@ -84,9 +84,39 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "snowflake",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "arcticfox.seasons.3",
+              "who": "owl",
+              "pl": "Pada śnieg. Policzmy płatki.",
+              "en": "It's snowing. Let's count the flakes."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "arcticfox.fact.coat",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "arcticfox.seasons.4",
+              "who": "arcticfox",
+              "pl": "Pogłaszczesz mój puszysty ogon?",
+              "en": "Will you stroke my fluffy tail?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -136,9 +166,42 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "snowflake",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "arcticfox.tail.3",
+              "who": "owl",
+              "pl": "Pada śnieg. Trzy płatki na ogonie.",
+              "en": "It's snowing. Three flakes on the tail."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "arcticfox.fact.tail",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "arcticfox.tail.4",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad śniegiem.",
+              "en": "Let's light the stars over the snow."
+            }
+          ]
         }
       ],
       "sleep": {

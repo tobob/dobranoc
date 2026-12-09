@@ -137,9 +137,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "klebek-welny",
+            "n": 3,
+            "gender": "m",
+            "target": "koszyk"
+          },
+          "lines": [
+            {
+              "id": "cat.ears.3",
+              "who": "owl",
+              "pl": "Schowajmy trzy kłębki do koszyka.",
+              "en": "Let's put three balls of yarn in the basket."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "cat.fact.dusk",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "cat.ears.4",
+              "who": "cat",
+              "pl": "Mrrr… pogłaszczesz kotka?",
+              "en": "Purr… will you stroke the kitty?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -190,9 +221,40 @@
           ]
         },
         {
+          "mechanic": "lights",
+          "params": {
+            "items": "okno",
+            "n": 2,
+            "mode": "off",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "cat.nap.3",
+              "who": "owl",
+              "pl": "Zgaśmy światło w domu.",
+              "en": "Let's put out the lights in the house."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "cat.fact.sleep",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "cat.nap.4",
+              "who": "cat",
+              "pl": "Mruczę, kiedy jest mi dobrze.",
+              "en": "I purr when I feel cosy."
+            }
+          ]
         }
       ],
       "sleep": {

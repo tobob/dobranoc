@@ -74,9 +74,42 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "hay",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "horse.doze.3",
+              "who": "owl",
+              "pl": "Przynieśmy konikowi siana.",
+              "en": "Let's bring the horse some hay."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "horse.fact.stand",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "okno",
+            "n": 2,
+            "mode": "off",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "horse.doze.4",
+              "who": "owl",
+              "pl": "Zgaśmy światło w stajni.",
+              "en": "Let's put out the lights in the stable."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -202,9 +235,39 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "apple",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "horse.foal.3",
+              "who": "owl",
+              "pl": "Trzy jabłuszka na kolację.",
+              "en": "Three little apples for supper."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "horse.fact.stand",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "horse.foal.4",
+              "who": "horse",
+              "pl": "Pogłaszczesz mnie? Źrebaczek już śpi.",
+              "en": "Will you stroke me? The foal is asleep."
+            }
+          ]
         }
       ],
       "sleep": {

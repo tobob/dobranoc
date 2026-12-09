@@ -8,7 +8,7 @@
   "art": {
     "library": "whale",
     "version": 4,
-    "home": "sea",
+    "home": "kamien",
     "extra": [
       "maly-wieloryb",
       "banki-mydlane"
@@ -183,6 +183,38 @@
               "en": "Mmm… that's nice."
             }
           ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "whale.mama.5",
+              "who": "whale",
+              "pl": "Mama śpiewa mi piosenkę.",
+              "en": "Mum sings me a song."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "whale.fact.song",
+          "lines": []
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "banki-mydlane",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "whale.mama.6",
+              "who": "owl",
+              "pl": "Trzy bąbelki na dobranoc.",
+              "en": "Three bubbles for goodnight."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -237,6 +269,37 @@
           "mechanic": "say",
           "fact": "whale.fact.upright",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "whale.bubbles.3",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad morzem.",
+              "en": "Let's light the stars over the sea."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "whale.bubbles.4",
+              "who": "whale",
+              "pl": "Pogłaszczesz wieloryba?",
+              "en": "Will you stroke the whale?"
+            }
+          ]
         }
       ],
       "sleep": {

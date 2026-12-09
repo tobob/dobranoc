@@ -8,7 +8,7 @@
   "art": {
     "library": "konik-morski",
     "version": 5,
-    "home": "sea"
+    "home": "kepka-trawy"
   },
   "voice": "cichy, nieśmiały, drobny (brak persony)",
   "age": "2+",
@@ -93,9 +93,39 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "konik-morski",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "seahorse.tail.5",
+              "who": "owl",
+              "pl": "Policzmy maluszki taty konika.",
+              "en": "Let's count daddy seahorse's babies."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "seahorse.fact.tail",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "seahorse.tail.6",
+              "who": "seahorse",
+              "pl": "Pogłaszczesz? Trzymam się mocno.",
+              "en": "Will you stroke me? I'm holding on tight."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -230,6 +260,27 @@
               "en": "Mmm… so calm."
             }
           ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "konik-morski",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "seahorse.hide.5",
+              "who": "owl",
+              "pl": "A gdzie maluszki? Policzmy.",
+              "en": "And where are the babies? Let's count."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "seahorse.fact.dad",
+          "lines": []
         }
       ],
       "sleep": {

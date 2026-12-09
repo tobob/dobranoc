@@ -108,9 +108,12 @@ function appeal(a: CatalogEntry, ev: Evening, mem: Memory, salt: number): number
   return fresh + newVariants + calm + 1.6 * rand(ev.seed, salt, seedOf(a.id) % 997);
 }
 
-/** 2–3 animals for Pan Sowa's choice, never one already asleep tonight */
+/** Pan Sowa guides the evening and keeps watch at the end: never one of the sleepy animals on the cards (Bob, 2026-12-09) */
+export const GUIDE = 'owl';
+
+/** 2–3 animals for Pan Sowa's choice, never one already asleep tonight (and never Pan Sowa himself) */
 export function sowaOptions(ev: Evening, mem: Memory, n = 3, exclude: string[] = []): string[] {
-  const asleep = new Set([...ev.done.map((d) => d.animal), ...exclude]);
+  const asleep = new Set([...ev.done.map((d) => d.animal), ...exclude, GUIDE]);
   const pool = ANIMALS.filter((a) => !asleep.has(a.id));
   const salt = ev.done.length * 7 + exclude.length + 1;
   const ranked = [...pool].sort((a, b) => appeal(b, ev, mem, salt) - appeal(a, ev, mem, salt));
@@ -137,7 +140,7 @@ export function sowaOptions(ev: Evening, mem: Memory, n = 3, exclude: string[] =
 /** the sleepy animal's 2 friends (still awake tonight), plus one from Pan Sowa */
 export function friendOptions(ev: Evening, mem: Memory, from: string): string[] {
   const asleep = new Set(ev.done.map((d) => d.animal));
-  const friends = (animal(from)?.friends ?? []).filter((f) => animal(f) && !asleep.has(f));
+  const friends = (animal(from)?.friends ?? []).filter((f) => f !== GUIDE && animal(f) && !asleep.has(f));
   const picked = friends
     .map((f, i) => ({ f, k: rand(ev.seed, ev.done.length + 11, i) }))
     .sort((a, b) => a.k - b.k)

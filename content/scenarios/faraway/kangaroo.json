@@ -91,9 +91,39 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "kepka-trawy",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.torba.4",
+              "who": "owl",
+              "pl": "Kangury jedzą trawę. Trzy kępki.",
+              "en": "Kangaroos eat grass. Three tufts."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "kangaroo.fact.joey",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "kangaroo.torba.5",
+              "who": "kangaroo",
+              "pl": "Pogłaszczesz kangurka w torbie?",
+              "en": "Will you stroke the joey in the pouch?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -159,6 +189,37 @@
           "mechanic": "say",
           "fact": "kangaroo.fact.pouch",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "kangaroo.skoki.4",
+              "who": "owl",
+              "pl": "Gwiazdki nad Australią. Zapalmy.",
+              "en": "Stars over Australia. Let's light them."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "kangaroo.skoki.5",
+              "who": "kangaroo",
+              "pl": "Pogłaszczesz nas? Już nie skaczemy.",
+              "en": "Will you stroke us? No more hopping."
+            }
+          ]
         }
       ],
       "sleep": {

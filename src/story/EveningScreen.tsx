@@ -28,7 +28,19 @@ import { regionInfo } from './regions';
 import { SowaScene } from './SowaScene';
 import { CalmGrade } from './stage/CalmGrade';
 import { StoryPlayer, type PlayedStory } from './stage/StoryPlayer';
+import { ENGINE_LINES } from './text';
+import type { CanonVariant } from './types';
 import { readMs } from './voice';
+
+/**
+ * The goodnight ritual after every animal's story (Bob, 2026-12-09: longer, calmer stories): Pan Sowa and the child
+ * light one star for it before it falls asleep — the same small gesture every time, like a bedtime routine. Skipped
+ * when the story already ends by lighting stars or lights.
+ */
+function withRitual(v: CanonVariant): CanonVariant {
+  if (v.steps[v.steps.length - 1]?.mechanic === 'lights') return v;
+  return { ...v, steps: [...v.steps, { mechanic: 'lights', intro: [ENGINE_LINES.star], item: { key: 'star', prop: 'star' }, n: 1, mode: 'on', gender: 'f' }] };
+}
 
 export interface DevStart {
   /** auto-play: everything ('evening'), only up to the first choice ('choose'), or the story/ending given */
@@ -195,7 +207,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       return (
         <StoryPlayer
           who={{ id: sc.id, pic: sc.pic, home: sc.home }}
-          variant={v}
+          variant={withRitual(v)}
           palette={regionInfo(sc.region).palette}
           clock={clock}
           ambient={ambient}

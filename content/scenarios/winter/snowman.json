@@ -184,6 +184,38 @@
           "mechanic": "say",
           "fact": "snowman.fact.water",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cieply-szalik-w-paski",
+            "target": "snowman"
+          },
+          "lines": [
+            {
+              "id": "snowman.warm-cold.3",
+              "who": "owl",
+              "pl": "Szalik dla bałwanka?",
+              "en": "A scarf for the snowman?"
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "snowman.warm-cold.4",
+              "who": "snowman",
+              "pl": "Zapalisz mi gwiazdki?",
+              "en": "Will you light the stars for me?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -297,9 +329,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "snowflake",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "snowman.stars.3",
+              "who": "owl",
+              "pl": "Policzmy płatki śniegu.",
+              "en": "Let's count the snowflakes."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "snowman.fact.shortest",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cieply-szalik-w-paski",
+            "target": "snowman"
+          },
+          "lines": [
+            {
+              "id": "snowman.stars.4",
+              "who": "snowman",
+              "pl": "Szalik na noc? Dziękuję.",
+              "en": "A scarf for the night? Thank you."
+            }
+          ]
         }
       ],
       "sleep": {

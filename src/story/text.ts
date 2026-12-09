@@ -25,6 +25,7 @@ export const ENGINE_LINES = {
   sheep: L('edyta.count', 'edyta', 'Policzymy owieczki?', 'Shall we count the sheep?'),
   stars: L('sowa.stars', 'owl', 'Dotknij gwiazdek. Zagrają kołysankę.', "Touch the stars. They'll play a lullaby."),
   watch: L('sowa.watch', 'owl', 'Popilnuję lasu. Możesz spać spokojnie.', "I'll watch over the forest. You can sleep tight."),
+  star: L('sowa.star', 'owl', 'Zapalmy gwiazdkę na dobranoc.', "Let's light a star for goodnight."),
   end: L('sowa.end', 'owl', 'Dobranoc. Kolorowych snów.', 'Goodnight. Sweet dreams.'),
   shh: L('sowa.shh', 'owl', 'Ćśś… Wszyscy już śpią.', "Shh… Everyone's asleep."),
 } as const;

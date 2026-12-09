@@ -93,9 +93,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "galazka-jarzebiny",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.red.4",
+              "who": "owl",
+              "pl": "Trzy gałązki jarzębiny dla gila.",
+              "en": "Three rowan twigs for the bullfinch."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "bullfinch.fact.red",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cieply-szalik-w-paski",
+            "target": "gil"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.red.5",
+              "who": "bullfinch",
+              "pl": "Szalik na zimną noc?",
+              "en": "A scarf for the cold night?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -214,9 +245,42 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "galazka-jarzebiny",
+            "n": 2,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.scarf.4",
+              "who": "owl",
+              "pl": "Dwie gałązki jarzębiny na kolację.",
+              "en": "Two rowan twigs for supper."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "bullfinch.fact.winter",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.scarf.5",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad krzakiem.",
+              "en": "Let's light the stars over the bush."
+            }
+          ]
         }
       ],
       "sleep": {

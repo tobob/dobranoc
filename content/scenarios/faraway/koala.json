@@ -80,6 +80,37 @@
           "mechanic": "say",
           "fact": "koala.fact.leaves",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "koala.liscie.3",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad Australią.",
+              "en": "Let's light the stars over Australia."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "koala.liscie.4",
+              "who": "koala",
+              "pl": "Pogłaszczesz mnie? Ziew.",
+              "en": "Will you stroke me? Yawn."
+            }
+          ]
         }
       ],
       "sleep": {
@@ -246,9 +277,42 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "leaf",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "koala.drzewo.5",
+              "who": "owl",
+              "pl": "Trzy listki eukaliptusa na kolację.",
+              "en": "Three eucalyptus leaves for supper."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "koala.fact.sleep",
           "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "koala.drzewo.6",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad Australią.",
+              "en": "Let's light the stars over Australia."
+            }
+          ]
         }
       ],
       "sleep": {

@@ -8,7 +8,7 @@
   "art": {
     "library": "octopus",
     "version": 5,
-    "home": "sea",
+    "home": "muszelka",
     "extra": [
       "osmiorniczka-w-kapeluszu",
       "osmiornica-w-kapieli"
@@ -100,9 +100,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "muszelka",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "octopus.colors.5",
+              "who": "owl",
+              "pl": "Trzy muszelki do domku ośmiornicy.",
+              "en": "Three shells for the octopus's home."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "octopus.fact.colors",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cloud",
+            "target": "octopus"
+          },
+          "lines": [
+            {
+              "id": "octopus.colors.6",
+              "who": "octopus",
+              "pl": "Chmurka jak kołderka?",
+              "en": "A cloud like a duvet?"
+            }
+          ]
         }
       ],
       "sleep": {

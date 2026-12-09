@@ -77,9 +77,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "lisc-jesienny",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.stroke.3",
+              "who": "owl",
+              "pl": "Przynieśmy jeżykowi trzy listki.",
+              "en": "Let's bring the hedgehog three leaves."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "hedgehog.fact.winter",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "lisc-jesienny",
+            "target": "hedgehog"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.stroke.4",
+              "who": "hedgehog",
+              "pl": "Listek jak kołderka?",
+              "en": "A leaf like a duvet?"
+            }
+          ]
         }
       ],
       "needs": [],
@@ -131,9 +162,49 @@
           ]
         },
         {
+          "mechanic": "find",
+          "params": {
+            "options": [
+              "worm",
+              "cheese",
+              "cake"
+            ],
+            "answer": "worm"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.leaves.3",
+              "who": "hedgehog",
+              "pl": "Co jeżyk zje na kolację?",
+              "en": "What will the hedgehog have for supper?"
+            },
+            {
+              "id": "hedgehog.leaves.4",
+              "who": "hedgehog",
+              "pl": "Robaczka! Mniam.",
+              "en": "A worm! Yum.",
+              "on": "right"
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "hedgehog.fact.nest",
           "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "hedgehog.leaves.5",
+              "who": "hedgehog",
+              "pl": "Pogłaszczesz kolce? Delikatnie.",
+              "en": "Will you stroke my spines? Gently."
+            }
+          ]
         }
       ],
       "needs": [],

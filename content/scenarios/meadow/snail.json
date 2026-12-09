@@ -100,9 +100,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "raindrop",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "snail.peek.5",
+              "who": "owl",
+              "pl": "Ślimak lubi wilgoć. Trzy kropelki rosy.",
+              "en": "Snails like it damp. Three dewdrops."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "snail.fact.eyes",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "snail"
+          },
+          "lines": [
+            {
+              "id": "snail.peek.6",
+              "who": "snail",
+              "pl": "Listek na noc?",
+              "en": "A leaf for the night?"
+            }
+          ]
         }
       ],
       "sleep": {
@@ -227,9 +258,40 @@
           ]
         },
         {
+          "mechanic": "count",
+          "params": {
+            "item": "raindrop",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "snail.stroke.3",
+              "who": "owl",
+              "pl": "Trzy kropelki rosy dla ślimaka.",
+              "en": "Three dewdrops for the snail."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "fact": "snail.fact.hide",
           "lines": []
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "leaf",
+            "target": "snail"
+          },
+          "lines": [
+            {
+              "id": "snail.stroke.4",
+              "who": "snail",
+              "pl": "Listek jak kołderka. Dziękuję.",
+              "en": "A leaf like a duvet. Thank you."
+            }
+          ]
         }
       ],
       "sleep": {
