@@ -6,15 +6,18 @@
  *
  * Lines show as a soft bubble until voices exist (voice.ts). DEV `auto` lets every mechanic play itself.
  */
-import { Canvas } from 'react-native-skia';
+import { Canvas, Group } from 'react-native-skia';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Particles, type Emitter } from '@/engine';
+import { useLowPower } from '@/engine/power';
 import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
+import { envOf, useFloat } from '@/feel/env';
 import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
+import { Underwater } from '@/feel/Underwater';
 import { useLang } from '@/i18n';
 
 import { Picture } from '../art/Picture';
@@ -189,6 +192,10 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   const all = useMemo(() => [motes, ...emitters], [motes, emitters]);
   const Mech = current ? MECHANIC_VIEWS[current.step.mechanic] : null;
   const homeSize = L.animal.size * 0.42;
+  // the sea's swimmers float underwater with a slow bob (src/feel/env.ts)
+  const env = envOf(palette.land, who.id);
+  const lowPower = useLowPower();
+  const floatT = useFloat(clock, L.animal.x, L.animal.feet, L.animal.size, env === 'underwater');
 
   return (
     <View
@@ -199,12 +206,18 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       }}
     >
       <Canvas style={StyleSheet.absoluteFill}>
-        <DuskMeadow layout={L} t={ambient ?? clock} night={night} breathId={who.id} palette={palette} />
+        {env === 'underwater' ? (
+          <Underwater layout={L} t={ambient ?? clock} night={night} lite={lowPower} shadow={{ x: L.animal.x, y: L.animal.feet, size: L.animal.size }} />
+        ) : (
+          <DuskMeadow layout={L} t={ambient ?? clock} night={night} breathId={who.id} palette={palette} />
+        )}
+        <Group transform={floatT}>
         {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
         {who.home && current?.step.mechanic !== 'hide' ? (
           <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />
         ) : null}
         <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
+        </Group>
         <Particles t={clock} emitters={all} short={Math.min(L.width, L.height)} />
         <Vignette layout={L} night={night} />
         <TouchGlow glow={glow} size={Math.min(L.width, L.height) * 0.3} />

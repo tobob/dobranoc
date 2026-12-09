@@ -4,8 +4,9 @@
  * the evening and moonlight later, all breathing slowly with the character (engine `worldBreath`, ≈ 5–7 s).
  *
  * `night` (0 … 1) moves the picture from golden dusk to a deep, luminous night, one step per animal asleep: the sun
- * sinks and its rays fade, the sky sinks to plum-ink, stars come out, then the deep sky (Cosmos.tsx: nebula layers,
- * the Milky Way, clusters, spiked stars, god-rays, an aurora curtain) fades in. The hills keep their land's colour as
+ * sinks and its rays fade, the sky sinks to plum-ink, the stars come out and the sleepy moon rises — a calm sky only;
+ * the deep sky (nebulae, the Milky Way, aurora, the night's mood) is the goodnight's reward (`dream`, GoodnightSky.tsx,
+ * Bob 2026-12-09). The sea's animals get an underwater scene instead (Underwater.tsx). The hills keep their land's colour as
  * it darkens (tinted night, never grey) with atmospheric perspective; every land has its signature (Scenery.tsx).
  * The layers sit at depths: a very gentle tilt parallax (tilt.tsx) and, for the goodnight ending, a camera `lift`
  * that rises into the sky (`dream`), where the sky's layers reveal one by one.
@@ -226,7 +227,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const cycleVis = useDerivedValue(() => smooth(0.6, 1, night.get()));
   const milkyVis = useDerivedValue(() => (D ? 0.15 + 0.6 * revealAt(r.get(), 2, 7) : smooth(0.55, 1, night.get()) * 0.8));
   const clusterVis = useDerivedValue(() => (D ? revealAt(r.get(), 4, 7) : smooth(0.75, 1, night.get()) * 0.6));
-  const spikeVis = useDerivedValue(() => (D ? revealAt(r.get(), 3, 7) : smooth(0.62, 1, night.get())));
+  const spikeVis = useDerivedValue(() => (D ? revealAt(r.get(), 3, 7) : 0.7 * smooth(0.62, 1, night.get())));
   const heroVis = useDerivedValue(() => revealAt(r.get(), 5, 7));
   const galaxyVis = useDerivedValue(() => (D ? revealAt(r.get(), 4, 7) : smooth(0.7, 1, night.get())) * 0.9);
   const raysVis = useDerivedValue(() => moonVis.get() * (D ? 0.2 + 0.8 * revealAt(r.get(), 2, 7) : 0.3 * smooth(0.7, 1, night.get())));
@@ -314,25 +315,30 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           </Group>
         ) : null}
 
-        {/* the deep sky: nebula layers at their own depths (baked textures), slowly colour-cycled, the Milky Way */}
-        <Group layer>
-          {Array.from({ length: nebN }, (_, i) => (
-            <Group key={i} transform={nebT[i]}>
-              <NebulaLayer i={i} W={W} H={H} tall={tall} t={t} vis={nebVis[i]!} />
+        {/* the deep sky (nebulae, colour cycling, the Milky Way) is the goodnight's reward only (Bob, 2026-12-09):
+            the stories keep a calm dusk-to-night sky with stars and the moon */}
+        {D ? (
+          <>
+            <Group layer>
+              {Array.from({ length: nebN }, (_, i) => (
+                <Group key={i} transform={nebT[i]}>
+                  <NebulaLayer i={i} W={W} H={H} tall={tall} t={t} vis={nebVis[i]!} />
+                </Group>
+              ))}
+              <ColorCycle W={W} H={H} tall={tall} t={t} vis={cycleVis} />
             </Group>
-          ))}
-          <ColorCycle W={W} H={H} tall={tall} t={t} vis={cycleVis} />
-        </Group>
-        <Group transform={milkyT}>
-          <MilkyWay W={W} H={H} tall={tall} t={t} vis={milkyVis} />
-        </Group>
+            <Group transform={milkyT}>
+              <MilkyWay W={W} H={H} tall={tall} t={t} vis={milkyVis} />
+            </Group>
+          </>
+        ) : null}
 
         {/* stars in depth: a far field, clusters with bloom, galaxies, spiked and hero stars, single twinkles */}
         <Group transform={starsT}>
           <FarStars W={W} H={H} tall={tall} vis={farStarsVis} n={dream ? 140 : 90} />
-          <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} />
-          <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} />
-          <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} />
+          {D ? <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} /> : null}
+          {D ? <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} /> : null}
+          <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} n={D ? 5 : 3} />
           {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
           <TwinkleStars W={W} band={starBand} n={dream ? 36 : 18} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
         </Group>
@@ -350,7 +356,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
 
         {/* the moon: god-rays through the mist, a bloom, moonbeams, the channel's sleepy crescent that peeks */}
         <Group transform={moonT}>
-          <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} />
+          {D ? <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} /> : null}
           <Circle c={moonC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
             <RadialGradient c={moonC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
           </Circle>
@@ -361,9 +367,11 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         </Group>
 
         {/* an aurora curtain over the far horizon (behind the hills in the evening, above the cloud bank at the end) */}
-        <Group transform={auroraT}>
-          <AuroraCurtain W={W} H={H} y={horizon + H * 0.01} t={t} vis={auroraVis} />
-        </Group>
+        {D ? (
+          <Group transform={auroraT}>
+            <AuroraCurtain W={W} H={H} y={horizon + H * 0.01} t={t} vis={auroraVis} />
+          </Group>
+        ) : null}
 
         {/* clouds: two depths drifting at their own pace */}
         <Group transform={farT}>

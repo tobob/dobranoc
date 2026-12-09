@@ -207,6 +207,17 @@ half4 main(float2 xy) {
     col = mix(col, hiCol, stars);
     return half4(half3(col * a), half(a));
   }
+  if (kind > 7.5 && kind < 8.5) {
+    // underwater caustics: a soft net of bright lines (ridged, domain-warped noise at two scales), fading out
+    // towards the top of the texture
+    float2 p = uv * scale;
+    float2 w = float2(fbm(p * 0.7 + float2(seed, 1.0)), fbm(p * 0.7 + float2(4.0, seed)));
+    float r1 = 1.0 - abs(2.0 * fbm(p + 1.8 * w) - 1.0);
+    float r2 = 1.0 - abs(2.0 * fbm(p * 1.9 + 2.4 * w + float2(3.0, 7.0)) - 1.0);
+    float net = pow(r1, 14.0) * 0.9 + pow(r2, 16.0) * 0.5;
+    float a = clamp(net, 0.0, 1.0) * smoothstep(0.0, 0.35, e.y) * smoothstep(0.0, 0.06, e.x) * smoothstep(1.0, 0.94, e.x);
+    return half4(half3(hiCol * a), half(a));
+  }
   // sparkle dust: sparse soft points of light
   float2 cell = floor(xy / 22.0);
   float2 f = fract(xy / 22.0) - 0.5;
