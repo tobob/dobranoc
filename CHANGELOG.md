@@ -13,7 +13,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Release 1.0 is a small polished set: 18 animals with 1–2 variants each (`content/release-1.0.json`, `docs/RELEASE-1.0.md`). Release builds play only those, and animals still drawn with a stand-in picture never ship.
 - Dolina Snów is offered only at the start of an evening, never after the first animal or the ending.
 - "Who is hiding?" hides first and asks after, so the answer is never on the stage during the question.
-- Polish: no second copy of the animal as its "home" picture (cat, snail, snowman, kangaroo), the cat gets a blanket instead of a pillow, Bob's blanket takes the colour of the chosen feather, the whale no longer claims the sperm whale's upright sleep, the squirrel's nest is no longer shown next to the question about it.
+- Polish: no second copy of the animal as its "home" picture (cat, snail, snowman, kangaroo), the cat gets a blanket instead of a pillow, Bob's blanket takes the colour of the chosen feather, the whale no longer claims the sperm whale's upright sleep, the squirrel's nest is no longer shown next to the question about it, the fireflies sort into sun and moon baskets.
 - Drawing moved to React Native Skia 3 (`react-native-skia` 3.14, Graphite on Metal/Vulkan). Android now needs API 26+ with Vulkan 1.1.
 
 ### Added
