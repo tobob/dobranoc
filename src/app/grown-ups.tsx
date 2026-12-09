@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { setAudioSettings, useAudioSettings } from '@/audio';
 import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
-import { ACCENTS, CREAM, INK, RADIUS } from '@/constants/ui';
+import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
 import { isLowPower, setPowerMode, usePowerMode, type PowerMode } from '@/engine/power';
 import { useLang, useT } from '@/i18n';
 import { animal } from '@/story/content';
@@ -159,24 +159,24 @@ export default function GrownUps() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: CREAM.DEFAULT },
+  root: { flex: 1, backgroundColor: NIGHT.bg },
   back: { paddingHorizontal: 20, paddingVertical: 12, alignSelf: 'flex-start', minHeight: 44 },
-  backText: { fontSize: 18, fontWeight: '600', color: INK.soft },
+  backText: { fontSize: 18, fontWeight: '600', color: NIGHT.soft },
   body: { flexGrow: 1, justifyContent: 'center', padding: 16, paddingBottom: 60 },
   col: { gap: 16, width: '100%', maxWidth: 600, alignSelf: 'center' },
-  card: { backgroundColor: CREAM[50], borderRadius: RADIUS.card, padding: 22, gap: 10, boxShadow: '0px 4px 14px rgba(75, 68, 83, 0.10)' },
-  title: { fontSize: 22, fontWeight: '800' },
+  card: { backgroundColor: NIGHT.card, borderRadius: RADIUS.card, padding: 22, gap: 10, borderWidth: 1, borderColor: NIGHT.line },
+  title: { fontSize: 22, fontWeight: '800', color: NIGHT.text },
   animal: { gap: 4, paddingTop: 6 },
-  name: { fontSize: 18, fontWeight: '800', color: ACCENTS.plum.deep },
-  text: { fontSize: 17, lineHeight: 24, color: INK.soft },
-  check: { fontSize: 15, color: ACCENTS.peach.deep },
-  skills: { fontSize: 17, lineHeight: 24, color: INK.DEFAULT, fontWeight: '700', paddingTop: 6 },
+  name: { fontSize: 18, fontWeight: '800', color: ACCENTS.plum.soft },
+  text: { fontSize: 17, lineHeight: 24, color: NIGHT.soft },
+  check: { fontSize: 15, color: ACCENTS.peach.soft },
+  skills: { fontSize: 17, lineHeight: 24, color: NIGHT.text, fontWeight: '700', paddingTop: 6 },
   row: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
   pill: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, borderWidth: 2, borderColor: ACCENTS.plum.soft, minHeight: 48, justifyContent: 'center' },
   pillOn: { backgroundColor: ACCENTS.plum.soft },
-  pillText: { fontSize: 17, fontWeight: '700', color: INK.soft },
-  pillTextOn: { color: INK.DEFAULT },
-  note: { fontSize: 15, lineHeight: 21, color: INK.faint },
-  reset: { alignSelf: 'flex-start', paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, backgroundColor: ACCENTS.rose.tint, minHeight: 48, justifyContent: 'center' },
-  resetText: { fontSize: 17, fontWeight: '700', color: ACCENTS.rose.deep },
+  pillText: { fontSize: 17, fontWeight: '700', color: NIGHT.soft },
+  pillTextOn: { color: NIGHT.bg },
+  note: { fontSize: 15, lineHeight: 21, color: NIGHT.faint },
+  reset: { alignSelf: 'flex-start', paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, backgroundColor: 'rgba(242, 155, 184, 0.18)', borderWidth: 1, borderColor: ACCENTS.rose.soft, minHeight: 48, justifyContent: 'center' },
+  resetText: { fontSize: 17, fontWeight: '700', color: ACCENTS.rose.soft },
 });

@@ -11,7 +11,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { AppText } from '@/components/app-text';
-import { ACCENTS, RADIUS, SHADOW } from '@/constants/ui';
+import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
 import { numberWord, useLang, useT } from '@/i18n';
 
 const HOLD_MS = 3000;
@@ -94,31 +94,35 @@ export function ParentalGate({ onPass, onFail }: { onPass: () => void; onFail: (
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', gap: 22, paddingHorizontal: 24, width: '100%', maxWidth: 520, alignSelf: 'center' },
-  title: { fontSize: 28, fontWeight: '700', textAlign: 'center' },
-  body: { fontSize: 20, textAlign: 'center', lineHeight: 28 },
+  title: { fontSize: 28, fontWeight: '700', textAlign: 'center', color: NIGHT.text },
+  body: { fontSize: 20, textAlign: 'center', lineHeight: 28, color: NIGHT.soft },
   holdButton: {
     minWidth: 260,
     paddingHorizontal: 24,
     height: 76,
     borderRadius: RADIUS.pill,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: NIGHT.card,
+    borderWidth: 1,
+    borderColor: NIGHT.line,
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
-    boxShadow: SHADOW.soft,
+    boxShadow: '0px 4px 14px rgba(0, 0, 0, 0.25)',
   },
   holdFill: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: ACCENTS.leaf.DEFAULT, opacity: 0.55 },
-  holdText: { fontSize: 20, fontWeight: '600' },
+  holdText: { fontSize: 20, fontWeight: '600', color: NIGHT.text },
   options: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
   option: {
     width: 78,
     height: 88,
     borderRadius: 28,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: NIGHT.card,
+    borderWidth: 1,
+    borderColor: NIGHT.line,
     alignItems: 'center',
     justifyContent: 'center',
-    boxShadow: SHADOW.soft,
+    boxShadow: '0px 4px 14px rgba(0, 0, 0, 0.25)',
   },
   pressed: { transform: [{ scale: 0.96 }] },
-  optionText: { fontSize: 34, fontWeight: '700' },
+  optionText: { fontSize: 34, fontWeight: '700', color: NIGHT.text },
 });

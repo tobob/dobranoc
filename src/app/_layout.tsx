@@ -5,7 +5,7 @@ import { useCallback } from 'react';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { CREAM, INK } from '@/constants/ui';
+import { INK, NIGHT } from '@/constants/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ duration: 600, fade: true });
@@ -23,7 +23,7 @@ export default function RootLayout() {
         {/* The evening has drags everywhere: no edge-swipe back. */}
         <Stack.Screen name="index" options={{ gestureEnabled: false, statusBarStyle: 'light' }} />
         <Stack.Screen name="valley" options={{ gestureEnabled: true }} />
-        <Stack.Screen name="grown-ups" options={{ contentStyle: { backgroundColor: CREAM.DEFAULT } }} />
+        <Stack.Screen name="grown-ups" options={{ contentStyle: { backgroundColor: NIGHT.bg } }} />
       </Stack>
     </GestureHandlerRootView>
   );

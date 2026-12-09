@@ -22,6 +22,20 @@ export const ACCENTS = {
 /** The channel banner's meadow (BRAND §11): sky, hills. */
 export const MEADOW = { sky: '#DCEEFA', blush: '#FDE6EE', hillBack: '#BADDAE', hillFront: '#CFE8C4', grass: '#5BB36A' } as const;
 
+/**
+ * The app is a night app (Bob, 2026-12-09): screens outside the story — the grown-ups' corner and its gate — are dark
+ * too, the brand inverted: ink backgrounds, cream text, soft accents. Only existing tokens.
+ */
+export const NIGHT = {
+  bg: INK.deep,
+  card: INK.DEFAULT,
+  raised: INK.soft,
+  text: CREAM[50],
+  soft: CREAM[300],
+  faint: '#C9BFD3', // plum.soft over ink, readable (≥ 7:1 on INK.deep)
+  line: 'rgba(255, 252, 246, 0.14)',
+} as const;
+
 export const RADIUS = { card: 28, tile: 28, pill: 999 } as const;
 
 export const SHADOW = {

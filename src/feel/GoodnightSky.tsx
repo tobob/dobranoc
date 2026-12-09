@@ -74,12 +74,15 @@ function beatsOf(rise: { at: number; dur: number }, starsFirst: boolean) {
 type Beats = ReturnType<typeof beatsOf>;
 
 /** a layer's transform: its depth's share of the rise, the tilt parallax and the camera drift (which settles to 0) */
+const TILT_GAIN = 2.5;
+
 function useLayer(p: SkyProps, depth: number, px: number) {
   const { W, H, lift, tilt, t, plan } = p;
   return useDerivedValue(() => {
     const q = lift.get();
     const e = q * q * (3 - 2 * q);
-    const s = tiltShift(tilt.get(), px);
+    // Bob 2026-12-09: the tilt has to be clearly visible here (about 2.5× the first values)
+    const s = tiltShift(tilt.get(), px * TILT_GAIN);
     const drift = plan.drift * W * 0.18 * depth * (1 - e);
     const float = depth * H * 0.02 * Math.sin((TAU * t.get()) / 67) * e;
     return [{ translateX: s.x + drift }, { translateY: s.y + (q - 1) * depth * H + float }];
@@ -660,7 +663,7 @@ function HorizonGlow({ p, b }: { p: SkyProps; b: Beats }) {
   const { W, H, plan, t, tau } = p;
   const c = vec(W * 0.5, H * 0.98);
   const R = Math.max(W, H) * 0.75;
-  const layer = useLayer(p, 0.5, 4);
+  const layer = useLayer(p, 0.5, 9);
   const o = useDerivedValue(() => (0.45 + 0.55 * moodVis(tau, b)) * (0.85 + 0.15 * Math.sin((TAU * t.get()) / 43)));
   return (
     <Group transform={layer} opacity={o}>
@@ -690,8 +693,8 @@ function Ridge({ p, snowy }: { p: SkyProps; snowy?: boolean }) {
     };
     return { far: ridge(H * 0.84, H * 0.08, 0), near: ridge(H * 0.93, H * 0.06, 1) };
   }, [W, H, plan.seed]);
-  const far = useLayer(p, 0.62, 3);
-  const near = useLayer(p, 0.75, 2);
+  const far = useLayer(p, 0.62, 10);
+  const near = useLayer(p, 0.75, 12);
   const farCols = snowy ? [rgba(mix(pal.cloudTop, pal.sky[2], 0.4), 1), rgba(mix(pal.cloudLow, pal.sky[2], 0.3), 1)] : [rgba(mix(pal.sky[2], pal.cloudLow, 0.55), 1), rgba(mix(pal.cloudLow, INK.deep, 0.2), 1)];
   const nearCols = snowy ? [rgba(mix(pal.cloudTop, CREAM[200], 0.3), 1), rgba(mix(pal.cloudLow, pal.cloudTop, 0.3), 1)] : [rgba(mix(pal.cloudLow, INK.deep, 0.25), 1), rgba(mix(pal.cloudLow, INK.deep, 0.45), 1)];
   return (
@@ -754,7 +757,7 @@ function CloudSea({ p }: { p: SkyProps }) {
 
 function SeaMist({ p, k, y }: { p: SkyProps; k: number; y: number }) {
   const { W, H, plan, t } = p;
-  const layer = useLayer(p, 0.6 + 0.08 * k, 3);
+  const layer = useLayer(p, 0.6 + 0.08 * k, 9 + k);
   const o = useDerivedValue(() => 0.5 + 0.2 * Math.sin((TAU * t.get()) / (37 + 9 * k) + k));
   const c = plan.palette.cloudTop;
   return (
@@ -769,7 +772,7 @@ function SeaMist({ p, k, y }: { p: SkyProps; k: number; y: number }) {
 function SeaRow({ p, k, path, y, top, low }: { p: SkyProps; k: number; path: ReturnType<typeof Skia.Path.Make>; y: number; top: string; low: string }) {
   const { W, H, t } = p;
   const short = Math.min(W, H);
-  const layer = useLayer(p, 0.6 + 0.08 * k, Math.max(1, 3 - k));
+  const layer = useLayer(p, 0.6 + 0.08 * k, 10 + 1.5 * k);
   const sway = useDerivedValue(() => [{ translateX: W * (0.025 + 0.012 * k) * Math.sin((TAU * t.get()) / (64 - 10 * k) + k) }]);
   const drop = short * (0.012 + 0.006 * k);
   return (
@@ -791,7 +794,7 @@ function SeaRow({ p, k, path, y, top, low }: { p: SkyProps; k: number; path: Ret
 function MoonPath({ p, t }: { p: SkyProps; t: V }) {
   const { W, H, plan } = p;
   const x = plan.moon.x * W;
-  const layer = useLayer(p, 0.66, 3);
+  const layer = useLayer(p, 0.66, 8);
   const o = useDerivedValue(() => 0.75 + 0.25 * Math.sin((TAU * t.get()) / 11));
   const sx = useDerivedValue(() => [{ translateX: x }, { translateY: H * 0.8 }, { scaleX: 0.24 + 0.02 * Math.sin((TAU * t.get()) / 17) }, { scaleY: 1 }, { translateX: -x }, { translateY: -H * 0.8 }]);
   const c = vec(x, H * 0.8);
@@ -810,7 +813,7 @@ function MoonPath({ p, t }: { p: SkyProps; t: V }) {
 function LowClouds({ p, band, n, size = [0.4, 0.62] }: { p: SkyProps; band: [number, number]; n: number; size?: [number, number] }) {
   const { W, H, t, plan } = p;
   const colors = useDerivedValue(() => [rgba(plan.palette.cloudTop, 0.5), rgba(plan.palette.cloudLow, 0.42)]);
-  const layer = useLayer(p, 0.42, 5);
+  const layer = useLayer(p, 0.42, 12);
   return (
     <Group transform={layer}>
       <CloudLayer W={W} H={H} t={t} seed={plan.seed % 97} n={n} band={band} size={size} speed={0.005} colors={colors} breathId="sky" />
@@ -847,7 +850,7 @@ export function GoodnightSky(raw: SkyProps & { part: 'back' | 'front' }) {
     return (
       <Group>
         {m === 'cloudsea' ? <CloudSea p={props} /> : null}
-        {m === 'nebula' || m === 'meteors' || m === 'moonrise' ? <CloudBank W={W} H={H} t={props.t} opacity={bankVis} colors={bankColors} /> : null}
+        {m === 'nebula' || m === 'meteors' || m === 'moonrise' ? <BankTilt p={props}><CloudBank W={W} H={H} t={props.t} opacity={bankVis} colors={bankColors} /></BankTilt> : null}
         {m === 'aurora' || m === 'milkyway' || m === 'snow' ? <Ridge p={props} snowy={m === 'snow'} /> : null}
         {m === 'snow' && !lite ? <Snow p={props} depth={1} n={14} r={0.009} speed={26} blur={0.006} seed={5} /> : null}
       </Group>
@@ -904,4 +907,13 @@ function MoonRays({ p }: { p: SkyProps }) {
       <GodRays cx={plan.moon.x * W} cy={cy} size={Math.max(W, H) * 1.2} t={t} vis={vis} />
     </Group>
   );
+}
+
+/** the cloud bank follows the tilt too (the clouds slide when the phone is tilted, Bob 2026-12-09) */
+function BankTilt({ p, children }: { p: SkyProps; children: React.ReactNode }) {
+  const tf = useDerivedValue(() => {
+    const s = tiltShift(p.tilt.get(), 12 * TILT_GAIN);
+    return [{ translateX: s.x }, { translateY: s.y * 0.5 }];
+  });
+  return <Group transform={tf}>{children}</Group>;
 }
