@@ -159,3 +159,14 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
 - Uwaga: `pk-arm-l-tip` jest zagnieżdżone w `pk-arm-l` i oba pasują do `^pk-arm-l` (rig.mjs, scene.ts kanału), więc
   lotki dostają ruch skrzydła dwa razy (złożony obrót). Sprawdzić w podglądzie, czy to ma wyglądać jak „dogięcie” lotek.
 - Giraffe v5 (części) Bob oznaczył „popraw” (uwagi do samego rysunku); w aplikacji jest v5, zatwierdzona w bibliotece nie.
+
+## ⚠️ Kot `cat` v6 — poprawione uszy (2026-12-09, czeka na OK Boba)
+
+- Bob: „uszy kota do poprawy”. W v5 uszy były wycięte z sylwetki głowy (obrys ucha kończył się na krawędzi głowy, pod
+  spodem prosta krawędź głowy z obrysem), więc przy ruchu uszu wychodziły kanty, szpary i kreska u nasady; jasne
+  wnętrze było krzywym trójkątem wchodzącym na czoło.
+- v6: uszy ZA głową (STYLE.md: uszy z tyłu), pełny obrys 4, zaokrąglona nasada schowana w głowie, jasne wnętrze
+  #F9C69C dopasowane do kształtu ucha; głowa z okrągłą górą (jak lis, miś, kot-drzemie); błysk przesunięty do środka.
+  Oś obrotu ucha (Character/partPivot) wypada teraz wewnątrz głowy, więc ucho od −9° do +16° nie odkleja się.
+- Wysłane `engine/revise.py drawing cat` → kolejka „Do oceny” jako v6 (oczekuje). W aplikacji już v6
+  (`sync-art --dry` pokazuje „ahead”).
