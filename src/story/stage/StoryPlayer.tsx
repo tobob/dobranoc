@@ -12,6 +12,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sfx } from '@/audio';
 import { Particles, type Emitter } from '@/engine';
 import { useLowPower } from '@/engine/power';
 import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
@@ -51,11 +52,20 @@ interface Props {
   awake?: boolean;
   /** lines said before the first step (an ending's invitation) */
   opening?: CanonLine[];
+  /** after the goodnight line, a long quiet falling-asleep moment with the lullaby (animal stories, not endings) */
+  sleepBeat?: boolean;
   onFinished: (played: PlayedStory) => void;
   children?: ReactNode;
 }
 
-export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, onFinished, children }: Props) {
+/**
+ * The falling-asleep moment after an animal's goodnight line (Bob, 2026-12-09: longer, calmer, no new lines): the
+ * lullaby's phrase, the animal breathing with closed eyes, fireflies drifting by, a star twinkling now and then.
+ * `base + late · wind-down` seconds (≈ 25 s for the first animal, ≈ 35 s for the last); a tap moves on gently.
+ */
+export const SLEEP_BEAT = { base: 25, late: 10, twinkle: 7 } as const;
+
+export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, sleepBeat, onFinished, children }: Props) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -88,6 +98,8 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
     );
   }, []);
   const wait = useCallback((ms: number) => new Promise<void>((r) => later(ms, r)), [later]);
+  // the falling-asleep moment: a tap ends it early (set while it runs)
+  const skipBeat = useRef<(() => void) | null>(null);
 
   const onTalk = useCallback((w: string, s: number) => (w === who.id ? verbs.talk(s) : undefined), [who.id, verbs]);
   const speech = useSpeech(lang, onTalk);
@@ -179,6 +191,28 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       await wait(awake ? 600 : 5600 + 2000 * hush);
       if (variant.sleep.length) await apiRef.current.say(variant.sleep);
       await wait(2200 + 3000 * hush);
+      if (sleepBeat && !awake && alive.current) {
+        const beat = (SLEEP_BEAT.base + SLEEP_BEAT.late * hush) * 1000;
+        sfx('goodnight', { volume: 0.6 }); // the lullaby's phrase, the music dips under it
+        await new Promise<void>((done) => {
+          let over = false;
+          const end = () => {
+            if (over) return;
+            over = true;
+            skipBeat.current = null;
+            done();
+          };
+          skipBeat.current = end;
+          later(beat, end);
+          // a star twinkles now and then high over the sleeping animal
+          for (let t = 3000; t < beat - 2000; t += SLEEP_BEAT.twinkle * 1000)
+            later(t, () => {
+              if (over) return;
+              sfx('star', { volume: 0.25 });
+              apiRef.current.sparkle(L.width * (0.15 + 0.7 * Math.random()), L.horizon * (0.15 + 0.5 * Math.random()));
+            });
+        });
+      }
       if (alive.current) onFinished({ facts, learning: variant.learning });
     })();
     // the script runs once per story
@@ -201,6 +235,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
     <View
       style={styles.root}
       onTouchStart={(e) => {
+        skipBeat.current?.();
         glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY);
         verbs.touched(e.nativeEvent.pageX, e.nativeEvent.pageY);
       }}

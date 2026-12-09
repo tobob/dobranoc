@@ -29,7 +29,8 @@ import { ENGINE_LINES } from './text';
 import { useSpeech } from './voice';
 
 /** the goodnight timeline, seconds from the start */
-export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 24, dimDur: 26, dimTo: 0.86 } as const;
+// dimAt/dimDur: a longer float in the sky with the lullaby before the screen sinks (Bob, 2026-12-09: evenings 6 / 9–10 min)
+export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 56, dimDur: 30, dimTo: 0.86 } as const;
 
 export function Goodnight({ clock, night, palette, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; children?: React.ReactNode }) {
   const lang = useLang();

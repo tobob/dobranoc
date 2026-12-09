@@ -208,6 +208,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
         <StoryPlayer
           who={{ id: sc.id, pic: sc.pic, home: sc.home }}
           variant={withRitual(v)}
+          sleepBeat
           palette={regionInfo(sc.region).palette}
           clock={clock}
           ambient={ambient}

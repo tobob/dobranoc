@@ -144,10 +144,10 @@ dziecku 2,5 raza więcej czasu na każdy ruch niż szybki autoplay do zrzutów e
 Pomiary (2026-12-09, symulator iPhone 17 Pro, zestaw 1.0, tempo dziecka 2,5, głos ok. 13 znaków/s; czas do
 przygaśnięcia ekranu na niebie dobranocnym):
 
-| Wieczór | Zwierzątka (wariant) | Zakończenie | Przed | Po wydłużeniu |
-|---|---|---|---|---|
-| Krótko (2) | Bob `feathers` → ślimak `stroke` | gwiazdki | 3 min 17 s | **4 min 18 s** |
-| Długo (4) | bałwanek `warm-cold` → Edyta `wool` → jeżyk `stroke` → wiewiórka `count` | owieczki | 5 min 17 s | **7 min 32 s** |
+| Wieczór | Zwierzątka (wariant) | Zakończenie | Przed | Dłuższe historyjki | + chwila zasypiania |
+|---|---|---|---|---|---|
+| Krótko (2) | Bob `feathers` → ślimak `stroke` | gwiazdki | 3 min 17 s | 4 min 18 s | **5 min 47 s** |
+| Długo (4) | bałwanek `warm-cold` → Edyta `wool` → jeżyk `stroke` → wiewiórka `count` | owieczki | 5 min 17 s | 7 min 32 s | **10 min 2 s** |
 
 Historyjki trwają teraz ok. 60–85 s w tempie dziecka (wcześniej 35–60 s), np. bałwanek `warm-cold` 84 s,
 Bob `feathers` 82 s, ślimak `stroke` 75 s, jeżyk `stroke` i wiewiórka `count` po 72 s, Edyta `wool` 59 s. Każde zwierzątko razem
@@ -157,10 +157,15 @@ z wyborem dodaje do wieczoru ok. 1½ minuty. Stałe części: zachód słońca i
 Wyciszanie działa w pomiarach: pierwsze zwierzątka dostają zagadki, ostatnie zawsze najspokojniejszy wariant,
 a przerwy wokół zasypiania rosną z każdym krokiem.
 
-**Do celu (krótko 6–8, długo 9–10 min) wciąż brakuje.** Krótki wieczór ma ok. 4⅓ min, długi 7 min 32 s. Nagrane
-głosy z naturalnymi pauzami i młodsze dzieci (2–3 lata) wydłużą to pewnie o 20–40 %, czyli ok. 5–6 i 8–9½ min.
-Brakujące ok. 30–40 s na historyjkę dałby trzeci nowy krok w każdym wariancie albo dłuższa chwila zasypiania
-z kołysanką. Pustych przerw nie dodaję. Decyzja dla Boba.
+**Chwila zasypiania** (Bob, 2026-12-09, bez nowych kwestii): po kwestii na dobranoc każde zwierzątko zasypia
+dłużej, przy frazie kołysanki (`sfx('goodnight')`, muzyka cichnie pod nią). Oddycha z zamkniętymi oczami,
+przelatują świetliki, a co ok. 7 s gdzieś wysoko mrugnie gwiazdka (iskierka i cichy dźwięk). Trwa 25 s przy pierwszym
+zwierzątku i rośnie z wyciszaniem do ok. 35 s przy ostatnim (`SLEEP_BEAT` w `src/story/stage/StoryPlayer.tsx`).
+Delikatne stuknięcie przechodzi dalej. Niebo dobranocne unosi się z kołysanką dłużej, zanim ekran przygaśnie
+(`GOODNIGHT.dimAt` 24 → 56 s, `dimDur` 26 → 30 s). W autoplayu nikt nie stuka, więc pomiar liczy pełną chwilę.
+
+**Cel osiągnięty bez głosów, w tempie dziecka:** krótko ok. 6 min (5 min 47 s), długo ok. 10 min (10 min 2 s).
+Nagrane głosy z naturalnymi pauzami mogą to jeszcze trochę wydłużyć. Wtedy wystarczy skrócić `SLEEP_BEAT.base`.
 
 ## 5. Do narysowania
 

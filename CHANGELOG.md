@@ -12,6 +12,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Shorter evenings: 2 animals (short) or 4 (long), a shorter sheep count (4 or 5 lambs) and 5 stars.
 - Longer, calmer stories: every release variant gained 1–2 steps (a second small task, a goodnight ritual such as stroking, a blanket or leaf, turning off the lights or lighting stars, or a true fact where one was missing), and after every story Pan Sowa and the child light one star for goodnight.
 - Pan Sowa only guides the evening and keeps watch at the end: he is never one of the sleepy animals on the cards.
+- A longer falling-asleep moment after every animal (about 25 s, up to 35 s later in the evening): a phrase of the lullaby, closed eyes and breathing, fireflies and a twinkling star; a tap moves on. The goodnight sky floats a little longer before the screen sinks. Evenings now take about 6 (short) and 10 (long) minutes at a child's pace.
 - Facts: the bees' night-rest line (no source yet) is replaced by the queen fact; Bob's tail fact now has a source and says a mummy pheasant's tail is shorter.
 - Sea animals get homes that fit under water (a stone, a shell, sea grass) instead of a wave picture.
 - Release 1.0 is a small polished set: 17 animals with 1–2 variants each (`content/release-1.0.json`, `docs/RELEASE-1.0.md`). Release builds play only those, and animals still drawn with a stand-in picture never ship.
