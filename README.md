@@ -50,6 +50,7 @@ The look is "like being inside a cloud": milky translucent layers, drifting past
    ```bash
    rsync -a --include='*/' --include='*.svg' --exclude='*' janusz:/srv/pastelki/data/public/ ~/.cache/pastelki-library/
    ```
+   Newest approved pictures: `npm run sync-art -- --refresh --dry` lists bundled pictures older than the library (and local ones ahead of it, i.e. not approved yet); without `--dry` it copies the newer approved SVGs into `tools/art/src`, bumps `versions.json` and regenerates the rigs.
 3. Reload the app. To see one story at once in a development build:
    ```bash
    xcrun simctl launch booted com.tobob.dobranoc -dobranocAnimal hedgehog -dobranocVariant leaves -dobranocLang pl

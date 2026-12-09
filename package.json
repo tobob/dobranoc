@@ -40,6 +40,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "rig": "node tools/art/rig.mjs",
+    "sync-art": "node tools/art/sync.mjs",
     "check": "npm run scenarios:check && npm run lint && npm run typecheck",
     "scenarios": "node tools/scenarios/build-index.mjs && node tools/art/rig.mjs --content",
     "scenarios:check": "node tools/scenarios/build-index.mjs --check --quiet",
