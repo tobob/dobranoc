@@ -8,7 +8,11 @@
     "scheme": "dobranoc",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/ios-icon-dark.png",
+        "tinted": "./assets/images/ios-icon-tinted.png"
+      },
       "bundleIdentifier": "com.tobob.dobranoc",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -85,7 +89,12 @@
         {
           "backgroundColor": "#3F3946",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 160
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#3F3946",
+            "image": "./assets/images/splash-icon-dark.png"
+          }
         }
       ],
       [
