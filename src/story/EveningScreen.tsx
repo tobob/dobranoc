@@ -223,7 +223,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       );
     }
     if (ph.k === 'ending') {
-      const plan = endingPlan(ph.which, ev.total > 3);
+      const plan = endingPlan(ph.which, ev.total > 3, ph.lambs);
       return (
         <StoryPlayer
           who={plan.who}

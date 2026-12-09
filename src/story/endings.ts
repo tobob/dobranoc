@@ -1,7 +1,7 @@
 /**
  * The two calm endings (WORLD.md §2 step 6), alternating from evening to evening, built from the same mechanics:
  *   sheep — the lambs hop over a little fence one by one while Edyta and the child count them (`count` with
- *           `mode: "fence"`, owieczki, 4 short / 5 long); each falls asleep on the far side, then Edyta sleeps;
+ *           `mode: "fence"`, owieczki, 3–9 so that every evening comes out about as long — evening.ts lambsFor); each falls asleep on the far side, then Edyta sleeps;
  *   stars — Pan Sowa asks to touch the stars (`lights`, 5 stars light up one by one) and stays awake to watch.
  * Short on purpose (Bob, 2026-12-09): the ending must not drag, the evening is 8–10 minutes in all.
  * The stars' lullaby notes (CONCEPT §6: one note per star) come with the music files; for now the stars only glow.
@@ -17,7 +17,8 @@ export interface EndingPlan {
   awake: boolean;
 }
 
-export function endingPlan(which: Ending, long: boolean): EndingPlan {
+/** `lambs`: tonight's flock (evening.ts lambsFor, 3…9); without it 4 short / 5 long */
+export function endingPlan(which: Ending, long: boolean, lambs?: number): EndingPlan {
   if (which === 'sheep')
     return {
       who: { id: 'edyta', pic: 'sheep' },
@@ -26,7 +27,7 @@ export function endingPlan(which: Ending, long: boolean): EndingPlan {
       variant: {
         learning: ['counting'],
         // the lambs hop one by one over a little fence beside Edyta and fall asleep on the far side (mechanics/FenceCount)
-        steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: long ? 5 : 4, gender: 'f' }],
+        steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: lambs ?? (long ? 5 : 4), gender: 'f' }],
         sleep: [{ id: 'edyta.goodnight', who: 'edyta', pl: 'Dobranoc…', en: 'Goodnight…' }],
       },
     };

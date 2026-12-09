@@ -20,7 +20,7 @@ export type Phase =
   | { k: 'sunset' }
   | { k: 'choose'; options: string[]; by: string | null }
   | { k: 'story'; animal: string; variant: string }
-  | { k: 'ending'; which: Ending }
+  | { k: 'ending'; which: Ending; lambs?: number }
   | { k: 'goodnight' };
 
 export interface Evening {
@@ -31,6 +31,8 @@ export interface Evening {
   done: { animal: string; variant: string }[];
   phase: Phase;
   ending: Ending;
+  /** when the evening began (ms since epoch): the sheep ending sizes its flock by it */
+  startedAt: number;
 }
 
 export type EveningEvent =
@@ -54,7 +56,27 @@ export function startEvening(date: string, mem: Memory): Evening {
     done: [],
     phase: { k: 'sunset' },
     ending: mem.lastEnding === 'sheep' ? 'stars' : 'sheep',
+    startedAt: Date.now(),
   };
+}
+
+/**
+ * How many lambs to count tonight, 3…9 (Bob 2026-12-09): evenings should come out about the same length, so a quick
+ * evening gets more lambs and a slow one fewer. Target: short ≈ 7 min, long ≈ 9½ min (the whole evening, measured to
+ * the goodnight sky's dimming — docs/RELEASE-1.0.md §4). After the lambs come ≈ 25 s of the ending's own lines and the
+ * goodnight sky (≈ 37 s); each lamb adds ≈ 9 s (a hop, the count, the walk to bed).
+ */
+export const LAMBS = { min: 3, max: 9, perLamb: 9, tail: 62, target: { short: 420, long: 570 } } as const;
+export function lambsFor(elapsedS: number, total: number): number {
+  const target = total > 3 ? LAMBS.target.long : LAMBS.target.short;
+  const left = target - elapsedS - LAMBS.tail;
+  return Math.max(LAMBS.min, Math.min(LAMBS.max, Math.round(left / LAMBS.perLamb)));
+}
+
+/** into the calm ending; the sheep ending fixes its flock size now, from the time the evening has taken */
+function toEnding(ev: Evening): Evening {
+  const lambs = ev.ending === 'sheep' ? lambsFor((Date.now() - ev.startedAt) / 1000, ev.total) : undefined;
+  return { ...ev, phase: { k: 'ending', which: ev.ending, lambs } };
 }
 
 /** how dark the sky is: dusk at the start, one step darker for every animal asleep, night at the ending */
@@ -182,7 +204,7 @@ export function step(ev: Evening, mem: Memory, ev2: EveningEvent): Evening {
       {
         const options = sowaOptions(ev, mem);
         // no animals at all (no content built): straight to the calm ending
-        return options.length ? { ...ev, phase: { k: 'choose', options, by: null } } : { ...ev, phase: { k: 'ending', which: ev.ending } };
+        return options.length ? { ...ev, phase: { k: 'choose', options, by: null } } : toEnding(ev);
       }
     case 'pick': {
       if (ph.k !== 'choose' && ph.k !== 'sunset') return ev;
@@ -193,9 +215,9 @@ export function step(ev: Evening, mem: Memory, ev2: EveningEvent): Evening {
       if (ph.k !== 'story') return ev;
       const done = [...ev.done, { animal: ph.animal, variant: ph.variant }];
       const next = { ...ev, done };
-      if (done.length >= ev.total) return { ...next, phase: { k: 'ending', which: ev.ending } };
+      if (done.length >= ev.total) return toEnding(next);
       const options = friendOptions(next, mem, ph.animal);
-      return options.length ? { ...next, phase: { k: 'choose', options, by: ph.animal } } : { ...next, phase: { k: 'ending', which: ev.ending } };
+      return options.length ? { ...next, phase: { k: 'choose', options, by: ph.animal } } : toEnding(next);
     }
     case 'endingDone':
       return ph.k === 'ending' ? { ...ev, phase: { k: 'goodnight' } } : ev;

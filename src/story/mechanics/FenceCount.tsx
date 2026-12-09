@@ -9,7 +9,8 @@
  * The fence is drawn like a library picture: flat wood fill, the ink outline (#4B4453, width 4 in 100 units).
  *
  * Bob 2026-12-09: the flock is not identical — one black lamb, and the others differ a little (a cream fleece, a
- * darker fringe, a cool grey one), recoloured from the library lamb (same shapes and ink). The lambs are drawn on a
+ * darker fringe, a cool grey one), recoloured from the library lamb (same shapes and ink); a few wear a red bow or a
+ * black bow tie, and the flock is 3–9 lambs, sized so every evening comes out about as long (evening.ts lambsFor). The lambs are drawn on a
  * full-screen canvas so a jump or the waiting line is never cut off at the tray's edge, and when the counting ends
  * the whole scene (lambs and fence) fades out softly before the story goes on.
  */
@@ -66,6 +67,38 @@ function recolor(rig: Rig, f: Fleece): Rig {
   return { ...rig, root: paint(rig.root, false) };
 }
 
+/**
+ * a little something some lambs wear (Bob 2026-12-09): a red bow on the wool of the head, or a black bow tie under the
+ * chin — library style (palette fill, ink outline 3, round joins), in the head group so it moves with the head
+ */
+type Extra = 'bow' | 'tie' | null;
+const EXTRA: Record<'bow' | 'tie', { d: string; fill: string }[]> = {
+  bow: [
+    { d: 'M68 22 C62 13 54 15 55 22 C56 29 63 30 68 22 Z', fill: '#E5534B' },
+    { d: 'M68 22 C74 13 82 15 81 22 C80 29 73 30 68 22 Z', fill: '#E5534B' },
+    { d: 'M64.5 22 A3.5 3.5 0 1 0 71.5 22 A3.5 3.5 0 1 0 64.5 22 Z', fill: '#C9433C' },
+  ],
+  tie: [
+    { d: 'M50 69 C45 62 39 62 39 69 C39 76 45 76 50 69 Z', fill: '#3A3A44' },
+    { d: 'M50 69 C55 62 61 62 61 69 C61 76 55 76 50 69 Z', fill: '#3A3A44' },
+    { d: 'M47 69 A3 3 0 1 0 53 69 A3 3 0 1 0 47 69 Z', fill: '#5E5768' },
+  ],
+};
+/** who wears what: the black lamb a red bow, then every third lamb a bow and every fourth a bow tie (most wear nothing) */
+function extraOf(i: number, n: number): Extra {
+  if (i === Math.min(2, n - 1)) return 'bow';
+  if (i % 4 === 3) return 'tie';
+  if (i % 3 === 1) return 'bow';
+  return null;
+}
+function dress(rig: Rig, extra: Extra): Rig {
+  if (!extra) return rig;
+  const items = EXTRA[extra].map((e) => ({ d: e.d, fill: e.fill, stroke: INK, sw: 3, cap: 'round' as const, join: 'round' as const }));
+  const put = (n: RigNode): RigNode =>
+    n.part === 'head' ? { ...n, items: [...n.items, ...items] } : { ...n, items: n.items.map((it) => (isNode(it) ? put(it) : it)) };
+  return { ...rig, root: put(rig.root) };
+}
+
 /** the fence in its 100-unit box: two posts with round tops, two rails */
 const FENCE = {
   posts: ['M17 28 Q23 16 29 28 V95 H17 Z', 'M71 28 Q77 16 83 28 V95 H71 Z'],
@@ -103,7 +136,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
     const fx = a.x + a.w * 0.44;
     return { ox: 0, oy: 0, w: L.width, h: L.height, ground, S, fx, fw: S * 0.95, fh: S * 0.6, takeoff: fx - S * 0.8, landing: fx + S * 0.8 };
   }, [a.x, a.y, a.w, a.h, S, L.width, L.height]);
-  const rigs = useMemo(() => Array.from({ length: n }, (_, i) => recolor(rig, fleeceOf(i, n))), [rig, n]);
+  const rigs = useMemo(() => Array.from({ length: n }, (_, i) => dress(recolor(rig, fleeceOf(i, n)), extraOf(i, n))), [rig, n]);
   // the soft goodbye: everything fades out before the story goes on
   const fade = useSharedValue(1);
   const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.get() }));
