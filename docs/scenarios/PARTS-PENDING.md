@@ -153,5 +153,9 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
 - Pliki: `docs/scenarios/proposals/owl-wings.svg`, podgląd przed/po: `docs/scenarios/proposals/owl-wings-before-after.png`.
 - Skrzydła jako wypełnione kształty (#875E41, cień brązu ×0,88), obrys 4 #4B4453, przy ramieniu; lotki w
   zagnieżdżonych `pk-arm-l-tip` / `pk-arm-r-tip`. Zbudowane na wersji z częściami (owl v5).
-- NIE jest wysłane do kolejki ani skopiowane do `tools/art/src`: owl v5 (części, bez zmiany wyglądu) już czeka
-  u Boba, a druga oczekująca wersja tego samego rysunku pomieszałaby obie decyzje. Wyślę jako owl v6 po decyzji Boba o v5.
+- 2026-12-09: Bob zatwierdził części v5; propozycja WYSŁANA jako **owl v6** do kolejki „Do oceny” (oczekuje na jego OK).
+  Jest już w `tools/art/src/owl.svg` (versions.json: 6) i w rigach. `npm run sync-art -- --dry` pokazuje ją jako
+  „ahead of the library”, dopóki Bob jej nie zatwierdzi.
+- Uwaga: `pk-arm-l-tip` jest zagnieżdżone w `pk-arm-l` i oba pasują do `^pk-arm-l` (rig.mjs, scene.ts kanału), więc
+  lotki dostają ruch skrzydła dwa razy (złożony obrót). Sprawdzić w podglądzie, czy to ma wyglądać jak „dogięcie” lotek.
+- Giraffe v5 (części) Bob oznaczył „popraw” (uwagi do samego rysunku); w aplikacji jest v5, zatwierdzona w bibliotece nie.
