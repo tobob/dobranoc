@@ -118,12 +118,25 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     const say = api.say([countLine(c, step.gender ?? 'f')]);
     if (c >= n) say.then(() => ans.right()).then(() => api.later(500, onDone));
   };
+  /** x, y inside the touch area (its own coordinates, so nothing depends on where the stage sits on the screen) */
   const at = (x: number, y: number) => {
-    const i = pts.findIndex((p) => Math.abs(p.x - x) < cell / 2 && Math.abs(p.y - y) < cell / 2);
-    toggle(i);
+    const sx = L.tray.x + x;
+    const sy = L.tray.y + y;
+    // the nearest light within a generous reach (a toddler's finger lands near, not exactly on, the star)
+    let best = -1;
+    let bestD = cell * 0.62;
+    pts.forEach((p, i) => {
+      const d = Math.hypot(p.x - sx, p.y - sy);
+      if (d < bestD) {
+        bestD = d;
+        best = i;
+      }
+    });
+    toggle(best);
   };
-  const pan = usePanGesture({ minDistance: 4, onUpdate: (e) => scheduleOnRN(at, e.absoluteX, e.absoluteY) });
-  const tap = useTapGesture({ onActivate: (e) => scheduleOnRN(at, e.absoluteX, e.absoluteY) });
+  // a touch lights the star under the finger at once (tap), and sweeping across lights every star it passes
+  const pan = usePanGesture({ minDistance: 4, onActivate: (e) => scheduleOnRN(at, e.x, e.y), onUpdate: (e) => scheduleOnRN(at, e.x, e.y) });
+  const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(at, e.x, e.y) });
   const gesture = useExclusiveGestures(pan, tap);
 
   useAutoplay(api, () => pts.map((p, i) => [i ? 1300 : 1600, () => (api.glow(p.x, p.y), toggle(i))] as [number, () => void]));
@@ -166,7 +179,9 @@ export function Lights({ step, api, onDone }: MechanicProps) {
 }
 
 const styles = StyleSheet.create({
-  area: { position: 'absolute' },
+  // above the star cards (zIndex 1, 10 while flying) — Bob 2026-12-09: the cards sat on top and swallowed every tap, so
+  // only a swipe started between the stars worked; the hand (zIndex 1000) still draws over it
+  area: { position: 'absolute', zIndex: 20, elevation: 20 },
   // the order badge: a small cream disc with the ink number, at the star's top-left
   num: { position: 'absolute', width: 30, height: 30, borderRadius: 15, backgroundColor: CREAM[50], borderWidth: 2.5, borderColor: INK.DEFAULT, alignItems: 'center', justifyContent: 'center' },
   numText: { color: INK.DEFAULT, fontFamily: FONT, fontSize: 17, fontWeight: '800', lineHeight: 20 },
