@@ -91,7 +91,8 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
         if (src != null) {
           audioMode();
           try {
-            if (!player.current) player.current = createAudioPlayer(src);
+            // keep the audio session up between lines, like the sfx and music players (no deactivate/activate stalls)
+            if (!player.current) player.current = createAudioPlayer(src, { keepAudioSessionActive: true });
             else player.current.replace(src);
             player.current.play();
             if (!ducked.current) music.duck((ducked.current = true));
