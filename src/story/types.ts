@@ -109,6 +109,8 @@ export interface CanonStep {
   right?: CanonLine[];
   wrong?: CanonLine[];
   fact?: Fact;
+  /** lights: touch them in order — each shows its number (1, 2, 3…) so a grown-up knows the order (the lullaby stars) */
+  ordered?: boolean;
   // choose / find / hide
   options?: Pic[];
   answers?: string[];

@@ -7,14 +7,16 @@
  * seconds the next light glows with a touch glow on it (a finger shows where), and once the owl says „Popatrz…”.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
+import { CREAM, FONT, INK } from '@/constants/ui';
 
 import { Card } from '../stage/Card';
+import { HandHint } from '../stage/HandHint';
 import { grid, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine, ENGINE_LINES } from '../text';
@@ -50,6 +52,7 @@ function skySpots(n: number, L: StageLayout, size: number): { x: number; y: numb
 export function Lights({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(MAX, step.n ?? 3));
   const on = step.mode === 'on';
+  const ordered = !!step.ordered;
   const item = step.item ?? { key: 'star', prop: 'star' as const };
   const { L } = api;
   const { pts, cell } = grid(n, L.tray, Math.min(L.cell, 128), 12);
@@ -92,6 +95,15 @@ export function Lights({ step, api, onDone }: MechanicProps) {
 
   const toggle = (i: number) => {
     if (i < 0 || done.current[i] || countRef.current >= n) return;
+    if (ordered) {
+      const next = pts.findIndex((_, k) => !done.current[k]);
+      if (i !== next) {
+        // not this one yet: the right number glows and the hand points at it (nothing is wrong)
+        setHintAt(next);
+        lastTouch.current = Date.now();
+        return;
+      }
+    }
     done.current[i] = true;
     lastTouch.current = Date.now();
     setHintAt(-1);
@@ -135,6 +147,16 @@ export function Lights({ step, api, onDone }: MechanicProps) {
           toScale={on ? skySize / cell : undefined}
         />
       ))}
+      {ordered
+        ? pts.map((p, i) =>
+            doneList.includes(i) ? null : (
+              <View key={`num-${i}`} pointerEvents="none" style={[styles.num, { left: p.x - cell * 0.42, top: p.y - cell * 0.46 }]}>
+                <Text style={styles.numText}>{i + 1}</Text>
+              </View>
+            ),
+          )
+        : null}
+      {on && hintAt >= 0 && pts[hintAt] ? <HandHint key={`hand-${hintAt}`} show from={pts[hintAt]!} delay={0} /> : null}
       <GestureDetector gesture={gesture}>
         <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h }]} />
       </GestureDetector>
@@ -142,4 +164,9 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   );
 }
 
-const styles = StyleSheet.create({ area: { position: 'absolute' } });
+const styles = StyleSheet.create({
+  area: { position: 'absolute' },
+  // the order badge: a small cream disc with the ink number, at the star's top-left
+  num: { position: 'absolute', width: 30, height: 30, borderRadius: 15, backgroundColor: CREAM[50], borderWidth: 2.5, borderColor: INK.DEFAULT, alignItems: 'center', justifyContent: 'center' },
+  numText: { color: INK.DEFAULT, fontFamily: FONT, fontSize: 17, fontWeight: '800', lineHeight: 20 },
+});

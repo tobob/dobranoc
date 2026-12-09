@@ -16,12 +16,14 @@ import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
 import { FenceCount } from './FenceCount';
+import { HandHint } from '../stage/HandHint';
 
 export function Count(props: MechanicProps) {
   // counting sheep over the fence (the sheep ending)
   if (props.step.mode === 'fence') return <FenceCount {...props} />;
   return <GatherCount {...props} />;
 }
+
 
 function GatherCount({ step, api, onDone }: MechanicProps) {
   const n = Math.max(1, Math.min(10, step.n ?? 3));
@@ -105,6 +107,7 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
           {...feel}
         />
       ))}
+      {pts[0] ? <HandHint show={taken.length === 0 && !api.auto} from={pts[0]} to={goal} delay={2200} /> : null}
     </>
   );
 }

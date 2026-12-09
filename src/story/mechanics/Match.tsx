@@ -13,6 +13,7 @@ import { Card } from '../stage/Card';
 import { grid, trayRows } from '../stage/layout';
 import type { MechanicProps } from '../stage/api';
 import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo } from './common';
+import { HandHint } from '../stage/HandHint';
 
 export function Match({ step, api, onDone }: MechanicProps) {
   const pairs = useMemo(() => step.pairs ?? [], [step.pairs]);
@@ -118,6 +119,7 @@ export function Match({ step, api, onDone }: MechanicProps) {
         demo={demo(`a-${j}`)}
         {...feel}
       />
+      <HandHint show={j === 0 && !joined && !api.auto} from={top} to={{ x: top.x, y: rows.bottom.y + rows.bottom.h / 2 }} delay={2500} />
     </>
   );
 }

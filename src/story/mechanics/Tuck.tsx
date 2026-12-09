@@ -11,6 +11,7 @@ import { sfx } from '@/audio';
 import { Card } from '../stage/Card';
 import { overAnimal, softHaptic, type MechanicProps } from '../stage/api';
 import { dragFeel, useAutoplay, useDemo } from './common';
+import { HandHint } from '../stage/HandHint';
 
 export function Tuck({ step, api, onDone }: MechanicProps) {
   const item = step.item ?? { key: 'blanket', prop: 'blanket' as const };
@@ -52,6 +53,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
 
   if (gone) return null;
   return (
+    <>
     <Card
       pic={item}
       chosen={chosen}
@@ -73,5 +75,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
       demo={demo('item')}
       {...feel}
     />
+    <HandHint show={!done && !api.auto} from={{ x, y }} to={onAnimal} delay={2500} />
+    </>
   );
 }

@@ -19,6 +19,7 @@ import { Card } from '../stage/Card';
 import { trayRows, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo, zoneAt } from './common';
+import { HandHint } from '../stage/HandHint';
 
 export function Sequence({ step, api, onDone }: MechanicProps) {
   const steps = (step.steps ?? []).slice(0, 4);
@@ -123,6 +124,7 @@ export function Sequence({ step, api, onDone }: MechanicProps) {
           {...feel}
         />
       ))}
+      <HandHint show={!placed.some(Boolean) && !api.auto} from={at(0)} to={slots[0]!} delay={2500} />
     </>
   );
 }

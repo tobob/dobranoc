@@ -36,7 +36,7 @@ export function endingPlan(which: Ending, long: boolean): EndingPlan {
     awake: true,
     variant: {
       learning: ['counting'],
-      steps: [{ mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 5, mode: 'on', gender: 'f' }],
+      steps: [{ mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 5, mode: 'on', gender: 'f', ordered: true }],
       sleep: [ENGINE_LINES.watch],
     },
   };
