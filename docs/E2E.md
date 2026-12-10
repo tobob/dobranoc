@@ -131,7 +131,7 @@ yawn and sleep (`stage=sleep`), the falling-asleep beat (`stage=beat`), `finishe
 | E2E-VAR-32 | faraway | kangaroo.torba | say, hide, count, say, stroke, +lights | ✅ H |
 | E2E-VAR-33 | faraway | kangaroo.skoki | say, touch:body (n hops), say, say, lights:on, stroke, +lights | ✅ H |
 | E2E-VAR-34 | all 33 | the same with `-dobranocLang en` | every line has English text, no empty bubble, no `undefined` | H (lang en) + U (texts present) | ⬜ |
-| E2E-VAR-35 | all 33 | visual pass at pace 2.5, a frame every 2–3 s | props sit on the animal, the hiding animal really leaves, answers never stand on the stage, sea animals underwater | S (agent review against RELEASE-1.0 §2 and FEEDBACK.md) | ⬜ |
+| E2E-VAR-35 | all 33 | visual pass at pace 2.5, a frame every 2–3 s | props sit on the animal, the hiding animal really leaves, answers never stand on the stage, sea animals underwater | S `node tools/e2e/shots.mjs var` (screen recording → a frame every 2.5 s → `tools/e2e/.out/shots/iphone/var-*.sheet.jpg`), all 33 reviewed 2026-12-10 | ✅ S |
 | E2E-VAR-36 | DEV (no release flag) | every playable non-release variant | plays to the end without errors (regression net for the next releases) | H (generated, optional nightly) | ⬜ |
 
 ## 4. Mechanics, with real input — E2E-MECH
@@ -299,14 +299,14 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
-| E2E-A11Y-01 | Reduce Motion on (sim: `xcrun simctl ui <udid> …` / Settings) | evening | no sway of sky things, no tilt; everything still playable | S + D | ⬜ |
+| E2E-A11Y-01 | Reduce Motion on (sim: `xcrun simctl ui <udid> …` / Settings) | evening | no sway of sky things, no tilt; everything still playable | S `shots.mjs screens … --reduce-motion` (sets the accessibility default; sunset, choice, cat.ears, goodnight all playable) + U `a11y.test` (useReducedMotion in tilt, sky, sway, animal) + D (how much still moves) | ✅ S / U (code) / ⬜ D |
 | E2E-A11Y-02 | VoiceOver | sunset, choice | owl „Pan Sowa” with the wake hint; cards named; corner „Dla dorosłych” | D | ⬜ |
-| E2E-A11Y-03 | large text (Dynamic Type XXL) | grown-ups, gate | readable, nothing cut off, buttons reachable | S | ⬜ |
-| E2E-LAYOUT-01 | iPhone 17 Pro landscape | sunset, choice, every mechanic type, endings, goodnight | wide layout: owl left, cards right; nothing off screen | S (rotate: `xcrun simctl … orientation` / Maestro `setOrientation`) | ⬜ |
-| E2E-LAYOUT-02 | iPad (portrait + landscape) | the same | scales up, targets not tiny, bubble ≤ 640 pt | S (iPad simulator, one at a time) | ⬜ |
-| E2E-LAYOUT-03 | iPhone SE (3rd gen) | the same | 4 cards fit, tray ≥ 2 cm targets, bubble not over the cards, grown-ups scroll | S (SE simulator) | ⬜ |
-| E2E-LAYOUT-04 | rotate mid-mechanic | — | layout recomputes, the mechanic keeps its state | M + S | ⬜ |
-| E2E-LAYOUT-05 | Android (Pixel emulator) | an evening | as iOS (low power auto on), no `AudioTrack` crash | S (emulator) + D | ⬜ |
+| E2E-A11Y-03 | large text (Dynamic Type XXL) | grown-ups, gate | readable, nothing cut off, buttons reachable | S `shots.mjs grownups --text accessibility-extra-extra-extra-large` (`simctl ui content_size`); the gate needs a tap (M) + U `a11y.test` (every touchable has a role and a name) | ✅ S grown-ups / ⬜ gate |
+| E2E-LAYOUT-01 | iPhone 17 Pro landscape | sunset, choice, every mechanic type, endings, goodnight | wide layout: owl left, cards right; nothing off screen | S `shots.mjs screens --landscape` (rotation via a one-test XCUITest, simctl cannot rotate) | ✅ S |
+| E2E-LAYOUT-02 | iPad (portrait + landscape) | the same | scales up, targets not tiny, bubble ≤ 640 pt | S `shots.mjs screens --name "Dobranoc Shots iPad" --type "iPad Pro 11-inch (M5)" [--landscape]` | ✅ S |
+| E2E-LAYOUT-03 | iPhone SE (3rd gen) | the same | 4 cards fit, tray ≥ 2 cm targets, bubble not over the cards, grown-ups scroll | S `shots.mjs screens … grownups --name "Dobranoc Shots SE" --type "iPhone SE (3rd generation)"` | ✅ S |
+| E2E-LAYOUT-04 | rotate mid-mechanic | — | layout recomputes, the mechanic keeps its state | S (cat.ears: rotated in the hide step and again in the count step, story finished; `.out/shots/layout-04`) + M | ✅ S / ⬜ M |
+| E2E-LAYOUT-05 | Android (Pixel emulator) | an evening | as iOS (low power auto on), no `AudioTrack` crash | D (no emulator running on this Mac; the DEV mute is iOS-only, an Android run would be audible) + S on an emulator later | ⬜ D |
 
 ## 15. Offline, privacy, stability, performance — E2E-OFF, E2E-STAB, E2E-PERF, E2E-REL
 
@@ -323,7 +323,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-PERF-02 | older iPhone / Android mid-range | full evening | smooth enough, low power helps | D | ⬜ |
 | E2E-PERF-03 | cold start | release build | first frame < 2 s, splash fades | D | ⬜ |
 | E2E-REL-01 | release catalog (`__DEV__` false) | — | exactly 17 animals, 33 variants, no Pan Sowa, no stand-ins, all playable | U `release.test` | ✅ |
-| E2E-REL-02 | release build | DEV launch args passed | ignored (no autoplay, no probe, real date) | D/S (Release build in the sim with `-dobranocAuto evening -dobranocE2E 1`: nothing happens) | ⬜ |
+| E2E-REL-02 | release build | DEV launch args passed | ignored (no autoplay, no probe, real date) | S (Release-configuration simulator build launched with `-dobranocE2E 1 -dobranocAuto evening -dobranocAnimal edyta -dobranocScreen grown-ups …`: owl stays asleep, no probe, no e2e log in the store; `.out/shots/rel-02`) + U `offline-privacy.test` (every Settings.get behind `__DEV__`) | ✅ S + U |
 | E2E-REL-03 | `npm run check` | — | scenario validation (quizIssues) passes for the release | CI (`npm run check`) | ✅ |
 | E2E-QUIZ-01…05 | release riddles | — | sort baskets ≠ items, pairs not identical, one right answer among 2–4 not the home on stage, choose 2–4, counts 1–10 | U `quiz.test` | ✅ |
 
