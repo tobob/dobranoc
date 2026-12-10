@@ -132,7 +132,7 @@ yawn and sleep (`stage=sleep`), the falling-asleep beat (`stage=beat`), `finishe
 | E2E-VAR-33 | faraway | kangaroo.skoki | say, touch:body (n hops), say, say, lights:on, stroke, +lights | ✅ H |
 | E2E-VAR-34 | all 33 | the same with `-dobranocLang en` | every line has English text, no empty bubble, no `undefined` | H (lang en) + U (texts present) | ✅ H `en-<animal>.<variant>` ×33 (`-dobranocLang en`; every line said is checked in the app: `badLine` when it has no English text or leaves `undefined`/`{…}`; 33/33, 0 bad lines) / U by stream C |
 | E2E-VAR-35 | all 33 | visual pass at pace 2.5, a frame every 2–3 s | props sit on the animal, the hiding animal really leaves, answers never stand on the stage, sea animals underwater | S `node tools/e2e/shots.mjs var` (screen recording → a frame every 2.5 s → `tools/e2e/.out/shots/iphone/var-*.sheet.jpg`), all 33 reviewed 2026-12-10 | ✅ S |
-| E2E-VAR-36 | DEV (no release flag) | every playable non-release variant | plays to the end without errors (regression net for the next releases) | H (generated, optional nightly) | ⬜ |
+| E2E-VAR-36 | DEV (no release flag) | every playable non-release variant | plays to the end without errors (regression net for the next releases) | H (generated, optional nightly) | ✅ H `dev-<animal>.<variant>` ×205, nightly (`npm run e2e -- --all` or `npm run e2e:one -- dev-`, FAST 10, ~70 min): 205/205 on 2026-12-10 (owl.* stories: Pan Sowa stays awake, no sleep beat) |
 
 ## 4. Mechanics, with real input — E2E-MECH
 

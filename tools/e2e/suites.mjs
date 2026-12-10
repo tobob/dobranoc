@@ -52,7 +52,8 @@ function variantSuite(animal, variant, kind = 'var') {
           `story=${esc(animal)}\\.${esc(variant)}`,
           ...steps.map((m, i) => `step=${i + 1}:${m}`),
           'stage=sleep',
-          'stage=beat',
+          // Pan Sowa (DEV owl.* stories) stays awake to watch over the valley: no falling-asleep beat
+          ...(animal === 'owl' ? [] : ['stage=beat']),
           'stage=finished',
           // the sleepy animal recommends its friends
           `phase=choose .*by=${esc(animal)}|by=${esc(animal)}`,
