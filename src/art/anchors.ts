@@ -69,7 +69,7 @@ export const ANCHORS: Record<string, RigAnchors> = {
   gil: { nose: [86, 41],
     pivots: { tail: [32, 65], armR: [55, 58] },
     wave: { part: 'armR', lift: 28 },
-    neck: { x: 61, y: 57, w: 34, h: 9, rot: -14, sag: 2, end: -1, endLen: 14, over: true },
+    neck: { x: 61.5, y: 57, w: 28, h: 9, rot: -20, sag: 2.5, end: 1, endLen: 12, over: true },
   },
   snowman: { nose: [57, 39],
     // the sticks turn where they come out of the body (they are drawn behind it), so a raised arm stays in sight
