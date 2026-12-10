@@ -1,15 +1,17 @@
 /**
- * Pan Sowa's meadow: at sunset the owl dozes (a soft glow round it says "touch me"); a tap wakes it — it greets
- * and asks who we help tonight. Then the choice: 2–3 big frosted cards with sleepy animals, breathing slowly.
+ * Pan Sowa's meadow: at sunset the owl dozes (a soft glow round it says "touch me", a line under it says so in words
+ * and the little hand shows the tap after a moment; Bob 2026-12-10), with the night bed of crickets and wind playing
+ * softly; a tap wakes it — the dusk music comes in — it greets and asks who we help tonight. Then the choice: 2–3 big frosted cards with sleepy animals, breathing slowly.
  * After an animal falls asleep the same screen shows its friends (plus one from the owl).
  */
 import { Canvas } from 'react-native-skia';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { TOUCH_2CM } from '@/constants/ui';
+import { music } from '@/audio';
+import { FONT, NIGHT, TOUCH_2CM } from '@/constants/ui';
 import { Particles, type Emitter } from '@/engine';
 import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
@@ -20,6 +22,7 @@ import { AUTO_PACE } from './mechanics/common';
 import { animal } from './content';
 import { Card } from './stage/Card';
 import { Bubble } from './stage/Bubble';
+import { HandHint, noteTouch, useHint } from './stage/HandHint';
 import { grid, type Insets } from './stage/layout';
 import { animalVerbs, StoryAnimal, useAnimalCtl } from './stage/StoryAnimal';
 import { softHaptic, tapHaptic } from './stage/api';
@@ -86,6 +89,8 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
     if (awake) return;
     setAwake(true);
     softHaptic();
+    music.scene('dusk'); // the night bed fades into the dusk music
+
     ctl.sleepAt.set(-1);
     verbs.wow();
     later(400, () =>
@@ -126,12 +131,29 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
   }, [mode, awake, hint]);
   const hintStyle = useAnimatedStyle(() => ({ opacity: hint.get() }));
 
+  // the words "tap Pan Sowa to wake him up" under the dozing owl, and after a moment of idling the little hand taps
+  // on him; both go the moment he wakes
+  const asleep = mode === 'sunset' && !awake;
+  const words = useSharedValue(0);
+  useEffect(() => {
+    words.set(asleep ? withDelay(1200, withTiming(1, { duration: 1200 })) : withTiming(0, { duration: 500 }));
+  }, [asleep, words]);
+  const wordsStyle = useAnimatedStyle(() => ({ opacity: words.get(), transform: [{ translateY: (1 - words.get()) * 6 }] }));
+  const showHand = useHint(asleep, 0, { idleMs: 5000 });
+  const wordsBox = S.wide ? { left: S.tray.x, width: S.tray.w, top: S.tray.y + S.tray.h * 0.38 } : { left: 16 + insets.left, right: 16 + insets.right, top: S.owl.feet + 26 };
+
   const layout = { width, height, horizon: S.horizon, ground: S.ground };
   const motes: Emitter[] = useMemo(() => [{ id: 'motes', type: 'motes', start: 0, dur: 1e6, rate: 1.4 * particleScale(), area: { x: width * 0.1, y: height * 0.06, w: width * 0.8, h: S.horizon * 0.85 } }], [width, height, S.horizon]);
   const owlBox = { left: S.owl.x - S.owl.size * 0.6, top: S.owl.feet - S.owl.size * 1.05, width: S.owl.size * 1.2, height: S.owl.size * 1.15 };
 
   return (
-    <View style={styles.root} onTouchStart={(e) => glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY)}>
+    <View
+      style={styles.root}
+      onTouchStart={(e) => {
+        noteTouch();
+        glow.add(e.nativeEvent.pageX, e.nativeEvent.pageY);
+      }}
+    >
       <Canvas style={StyleSheet.absoluteFill}>
         <DuskMeadow layout={layout} t={ambient ?? clock} night={night} breathId="owl" palette={palette} />
         <StoryAnimal id="owl" pic="owl" x={S.owl.x} feet={S.owl.feet} size={S.owl.size} clock={clock} ctl={ctl} cover={null} />
@@ -140,7 +162,13 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
         <TouchGlow glow={glow} size={Math.min(width, height) * 0.3} />
       </Canvas>
       <Animated.View pointerEvents="none" style={[styles.owlGlow, owlBox, { borderRadius: owlBox.width }, hintStyle]} />
-      <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.owl')} onPress={wake} style={[styles.abs, owlBox]} disabled={awake} />
+      <Animated.View pointerEvents="none" style={[styles.words, wordsBox, wordsStyle]}>
+        <Animated.Text style={styles.wordsText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} accessibilityElementsHidden importantForAccessibility="no">
+          {t('sowa.wakeHint')}
+        </Animated.Text>
+      </Animated.View>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.owl')} accessibilityHint={asleep ? t('sowa.wakeHint') : undefined} onPress={wake} style={[styles.abs, owlBox]} disabled={awake} />
+      <HandHint show={showHand} from={{ x: S.owl.x + S.owl.size * 0.08, y: S.owl.feet - S.owl.size * 0.42 }} size={Math.max(64, Math.min(84, S.owl.size * 0.45))} delay={2600} />
       {mode === 'choose'
         ? options.map((id, i) => {
             const a = animal(id);
@@ -176,5 +204,22 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
 const styles = StyleSheet.create({
   root: { flex: 1 },
   abs: { position: 'absolute' },
+  words: { position: 'absolute', alignItems: 'center' },
+  // one line where it fits (adjustsFontSizeToFit), else two
+  wordsText: {
+    fontFamily: FONT,
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '700',
+    color: NIGHT.text,
+    textAlign: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    overflow: 'hidden',
+    backgroundColor: 'rgba(63, 57, 70, 0.5)',
+    textShadowColor: 'rgba(63, 57, 70, 0.5)',
+    textShadowRadius: 6,
+  },
   owlGlow: { position: 'absolute', backgroundColor: 'rgba(254, 246, 216, 0.16)', boxShadow: '0px 0px 60px rgba(254, 246, 216, 0.7)' },
 });

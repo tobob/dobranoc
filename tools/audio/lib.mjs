@@ -297,12 +297,15 @@ export function loudness(path) {
  * Elsewhere ffmpeg's aac with an edit list.
  */
 let tool = null;
-export function encode(wav, out, { kbps = 64, mono = false } = {}) {
+export function encode(wav, out, { kbps = 64, mono = false, vbrq = 0 } = {}) {
   tool ??= spawnSync('which', ['afconvert']).status === 0 ? 'afconvert' : 'ffmpeg';
   mkdirSync(dirname(out), { recursive: true });
   rmSync(out, { force: true });
-  if (tool === 'afconvert') execFileSync('afconvert', ['-f', 'm4af', '-d', `aac@${SR}`, '-b', String(kbps * 1000), '-c', mono ? '1' : '2', wav, out]);
-  else execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-ac', mono ? '1' : '2', '-ar', String(SR), '-c:a', 'aac', '-b:a', `${kbps}k`, '-movflags', '+faststart', out]);
+  // Apple's AAC encoder takes no constant bitrate under 64 kbps for 44.1 kHz stereo: smaller files use its
+  // quality VBR (`vbrq` 0…127; 60 ≈ 45 kbps for our soft music)
+  const rate = vbrq ? ['-s', '3', '-u', 'vbrq', String(vbrq)] : ['-b', String(kbps * 1000)];
+  if (tool === 'afconvert') execFileSync('afconvert', ['-f', 'm4af', '-d', `aac@${SR}`, ...rate, '-c', mono ? '1' : '2', wav, out]);
+  else execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', wav, '-ac', mono ? '1' : '2', '-ar', String(SR), '-c:a', 'aac', '-b:a', `${vbrq ? 48 : kbps}k`, '-movflags', '+faststart', out]);
 }
 
 /** the number of valid (gapless) sample frames of an .m4a, when the platform can tell (afinfo) */

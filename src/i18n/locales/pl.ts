@@ -32,6 +32,7 @@ const pl: Locale = {
     'grownups.resetDone': 'Gotowe. Dolina jest znów świeża.',
     'grownups.privacy': 'Wszystko zostaje na tym urządzeniu: bez internetu, bez reklam, bez śledzenia.',
     'grownups.check': 'do sprawdzenia',
+    'sowa.wakeHint': 'Dotknij Pana Sowę, żeby go obudzić',
     'a11y.owl': 'Pan Sowa',
     'a11y.valley': 'Dolina Snów',
     'valley.title': 'Dolina Snów',

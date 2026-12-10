@@ -65,6 +65,8 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
+  // tonight's music: one variation per scene, from the evening's seed (and this session), before the first scene
+  useEffect(() => music.evening(ev.seed), [ev.seed]);
   const lowPower = useLowPower();
   useEffect(() => syncLowPower(lowPower), [lowPower]);
   const send = useCallback((x: EveningEvent) => setEv((e) => step(e, getMemory(), x)), []);
@@ -126,8 +128,11 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     gradeK.set(withTiming(ev.phase.k === 'goodnight' ? 0.45 : 1, { duration: 8000 }));
   }, [ev.phase.k, gradeK]);
   const late = calm >= 0.5;
+  // sunset: the night bed while Pan Sowa dozes (it may start before the first touch, softly); SowaScene moves on to
+  // the dusk music the moment he wakes
   useEffect(
-    () => music.scene(ph.k === 'story' ? (late ? 'night' : 'story') : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'),
+    () =>
+      music.scene(ph.k === 'sunset' ? 'sunset' : ph.k === 'story' ? (late ? 'night' : 'story') : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'),
     [ph.k, late],
   );
 

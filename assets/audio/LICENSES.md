@@ -9,7 +9,7 @@ Licence: **MIT**, the same as the rest of this repository (see [`LICENSE`](../..
 
 | Folder | What | Made with |
 |---|---|---|
-| `music/` | `dusk`, `story`, `night`, `lullaby`: seamless loops | `tools/audio/music.mjs` |
+| `music/` | `sunset-1` (night bed: synthesised crickets, wind, chimes), `dusk-1…4`, `story-1…4`, `night-1…3`, `lullaby-1…3`: seamless loops, seeded original melodies | `tools/audio/music.mjs` |
 | `sfx/` | every sound in `SfxName` (`src/audio/index.ts`), with variants | `tools/audio/sfx.mjs` |
 
 Third-party audio: none. If any is ever added, list it here with its source and licence (CC0 or MIT only).

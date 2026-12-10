@@ -30,6 +30,7 @@ const en = {
     'grownups.resetDone': 'Done. The valley is fresh again.',
     'grownups.privacy': 'Everything stays on this device: no internet, no ads, no tracking.',
     'grownups.check': 'to be checked',
+    'sowa.wakeHint': 'Tap Mr Owl to wake him up',
     'a11y.owl': 'Mr Owl',
     'a11y.valley': 'The Valley of Dreams',
     'valley.title': 'The Valley of Dreams',

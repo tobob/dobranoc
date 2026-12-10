@@ -1,18 +1,23 @@
 /**
  * Sound effects and music for Dobranoc. Shared contract between the parallel work streams.
  * - Mechanics, characters and scenes call `sfx(name)` at the moment something happens. The call is fire-and-forget and never throws.
- * - Scenes call `music.scene(name)`, and the audio module crossfades slowly.
+ * - Scenes call `music.scene(name)`, and the audio module crossfades slowly. Every scene has a few variations
+ *   (tools/audio/music.mjs); `music.evening(seed)` picks one per scene for the evening, and the looping scenes start
+ *   at a different place every time, so each evening sounds a little different (Bob, 2026-12-10).
  * Keep these names stable: add new ones, don't rename.
  *
  * All audio is our own synthesis (tools/audio, MIT), F major pentatonic, so music, chimes and star notes always fit.
- * Rules (CONCEPT §6, Bob): nothing plays before the child's first touch; the music is quiet and ducks to at most 0.12
+ * Rules (CONCEPT §6, Bob): nothing plays before the child's first touch, except the start screen's quiet night bed
+ * (`music.scene('sunset')`, Bob 2026-12-10: crickets and wind while Pan Sowa dozes); the music is quiet and ducks to at most 0.12
  * under a voice line; everything follows the silent switch (ambient session, no background audio, no microphone);
  * the grown-ups can switch music and sounds off (./settings).
  */
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { AppState, Platform, Settings } from 'react-native';
 
-import { MUSIC_FILES, SFX_FILES } from './files';
+import { rand } from '@/engine/seeded';
+
+import { MUSIC_FILES, MUSIC_SCENES, SFX_FILES } from './files';
 import { getAudioSettings, onAudioSettings, setAudioSettings } from './settings';
 
 export { setAudioSettings, useAudioSettings, type AudioSettings } from './settings';
@@ -34,7 +39,8 @@ export type SfxName =
   | 'shooting-star' // a rare falling star
   | 'goodnight'; // Pan Sowa's "Dobranoc" and the pan to the night sky: the lullaby's first phrase, slow (~20 s)
 
-export type MusicScene = 'dusk' | 'story' | 'night' | 'lullaby' | 'off';
+/** sunset = the start screen's night bed (crickets, wind, a rare chime) while Pan Sowa dozes */
+export type MusicScene = 'sunset' | 'dusk' | 'story' | 'night' | 'lullaby' | 'off';
 
 // ── levels ──────────────────────────────────────────────────────────────────────────────────────────────────────
 // The music files are mastered to −28 LUFS (tools/audio). In the app they play at 0.5 (≈ −34 LUFS, well under the
@@ -43,6 +49,8 @@ const MUSIC_VOLUME = 0.5;
 const MUSIC_UNDER_VOICE = 0.12;
 const SFX_VOLUME = 0.85;
 const CROSSFADE_S = 3.5;
+/** the night bed comes in and goes out slower: it starts by itself, so it must never jump in */
+const BED_FADE_S = 6;
 const DUCK_DOWN_S = 0.35;
 const DUCK_UP_S = 1.4;
 const MAX_SFX_VOICES = 6;
@@ -129,7 +137,7 @@ AppState.addEventListener('change', (s) => {
       // gone
     }
   }
-  if (fg && awake) applyScene();
+  if (fg && (awake || bedReady)) applyScene();
 });
 
 // ── sound effects ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -186,7 +194,7 @@ function preload() {
           }
         }, 1500);
       });
-  for (const name of ['dusk', 'story', 'night', 'lullaby'] as const) jobs.push(() => void deckFor(name));
+  for (const name of PIECES) jobs.push(() => void deckFor(name));
   const batch = () => {
     for (let k = 0; k < 2 && jobs.length; k++) {
       try {
@@ -280,8 +288,27 @@ export function sfx(name: SfxName, opts?: { n?: number; volume?: number }): void
 // ── music ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 type Piece = Exclude<MusicScene, 'off'>;
+const PIECES: readonly Piece[] = ['sunset', 'dusk', 'story', 'night', 'lullaby'];
+/** looping scenes that start at a random place (the lullaby always starts from its first note) */
+const ANYWHERE: ReadonlySet<Piece> = new Set(['sunset', 'dusk', 'story', 'night']);
+
+/** this launch's own salt: the same evening date still sounds different in another session */
+const SESSION = Math.floor(Math.random() * 2 ** 31);
+/** the variation of every scene tonight (file id in MUSIC_FILES and its loop length) */
+let choice = pickVariations(SESSION);
+function pickVariations(seed: number): Record<Piece, { id: string; seconds: number }> {
+  const out = {} as Record<Piece, { id: string; seconds: number }>;
+  PIECES.forEach((p, i) => {
+    const list = MUSIC_SCENES[p];
+    out[p] = list[Math.floor(rand(seed, 101 + i) * list.length)]!;
+  });
+  return out;
+}
+
 interface Deck {
   name: Piece;
+  /** the variation this player plays (dusk-2) */
+  id: string;
   player: AudioPlayer;
   /** crossfade position 0..1 and where it is heading */
   mix: number;
@@ -302,13 +329,14 @@ let timer: ReturnType<typeof setInterval> | undefined;
 let lastTick = 0;
 
 function deckFor(name: Piece): Deck | null {
-  let d = decks.find((x) => x.name === name);
+  const id = choice[name].id;
+  let d = decks.find((x) => x.id === id);
   if (d) return d;
   try {
-    const player = createAudioPlayer(MUSIC_FILES[name], { keepAudioSessionActive: true });
+    const player = createAudioPlayer(MUSIC_FILES[id]!, { keepAudioSessionActive: true });
     player.loop = true; // the files are exact periods: a seamless native loop
     player.volume = 0;
-    d = { name, player, mix: 0, target: 0, vol: 0, playing: false };
+    d = { name, id, player, mix: 0, target: 0, vol: 0, playing: false };
     decks.push(d);
     return d;
   } catch {
@@ -316,20 +344,34 @@ function deckFor(name: Piece): Deck | null {
   }
 }
 
+/** the night bed may play before the first touch: set the session up and make its player now */
+let bedReady = false;
+function primeBed() {
+  if (bedReady) return;
+  bedReady = true;
+  audioMode();
+  deckFor('sunset');
+}
+
 function applyScene() {
-  if (!awake) return;
-  const on = getAudioSettings().music && wanted !== 'off';
-  for (const d of decks) if (!(on && d.name === wanted)) d.target = 0;
-  if (on) {
+  // before the first touch only the night bed may sound (and fade out again when the scene moves on)
+  const allowed = awake || (wanted === 'sunset' && bedReady);
+  if (!allowed && !bedReady) return;
+  const want = allowed && getAudioSettings().music && wanted !== 'off' ? choice[wanted].id : null;
+  for (const d of decks) if (d.id !== want) d.target = 0;
+  if (want && wanted !== 'off') {
     // decks come from the preload; before it has made this one, the batch end calls applyScene again
-    const d = decks.find((x) => x.name === wanted);
+    const d = decks.find((x) => x.id === want) ?? (wanted === 'sunset' || preloaded ? deckFor(wanted) : null);
     if (d && d.target !== 1) {
       d.target = 1;
       try {
-        // a scene that had faded out completely starts again from the top
+        // a scene that had faded out completely starts again: the lullaby from its first note, a looping scene
+        // somewhere else each time (every evening hears another part first)
         if (d.mix <= 0.001) {
           const p = d.player;
-          p.seekTo(0).then(() => d.target > 0 && foreground && p.play(), () => {});
+          const at = ANYWHERE.has(d.name) ? Math.floor(Math.random() * choice[d.name].seconds * 0.9) : 0;
+          const go = () => d.target > 0 && foreground && p.play();
+          p.seekTo(at).then(go, go);
         } else d.player.play();
         d.playing = true;
       } catch {
@@ -366,7 +408,7 @@ function tick() {
   if (want < level) level = Math.max(want, level - (MUSIC_VOLUME / DUCK_DOWN_S) * dt);
   else level = Math.min(want, level + (MUSIC_VOLUME / DUCK_UP_S) * dt);
   for (const d of decks) {
-    const step = dt / CROSSFADE_S;
+    const step = dt / (d.name === 'sunset' ? BED_FADE_S : CROSSFADE_S);
     d.mix = d.target > d.mix ? Math.min(d.target, d.mix + step) : Math.max(d.target, d.mix - step);
     const v = level * Math.sin((d.mix * Math.PI) / 2); // equal-power crossfade
     try {
@@ -384,6 +426,18 @@ function tick() {
     wanted = 'off';
     decks.forEach((d) => (d.target = 0));
   }
+  // a variation from an earlier evening that has gone quiet: let its player go
+  for (let i = decks.length - 1; i >= 0; i--) {
+    const d = decks[i]!;
+    if (d.mix <= 0 && d.target === 0 && !d.playing && choice[d.name].id !== d.id) {
+      decks.splice(i, 1);
+      try {
+        d.player.remove();
+      } catch {
+        // gone
+      }
+    }
+  }
   if (timer && decks.every((d) => d.mix <= 0 && d.target === 0)) {
     clearInterval(timer);
     timer = undefined;
@@ -399,12 +453,28 @@ function dip(ms: number) {
 onAudioSettings(() => applyScene());
 
 export const music = {
-  /** Change the music scene with a slow equal-power crossfade (~3.5 s). The same scene again is a no-op. */
+  /**
+   * Tonight's variations: one per scene, from the evening's seed and this session (EveningScreen, at the start of
+   * an evening). A scene already playing keeps going; the new choice is heard from the next scene on.
+   */
+  evening(seed: number): void {
+    try {
+      choice = pickVariations((seed ^ SESSION) >>> 0);
+      if (preloaded) for (const p of PIECES) deckFor(p);
+    } catch {
+      // never throws
+    }
+  },
+  /**
+   * Change the music scene with a slow equal-power crossfade (~3.5 s; the night bed 6 s). The same scene again is a
+   * no-op. 'sunset' (the start screen) may start before the child's first touch, very softly.
+   */
   scene(name: MusicScene): void {
     try {
       if (name === wanted) return;
       wanted = name;
       wantedAt = Date.now();
+      if (name === 'sunset') primeBed();
       applyScene();
     } catch {
       // never throws
@@ -473,7 +543,7 @@ if (__DEV__ && Platform.OS === 'ios' && String(Settings.get('dobranocAudioTest')
       const sorted = [...took].sort((x, y) => x - y);
       log(`sfx() calls ${took.length}: median ${sorted[sorted.length >> 1]!.toFixed(3)} ms, max ${sorted[sorted.length - 1]!.toFixed(3)} ms`);
     }, 11000);
-    const state = () => decks.map((d) => `${d.name}:mix=${d.mix.toFixed(2)},vol=${d.player.volume.toFixed(3)},playing=${d.player.playing},t=${d.player.currentTime.toFixed(1)}/${d.player.duration.toFixed(1)}`).join(' | ');
+    const state = () => decks.map((d) => `${d.id}:mix=${d.mix.toFixed(2)},vol=${d.player.volume.toFixed(3)},playing=${d.player.playing},t=${d.player.currentTime.toFixed(1)}/${d.player.duration.toFixed(1)}`).join(' | ');
     setTimeout(() => {
       const bad: string[] = [];
       pools.forEach((vs, f) => vs.forEach((v) => (!v.player.isLoaded || !(v.player.duration > 0)) && bad.push(f)));

@@ -62,3 +62,49 @@ export function drone(buf, t, root, dur, v = 1, o = {}) {
 export function air(buf, t, dur, v = 1, seed = 3) {
   noise(buf, { t, dur, f: (s) => 700 + 300 * Math.sin(s * 0.31) + 150 * Math.sin(s * 0.13), q: 0.8, amp: 0.012 * v, seed, env: swell(4, 4, dur), pan: (s) => 0.5 * Math.sin(s * 0.07) });
 }
+
+/**
+ * Soft (felt) piano: a slightly stretched harmonic stack (a little string stiffness), upper partials short, a soft
+ * 12 ms attack (the felt), two strings a hair apart for a slow beating.
+ */
+export function softPiano(buf, t, m, v = 1, o = {}) {
+  const B = 0.0004;
+  const parts = [1, 2, 3, 4, 5, 6, 7].map((n) => [n * Math.sqrt(1 + B * n * n), n === 1 ? 1 : 0.75 / n ** 1.7, 1 / (1 + 0.7 * (n - 1))]);
+  const t60 = Math.max(2.4, 6 - (m - 60) * 0.12);
+  const pan = o.pan ?? 0;
+  tone(buf, { t, f: hz(m), amp: 0.19 * v, attack: 0.012, t60, pan, partials: parts, ...o });
+  tone(buf, { t, f: hz(m), amp: 0.07 * v, attack: 0.016, t60: t60 * 0.85, pan: -pan * 0.5, detune: 1.6, partials: parts.slice(0, 3) });
+}
+
+/**
+ * A warm pad with options: `bright` is the harmonic roll-off exponent (smaller = airier), `spread` the detune of the
+ * outer voices in cents, `breath` a very slow tremolo (rate in Hz, must divide the loop period in a loop).
+ */
+export function softPad(buf, t, notes, dur, v = 1, o = {}) {
+  const { attack = 3, release = 3.5, seed = 7, bright = 1.8, spread = 6, breath = 0 } = o;
+  const r = rng(seed);
+  const parts = [1, 2, 3, 4, 5, 6].map((n) => [n, 1 / n ** bright]);
+  for (const m of notes) {
+    for (const [det, pan] of [[-spread, -0.6], [0, 0], [spread, 0.6]]) {
+      tone(buf, { t, f: hz(m), amp: 0.021 * v, attack, hold: Math.max(0, dur - attack), release, detune: det + (r() - 0.5) * 2, pan, partials: parts, phase: r() * 6.28, trem: breath ? 0.18 : 0, tremRate: breath || 4 });
+    }
+  }
+}
+
+/**
+ * One field cricket chirp: a few short sine pulses near 4–5 kHz (soft 4 ms edges, no clicks). `pulses` per chirp,
+ * `rate` pulses per second.
+ */
+export function cricket(buf, t, f, v = 1, o = {}) {
+  const { pulses = 3, rate = 30, pan = 0 } = o;
+  for (let p = 0; p < pulses; p++) {
+    const a = p === 0 || p === pulses - 1 ? 0.75 : 1;
+    tone(buf, { t: t + p / rate, f: f * (1 - 0.004 * p), amp: 0.045 * v * a, attack: 0.005, hold: 0.008, release: 0.009, pan, partials: [[1, 1], [2, 0.04]] });
+  }
+}
+
+/** a gust of soft wind in the grass (filtered noise, slow swell); same `seed` → same gust */
+export function gust(buf, t, dur, v = 1, o = {}) {
+  const { seed = 9, f = 520, pan = 0 } = o;
+  noise(buf, { t, dur, type: 'bp', q: 0.55, f: (s) => f + 160 * Math.sin(s * 0.7 + seed) + 90 * Math.sin(s * 1.9), amp: 0.016 * v, seed, env: swell(dur * 0.45, dur * 0.5, dur), pan: (s) => pan + 0.3 * Math.sin(s * 0.4 + seed) });
+}

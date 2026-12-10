@@ -8,6 +8,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ### Changed
 
+- Music that is a little different every evening (Bob, 2026-12-10): 14 own calm variations (dusk 4, story 4, night 3, lullaby 3; soft pads that breathe, a seeded original melody, music box, soft piano, celesta, harp or bell, 52–62 bpm), one picked per scene for each evening and started at a different place; the lullaby keeps the stars' opening.
+- The start screen has a soft night bed while Pan Sowa dozes (crickets near and far, wind in the grass, a rare wind chime), fading into the dusk music when he wakes, and a line under him says "Tap Mr Owl to wake him up" (the little hand shows the tap after a moment).
 - The evening winds down: the first animal may be the most playful, every next one prefers calmer stories (chosen from the mechanics in each variant), and the last one asks for no effort. Each step the picture gets warmer and darker, with fewer motes and fireflies, a slower world and softer, slower music.
 - Shorter evenings: 2 animals (short) or 4 (long), a shorter sheep count (4 or 5 lambs) and 5 stars.
 - Longer, calmer stories: every release variant gained 1–2 steps (a second small task, a goodnight ritual such as stroking, a blanket or leaf, turning off the lights or lighting stars, or a true fact where one was missing), and after every story Pan Sowa and the child light one star for goodnight.
