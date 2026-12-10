@@ -17,6 +17,9 @@
  *     --lang pl|en                          app language
  *     --reduce-motion                       switch Reduce Motion on (simulator accessibility defaults) for the run
  *     --text XXL                            Dynamic Type size (simctl ui content_size: extra-small … accessibility-extra-extra-extra-large)
+ *     --landscape                           turn the simulator to landscape first (a tiny XCUITest built here once with
+ *                                           xcodegen: XCUIDevice.orientation — simctl cannot rotate, Simulator.app is missing)
+ *     --lag 30                              seconds to keep recording after the end (simctl's encoder runs behind on a busy Mac)
  *     --keep                                leave the simulator booted at the end
  *
  * Output: tools/e2e/.out/shots/<tag>/<run>/NNN.png (+ probe.log) and tools/e2e/.out/shots/<tag>/<run>.sheet.jpg
@@ -43,7 +46,7 @@ const flag = (k) => {
 };
 const TYPE = opt('--type', 'iPhone 17 Pro');
 const NAME = opt('--name', 'Dobranoc Shots');
-const TAG = opt('--tag', NAME.replace(/^Dobranoc Shots ?/, '').toLowerCase().replace(/\W+/g, '-') || 'iphone');
+const TAG = opt('--tag', undefined);
 const PORT = Number(opt('--port', 8099));
 const PACE = opt('--pace', '2.5');
 const EVERY = Number(opt('--every', 2.5));
@@ -52,8 +55,10 @@ const LANG = opt('--lang', 'pl');
 const TEXT = opt('--text', undefined);
 const REDUCE = flag('--reduce-motion');
 const KEEP = flag('--keep');
+const LANDSCAPE = flag('--landscape');
+const LAG = Number(opt('--lag', 30));
 const [MODE = 'var', ...FILTERS] = argv;
-const OUT = join(ROOT, 'tools/e2e/.out/shots', TAG);
+const OUT = join(ROOT, 'tools/e2e/.out/shots', TAG ?? ((NAME.replace(/^Dobranoc Shots ?/, '').toLowerCase().replace(/\W+/g, '-') || 'iphone') + (LANDSCAPE ? '-landscape' : '')));
 
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...o });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -101,12 +106,82 @@ function boot(d) {
   // Reduce Motion: the accessibility default the system reads (no simctl ui option for it); the app reads it at launch
   sh('xcrun', ['simctl', 'spawn', udid, 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', REDUCE ? 'true' : 'false']);
   if (TEXT) sh('xcrun', ['simctl', 'ui', udid, 'content_size', TEXT]);
+  // always set: the orientation stays as the last run left it
+  rotate(LANDSCAPE ? 'landscapeLeft' : 'portrait');
 }
+// ── rotation: simctl has no orientation command, so a one-test UI-testing bundle sets XCUIDevice.orientation ──────
+const ROT = join(ROOT, 'tools/e2e/.out/rotator');
+function rotatorRun() {
+  const products = join(ROT, 'dd/Build/Products');
+  const find = () => (existsSync(products) ? readdirSync(products).find((f) => f.endsWith('.xctestrun')) : undefined);
+  if (!find()) {
+    mkdirSync(join(ROT, 'Host'), { recursive: true });
+    mkdirSync(join(ROT, 'UITests'), { recursive: true });
+    writeFileSync(
+      join(ROT, 'project.yml'),
+      `name: Rotator
+options:
+  bundleIdPrefix: com.tobob.rotator
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  RotHost:
+    type: application
+    platform: iOS
+    sources: [Host]
+    info:
+      path: Host/Info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      CODE_SIGNING_ALLOWED: NO
+  RotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: RotHost
+    settings:
+      TEST_TARGET_NAME: RotHost
+      CODE_SIGNING_ALLOWED: NO
+      GENERATE_INFOPLIST_FILE: YES
+`,
+    );
+    writeFileSync(join(ROT, 'Host/App.swift'), 'import SwiftUI\n@main struct RotHostApp: App { var body: some Scene { WindowGroup { Text("rotator") } } }\n');
+    writeFileSync(
+      join(ROT, 'UITests/Rotate.swift'),
+      `import XCTest
+final class Rotate: XCTestCase {
+  func testRotate() {
+    let env = ProcessInfo.processInfo.environment
+    let o: UIDeviceOrientation = env["ROT"] == "portrait" ? .portrait : env["ROT"] == "landscapeRight" ? .landscapeRight : .landscapeLeft
+    if let b = env["ROT_BUNDLE"], !b.isEmpty { XCUIApplication(bundleIdentifier: b).activate() }
+    XCUIDevice.shared.orientation = o
+    sleep(1)
+  }
+}
+`,
+    );
+    console.log('building the rotator (xcodegen + xcodebuild build-for-testing, once)');
+    sh('xcodegen', ['generate', '-q'], { cwd: ROT });
+    sh('xcodebuild', ['-project', 'Rotator.xcodeproj', '-scheme', 'RotHost', '-sdk', 'iphonesimulator', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', 'dd', 'build-for-testing', 'CODE_SIGNING_ALLOWED=NO'], { cwd: ROT, maxBuffer: 1 << 28 });
+  }
+  return join(products, find());
+}
+/** turn the simulator (portrait | landscapeLeft | landscapeRight); the app, when running, follows */
+function rotate(to) {
+  sh('xcodebuild', ['test-without-building', '-xctestrun', rotatorRun(), '-destination', `id=${udid}`], {
+    env: { ...process.env, TEST_RUNNER_ROT: to, TEST_RUNNER_ROT_BUNDLE: '' },
+    maxBuffer: 1 << 28,
+  });
+}
+
 function shutdown() {
   if (!udid) return;
   try {
     if (TEXT) sh('xcrun', ['simctl', 'ui', udid, 'content_size', 'large']);
     if (REDUCE) sh('xcrun', ['simctl', 'spawn', udid, 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'false']);
+    if (LANDSCAPE) rotate('portrait');
   } catch {
     // best effort
   }
@@ -177,41 +252,57 @@ function launch(args) {
  * one run: launch, a frame every EVERY seconds until `done(lines)` says so (then `tail` more frames) or the timeout;
  * then the contact sheet
  */
-async function shoot(id, args, { done, timeout = 360, tail = 2, first = 1500 } = {}) {
+async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
   const dir = join(OUT, id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const run = Date.now().toString(36);
+  // the screen is recorded as a video and cut into frames afterwards: a screenshot every 2.5 s cannot keep up on a
+  // busy Mac (each `simctl io screenshot` takes seconds), a recording keeps the real timing
+  const video = join(dir, 'run.mp4');
+  const rec = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video], { stdio: 'ignore' });
+  await sleep(500);
+  const recAt = Date.now();
   const all = launch({ ...args, dobranocRun: run });
   const t0 = Date.now();
-  let n = 0;
   let started = false;
-  let left = -1;
+  let endAt = 0;
   let log = '';
-  await sleep(first);
   while (Date.now() - t0 < timeout * 1000) {
-    const t = Date.now();
-    const f = join(dir, `${String(n).padStart(3, '0')}.png`);
-    try {
-      sh('xcrun', ['simctl', 'io', udid, 'screenshot', f]);
-      n++;
-    } catch {
-      // the screen is not ready yet
-    }
+    await sleep(2000);
     log = readLog();
     if (!started && new RegExp(`launch run=${run} `).test(log)) started = true;
     const lines = started ? log.split('\n').filter(Boolean) : [];
-    if (left < 0 && started && done(lines)) left = tail;
-    if (left === 0) break;
-    if (left > 0) left--;
-    await sleep(Math.max(0, EVERY * 1000 - (Date.now() - t)));
+    if (!endAt && started && done(lines)) endAt = Date.now() + (tail * EVERY + LAG) * 1000;
+    if (endAt && Date.now() >= endAt) break;
+  }
+  const finished = !!endAt;
+  const wall = (Date.now() - recAt) / 1000;
+  await new Promise((r) => {
+    rec.once('exit', r);
+    rec.kill('SIGINT');
+    setTimeout(r, 15000);
+  });
+  try {
+    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', `fps=1/${EVERY},${LANDSCAPE ? 'transpose=2,scale=900:-2' : 'scale=-2:900'}`, join(dir, '%03d.png')]);
+  } catch (e) {
+    console.log(`  no frames from the video: ${String(e.message ?? e).slice(0, 200)}`);
   }
   writeFileSync(join(dir, 'probe.log'), `${JSON.stringify(all)}\n${log}`);
   const errors = /errors=[1-9]/.test(log) ? (log.match(/lastError=.*/g) ?? ['errors>0']).pop() : '';
+  const n = readdirSync(dir).filter((f) => f.endsWith('.png')).length;
+  let dur = 0;
+  try {
+    dur = Number(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video]));
+  } catch {
+    // no video
+  }
+  // the end of the story is in the video only when the encoder caught up (it drops what it had not written yet)
+  const short = dur && finished && dur < wall - (tail * EVERY + LAG) ? `  SHORT VIDEO ${Math.round(dur)} s of ${Math.round(wall)} s (raise --lag)` : '';
   const sheet = contactSheet(dir, id);
   const secs = Math.round((Date.now() - t0) / 1000);
-  console.log(`${left === 0 ? 'done' : 'TIMEOUT'} ${id}: ${n} frames, ${secs} s → ${sheet}${errors ? `  ERRORS: ${errors}` : ''}`);
-  return { id, frames: n, secs, sheet, finished: left === 0, errors };
+  console.log(`${finished ? 'done' : 'TIMEOUT'} ${id}: ${n} frames, ${secs} s → ${sheet}${errors ? `  ERRORS: ${errors}` : ''}${short}`);
+  return { id, frames: n, secs, sheet, finished, errors, short: !!short };
 }
 
 function contactSheet(dir, id) {
@@ -224,11 +315,8 @@ function contactSheet(dir, id) {
   const tile = wide ? '360x' : '230x';
   sh('montage', [
     ...frames.map((f) => join(dir, f)),
-    '-set',
-    'label',
-    `%t (${EVERY}s)`,
     '-label',
-    '%t',
+    `%t × ${EVERY}s`,
     '-pointsize',
     '14',
     '-fill',
@@ -240,7 +328,7 @@ function contactSheet(dir, id) {
     '-geometry',
     `${tile}+4+4`,
     '-title',
-    `${id}  ${TAG}  pace ${PACE}`,
+    `${id}  ${OUT.split('/').pop()}  pace ${PACE}`,
     '-quality',
     '82',
     out,
@@ -270,7 +358,7 @@ async function main() {
       }
     } else if (MODE === 'screens') {
       const runs = [
-        ['sunset', { dobranocAuto: 'none' }, { done: () => true, tail: 3, timeout: 30, first: 6000 }],
+        ['sunset', { dobranocAuto: 'none' }, { done: () => true, tail: 4, timeout: 30 }],
         ['choose', { dobranocAuto: 'choose' }, { done: phaseIs(/phase=choose/), tail: 3, timeout: 60 }],
         // one story per mechanic family: choose+tuck+stroke+lights, hide+count, match, touch, sort, find, count aloft
         ['story-edyta.blanket', { dobranocAnimal: 'edyta', dobranocVariant: 'blanket' }, { done: phaseIs(/stage=finished/), tail: 1 }],
@@ -284,14 +372,14 @@ async function main() {
       ];
       for (const [id, args, o] of runs) if (!FILTERS.length || FILTERS.some((f) => id.startsWith(f))) results.push(await shoot(id, args, o));
     } else {
-      results.push(await shoot('grownups', { dobranocScreen: 'grown-ups', dobranocAuto: 'none' }, { done: () => true, tail: 2, timeout: 30, first: 5000 }));
+      results.push(await shoot('grownups', { dobranocScreen: 'grown-ups', dobranocAuto: 'none' }, { done: () => true, tail: 3, timeout: 30 }));
     }
   } finally {
     terminate();
     writeFileSync(join(OUT, `${MODE}.results.json`), JSON.stringify(results, null, 2));
     shutdown();
   }
-  const bad = results.filter((r) => !r.finished || r.errors);
+  const bad = results.filter((r) => !r.finished || r.errors || r.short);
   console.log(`\n${results.length - bad.length}/${results.length} runs finished cleanly; sheets in ${OUT}`);
 }
 
