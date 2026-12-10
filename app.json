@@ -19,22 +19,7 @@
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleLocalizations": [
           "pl",
-          "en",
-          "de",
-          "es",
-          "fr",
-          "it",
-          "pt",
-          "nl",
-          "sv",
-          "tr",
-          "ja",
-          "zh",
-          "uk",
-          "cs",
-          "sk",
-          "ro",
-          "hu"
+          "en"
         ]
       },
       "supportsTablet": true,
@@ -47,6 +32,27 @@
             "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
             "NSPrivacyAccessedAPITypeReasons": [
               "CA92.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "C617.1",
+              "0A2A.1",
+              "3B52.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "35F9.1"
+            ]
+          },
+          {
+            "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryDiskSpace",
+            "NSPrivacyAccessedAPITypeReasons": [
+              "E174.1",
+              "85F4.1"
             ]
           }
         ]
@@ -103,41 +109,11 @@
           "supportedLocales": {
             "ios": [
               "pl",
-              "en",
-              "de",
-              "es",
-              "fr",
-              "it",
-              "pt",
-              "nl",
-              "sv",
-              "tr",
-              "ja",
-              "zh",
-              "uk",
-              "cs",
-              "sk",
-              "ro",
-              "hu"
+              "en"
             ],
             "android": [
               "pl",
-              "en",
-              "de",
-              "es",
-              "fr",
-              "it",
-              "pt",
-              "nl",
-              "sv",
-              "tr",
-              "ja",
-              "zh",
-              "uk",
-              "cs",
-              "sk",
-              "ro",
-              "hu"
+              "en"
             ]
           }
         }
@@ -159,7 +135,8 @@
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
