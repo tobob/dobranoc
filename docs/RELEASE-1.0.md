@@ -191,6 +191,19 @@ Delikatne stuknięcie przechodzi dalej. Niebo dobranocne unosi się z kołysank�
 **Cel osiągnięty bez głosów, w tempie dziecka:** krótko ok. 6 min (5 min 47 s), długo ok. 10 min (10 min 2 s).
 Nagrane głosy z naturalnymi pauzami mogą to jeszcze trochę wydłużyć. Wtedy wystarczy skrócić `SLEEP_BEAT.base`.
 
+**Owieczki dopasowane do czasu (kalibracja 2026-12-10).** Wieczór z owieczkami sam dobiera stadko (3–9, `lambsFor`
+w `src/story/evening.ts`), żeby krótki trwał ok. 7 min, a długi ok. 9½ min. Stary model (9 s na owieczkę, 62 s
+końcówki) był za krótki: krótki wieczór trafiał w górną granicę 9 owieczek i trwał 7 min 44 s. Pomiar z suite'ów
+`timing-short` / `timing-long` (tempo dziecka 2,5, prawdziwe czekanie): od początku zakończenia do przygaśnięcia
+ekranu 179 s przy 6 owieczkach i 228 s przy 9. Stałe części to ok. 114 s (zaproszenie Edyty ok. 5 s, jej dobranoc
+ok. 24 s, niebo dobranocne do przygaśnięcia 86 s), owieczki w tempie dziecka: pierwsza ok. 6 s, potem 9,5 s i każda
+następna o 12 % wolniejsza. Prosta `tail + n · perLamb` = **94 s + n · 14,6 s** pasuje do każdego stadka 3–9 z
+dokładnością ±3 s. Wynik: krótki wieczór (historyjki ok. 3 min 56 s) dostaje 6 owieczek → ok. 6 min 55 s. Długi
+(4 historyjki ok. 7 min 38 s) jest już sam za długi na 9½ min: dostaje dolną granicę, 3 owieczki → ok. 10 min.
+Dziecko szybsze od tempa 2,5 dostanie więcej owieczek i też wyląduje blisko 9½ min. Długi wieczór z gwiazdkami
+(bez owieczek) jest krótszy. Do decyzji Boba, jeśli długi ma być krótszy: cel 10 min albo krótsza chwila
+zasypiania w długim wieczorze (`SLEEP_BEAT`).
+
 ## 5. Do narysowania
 
 Te zwierzątka mają w plikach rysunek zastępczy (`art.stand_in`) i nie trafiają do wydania, dopóki nie powstanie

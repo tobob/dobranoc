@@ -4,7 +4,7 @@
  * Runs on the DEV catalog (every animal); tests/unit/release.test.ts checks the release set.
  */
 import { animal } from '@/story/content';
-import { effortOf, EVENING_LENGTH, GUIDE, lambsFor, LAMBS, startEvening, step, type Evening } from '@/story/evening';
+import { effortOf, endingSeconds, EVENING_LENGTH, GUIDE, lambsFor, LAMBS, startEvening, step, type Evening } from '@/story/evening';
 import type { Memory } from '@/story/memory';
 
 const fresh = (over: Partial<Memory> = {}): Memory => ({ met: {}, settings: { length: 'short' }, ...over });
@@ -38,6 +38,23 @@ describe('lambsFor (E2E-END-03)', () => {
     expect(lambsFor(200, 2)).toBeGreaterThanOrEqual(lambsFor(300, 2));
     // long evenings aim later
     expect(lambsFor(400, 4)).toBeGreaterThan(lambsFor(400, 2));
+  });
+  it('the ending model matches the timing suites (E2E-EVE-04, 2026-12-10: 6 lambs 179 s, 9 lambs 228 s to the dim)', () => {
+    expect(Math.abs(endingSeconds(6) - 179)).toBeLessThanOrEqual(5);
+    expect(Math.abs(endingSeconds(9) - 228)).toBeLessThanOrEqual(5);
+  });
+  it('a short evening at a child’s pace lands near 7 min inside the flock range, not at the cap', () => {
+    // the two stories took 236 s in timing-short (pace 2.5, real waits)
+    const n = lambsFor(236, EVENING_LENGTH.short);
+    expect(n).toBeGreaterThan(LAMBS.min);
+    expect(n).toBeLessThan(LAMBS.max);
+    expect(Math.abs(236 + endingSeconds(n) - LAMBS.target.short)).toBeLessThanOrEqual(LAMBS.perLamb);
+  });
+  it('a long evening a little quicker than the measured one (4 stories in 400 s) lands near 9½ min', () => {
+    const n = lambsFor(400, EVENING_LENGTH.long);
+    expect(n).toBeGreaterThan(LAMBS.min);
+    expect(n).toBeLessThan(LAMBS.max);
+    expect(Math.abs(400 + endingSeconds(n) - LAMBS.target.long)).toBeLessThanOrEqual(LAMBS.perLamb);
   });
 });
 

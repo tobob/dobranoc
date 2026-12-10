@@ -65,13 +65,20 @@ export function startEvening(date: string, mem: Memory): Evening {
 /**
  * How many lambs to count tonight, 3…9 (Bob 2026-12-09): evenings should come out about the same length, so a quick
  * evening gets more lambs and a slow one fewer. Target: short ≈ 7 min, long ≈ 9½ min (the whole evening, measured to
- * the goodnight sky's dimming — docs/RELEASE-1.0.md §4). After the lambs come ≈ 25 s of the ending's own lines and the
- * goodnight sky (≈ 37 s); each lamb adds ≈ 9 s (a hop, the count, the walk to bed).
+ * the goodnight sky's dimming — docs/RELEASE-1.0.md §4).
+ *
+ * Calibrated on the timing suites (E2E-EVE-04: child's pace 2.5, real waits; 2026-12-10): from the start of the
+ * ending to the dim took 179 s with 6 lambs and 228 s with 9. Fixed parts ≈ 114 s (Edyta's invitation ≈ 5 s, her
+ * goodnight after the last lamb ≈ 24 s, the goodnight sky up to the dim 86 s); the lambs at a child's pace 6 s for the
+ * first, then 9.5 s, every next one 12 % slower (FenceCount). A straight line `tail + n · perLamb` fits every flock of
+ * 3…9 within ±3 s, hence the line's numbers below (not the fixed parts' sum).
  */
-export const LAMBS = { min: 3, max: 9, perLamb: 9, tail: 62, target: { short: 420, long: 570 } } as const;
+export const LAMBS = { min: 3, max: 9, perLamb: 14.6, tail: 94, target: { short: 420, long: 570 } } as const;
+/** the ending's length (s), from its start to the goodnight sky's dimming, for a flock of n lambs */
+export const endingSeconds = (n: number) => LAMBS.tail + n * LAMBS.perLamb;
 export function lambsFor(elapsedS: number, total: number): number {
   const target = total > 3 ? LAMBS.target.long : LAMBS.target.short;
-  const left = target - elapsedS - LAMBS.tail;
+  const left = target - elapsedS - endingSeconds(0);
   return Math.max(LAMBS.min, Math.min(LAMBS.max, Math.round(left / LAMBS.perLamb)));
 }
 
