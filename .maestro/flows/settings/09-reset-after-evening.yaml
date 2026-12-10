@@ -27,6 +27,10 @@ tags: [settings, memory]
 - runFlow:
     file: ../../subflows/scroll-down-to.yaml
     env: { ID: setting-reset }
+# the first tap only asks („Na pewno? Dotknij jeszcze raz”), tonight's animal is still there; the second resets
+- tapOn: { id: setting-reset }
+- assertVisible: { id: setting-reset, text: "Na pewno\\? Dotknij jeszcze raz" }
+- assertNotVisible: { text: "Gotowe. Dolina jest znów świeża." }
 - tapOn: { id: setting-reset }
 - assertVisible: { text: "Gotowe. Dolina jest znów świeża." }
 - runFlow:

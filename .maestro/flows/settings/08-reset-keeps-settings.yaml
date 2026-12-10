@@ -26,6 +26,10 @@ tags: [settings, lang]
 - runFlow:
     file: ../../subflows/scroll-down-to.yaml
     env: { ID: setting-reset }
+# the first tap only asks (a gentle second tap, no alert), the second resets
+- tapOn: { id: setting-reset }
+- assertVisible: { id: setting-reset, text: "Sure\\? Tap once more" }
+- assertNotVisible: { text: "Done. The valley is fresh again." }
 - tapOn: { id: setting-reset }
 - assertVisible: { text: "Done. The valley is fresh again." }
 - runFlow:

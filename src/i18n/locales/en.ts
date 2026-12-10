@@ -18,7 +18,9 @@ const en = {
     'grownups.sound': 'Sound',
     'grownups.music': 'Music',
     'grownups.sounds': 'Sound effects',
-    'grownups.soundNote': 'Highlighted = on. Voices always stay. The phone’s silent switch mutes everything too.',
+    'grownups.soundNote': 'Highlighted = on. The phone’s silent switch mutes everything too.',
+    // only while the language has recorded voices (1.0 ships with speech bubbles, Bob 2026-12-10)
+    'grownups.soundVoices': 'Voices always stay.',
     'grownups.tilt': 'Move with tilt',
     'grownups.on': 'On',
     'grownups.off': 'Off',
@@ -33,6 +35,7 @@ const en = {
     'grownups.reset': 'Start over',
     'grownups.resetNote': 'Forgets the animals met and tonight’s facts on this device.',
     'grownups.resetDone': 'Done. The valley is fresh again.',
+    'grownups.resetConfirm': 'Sure? Tap once more',
     'grownups.privacy': 'Everything stays on this device: no internet, no ads, no tracking.',
     'grownups.check': 'to be checked',
     'sowa.wakeHint': 'Tap Mr Owl to wake him up',

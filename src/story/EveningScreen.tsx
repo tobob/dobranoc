@@ -5,7 +5,8 @@
  *
  * DEV (no effect in release) — see src/app/index.tsx for the launch arguments that auto-play it for screenshots.
  */
-import { router } from 'expo-router';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -14,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { music, wakeAudio } from '@/audio';
 import { ACCENTS, INK } from '@/constants/ui';
 import { DEFAULT_PALETTE } from '@/feel/DuskMeadow';
+import { envOf } from '@/feel/env';
 import { gpuOk, useLowPower } from '@/engine/power';
 import { useT } from '@/i18n';
 
@@ -36,12 +38,19 @@ import { readMs } from './voice';
 /**
  * The goodnight ritual after every animal's story (Bob, 2026-12-09: longer, calmer stories): Pan Sowa and the child
  * light one star for it before it falls asleep — the same small gesture every time, like a bedtime routine. Skipped
- * when the story already ends by lighting stars or lights.
+ * when the story already ends by lighting stars or lights. Underwater (the sea's stories) no star shines: a jellyfish
+ * glows instead.
  */
-function withRitual(v: CanonVariant): CanonVariant {
+function withRitual(v: CanonVariant, underwater = false): CanonVariant {
   if (v.steps[v.steps.length - 1]?.mechanic === 'lights') return v;
-  return { ...v, steps: [...v.steps, { mechanic: 'lights', intro: [ENGINE_LINES.star], item: { key: 'star', prop: 'star' }, n: 1, mode: 'on', gender: 'f' }] };
+  const light = underwater
+    ? { intro: [ENGINE_LINES.glow], item: { key: 'meduza', slug: 'meduza' } }
+    : { intro: [ENGINE_LINES.star], item: { key: 'star', prop: 'star' as const } };
+  return { ...v, steps: [...v.steps, { mechanic: 'lights', ...light, n: 1, mode: 'on', gender: 'f' }] };
 }
+
+/** the evening's own keep-awake lock (expo-keep-awake tags are separate locks) */
+const KEEP_AWAKE_TAG = 'dobranoc-evening';
 
 export interface DevStart {
   /** auto-play: everything ('evening'), only up to the first choice ('choose'), or the story/ending given */
@@ -67,10 +76,18 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
+  // the evening whose goodnight sky has sunk to dark (the screen may sleep then; see keepOn below)
+  const [dimmedOn, setDimmedOn] = useState<string | null>(null);
+  const evDate = useRef(ev.date);
+  useEffect(() => {
+    evDate.current = ev.date;
+  }, [ev.date]);
   // DEV soak (`-dobranocSoak N`, src/story/e2e.ts): once the goodnight sky has dimmed, tomorrow's evening starts in the
   // same process, N evenings in all — memory, timers and stalls over a long session
   const soak = useRef(1);
   const dimmed = useCallback(() => {
+    // the evening is over: the screen may sleep now
+    setDimmedOn(evDate.current);
     if (soak.current >= DEV_SOAK || !devNextDay()) return;
     soak.current++;
     let e = startEvening(eveningDate(), getMemory());
@@ -96,6 +113,25 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   // child gets the calm plain-view night instead (GpuFallback, with the lullaby); DEV `-dobranocNoGpu 1` forces it
   const [gpu] = useState(() => !DEV_NO_GPU && gpuOk());
   useEffect(() => report({ gpu: gpu ? 'ok' : 'fallback' }), [gpu]);
+
+  // The screen stays on through the evening (Bob, 2026-12-10): from waking Pan Sowa until the goodnight sky has sunk to
+  // dark (the falling-asleep moments and the goodnight sky are long stretches without a touch). Never on the sunset
+  // screen, in the grown-ups area (or the valley: another screen on top), in the background or in the GPU fallback.
+  const focused = useIsFocused();
+  const [active, setActive] = useState(() => AppState.currentState === 'active');
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => setActive(s === 'active'));
+    return () => sub.remove();
+  }, []);
+  const keepOn = gpu && focused && active && ev.phase.k !== 'sunset' && !(ev.phase.k === 'goodnight' && dimmedOn === ev.date);
+  useEffect(() => {
+    report({ keep: keepOn ? 1 : 0 });
+    if (!keepOn) return;
+    activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
+    return () => {
+      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+    };
+  }, [keepOn]);
   // tonight's music: one variation per scene, from the evening's seed (and this session), before the first scene
   useEffect(() => music.evening(ev.seed), [ev.seed]);
   const lowPower = useLowPower();
@@ -268,7 +304,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       return (
         <StoryPlayer
           who={{ id: sc.id, pic: sc.pic, home: sc.home }}
-          variant={withRitual(v)}
+          variant={withRitual(v, envOf(sc.region, sc.id) === 'underwater')}
           sleepBeat
           palette={regionInfo(sc.region).palette}
           clock={clock}
@@ -304,7 +340,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       );
     }
     return (
-      <Goodnight clock={clock} night={night} palette={regionInfo('meadow').palette} onDim={DEV_SOAK > 1 ? dimmed : undefined}>
+      <Goodnight clock={clock} night={night} palette={regionInfo('meadow').palette} onDim={dimmed}>
         {overlay}
       </Goodnight>
     );

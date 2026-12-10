@@ -30,6 +30,11 @@ import { tx } from '@/story/text';
  * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset,
  * grownups-how, grownups-about.
  */
+/** how long the second tap of „Zacznij od nowa” waits (ms) */
+const RESET_CONFIRM_MS = 6000;
+/** card titles grow with the phone's text size only so far: at the largest sizes 22 pt bold broke words in two
+ * („dowiedzieliśmy”); 1.7× still fits the longest title word on an iPhone SE */
+const TITLE_MAX_SCALE = 1.7;
 const HOW: Key[] = ['grownups.how1', 'grownups.how2', 'grownups.how3', 'grownups.how4', 'grownups.howVoices', 'grownups.how5', 'grownups.how6'];
 
 export default function GrownUps() {
@@ -39,6 +44,13 @@ export default function GrownUps() {
   // DEV screenshots: `-dobranocScreen grown-ups` skips the gate (never in release)
   const [open, setOpen] = useState(__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScreen') === 'grown-ups');
   const [resetDone, setResetDone] = useState(false);
+  // „Zacznij od nowa” asks once more; the question goes away by itself after a few seconds
+  const [resetArmed, setResetArmed] = useState(false);
+  useEffect(() => {
+    if (!resetArmed) return;
+    const id = setTimeout(() => setResetArmed(false), RESET_CONFIRM_MS);
+    return () => clearTimeout(id);
+  }, [resetArmed]);
   const scroll = useRef<ScrollViewInstance>(null);
   // DEV screenshots: `-dobranocScroll end` (with `-dobranocScreen grown-ups`) shows the last cards (never in release)
   useEffect(() => {
@@ -64,7 +76,7 @@ export default function GrownUps() {
         {open ? (
           <View style={styles.col}>
             <View style={styles.card}>
-              <AppText style={styles.title}>{t('grownups.learned')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{t('grownups.learned')}</AppText>
               {tonight.length === 0 ? <AppText style={styles.text}>{t('grownups.nothing')}</AppText> : null}
               {tonight.map((a) => (
                 <View key={a.id} style={styles.animal}>
@@ -81,7 +93,7 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
-              <AppText style={styles.title} accessibilityRole="header">{t('grownups.language')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE} accessibilityRole="header">{t('grownups.language')}</AppText>
               <View style={styles.list} accessibilityRole="radiogroup">
                 {([undefined, ...SUPPORTED] as (Lang | undefined)[]).map((l) => {
                   const on = chosenLang === l;
@@ -104,7 +116,7 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
-              <AppText style={styles.title}>{t('grownups.length')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{t('grownups.length')}</AppText>
               <View style={styles.row}>
                 {(['short', 'long'] as const).map((l) => (
                   <Pressable
@@ -123,7 +135,7 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
-              <AppText style={styles.title}>{t('grownups.tilt')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{t('grownups.tilt')}</AppText>
               <View style={styles.row} testID="setting-tilt" accessibilityRole="radiogroup">
                 {([true, false] as const).map((on) => (
                   <Pressable
@@ -142,7 +154,7 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
-              <AppText style={styles.title}>{t('grownups.power')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{t('grownups.power')}</AppText>
               <View style={styles.row} testID="setting-lowpower" accessibilityRole="radiogroup">
                 {(['auto', 'on', 'off'] as PowerMode[]).map((m) => (
                   <Pressable
@@ -164,7 +176,7 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
-              <AppText style={styles.title}>{t('grownups.sound')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{t('grownups.sound')}</AppText>
               <View style={styles.row}>
                 {(['music', 'sounds'] as const).map((k) => (
                   <Pressable
@@ -179,20 +191,28 @@ export default function GrownUps() {
                   </Pressable>
                 ))}
               </View>
-              <AppText style={styles.note}>{t('grownups.soundNote')}</AppText>
+              <AppText style={styles.note}>{hasVoices ? `${t('grownups.soundNote')} ${t('grownups.soundVoices')}` : t('grownups.soundNote')}</AppText>
             </View>
 
             <View style={styles.card}>
+              {/* a gentle second tap, no system alert (REVIEW-1.0 S2): the first tap asks, the second within a few seconds resets */}
               <Pressable
                 testID="setting-reset"
                 accessibilityRole="button"
+                accessibilityLabel={resetArmed ? t('grownups.resetConfirm') : t('grownups.reset')}
                 onPress={() => {
+                  if (!resetArmed) {
+                    setResetArmed(true);
+                    setResetDone(false);
+                    return;
+                  }
+                  setResetArmed(false);
                   resetMemory();
                   setResetDone(true);
                 }}
-                style={styles.reset}
+                style={[styles.reset, resetArmed && styles.resetArmed]}
               >
-                <AppText style={styles.resetText}>{t('grownups.reset')}</AppText>
+                <AppText style={styles.resetText}>{resetArmed ? t('grownups.resetConfirm') : t('grownups.reset')}</AppText>
               </Pressable>
               <AppText style={styles.note}>{resetDone ? t('grownups.resetDone') : t('grownups.resetNote')}</AppText>
               <AppText style={styles.note}>{t('grownups.privacy')}</AppText>
@@ -200,12 +220,12 @@ export default function GrownUps() {
 
             {/* For a parent who opens this for the first time: what the evening is and where things are (DRAFT, Bob) */}
             <View style={styles.card} testID="grownups-how">
-              <AppText style={styles.title} accessibilityRole="header">{t('grownups.how')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE} accessibilityRole="header">{t('grownups.how')}</AppText>
               {HOW.map((k) => (k === 'grownups.howVoices' && hasVoices ? null : <AppText key={k} style={styles.text}>{t(k)}</AppText>))}
             </View>
 
             <View style={styles.card} testID="grownups-about">
-              <AppText style={styles.title} accessibilityRole="header">{t('grownups.about')}</AppText>
+              <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE} accessibilityRole="header">{t('grownups.about')}</AppText>
               <AppText style={styles.text}>{t('grownups.aboutVersion', { version: Constants.expoConfig?.version ?? '' })}</AppText>
               <AppText style={styles.note}>{t('grownups.aboutPrivacy')}</AppText>
               <AppText style={styles.note} selectable>{t('grownups.aboutPolicy')}</AppText>
@@ -242,5 +262,6 @@ const styles = StyleSheet.create({
   pillTextOn: { color: NIGHT.bg },
   note: { fontSize: 15, lineHeight: 21, color: NIGHT.faint },
   reset: { alignSelf: 'flex-start', paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, backgroundColor: 'rgba(242, 155, 184, 0.18)', borderWidth: 1, borderColor: ACCENTS.rose.soft, minHeight: 48, justifyContent: 'center' },
+  resetArmed: { backgroundColor: 'rgba(242, 155, 184, 0.34)' },
   resetText: { fontSize: 17, fontWeight: '700', color: ACCENTS.rose.soft },
 });

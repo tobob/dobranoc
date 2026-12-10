@@ -6,6 +6,24 @@ z biblioteką na serwerze. Proste rzeczy są już poprawione (sekcja **Zrobione 
 poniżej: **BLOCKER** (bez tego nie zgłaszamy), **SHOULD** (przed 1.0, jeśli się da), **LATER** (po 1.0).
 Każdy punkt: co, dlaczego, gdzie, wysiłek (S < 1 h, M ≈ pół dnia, L ≥ dzień), kto.
 
+## Decyzje Boba (2026-12-10)
+
+1. **B1 → droga (b): 1.0 wychodzi z dymkami**, bez nagranych głosów. Zostaje przygotowane brzmienie: opisy w sklepie,
+   notatka dla App Review i karta „Jak to działa” mówią rodzicom, żeby czytali dymki na głos. Nic nie obiecuje głosów
+   (sprawdzone: `store.config.json`, `store/whats-new.json`, strefa dorosłych; zdanie „Głosy zostają zawsze” przy
+   dźwięku pokazuje się teraz tylko wtedy, gdy język ma nagrania). ✅
+2. **B9: kategoria Kids „5 i mniej”** (`kidsAgeBand: FIVE_AND_UNDER` w `store.config.json`, było w szkicu). ✅
+3. **S1: ekran nie gaśnie w trakcie wieczoru**: od obudzenia Pana Sowy do chwili, gdy niebo dobranocne przygaśnie;
+   potem zwolniony, a także w strefie dorosłych (i w Dolinie: inny ekran na wierzchu), w tle i w ekranie bez GPU.
+   `expo-keep-awake` (`activateKeepAwakeAsync` / `deactivateKeepAwake` z tagiem `dobranoc-evening`) w
+   `src/story/EveningScreen.tsx`; sonda E2E `keep`, suite `evening-short` (E2E-LIFE-07). Moduł natywny był już w
+   buildzie (zależność `expo`), teraz jest też jawną zależnością. ✅
+4. **B8: pierwsza wersja w sklepie to 1.0.0** → build poleceniem `studio release dobranoc ios --version 1.0.0`
+   (flaga istnieje: `studio build|release … --version x.y.z`; bez niej studio podbiłoby na 1.0.1).
+   **S4: pod ikoną „Dobranoc”**, w sklepie pełna nazwa („Dobranoc, zwierzątka” / „Dobranoc – Goodnight Animals”):
+   plugin `plugins/with-icon-name.js` ustawia `CFBundleDisplayName` (iOS) i `app_name` (Android); `expo.name` i bundle
+   ID bez zmian. iOS dostanie nazwę przy najbliższym prebuildzie (build sklepowy). ✅
+
 ## W skrócie
 
 Aplikacja jest technicznie gotowa do pierwszego buildu: cały wieczór działa z danych, zestaw 1.0 (17 zwierzątek,
@@ -19,7 +37,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
 
 ## BLOCKER — przed zgłoszeniem
 
-### B1. Głosy pl i en albo świadoma decyzja „1.0 z dymkami”
+### B1. Głosy pl i en albo świadoma decyzja „1.0 z dymkami” — ✅ ROZSTRZYGNIĘTE: z dymkami (decyzja 1)
 - **Co:** `VOICES` jest puste (`npm run scenarios`: „0 voice files”). Wszystkie kwestie Pana Sowy i zwierzątek są
   w dymkach z tekstem. Dziecko 2–6 lat ich nie przeczyta, więc dziś aplikacja działa tylko z rodzicem, który czyta na głos.
 - **Dlaczego:** `docs/RELEASE-1.0.md` §2 i §7 mówią wprost, że wydanie potrzebuje nagrań pl i en. BRAND §3 (UI dla
@@ -93,13 +111,13 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
   (mp4 ≤ 10 MB do ASC). Lista E2E z ⬜ i „D” w `docs/E2E.md` (LIFE-01…05, A11Y-02 VoiceOver).
 - **Wysiłek:** M. **Kto:** Claude (build) + Bob (test na telefonie, nagranie).
 
-### B8. Pierwsze wydanie = jaka wersja?
+### B8. Pierwsze wydanie = jaka wersja? — ✅ ROZSTRZYGNIĘTE: 1.0.0, `--version 1.0.0` (decyzja 4)
 - **Co:** `studio release` zawsze podbija wersję: z `1.0.0` w `app.json` zrobi **1.0.1**. Dokumenty mówią o „1.0”.
   Jeśli ma być 1.0.0: `studio release dobranoc ios --version 1.0.0`. Pierwsza wersja nie ma What's New (Apple), studio
   to wie (`store/whats-new.json` → `unreleased` zostanie zapisane, ale nie trafi do ASC).
 - **Wysiłek:** S. **Kto:** Bob (decyzja), Claude (komenda przy buildzie).
 
-### B9. Kategoria Kids: przedział wieku
+### B9. Kategoria Kids: przedział wieku — ✅ ROZSTRZYGNIĘTE: 5 i mniej (decyzja 2)
 - **Co:** aplikacja jest dla 2–6 lat, Apple ma przedziały „5 i mniej” i „6–8”. W szkicu `store.config.json` jest
   `kidsAgeBand: FIVE_AND_UNDER` (jak Kolorowanki). Pytanie 7 z CONCEPT §11 jest formalnie otwarte.
 - **Wysiłek:** S. **Kto:** Bob.
@@ -108,7 +126,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
 
 ## SHOULD — przed 1.0, jeśli się da
 
-### S1. Ekran gaśnie w trakcie wieczoru
+### S1. Ekran gaśnie w trakcie wieczoru — ✅ ZROBIONE (decyzja 3)
 - **Co:** aplikacja nie trzyma ekranu włączonego. Chwila zasypiania po każdym zwierzątku trwa 25–35 s bez dotyku,
   niebo dobranocne ok. 86 s. Przy blokadzie ekranu 30 s (domyślnie w trybie oszczędzania baterii) telefon może się
   zablokować w środku wieczoru, a kołysanka wtedy milknie (brak dźwięku w tle, świadomie).
@@ -117,7 +135,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
   To pytanie 6 z CONCEPT §11 („grać w tle czy trzymać ekran włączony i przyciemniony?”).
 - **Wysiłek:** S (+ nowy build DEV). **Kto:** Bob (decyzja) + Claude.
 
-### S2. „Zacznij od nowa” bez potwierdzenia
+### S2. „Zacznij od nowa” bez potwierdzenia — ✅ ZROBIONE: łagodne drugie stuknięcie „Na pewno? Dotknij jeszcze raz” (6 s), bez systemowego okna; flowy `settings/08`, `09` stukają dwa razy
 - **Co:** jedno stuknięcie od razu kasuje spotkane zwierzątka i dzisiejsze fakty. Kolorowanki pytają „Na pewno?”.
   Jest za bramką, więc dziecko tego nie zrobi, ale rodzic może przez pomyłkę.
 - **Gdzie:** `src/app/grown-ups.tsx` (`setting-reset`). Nie zmieniałem, bo flowy Maestro innych agentów stukają raz
@@ -132,7 +150,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
   przed buildem sklepowym, ale po zakończeniu pracy agentów E2E (zmiana RN wymaga nowych buildów natywnych).
 - **Wysiłek:** S–M. **Kto:** Claude.
 
-### S4. Nazwa pod ikoną i nazwa angielska
+### S4. Nazwa pod ikoną i nazwa angielska — ✅ ROZSTRZYGNIĘTE: pod ikoną „Dobranoc” (decyzja 4)
 - **Co:** `name` „Dobranoc, zwierzątka” (20 znaków) jest też nazwą pod ikoną; iOS pokaże „Dobranoc, zwie…”. Można
   zostawić pełną nazwę w sklepie, a pod ikoną dać „Dobranoc” (`ios.infoPlist.CFBundleDisplayName`, Android osobno).
   Nazwa w sklepie en: w szkicu „Dobranoc – Goodnight Animals” (pytanie 9 z CONCEPT §11, wzór Kolorowanek).
@@ -146,7 +164,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
   słowa kluczowe ≤ 100, opis ≤ 4000, notatka 3475/4000).
 - **Wysiłek:** S. **Kto:** Bob.
 
-### S6. Długość krótkiego wieczoru
+### S6. Długość krótkiego wieczoru — przeliczone 2026-12-10: `LAMBS` z pomiarów (krótki ≈ 7 min z owieczkami), zob. RELEASE-1.0 §4
 - **Co:** zmierzone (RELEASE-1.0 §4): krótko 5 min 47 s (z gwiazdkami), długo 10 min 2 s. Cel Boba z 2026-12-09:
   „cały wieczór 8–10 min; krótko ok. 6–8”. Krótki wieczór z gwiazdkami jest tuż pod 6 min (owieczki liczą się
   pod cel 7 min, gwiazdki nie). Bez głosów to i tak przybliżenie (B1). Nic nie zmieniałem (czasy to decyzja Boba).
@@ -160,7 +178,7 @@ są zatwierdzone w bibliotece. Do zgłoszenia brakuje głównie rzeczy wokół a
   na 1.0 (wtedy bez zrzutów iPada, ale iPad pokaże powiększoną wersję iPhone'a).
 - **Wysiłek:** M. **Kto:** Claude (agenci E2E), Bob (decyzja, jeśli iPad ma poczekać).
 
-### S8. Dokumenty E2E i karta studia
+### S8. Dokumenty E2E i karta studia — E2E.md poprawione („Pana Sowy”); karta studia: zostaje dla studia
 - **Co:** `docs/E2E.md` (E2E-START-02) cytuje stary tekst „Dotknij Pana Sowę…” (poprawiony w aplikacji na „Pana
   Sowy”). `STUDIO.md` i `apps.json` (`notes`, `summary`) mówią jeszcze o Skii 2.14 i „prototypie”.
 - **Wysiłek:** S. **Kto:** Claude (E2E.md: agenci E2E; `apps.json` przy wydaniu robi studio).

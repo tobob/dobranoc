@@ -28,12 +28,13 @@ Status column: ✅ implemented and passing, ⬜ to implement (the workstreams at
 | `-dobranocFast N` | story waits N× faster (bubble lines, pauses, sleep beat, goodnight timeline); animations keep their speed |
 | `-dobranocLambs N` | sheep ending flock (3…9) instead of the time-based count |
 | `-dobranocRun <id>` | tag written in the `launch` line (the runner tells launches apart) |
+| `-dobranocNoDevTools 1` | React DevTools' commit hooks off (the soak): in DEV its backend keeps every Skia node it has seen (`publicInstanceToDevToolsInstanceMap`), ≈ 25 MB of JS heap per evening that a release build never has |
 | existing | `-dobranocAuto evening\|choose\|goodnight\|none`, `-dobranocAnimal a -dobranocVariant v`, `-dobranocEnding sheep\|stars`, `-dobranocAnimals N`, `-dobranocPace x` (autoplay tap gaps; 0.5 = twice as fast), `-dobranocRelease 1`, `-dobranocLang pl\|en`, `-dobranocNight 0…1`, `-dobranocTilt sweep`, `-dobranocScreen valley\|grown-ups`, `-dobranocNoHMR 1`, `-dobranocAudioTest 1\|pickTap\|fence` |
 | `-RCT_jsLocation localhost:8097` | (React Native) load the bundle from Metro on port 8097, so e2e never fights another agent's Metro |
 
 **Probe `stage` values:** `enter` (the animal walks in) → per step `intro` (its lines) → `mech` (waiting for the child) → `fact` → … → `sleep` (yawn, goodnight line) → `beat` (falling-asleep moment) → `finished`. `step` = `<index from 1>:<mechanic>` over the variant's steps plus the engine's ritual star (`lights`) when the story does not end with lights. `answer`/`wrong` = card key to tap (find, hide, sort, match, sequence). `night=dim` = the goodnight screen has sunk to dark (the evening is over).
 
-**testIDs:** `owl` (Pan Sowa at sunset), `grownups-corner`, `valley-button`, `card-<key>` (every card: choice cards = animal id, options, baskets, pairs, sequence pictures, count items, lights), `mech-stroke`, `mech-touch` + `touch-target` / `touch-target-done` (the part's spot), `mech-lights` + `light-<i>` / `light-<i>-on`, `fence-lamb`, `valley-<animalId>`, `valley-back`. Grown-ups and gate (committed by the language agent, ea280cd): `grownups-screen`, `grownups-close`, `setting-lang-auto|pl|en`, `setting-length-short|long`, `setting-music`, `setting-sounds`, `setting-reset`, `setting-tilt-on|off`, `setting-lowpower-auto|on|off`, `gate`, `gate-hold`, `gate-question`, `gate-answer-<n>`, `gate-cancel`.
+**testIDs:** `owl` (Pan Sowa at sunset), `grownups-corner`, `valley-button`, `card-<key>` (every card: choice cards = animal id, options, baskets, pairs, sequence pictures, lights), `count-item-<i>` / `count-target` (count: each thing, and where they go), `stage-animal` (the story animal's picture box, not touchable: Maestro taps / drop point), `mech-stroke`, `mech-touch` + `touch-target` / `touch-target-done` (the part's spot), `mech-lights` + `light-<i>` / `light-<i>-on`, `fence-lamb`, `valley-<animalId>`, `valley-back`. Grown-ups and gate (committed by the language agent, ea280cd): `grownups-screen`, `grownups-close`, `setting-lang-auto|pl|en`, `setting-length-short|long`, `setting-music`, `setting-sounds`, `setting-reset`, `setting-tilt-on|off`, `setting-lowpower-auto|on|off`, `gate`, `gate-hold`, `gate-question`, `gate-answer-<n>`, `gate-cancel`.
 
 ### Commands
 
@@ -63,7 +64,7 @@ everything the autoplay can reach.
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-START-01 | fresh install / `-dobranocReset 1` | launch | splash fades, sunset meadow, Pan Sowa dozing, no permission dialog of any kind (no notifications, mic, tracking, location) | H `start-choose` (phase=sunset, sowa=asleep) + S + D (fresh install on device: no system dialog) | ✅ H |
-| E2E-START-02 | as 01 | wait 2 s | the hint line „Dotknij Pana Sowę, żeby go obudzić” fades in under the owl, the owl glows softly | S (screenshot) ; M (probe sowa=asleep; text is hidden from a11y) | ✅ S |
+| E2E-START-02 | as 01 | wait 2 s | the hint line „Dotknij Pana Sowy, żeby go obudzić” fades in under the owl, the owl glows softly | S (screenshot) ; M (probe sowa=asleep; text is hidden from a11y) | ✅ S |
 | E2E-START-03 | as 01 | wait ~5 s without touching | the little hand taps on the owl (probe `hand=1`) | H (`start-choose` sees hand=1 in history) / M | ⬜ |
 | E2E-START-04 | as 01 | — | the night bed (crickets, wind) plays softly before the first touch, music never loud | D (+ `-dobranocAudioTest 1` log) | ⬜ |
 | E2E-START-05 | as 01 | tap the owl | he wakes (eyes open, wow), hint + hand go, dusk music crossfades in, he says hello + the sunset line, then the choice | M `01-start-wake-pick` ; H (autoplay wake) | ✅ H / ⬜ M |
@@ -156,7 +157,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-MECH-TOUCH-03 | touch (n hops) | kangaroo.skoki (2) | tap the body n times (> HOP_GAP apart) | a hop and a counted number per touch, done after n | M | ⬜ |
 | E2E-MECH-TOUCH-04 | touch | bob.feathers (tail), bullfinch.scarf (beak), koala.liscie (ear), arcticfox.tail | tap `touch-target` | the right part answers (wiggle) | M | ⬜ |
 | E2E-MECH-COUNT-01 | count | squirrel.count (1) | tap each item | the voice counts 1…n in the right gender, all gathered, done | M | ⬜ |
-| E2E-MECH-COUNT-02 | count | bees.home (2) | drag items to the hive target | snaps in; dropped in the tray: floats back | M | ⬜ |
+| E2E-MECH-COUNT-02 | count | bees.home (2) | drag items to the hive target | snaps in (the bees' own hive on the stage: no second hive in the tray, 2026-12-10); dropped in the tray: floats back | M | ⬜ |
 | E2E-MECH-COUNT-03 | count aloft | whale.bubbles, snowman.stars | — | bubbles/flakes float in the sky beside the animal, not in the tray | S | ⬜ |
 | E2E-MECH-FIND-01 | find | squirrel.home (1) | tap `card-<answer>` | sparkle, right line, done | M | ⬜ |
 | E2E-MECH-FIND-02 | find | squirrel.home (1) | tap `card-<wrong>` once | gentle "hmm… może inny?", `tries=1`, think face | M `04` | ⬜ |
@@ -175,7 +176,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-MECH-LIGHTS-01 | lights off | edyta.blanket (6), horse.doze, firefly.light | tap `light-<i>` each | goes out, voice counts, done | M | ⬜ |
 | E2E-MECH-LIGHTS-02 | lights on | firefly.light (2), snowman.stars (2) | sweep a finger across the stars | every star passed lights up | M (swipe over `mech-lights`) | ⬜ |
 | E2E-MECH-LIGHTS-03 | lights | any | wait 4.5 s | the next light glows, a touch glow on it, the owl says „Popatrz…” once | M (hand=1) | ⬜ |
-| E2E-MECH-LIGHTS-04 | ritual star | every story not ending with lights | — | one star „Zapalmy gwiazdkę na dobranoc” after the last step | H (step `+lights` in every `var-*`) | ✅ (in H var suites) |
+| E2E-MECH-LIGHTS-04 | ritual star | every story not ending with lights | — | one star „Zapalmy gwiazdkę na dobranoc” after the last step; underwater (the sea's stories) a glowing jellyfish „Niech meduza zaświeci na dobranoc” instead (2026-12-10) | H (step `+lights` in every `var-*`) | ✅ (in H var suites) |
 | E2E-MECH-SAY-01 | say | any | — | no interaction, lines then next step | H | ✅ |
 | E2E-MECH-ALL-01 | all | any card mechanic | count the choices on screen | ≤ 4 | U `quiz.test` + S | ✅ U |
 
@@ -268,7 +269,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-SET-06 | grown-ups | `setting-lowpower-on/off/auto` | fewer particles/layers when on; auto = off on iOS, on on Android | M + S | ⬜ |
 | E2E-SET-07 | grown-ups | `setting-lang-en`, close | the whole app (hint, bubbles, captions, gate) in English at once; `-auto` back to the phone's | M + H (`-dobranocLang`) | ⬜ |
 | E2E-SET-08 | lang chosen | reset | language back to automatic, other settings stay | M | ⬜ |
-| E2E-SET-09 | after an evening | `setting-reset` | „Gotowe. Dolina jest znów świeża.”; met animals and tonight's facts gone; the valley all misty | M | ⬜ |
+| E2E-SET-09 | after an evening | `setting-reset` twice (the first tap only asks „Na pewno? Dotknij jeszcze raz”, for 6 s) | „Gotowe. Dolina jest znów świeża.”; met animals and tonight's facts gone; the valley all misty | M | ⬜ |
 | E2E-SET-10 | grown-ups | `grownups-close` | back to the same phase of the evening, nothing restarted | M | ⬜ |
 | E2E-SET-11 | each setting | relaunch | persisted (expo-sqlite kv) | M | ⬜ |
 
@@ -282,6 +283,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-LIFE-04 | sunset | lock the phone 1 min | returns asleep owl, night bed resumes softly | D | ⬜ |
 | E2E-LIFE-05 | an incoming call / Siri | — | audio pauses and resumes; app state kept | D | ⬜ |
 | E2E-LIFE-06 | kill mid-evening | relaunch | starts at sunset of the same evening (same offer), memory of asleep animals kept | H | ✅ H `life-kill-relaunch` (killed at a mechanic: sunset again, same offer) |
+| E2E-LIFE-07 | an evening without touches (Bob 2026-12-10) | wake Pan Sowa, let the evening play | the screen stays on from the wake until the goodnight sky has dimmed (`expo-keep-awake`, probe `keep=1`), then may sleep (`keep=0`); off on the sunset screen, in the grown-ups area / valley and in the background | H `evening-short` (keep=1 only after sowa=awake, keep=0 after night=dim) + D (auto-lock 30 s on a phone) | ✅ H / ⬜ D |
 
 ## 13. Audio — E2E-AUDIO (as far as testable)
 
@@ -317,7 +319,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-OFF-03 | app.json | — | no permissions requested (no mic, camera, location, tracking; Android no INTERNET-dependent features) | U `offline-privacy.test` (app.json, privacy manifest, expo-audio without mic, Android blocked permissions, no analytics/ads SDKs, generated Info.plist/Manifest) | ✅ U |
 | E2E-STAB-01 | every H/M run | — | `e2e-errors = 0` (console.error, uncaught) | H, M (every flow ends with it) | ✅ H |
 | E2E-STAB-02 | every H/M run | — | no red box / LogBox fatal | H (errors), S | ✅ H |
-| E2E-STAB-03 | 20 evenings back to back (`npm run e2e` loop, different dates) | — | no crash, no memory growth that stalls | H (soak) | ❌ H `soak` (8 evenings in one process, DEV `-dobranocSoak 8`): no errors, no freeze, but the JS heap grows ≈ 35 MB per evening (live 104 → 384 MB, RSS 0.9 → 1.3 GB after 8 evenings); idle on the goodnight sky it stays flat (≈ 44 MB). A leak per story/scene, open: needs a Hermes heap snapshot and a Release-build check |
+| E2E-STAB-03 | 20 evenings back to back (`npm run e2e` loop, different dates) | — | no crash, no memory growth that stalls | H (soak) | ✅ H `soak` (8 evenings in one process, DEV `-dobranocSoak 8 -dobranocNoDevTools 1`): JS heap flat, 55 → 64 MB (first vs last quarter; every evening 37–48 MB at its lowest, max 94), RSS 0.8–0.9 GB flat. Was (2026-12-10 morning) ≈ +35 MB per evening (104 → 384 MB, RSS 0.9 → 1.3 GB). Two causes found with Hermes heap snapshots over CDP: (1) **app, every build**: a component's own closure passed to `scheduleOnRN` from a gesture worklet (Card's `tapped/lifted/dropped`, Lights, Stroke, Touch) was held by native code for good (a cycle through react-native-worklets' remote-function cache): 170 cards an evening with their whole stage never freed → `src/engine/jsCall.ts` (worklets call one module-level dispatcher with a number); measured with DevTools off (what a release build sees), without this fix the heap still grew ≈ 14 MB an evening (lowest 48 → 100 MB over 5 evenings), with it flat; (2) **DEV only**: React DevTools' backend keeps every Skia node it has seen (`publicInstanceToDevToolsInstanceMap`), ≈ 25 MB an evening; a release build has no DevTools hook, the soak turns its commit hooks off |
 | E2E-STAB-04 | no GPU (`gpuOk` false) | DEV force | the calm plain-view fallback, grown-ups corner works | S (DEV flag needed) | ✅ H `gpu-fallback` (DEV `-dobranocNoGpu 1`: `gpu=fallback`, lullaby (fixed: it played the sunset bed), grown-ups route opens) / ⬜ S |
 | E2E-PERF-01 | sim, autoplay evening | measure JS/UI frame drops (`useFrameCallback` dt > 50 ms counter in the probe) | ≤ 1 % long frames, no stall > 500 ms (the pick → tap freeze regression) | H (probe `stalls`) | ✅ H `perf-evening` (0–0.05 % long frames, worst UI frame 42–390 ms) and every suite fails on `stall=` (UI frame > 500 ms or JS blocked > 1.5 s; JS 0.5–1.5 s logged as `jsSlow`: scene mounts in a DEV build take 0.5–0.9 s). A stall while other simulators run or the host load is > 1.5/core is retried once (another agent's `simctl io` froze our frames for 15–30 s) |
 | E2E-PERF-02 | older iPhone / Android mid-range | full evening | smooth enough, low power helps | D | ⬜ |

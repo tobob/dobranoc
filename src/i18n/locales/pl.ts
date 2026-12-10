@@ -20,7 +20,9 @@ const pl: Locale = {
     'grownups.sound': 'Dźwięk',
     'grownups.music': 'Muzyka',
     'grownups.sounds': 'Odgłosy',
-    'grownups.soundNote': 'Podświetlone = włączone. Głosy zostają zawsze. Dźwięk wycisza też przełącznik w telefonie.',
+    'grownups.soundNote': 'Podświetlone = włączone. Dźwięk wycisza też przełącznik w telefonie.',
+    // only while the language has recorded voices (1.0 ships with speech bubbles, Bob 2026-12-10)
+    'grownups.soundVoices': 'Głosy zostają zawsze.',
     'grownups.tilt': 'Ruch przy przechylaniu',
     'grownups.on': 'Włączony',
     'grownups.off': 'Wyłączony',
@@ -35,6 +37,7 @@ const pl: Locale = {
     'grownups.reset': 'Zacznij od nowa',
     'grownups.resetNote': 'Zapomina spotkane zwierzątka i dzisiejsze fakty na tym urządzeniu.',
     'grownups.resetDone': 'Gotowe. Dolina jest znów świeża.',
+    'grownups.resetConfirm': 'Na pewno? Dotknij jeszcze raz',
     'grownups.privacy': 'Wszystko zostaje na tym urządzeniu: bez internetu, bez reklam, bez śledzenia.',
     'grownups.check': 'do sprawdzenia',
     'sowa.wakeHint': 'Dotknij Pana Sowy, żeby go obudzić',

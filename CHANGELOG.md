@@ -10,6 +10,9 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 - An app left open overnight on the dimmed goodnight sky starts tonight's evening at sunset when it comes back the next day (after 6:00), instead of staying on yesterday's dark screen. Within the same evening it still carries on where it was.
 - Polish wake hint: "Dotknij Pana Sowy, żeby go obudzić" (was "Pana Sowę").
+- A long session no longer grows in memory: every card, light and stroke area of every story stayed in memory with its stage (a gesture callback held by native code), about 14 MB more after each evening; now the memory stays flat over 8 evenings in a row.
+- Story fixes from the frame review: the seahorse peeks out from behind its stone (the text said grass); the whale's stories light glowing jellyfish under water instead of stars, and the goodnight light of every sea story is a jellyfish; the octopus's colour choice now dyes its cloud duvet pink or blue; the bees fly into their own hive on the stage instead of a second hive in the tray; the arctic fox's three snowflakes land on its tail.
+- The sheep count fits the evening again: the flock is sized from measured times (a lamb takes about 15 s at a child's pace, not 9 s), so a short evening with the sheep lasts about 7 minutes instead of hitting the 9-lamb cap.
 
 ### Changed
 
@@ -34,6 +37,11 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Drawing moved to React Native Skia 3 (`react-native-skia` 3.14, Graphite on Metal/Vulkan). Android now needs API 26+ with Vulkan 1.1.
 
 ### Added
+
+- The screen stays on during the evening, from waking Pan Sowa until the goodnight sky has sunk to dark (then it may sleep); never on the start screen, in the grown-ups area or in the background (Bob, 2026-12-10).
+- "Start over" in the grown-ups area asks once more ("Sure? Tap once more") before it forgets the animals met.
+- The name under the app icon is "Dobranoc"; the stores keep the full name.
+- Card titles in the grown-ups area stop growing at 1.7× the text size, so the largest text sizes no longer break words in two.
 
 - For grown-ups: "How it works" (the evening explained for a parent, with a note to read the speech bubbles aloud while a language has no recorded voices) and "About and privacy" (the version, what stays on the device, the privacy policy address and the source code, as plain text: nothing links out of the app). Drafts for Bob.
 - If something on a screen fails while drawing, the child sees a calm night with the lullaby and a quiet "Try again" instead of a blank screen (Expo Router error boundaries).

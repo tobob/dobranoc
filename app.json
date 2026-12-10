@@ -136,7 +136,8 @@
           "enableBackgroundRecording": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      ["./plugins/with-icon-name", { "name": "Dobranoc" }]
     ],
     "experiments": {
       "typedRoutes": true,
