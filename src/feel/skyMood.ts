@@ -118,10 +118,6 @@ function dayOf(date: string): number {
   const [y, m, d] = date.split('-').map(Number);
   return Math.floor(Date.UTC(y || 2026, (m || 1) - 1, d || 1) / DAY);
 }
-const winterOf = (date: string) => {
-  const m = Number(date.split('-')[1]);
-  return m === 12 || m === 1 || m === 2;
-};
 
 /** the moods of the round that holds `day`, shuffled by the round's number */
 function roundOf(day: number, winter: boolean): { order: MoodId[]; i: number } {
@@ -139,14 +135,31 @@ function rawMood(day: number, winter: boolean): MoodId {
   const { order, i } = roundOf(day, winter);
   return order[i]!;
 }
-/** the mood of an evening: dealt from the round, and never the same as the evening before */
+const winterDay = (day: number) => [12, 1, 2].includes(new Date(day * DAY).getUTCMonth() + 1);
+/** the first evening of the deal (2024-01-01); the chain of evenings is walked from here */
+const DEAL_START = 19723;
+/** the moods dealt so far, from DEAL_START on (index = day − DEAL_START) */
+const chain: MoodId[] = [];
+/**
+ * The mood of an evening: dealt from the round, and never the same as the evening before. The evening before may
+ * itself have been moved on (or sit in another month, where snow joins or leaves the deck), so the chain of evenings is
+ * walked from the start of the deal (and kept): a dealt mood that repeats yesterday's takes the next card of its round.
+ */
 export function moodOf(date: string): MoodId {
   const day = dayOf(date);
-  const winter = winterOf(date);
-  const m = rawMood(day, winter);
-  if (m !== rawMood(day - 1, winter)) return m;
-  const { order, i } = roundOf(day, winter);
-  return order[(i + 1) % order.length]!;
+  if (day <= DEAL_START) return rawMood(day, winterDay(day));
+  if (!chain.length) chain.push(rawMood(DEAL_START, winterDay(DEAL_START)));
+  for (let d = DEAL_START + chain.length; d <= day; d++) {
+    const prev = chain[chain.length - 1];
+    const winter = winterDay(d);
+    let m = rawMood(d, winter);
+    if (m === prev) {
+      const { order, i } = roundOf(d, winter);
+      m = order[(i + 1) % order.length]!;
+    }
+    chain.push(m);
+  }
+  return chain[day - DEAL_START]!;
 }
 
 const devArg = (k: string) => (__DEV__ && Platform.OS === 'ios' ? (Settings.get(k) as string | undefined) : undefined);
