@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * App Store screenshots (store/screenshots/<locale>/<device>/NN-<id>.png), in two steps:
+ * App Store screenshots (store/screenshots/<locale>/<device>/NN-<id>.jpg), in two steps:
  *
  *   node tools/store/screenshots.mjs capture --device iphone|ipad --lang pl|en [scene…]
  *       boots ONE simulator of ours (iPhone 17 Pro Max 1320×2868 or iPad Pro 13" 2064×2752), launches the DEV app
@@ -8,6 +8,8 @@
  *       every few seconds into tools/store/.out/<device>-<lang>/<scene>/NNN.png. No `-dobranocE2E`: the probe would
  *       draw its tiny texts in a corner. The status bar is overridden (9:41, full battery). The simulator is shut down
  *       at the end. Metro must run (`npx expo start --port 8099`, or --port).
+ *       Retake one moment densely: `capture … sheep --from 10 --n 14 --every 1 --retake r1` (→ <scene>-r1/). The Dynamic
+ *       Island pill shows up in some simulator frames (system UI, not the app): pick frames without it.
  *   node tools/store/screenshots.mjs compose --device iphone|ipad --lang pl|en
  *       puts the frames picked in tools/store/picks.json on a calm night background with a short caption (CAPTIONS
  *       below, BRAND §3/§11: 3–5 words, Nunito 900, cream on night) through headless Chrome, at the exact App Store
@@ -35,6 +37,11 @@ const opt = (k, d) => {
 const DEVICE = opt('--device', 'iphone');
 const LANG = opt('--lang', 'pl');
 const PORT = Number(opt('--port', 8099));
+// retakes: shoot one scene densely around a moment (e.g. --from 10 --n 14 --every 1); the frames go to <scene>-<tag>
+const FROM = opt('--from', undefined);
+const N = opt('--n', undefined);
+const EVERY = opt('--every', undefined);
+const RETAKE = opt('--retake', undefined);
 const [MODE, ...SCENES] = argv;
 
 const DEVICES = {
@@ -79,7 +86,7 @@ const CAPTIONS = {
     edyta: 'A blanket for Edyta',
     hedgehog: 'True facts about sleep',
     whale: 'True facts about sleep',
-    firefly: 'Simple one-finger games',
+    firefly: 'Simple games for one finger',
     sheep: 'Counting sheep with Edyta',
     stars: 'Lighting stars for goodnight',
     sky: 'An evening that ends',
@@ -128,10 +135,22 @@ async function capture() {
   const pick = SCENES.length ? SCENES : Object.keys(SCENES_ALL).filter((s) => s !== 'valley');
   boot();
   try {
+    // warm-up: the first boot of a new simulator keeps its Apple-logo screen for a while, and the first launch makes
+    // Metro build the bundle; wait until the app has drawn a non-black frame
+    sh('xcrun', ['simctl', 'launch', udid, BUNDLE, '-RCT_jsLocation', `localhost:${PORT}`, '-dobranocAuto', 'none', '-dobranocLang', LANG]);
+    const probe = join(OUT, 'warm.png');
+    for (let i = 0; i < 40; i++) {
+      await sleep(5000);
+      sh('xcrun', ['simctl', 'io', udid, 'screenshot', probe]);
+      const mean = Number(sh('magick', [probe, '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:']));
+      if (mean > 0.15) break;
+    }
+    await sleep(5000);
     for (const id of pick) {
-      const s = SCENES_ALL[id];
-      if (!s) throw new Error(`unknown scene ${id} (${Object.keys(SCENES_ALL).join(' ')})`);
-      const dir = join(OUT, `${DEVICE}-${LANG}`, id);
+      const base = SCENES_ALL[id];
+      if (!base) throw new Error(`unknown scene ${id} (${Object.keys(SCENES_ALL).join(' ')})`);
+      const s = { ...base, from: FROM ? Number(FROM) : base.from, n: N ? Number(N) : base.n, every: EVERY ? Number(EVERY) : base.every };
+      const dir = join(OUT, `${DEVICE}-${LANG}`, RETAKE ? `${id}-${RETAKE}` : id);
       rmSync(dir, { recursive: true, force: true });
       mkdirSync(dir, { recursive: true });
       const args = {
@@ -150,13 +169,13 @@ async function capture() {
       for (let i = 0; i < s.n; i++) {
         const at = t0 + (s.from + i * s.every) * 1000;
         if (Date.now() < at) await sleep(at - Date.now());
-        sh('xcrun', ['simctl', 'io', udid, 'screenshot', join(dir, `${String(i + 1).padStart(3, '0')}.png`)]);
+        sh('xcrun', ['simctl', 'io', udid, 'screenshot', '--mask=ignored', join(dir, `${String(i + 1).padStart(3, '0')}.png`)]);
       }
       // a contact sheet to pick from
       const frames = readdirSync(dir).filter((f) => f.endsWith('.png')).sort();
       sh('montage', [...frames.map((f) => join(dir, f)), '-label', '%t', '-pointsize', '18', '-fill', '#ddd', '-background', '#222',
-        '-tile', DEVICE === 'ipad' ? '6x' : '8x', '-geometry', DEVICE === 'ipad' ? '300x+4+4' : '220x+4+4', join(OUT, `${DEVICE}-${LANG}`, `${id}.sheet.jpg`)]);
-      console.log(`${id}: ${frames.length} frames → ${join(OUT, `${DEVICE}-${LANG}`, `${id}.sheet.jpg`)}`);
+        '-tile', DEVICE === 'ipad' ? '6x' : '8x', '-geometry', DEVICE === 'ipad' ? '300x+4+4' : '220x+4+4', `${dir}.sheet.jpg`]);
+      console.log(`${id}: ${frames.length} frames → ${dir}.sheet.jpg`);
     }
   } finally {
     terminate();
@@ -206,19 +225,24 @@ function compose() {
   const tmp = join(OUT, 'compose');
   mkdirSync(tmp, { recursive: true });
   picks.forEach(({ scene, frame, caption }, i) => {
-    const src = frame.startsWith('/') ? frame : join(OUT, `${DEVICE}-${LANG}`, scene, frame);
+    // `frame` is "NNN.png" in the scene's folder, or "<folder>/NNN.png" for a retake (e.g. "sheep-r1/012.png")
+    const src = frame.startsWith('/') ? frame : frame.includes('/') ? join(OUT, `${DEVICE}-${LANG}`, frame) : join(OUT, `${DEVICE}-${LANG}`, scene, frame);
     const html = join(tmp, `${DEVICE}-${LANG}-${i}.html`);
     writeFileSync(html, page(src, caption ?? CAPTIONS[LANG][scene]));
-    const png = join(dest, `${String(i + 1).padStart(2, '0')}-${scene}.png`);
+    const png = join(tmp, `${DEVICE}-${LANG}-${i}.png`);
+    const jpg = join(dest, `${String(i + 1).padStart(2, '0')}-${scene}.jpg`);
+    rmSync(png, { force: true });
     const r = spawnSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
       `--user-data-dir=${join(tmp, 'chrome-profile')}`, '--force-device-scale-factor=1', `--window-size=${D.w},${D.h}`,
       '--default-background-color=00000000', '--virtual-time-budget=3000', `--screenshot=${png}`, pathToFileURL(html).href], { encoding: 'utf8' });
-    if (r.status !== 0 || !existsSync(png)) throw new Error(`chrome failed for ${scene}: ${r.stderr.slice(-400)}`);
-    // App Store wants no alpha channel
-    sh('magick', [png, '-background', '#221E33', '-alpha', 'remove', '-alpha', 'off', '-strip', png]);
-    const size = sh('magick', ['identify', '-format', '%wx%h', png]);
-    if (size !== `${D.w}x${D.h}`) throw new Error(`${png} is ${size}, wanted ${D.w}x${D.h}`);
-    console.log(`${png} (${size})`);
+    // headless Chrome sometimes exits non-zero on teardown after writing the file: the fresh file is what counts
+    if (!existsSync(png)) throw new Error(`chrome failed for ${scene}: ${r.stderr.slice(-400)}`);
+    // App Store: RGB without alpha; JPEG q92 keeps the gradients clean at ~1 MB (a PNG is ~5 MB)
+    sh('magick', [png, '-background', '#221E33', '-alpha', 'remove', '-alpha', 'off', '-strip', '-colorspace', 'sRGB',
+      '-sampling-factor', '4:4:4', '-quality', '92', jpg]);
+    const size = sh('magick', ['identify', '-format', '%wx%h', jpg]);
+    if (size !== `${D.w}x${D.h}`) throw new Error(`${jpg} is ${size}, wanted ${D.w}x${D.h}`);
+    console.log(`${jpg} (${size})`);
   });
 }
 

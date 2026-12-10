@@ -1,0 +1,18 @@
+{
+  "iphone-pl": [
+    { "scene": "wake", "frame": "001.png" },
+    { "scene": "choose", "frame": "002.png", "caption": "Dziecko samo wybiera zwierzątko" },
+    { "scene": "edyta", "frame": "009.png", "caption": "Kocyk i prawdziwy fakt o śnie" },
+    { "scene": "hedgehog", "frame": "016.png", "caption": "Proste zabawy jednym palcem" },
+    { "scene": "sheep", "frame": "sheep-r1/004.png" },
+    { "scene": "sky", "frame": "006.png" }
+  ],
+  "iphone-en": [
+    { "scene": "wake", "frame": "wake-r1/003.png" },
+    { "scene": "choose", "frame": "wake-r1/006.png", "caption": "Your child picks the animal" },
+    { "scene": "edyta", "frame": "009.png", "caption": "A blanket and a true sleep fact" },
+    { "scene": "hedgehog", "frame": "018.png", "caption": "Simple games for one finger" },
+    { "scene": "sheep", "frame": "sheep-r1/007.png" },
+    { "scene": "sky", "frame": "005.png" }
+  ]
+}
