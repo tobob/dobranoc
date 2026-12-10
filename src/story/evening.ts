@@ -2,7 +2,7 @@
  * The evening (docs/scenarios/WORLD.md §2) as a small state machine — pure functions, the screen only renders:
  *
  *   sunset ─wake→ choose (Pan Sowa offers 2–3) ─pick→ story (one variant: steps, fact, yawn, sleep, sky one step darker)
- *     └─ storyDone → choose (the sleepy animal recommends friends, Sowa adds one) … 3 (short) / 5 (long) animals
+ *     └─ storyDone → choose (the sleepy animal recommends friends, Sowa adds one) … 2 (short) / 4 (long) animals
  *     └─ ending (counting sheep with Edyta, or the stars' lullaby — alternating) → goodnight (the app falls asleep).
  *
  * Picks are seeded by the evening's date, so reopening the app tonight offers the same animals. Pan Sowa prefers

@@ -1,13 +1,13 @@
 /**
  * The evening, screen by screen (docs/scenarios/WORLD.md §2): Pan Sowa at sunset → the choice → an animal's story
- * → its friends → … 3 or 5 animals → an ending → the app falls asleep. State: src/story/evening.ts (pure);
+ * → its friends → … 2 or 4 animals → an ending → the app falls asleep. State: src/story/evening.ts (pure);
  * memory (met animals, tonight's facts): src/story/memory.ts. Every change of screen is a slow fade.
  *
  * DEV (no effect in release) — see src/app/index.tsx for the launch arguments that auto-play it for screenshots.
  */
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -81,6 +81,17 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   useEffect(() => {
     if (DEV_SOAK > 1) report({ soak: `${soak.current}/${DEV_SOAK}` });
   }, [ev.date]);
+  // A new day while the app slept in the background (left open on the dimmed goodnight sky overnight, or in the middle
+  // of an evening): back in the foreground after 6:00 the next day (eveningDate), tonight's evening starts at sunset
+  // instead of yesterday's dark screen. Within the same evening it carries on where it was (E2E-LIFE-03).
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s !== 'active') return;
+      const today = eveningDate();
+      setEv((e) => (e.date === today ? e : startEvening(today, getMemory())));
+    });
+    return () => sub.remove();
+  }, []);
   // no GPU for Skia (react-native-skia 3 on a device without Vulkan 1.1): every canvas would stay blank and the
   // child gets the calm plain-view night instead (GpuFallback, with the lullaby); DEV `-dobranocNoGpu 1` forces it
   const [gpu] = useState(() => !DEV_NO_GPU && gpuOk());
@@ -119,9 +130,10 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     ambient.set(ambient.get() + dt * ambientSpeed(CALM.get()));
   });
   const night = useSharedValue(dev?.night ?? (ev.phase.k === 'goodnight' ? 0.97 : nightOf(ev)));
-  // DEV soak: the next evening starts at dusk again
+  // a new evening in the same process (a new day back from the background, DEV soak): the sky goes back to dusk
+  const firstDate = useRef(ev.date);
   useEffect(() => {
-    if (soak.current > 1) night.set(withTiming(nightOf(ev), { duration: 3000 }));
+    if (ev.date !== firstDate.current) night.set(withTiming(nightOf(ev), { duration: 3000 }));
     // once per evening
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ev.date]);

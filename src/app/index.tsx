@@ -1,8 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo } from 'react';
-import { Platform, Settings, TurboModuleRegistry } from 'react-native';
+import { LogBox, Platform, Settings, TurboModuleRegistry } from 'react-native';
 
 import { EveningScreen, type DevStart } from '@/story/EveningScreen';
+
+/** a render error in the evening: the calm night with the lullaby and a quiet "try again" (src/story/CalmError.tsx) */
+export { CalmError as ErrorBoundary } from '@/story/CalmError';
 
 /**
  * The evening (src/story/EveningScreen.tsx). `?animal=<id>` is a wish from the valley map (meet this one next).
@@ -20,11 +23,19 @@ import { EveningScreen, type DevStart } from '@/story/EveningScreen';
  *   (src/story/release.ts), `-dobranocAnimals 4` for that many animals tonight, `-dobranocPace 2.5` for a child's pace
  *   in the autoplay and `-dobranocNoHMR 1` to switch hot reloading off for a long timing run (EveningScreen
  *   logs `[dobranoc timing]` at the end of an auto-played evening; edits elsewhere would otherwise reload it)
+ *   `-dobranocScroll end` with `-dobranocScreen grown-ups` scrolls to the last cards; `-dobranocCrash 1` shows the calm
+ *   error screen (the route's ErrorBoundary)
  * (`-dobranocAuto none` with an animal: open it without auto-play; `-dobranocAuto full` = the old Edyta prototype)
  * or the same as a link: dobranoc://?auto=evening, dobranoc://?devAnimal=edyta&variant=blanket.
  * Test hooks for the e2e suites (fixed date, reset, faster waits, the probe): src/story/e2e.ts, docs/E2E.md.
  */
 export default function Evening() {
+  // DEV only: `-dobranocCrash 1` throws here, to see the calm error screen (src/story/CalmError.tsx) as a release build
+  // shows it (LogBox off, it would cover it); never in release
+  if (__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocCrash') === '1') {
+    LogBox.uninstall();
+    throw new Error('DEV: -dobranocCrash 1');
+  }
   const params = useLocalSearchParams<{ auto?: string; devAnimal?: string; variant?: string; ending?: string; animal?: string }>();
   const dev = useMemo<DevStart | undefined>(() => {
     if (!__DEV__) return undefined;
