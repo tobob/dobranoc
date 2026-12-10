@@ -21,6 +21,7 @@
  *     --landscape                           turn the simulator to landscape first (a tiny XCUITest built here once with
  *                                           xcodegen: XCUIDevice.orientation — simctl cannot rotate, Simulator.app is missing)
  *     --lag 30                              seconds to keep recording after the end (simctl's encoder runs behind on a busy Mac)
+ *     --keep-video                          keep run.mp4 next to the frames (big: ~0.5 GB a story; needed for `resheet`)
  *     --keep                                leave the simulator booted at the end
  *
  * Output: tools/e2e/.out/shots/<tag>/<run>/NNN.png (+ probe.log) and tools/e2e/.out/shots/<tag>/<run>.sheet.jpg
@@ -58,6 +59,7 @@ const REDUCE = flag('--reduce-motion');
 const KEEP = flag('--keep');
 const LANDSCAPE = flag('--landscape');
 const LAG = Number(opt('--lag', 30));
+const KEEP_VIDEO = flag('--keep-video');
 const [MODE = 'var', ...FILTERS] = argv;
 const OUT = join(ROOT, 'tools/e2e/.out/shots', TAG ?? ((NAME.replace(/^Dobranoc Shots ?/, '').toLowerCase().replace(/\W+/g, '-') || 'iphone') + (LANDSCAPE ? '-landscape' : '')));
 
@@ -305,6 +307,7 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
   // the end of the story is in the video only when the encoder caught up (it drops what it had not written yet)
   const short = dur && finished && dur < wall - (tail * EVERY + LAG) ? `  SHORT VIDEO ${Math.round(dur)} s of ${Math.round(wall)} s (raise --lag)` : '';
   const sheet = contactSheet(dir, id);
+  if (!KEEP_VIDEO) rmSync(video, { force: true });
   const secs = Math.round((Date.now() - t0) / 1000);
   console.log(`${finished ? 'done' : 'TIMEOUT'} ${id}: ${n} frames, ${secs} s → ${sheet}${errors ? `  ERRORS: ${errors}` : ''}${short}`);
   return { id, frames: n, secs, sheet, finished, errors, short: !!short };
