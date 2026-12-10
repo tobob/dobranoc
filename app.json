@@ -144,6 +144,11 @@
       "reactCompiler": true
     },
     "owner": "tobobu",
-    "backgroundColor": "#3F3946"
+    "backgroundColor": "#3F3946",
+    "extra": {
+      "eas": {
+        "projectId": "a5c5c9fe-b0cd-400c-8d0c-534e3e70c62f"
+      }
+    }
   }
 }
