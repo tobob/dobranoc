@@ -13,6 +13,7 @@ import { withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sfx } from '@/audio';
+import { homeBox } from '@/art/anchors';
 import { Particles, type Emitter } from '@/engine';
 import { useLowPower } from '@/engine/power';
 import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
@@ -228,7 +229,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   );
   const all = useMemo(() => [motes, ...emitters], [motes, emitters]);
   const Mech = current ? MECHANIC_VIEWS[current.step.mechanic] : null;
-  const homeSize = L.animal.size * 0.42;
+  const home = homeBox(who.home ?? '', L.animal.x, L.animal.size);
   // the sea's swimmers float underwater with a slow bob (src/feel/env.ts)
   const env = envOf(palette.land, who.id);
   const lowPower = useLowPower();
@@ -253,7 +254,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
         <Group transform={floatT}>
         {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
         {who.home && !(current && hidesFirst(current.step, who)) ? (
-          <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />
+          <Picture pic={who.home} x={home.x} y={L.animal.feet - home.size * 0.96} size={home.size} clock={clock} life={0.3} />
         ) : null}
         <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
         </Group>

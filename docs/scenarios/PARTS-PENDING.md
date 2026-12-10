@@ -179,3 +179,15 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
   narysowany pod głową, więc szalik zakładany w historyjce leży dokładnie na nim (aplikacja chowa stary pod nowym).
 - W kolejce „Do oceny” (pastelki.club/admin/ocena) jako nowa wersja v5, oczekuje na Boba; publicznie działa v4.
   W aplikacji już v5 (`tools/art/src/snowman.svg`, `versions.json`: 5), `sync-art --dry` pokazuje „ahead”.
+
+## ⚠️ Lis polarny `lis-polarny-zima` v3 i nowa `zaspa-z-norka` v1 (2026-12-10, czekają na OK Boba)
+
+- Bob: lis miał długi cienki szpiczasty pysk, nogi jak płaskie słupki, kanciaste ciało. v3 narysowany od nowa:
+  okrągła głowa 3/4 (dwoje oczu, powieki), krótki zaokrąglony pyszczek z ciemnym noskiem, małe zaokrąglone uszy
+  (różowe wnętrze), okrągłe siedzące ciało, krótkie przednie łapki z okrągłymi stopkami (bliższa macha), duży puszysty
+  ogon obok (obraca się u nasady). Kotwice w src/art/anchors.ts (nos, nasada ogona, barki łapek, szyja, koc, kolana).
+- Wysłane `engine/revise.py drawing lis-polarny-zima` → „Do oceny” (oczekuje). W aplikacji już v3.
+- Nowy dom lisa zamiast `osniezony-szczyt` (góra wyglądała na malutką przy lisie): `zaspa-z-norka` — zaspa z ciemnym
+  wejściem do norki, kategoria „Domki i miejsca”; wysłana `POST /api/engine/import` (status review, oczekuje).
+  Rysowana większa niż zwykły dom (`HOME_SCALE` 1.45 w src/art/anchors.ts), rośnie w lewo, za lisem.
+  Scenariusz `arcticfox` trzeba przełączyć na `"home": "zaspa-z-norka"` (właściciel plików scenariuszy).

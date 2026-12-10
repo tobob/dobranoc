@@ -79,7 +79,14 @@ export const ANCHORS: Record<string, RigAnchors> = {
     neck: { x: 50, y: 56.5, w: 42, h: 13, sag: 2.5, end: 1, endLen: 17 },
     hide: { scarf: ['scarf'] },
   },
-  'lis-polarny-zima': { nose: [90, 43], pivots: { tail: [36, 78] }, wave: { part: 'legR', lift: 34 } },
+  // v3 (2026-12-10): round sitting fox, 3/4 head, short front legs; the near front paw waves from the shoulder
+  'lis-polarny-zima': { nose: [88.5, 41.5],
+    pivots: { tail: [38, 84], legL: [55, 74], legR: [65, 74], head: [62, 54] },
+    mouthMax: 0.75,
+    wave: { part: 'legR', lift: 40 },
+    body: { x: 52, y: 76, w: 46, h: 28 },
+    lap: { x: 62, y: 84, size: 30 },
+  },
   whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
@@ -87,5 +94,20 @@ export const ANCHORS: Record<string, RigAnchors> = {
   kangur: { nose: [50, 35], pivots: { tail: [64, 70], armL: [34, 56], armR: [66, 56] }, wave: { part: 'armR', lift: 100 } },
   owl: { nose: [50, 56], wave: { part: 'armR', lift: 28 } },
 };
+
+/**
+ * Home pictures drawn bigger than the default (0.42 of the animal's box) because they are a place the animal lives
+ * in, not a small thing: a den has to read as the fox's den, not a hill smaller than its nose. The home grows to the
+ * left from its usual right edge, so it stays on screen and tucks in behind the animal.
+ */
+export const HOME_SCALE: Record<string, number> = {
+  'zaspa-z-norka': 1.45,
+};
+
+/** the home picture's box next to an animal at centre x with box `size`: left edge and size */
+export function homeBox(slug: string, x: number, size: number): { x: number; size: number } {
+  const s = size * 0.42 * (HOME_SCALE[slug] ?? 1);
+  return { x: x + size * 0.72 - s, size: s };
+}
 
 export const anchorsOf = (slug: string | undefined): RigAnchors => (slug ? ANCHORS[slug] : undefined) ?? {};

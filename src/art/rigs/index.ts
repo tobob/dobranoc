@@ -210,6 +210,7 @@ export const RIGS: Record<string, () => Rig> = {
   "wydra-morska": () => require('./wydra-morska').WYDRAMORSKA,
   "zaba-na-lisciu-lilii": () => require('./zaba-na-lisciu-lilii').ZABANALISCIULILII,
   "zajac": () => require('./zajac').ZAJAC,
+  "zaspa-z-norka": () => require('./zaspa-z-norka').ZASPAZNORKA,
   "zebra-2": () => require('./zebra-2').ZEBRA2,
   "zebra": () => require('./zebra').ZEBRA,
   "zielony-dinozaurek": () => require('./zielony-dinozaurek').ZIELONYDINOZAUREK,
