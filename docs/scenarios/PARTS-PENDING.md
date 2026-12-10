@@ -191,3 +191,10 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
   wejściem do norki, kategoria „Domki i miejsca”; wysłana `POST /api/engine/import` (status review, oczekuje).
   Rysowana większa niż zwykły dom (`HOME_SCALE` 1.45 w src/art/anchors.ts), rośnie w lewo, za lisem.
   Scenariusz `arcticfox` trzeba przełączyć na `"home": "zaspa-z-norka"` (właściciel plików scenariuszy).
+
+## ⚠️ Lis polarny latem `lis-polarny-latem` v3 (2026-12-10, czeka na OK Boba)
+
+- Bob: „tak jak zimowego, popraw brązowego”. Ten sam rysunek co `lis-polarny-zima` v3 (kształty, poza, części pk-*,
+  wspólne kotwice ARCTIC_FOX w src/art/anchors.ts), tylko letnie futro: szarobrązowy #9A8676 grzbiet i głowa, kremowy
+  #EADFD2 pyszczek, pierś i przednie łapki, ciemniejszy ogon #8A7666.
+- Wysłane `engine/revise.py drawing lis-polarny-latem` → „Do oceny” (oczekuje). W aplikacji już v3.

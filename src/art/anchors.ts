@@ -59,6 +59,17 @@ export interface RigAnchors {
 /** the blanket box every picture had before (the sheep prototype): centre (50, 74), 86 × 40 */
 export const DEFAULT_BODY: BoxAnchor = { x: 50, y: 74, w: 86, h: 40 };
 
+/** the arctic fox v3 (2026-12-10), winter white and summer brown: the same drawing, only the coat differs —
+ * round sitting fox, 3/4 head, short front legs; the near front paw waves from the shoulder */
+const ARCTIC_FOX: RigAnchors = {
+  nose: [88.5, 41.5],
+  pivots: { tail: [38, 84], legL: [55, 74], legR: [65, 74], head: [62, 54] },
+  mouthMax: 0.75,
+  wave: { part: 'legR', lift: 40 },
+  body: { x: 52, y: 76, w: 46, h: 28 },
+  lap: { x: 62, y: 84, size: 30 },
+};
+
 export const ANCHORS: Record<string, RigAnchors> = {
   sheep: { nose: [51, 60], wave: { part: 'legR', lift: 26 }, body: DEFAULT_BODY },
   cat: { nose: [50, 50], pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 80, w: 58, h: 30 }, lap: { x: 50, y: 82, size: 40 } },
@@ -82,14 +93,8 @@ export const ANCHORS: Record<string, RigAnchors> = {
     neck: { x: 50, y: 56.5, w: 42, h: 13, sag: 2.5, end: 1, endLen: 17 },
     hide: { scarf: ['scarf'] },
   },
-  // v3 (2026-12-10): round sitting fox, 3/4 head, short front legs; the near front paw waves from the shoulder
-  'lis-polarny-zima': { nose: [88.5, 41.5],
-    pivots: { tail: [38, 84], legL: [55, 74], legR: [65, 74], head: [62, 54] },
-    mouthMax: 0.75,
-    wave: { part: 'legR', lift: 40 },
-    body: { x: 52, y: 76, w: 46, h: 28 },
-    lap: { x: 62, y: 84, size: 30 },
-  },
+  'lis-polarny-zima': ARCTIC_FOX,
+  'lis-polarny-latem': ARCTIC_FOX,
   whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },

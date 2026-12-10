@@ -136,7 +136,10 @@ function lidFor(eye: RigNode, parentM: M, fills: { path: SkPath; inv: M; color: 
   if (!color) return null;
   // an eye with its own ink ring (an owl's, a firefly's white eyes): the lid is the eye's own white, so a shut eye
   // stays a round eye with a closed curve in it — face-coloured lids there read as dark goggles
-  const white = shapes.find((x) => x.fill && x.fill !== 'none' && x.fill.toUpperCase() !== INK);
+  // (the eye's base shape — its first — is light; a dark dot's white catch-light drawn on top does not count, or
+  // a fox's lid would close white over its brown fur)
+  const base = shapes[0]!;
+  const white = base.fill && base.fill !== 'none' && base.fill.toUpperCase() !== INK ? base : undefined;
   // a big light eyeball without a ring (a firefly's white eyes) counts the same
   const eyeball = !!white?.fill && light(white.fill) && b.width > 5;
   if ((ring || eyeball) && white?.fill) color = white.fill;
