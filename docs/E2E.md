@@ -81,7 +81,7 @@ everything the autoplay can reach.
 | E2E-CHOICE-03 | — | drag a card onto the owl | same as tap | M (swipe from `card-<id>` to `owl`) | ⬜ |
 | E2E-CHOICE-04 | — | tap two cards fast | only the first counts | M | ⬜ |
 | E2E-CHOICE-05 | fixed date | relaunch the same evening | the same offer (seeded) | U + H (two launches, compare `options`) | ✅ U / ⬜ H |
-| E2E-CHOICE-06 | last region known | wake | at least one card from another land than last time | U | ⬜ |
+| E2E-CHOICE-06 | last region known | wake | at least one card from another land than last time | U `choice-ending-date.test` (DEV + release catalog) | ✅ U |
 | E2E-CHOICE-07 | after animal 1 | story ends | friends screen: `by=<animal>`, ≥2 of its friends still awake (if it has them) + one from Sowa, never an animal asleep tonight | U `evening.test` + H `var-*` (by=animal) | ✅ |
 | E2E-CHOICE-08 | wind-down | later choices | calmer animals are preferred later; the last animal plays its calmest variant | U | ✅ |
 | E2E-CHOICE-09 | — | each card | caption = animal name in the UI language, card ≥ 2 × 2 cm | S + M (assertVisible text) | ⬜ |
@@ -200,7 +200,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-END-05 | stars ending | autoplay | 5 numbered stars light in order 1…5 over Pan Sowa, then „touch my wing”, he waves, stays awake | H (`-dobranocEnding stars`) | ⬜ |
 | E2E-END-06 | stars, `AUTO: none` | tap `light-3` first | nothing lights; star 1 glows and the hand points at it (ordered) | M | ⬜ |
 | E2E-END-07 | stars | tap `light-0` … `light-4` in order, then the wing (`touch-target`) | each lights (`light-i-on`), wing wave, goodnight | M | ⬜ |
-| E2E-END-08 | short vs long | `-dobranocLength long` | sheep default 5 (long) vs 4 (short) without the time-based count | U (endingPlan) | ⬜ |
+| E2E-END-08 | short vs long | `-dobranocLength long` | sheep default 5 (long) vs 4 (short) without the time-based count | U `choice-ending-date.test` (endingPlan) | ✅ U |
 | E2E-END-09 | after the ending | — | no "again?", no valley button, no call to play more | H (valley-button never visible after phase=story) + M | ⬜ |
 
 ## 7. Goodnight sky — E2E-GN
@@ -209,7 +209,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 |---|---|---|---|---|---|
 | E2E-GN-01 | ending done | wait | Pan Sowa „Dobranoc. Kolorowych snów.”, camera rises into the sky, lullaby, screen sinks to almost dark (`night=dim`) | H `evening-short` | ✅ |
 | E2E-GN-02 | `-dobranocAuto goodnight` | wait 90 s at real speed | dims at 56 s over 30 s; no stall, no flash | H (goodnight suite, FAST 1) + S | ⬜ |
-| E2E-GN-03 | different dates / animals | goodnight | the sky mood differs (skyMood) | S (two dates) + U (pickSky deterministic per date) | ⬜ |
+| E2E-GN-03 | different dates / animals | goodnight | the sky mood differs (skyMood) | S (two dates) + U `sky.test` (pickSky deterministic, never the same mood two evenings in a row) | ✅ U / ⬜ S |
 | E2E-GN-04 | dimmed | leave the app open 10 min | stays dark and calm, no audio restart, no crash | D (+ S at 10 min) | ⬜ |
 | E2E-GN-05 | dimmed | tap the screen | nothing restarts the evening (only the grown-ups corner works) | M | ⬜ |
 | E2E-GN-06 | low power on | goodnight | the lighter sky (fewer layers), still smooth | S + D | ⬜ |
@@ -235,7 +235,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-MEM-03 | evening 1 ended with sheep | next evening | stars (and back) | U + H `evening-alternates` | ✅ |
 | E2E-MEM-04 | after an evening | grown-ups → „Czego dziś się dowiedzieliśmy” | tonight's animals, their facts, the skills practised | M (gate + assert texts) | ⬜ |
 | E2E-MEM-05 | app killed mid-evening | relaunch the same evening | same date → same offer; already-asleep animals stay in the valley and in tonight's facts | H (two launches) | ⬜ |
-| E2E-MEM-06 | evening runs past midnight | clock 00:30 next day (`-dobranocTime 00:30`) | still yesterday's evening (until 6:00) | U (eveningDate) + H | ⬜ |
+| E2E-MEM-06 | evening runs past midnight | clock 00:30 next day (`-dobranocTime 00:30`) | still yesterday's evening (until 6:00) | U `choice-ending-date.test` (eveningDate) + H | ✅ U / ⬜ H |
 | E2E-DAY-01 | evening done on D | launch on D+1 | new offer (different seed), tonight's facts empty, ending alternated | H `evening-alternates` | ✅ |
 | E2E-DAY-02 | 7 evenings in a row | — | variety: lands rotate, endings alternate, animals mostly new | H (7 launches) or U | ⬜ |
 | E2E-MEM-07 | corrupted store | write garbage to `dobranoc.memory.v1` | app starts fresh, no crash | H (sqlite write before launch) | ⬜ |
@@ -313,8 +313,8 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-OFF-01 | release build, network off | full evening | works; no request attempted | D (Release build + Charles/`nettop`) | ⬜ |
-| E2E-OFF-02 | source | grep the bundle for `fetch(`/`http` outside DEV | none in release code paths | U (static check test) | ⬜ |
-| E2E-OFF-03 | app.json | — | no permissions requested (no mic, camera, location, tracking; Android no INTERNET-dependent features) | U (config test) | ⬜ |
+| E2E-OFF-02 | source | grep the bundle for `fetch(`/`http` outside DEV | none in release code paths | U `offline-privacy.test` (no fetch/XHR/WebSocket/URLs/openURL in src, no network packages) | ✅ U |
+| E2E-OFF-03 | app.json | — | no permissions requested (no mic, camera, location, tracking; Android no INTERNET-dependent features) | U `offline-privacy.test` (app.json, privacy manifest, expo-audio without mic, Android blocked permissions, no analytics/ads SDKs, generated Info.plist/Manifest) | ✅ U |
 | E2E-STAB-01 | every H/M run | — | `e2e-errors = 0` (console.error, uncaught) | H, M (every flow ends with it) | ✅ H |
 | E2E-STAB-02 | every H/M run | — | no red box / LogBox fatal | H (errors), S | ✅ H |
 | E2E-STAB-03 | 20 evenings back to back (`npm run e2e` loop, different dates) | — | no crash, no memory growth that stalls | H (soak) | ⬜ |

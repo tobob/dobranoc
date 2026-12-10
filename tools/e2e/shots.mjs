@@ -8,6 +8,7 @@
  *   node tools/e2e/shots.mjs var [filter…]        release stories (all 33, or ids starting with a filter: edyta cat.ears)
  *   node tools/e2e/shots.mjs screens              sunset, choice, one story per mechanic, both endings, goodnight
  *   node tools/e2e/shots.mjs grownups             the grown-ups screen (and the gate) — for large text / small screens
+ *   node tools/e2e/shots.mjs resheet [filter…]    cut frames and sheets again from the kept videos (same options/tag)
  *   options:
  *     --type "iPhone SE (3rd generation)"   device type of the simulator (default "iPhone 17 Pro")
  *     --name "Dobranoc Shots SE"            the simulator's name (created when missing; default "Dobranoc Shots")
@@ -277,20 +278,24 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
     if (endAt && Date.now() >= endAt) break;
   }
   const finished = !!endAt;
+  // a real screenshot of the end, as the sheet's last tile: the recording can stall on a busy Mac (the last frames
+  // repeat), and this shows what the screen really was
+  try {
+    sh('xcrun', ['simctl', 'io', udid, 'screenshot', join(dir, 'zz-end.png')]);
+    sh('magick', [join(dir, 'zz-end.png'), '-resize', LANDSCAPE ? '900x' : 'x900', join(dir, 'zz-end.png')]);
+  } catch {
+    // no screenshot
+  }
   const wall = (Date.now() - recAt) / 1000;
   await new Promise((r) => {
     rec.once('exit', r);
     rec.kill('SIGINT');
     setTimeout(r, 15000);
   });
-  try {
-    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', `fps=1/${EVERY},${LANDSCAPE ? 'transpose=2,scale=900:-2' : 'scale=-2:900'}`, join(dir, '%03d.png')]);
-  } catch (e) {
-    console.log(`  no frames from the video: ${String(e.message ?? e).slice(0, 200)}`);
-  }
+  cutFrames(dir);
   writeFileSync(join(dir, 'probe.log'), `${JSON.stringify(all)}\n${log}`);
   const errors = /errors=[1-9]/.test(log) ? (log.match(/lastError=.*/g) ?? ['errors>0']).pop() : '';
-  const n = readdirSync(dir).filter((f) => f.endsWith('.png')).length;
+  const n = readdirSync(dir).filter((f) => /^\d+\.png$/.test(f)).length;
   let dur = 0;
   try {
     dur = Number(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video]));
@@ -303,6 +308,24 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
   const secs = Math.round((Date.now() - t0) / 1000);
   console.log(`${finished ? 'done' : 'TIMEOUT'} ${id}: ${n} frames, ${secs} s → ${sheet}${errors ? `  ERRORS: ${errors}` : ''}${short}`);
   return { id, frames: n, secs, sheet, finished, errors, short: !!short };
+}
+
+/**
+ * the video's frames, one every EVERY seconds. simctl records the display as the device holds it; when the device was
+ * turned with the recording already running the picture comes out sideways, so a portrait video of a landscape run
+ * is turned back
+ */
+function cutFrames(dir) {
+  const video = join(dir, 'run.mp4');
+  for (const f of readdirSync(dir)) if (/^\d+\.png$/.test(f)) rmSync(join(dir, f));
+  try {
+    const [w, h] = sh('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video]).trim().split(',').map(Number);
+    const turn = LANDSCAPE && h > w ? 'transpose=2,' : '';
+    const scale = turn || w > h ? 'scale=900:-2' : 'scale=-2:900';
+    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', `fps=1/${EVERY},${turn}${scale}`, join(dir, '%03d.png')]);
+  } catch (e) {
+    console.log(`  no frames from the video: ${String(e.message ?? e).slice(0, 200)}`);
+  }
 }
 
 function contactSheet(dir, id) {
@@ -342,7 +365,16 @@ const VARIANTS = Object.entries(release).flatMap(([a, vs]) => vs.map((v) => `${a
 const phaseIs = (re) => (lines) => lines.some((l) => re.test(l));
 
 async function main() {
-  if (!['var', 'screens', 'grownups'].includes(MODE)) throw new Error(`unknown mode ${MODE} (var | screens | grownups)`);
+  if (MODE === 'resheet') {
+    // cut the frames and the sheets again from the kept videos (no simulator)
+    for (const d of readdirSync(OUT, { withFileTypes: true }))
+      if (d.isDirectory() && existsSync(join(OUT, d.name, 'run.mp4')) && (!FILTERS.length || FILTERS.some((f) => d.name.startsWith(f)))) {
+        cutFrames(join(OUT, d.name));
+        console.log(contactSheet(join(OUT, d.name), d.name));
+      }
+    return;
+  }
+  if (!['var', 'screens', 'grownups'].includes(MODE)) throw new Error(`unknown mode ${MODE} (var | screens | grownups | resheet)`);
   mkdirSync(OUT, { recursive: true });
   const d = device();
   boot(d);
@@ -369,6 +401,7 @@ async function main() {
         ['ending-sheep', { dobranocEnding: 'sheep', dobranocLambs: '5' }, { done: phaseIs(/phase=goodnight/), tail: 2 }],
         ['ending-stars', { dobranocEnding: 'stars' }, { done: phaseIs(/phase=goodnight/), tail: 2 }],
         ['goodnight', { dobranocAuto: 'goodnight', dobranocFast: '6' }, { done: phaseIs(/night=dim/), tail: 2, timeout: 120 }],
+        ['grownups', { dobranocScreen: 'grown-ups', dobranocAuto: 'none' }, { done: () => true, tail: 3, timeout: 30 }],
       ];
       for (const [id, args, o] of runs) if (!FILTERS.length || FILTERS.some((f) => id.startsWith(f))) results.push(await shoot(id, args, o));
     } else {
