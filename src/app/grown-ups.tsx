@@ -1,6 +1,7 @@
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Platform, Pressable, ScrollView, Settings, StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, ScrollView, Settings, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { setAudioSettings, useAudioSettings } from '@/audio';
@@ -8,8 +9,8 @@ import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
 import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
 import { isLowPower, setPowerMode, usePowerMode, type PowerMode } from '@/engine/power';
-import { isSupported, langName, SUPPORTED, useLang, useT, type Lang } from '@/i18n';
-import { animal } from '@/story/content';
+import { isSupported, langName, SUPPORTED, useLang, useT, type Key, type Lang } from '@/i18n';
+import { animal, VOICES } from '@/story/content';
 import { EVENING_LENGTH } from '@/story/evening';
 import { learningWords } from '@/story/learning';
 import { eveningDate, resetMemory, setMemory, syncLowPower, useMemory } from '@/story/memory';
@@ -21,9 +22,16 @@ import { tx } from '@/story/text';
  * animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second
  * language, lock until morning — docs/CONCEPT.md §7) come later.
  *
+ * At the end: "Jak to działa" (the evening explained for a parent; the bubbles note shows only while the language has
+ * no recorded voices) and "O aplikacji i prywatność" (version, the privacy summary, the policy and code as plain text:
+ * no links leave the app). They sit last so the settings above keep their places on screen (E2E flows).
+ *
  * testIDs (E2E, keep stable): grownups-screen, grownups-close, setting-lang-auto / -<lang>, setting-length-short/long,
- * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset.
+ * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset,
+ * grownups-how, grownups-about.
  */
+const HOW: Key[] = ['grownups.how1', 'grownups.how2', 'grownups.how3', 'grownups.how4', 'grownups.howVoices', 'grownups.how5', 'grownups.how6'];
+
 export default function GrownUps() {
   const t = useT();
   const lang = useLang();
@@ -31,6 +39,11 @@ export default function GrownUps() {
   // DEV screenshots: `-dobranocScreen grown-ups` skips the gate (never in release)
   const [open, setOpen] = useState(__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScreen') === 'grown-ups');
   const [resetDone, setResetDone] = useState(false);
+  const scroll = useRef<ScrollViewInstance>(null);
+  // DEV screenshots: `-dobranocScroll end` (with `-dobranocScreen grown-ups`) shows the last cards (never in release)
+  useEffect(() => {
+    if (open && __DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScroll') === 'end') setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 600);
+  }, [open]);
   const sound = useAudioSettings();
   const tonight = mem.tonight?.date === eveningDate() ? mem.tonight.animals : [];
   const skills = learningWords(tonight.flatMap((a) => a.learning), lang);
@@ -40,13 +53,14 @@ export default function GrownUps() {
   const power = usePowerMode();
   const chosenLang = isSupported(mem.settings.lang) ? mem.settings.lang : undefined;
   const setLang = (l: Lang | undefined) => setMemory((m) => ({ ...m, settings: { ...m.settings, lang: l } }));
+  const hasVoices = Object.keys(VOICES[lang] ?? {}).length > 0;
 
   return (
     <SafeAreaView style={styles.root} testID="grownups-screen">
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('grownups.back')} testID="grownups-close" style={styles.back}>
         <AppText style={styles.backText}>‹ {t('grownups.back')}</AppText>
       </Pressable>
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView ref={scroll} contentContainerStyle={styles.body}>
         {open ? (
           <View style={styles.col}>
             <View style={styles.card}>
@@ -182,6 +196,20 @@ export default function GrownUps() {
               </Pressable>
               <AppText style={styles.note}>{resetDone ? t('grownups.resetDone') : t('grownups.resetNote')}</AppText>
               <AppText style={styles.note}>{t('grownups.privacy')}</AppText>
+            </View>
+
+            {/* For a parent who opens this for the first time: what the evening is and where things are (DRAFT, Bob) */}
+            <View style={styles.card} testID="grownups-how">
+              <AppText style={styles.title} accessibilityRole="header">{t('grownups.how')}</AppText>
+              {HOW.map((k) => (k === 'grownups.howVoices' && hasVoices ? null : <AppText key={k} style={styles.text}>{t(k)}</AppText>))}
+            </View>
+
+            <View style={styles.card} testID="grownups-about">
+              <AppText style={styles.title} accessibilityRole="header">{t('grownups.about')}</AppText>
+              <AppText style={styles.text}>{t('grownups.aboutVersion', { version: Constants.expoConfig?.version ?? '' })}</AppText>
+              <AppText style={styles.note}>{t('grownups.aboutPrivacy')}</AppText>
+              <AppText style={styles.note} selectable>{t('grownups.aboutPolicy')}</AppText>
+              <AppText style={styles.note} selectable>{t('grownups.aboutCode')}</AppText>
             </View>
           </View>
         ) : (

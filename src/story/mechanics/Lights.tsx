@@ -18,6 +18,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { FONT } from '@/constants/ui';
+import { translate } from '@/i18n';
 
 import { Card } from '../stage/Card';
 import { HandHint } from '../stage/HandHint';
@@ -198,7 +199,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
         <View key={`e2e-${i}`} testID={`light-${i}${doneList.includes(i) ? '-on' : ''}`} pointerEvents="none" style={[styles.spot, { left: p.x - 6, top: p.y - 6 }]} />
       ))}
       <GestureDetector gesture={gesture}>
-        <View testID="mech-lights" accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: area.x, top: area.y, width: area.w, height: area.h }]} />
+        <View testID="mech-lights" accessibilityRole="button" accessibilityLabel={translate(api.lang, 'a11y.lights', { count, n })} style={[styles.area, { left: area.x, top: area.y, width: area.w, height: area.h }]} />
       </GestureDetector>
     </>
   );

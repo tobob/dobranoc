@@ -16,6 +16,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { CREAM } from '@/constants/ui';
+import { translate } from '@/i18n';
 
 import { rigOf } from '../art/Picture';
 import { overAnimal, tapHaptic, type MechanicProps } from '../stage/api';
@@ -126,7 +127,7 @@ export function Touch({ step, api, onDone }: MechanicProps) {
   return (
     <>
       <GestureDetector gesture={tap}>
-        <View testID="mech-touch" accessibilityRole="button" accessibilityLabel={part} style={StyleSheet.absoluteFill} />
+        <View testID="mech-touch" accessibilityRole="button" accessibilityLabel={translate(api.lang, `a11y.touch.${part}`)} style={StyleSheet.absoluteFill} />
       </GestureDetector>
       {/* e2e: where the part is (a tap on this spot reaches the touch area under it) */}
       <View testID={done ? 'touch-target-done' : 'touch-target'} pointerEvents="none" style={[styles.target, { left: main.x - 6, top: main.y - 6 }]} />

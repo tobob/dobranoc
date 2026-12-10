@@ -10,6 +10,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { RADIUS } from '@/constants/ui';
+import { translate } from '@/i18n';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { useAnswer, useAutoplay } from './common';
@@ -69,7 +70,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
   return (
     <>
     <GestureDetector gesture={gesture}>
-      <Animated.View testID="mech-stroke" accessibilityRole="button" accessibilityLabel="♥" style={[styles.area, { left: box.x, top: box.y, width: box.w, height: box.h }]}>
+      <Animated.View testID="mech-stroke" accessibilityRole="button" accessibilityLabel={translate(api.lang, 'a11y.stroke')} style={[styles.area, { left: box.x, top: box.y, width: box.w, height: box.h }]}>
         {count < n ? <Animated.View pointerEvents="none" style={[styles.hint, { borderRadius: RADIUS.card * 3 }, hintStyle]} /> : null}
       </Animated.View>
     </GestureDetector>

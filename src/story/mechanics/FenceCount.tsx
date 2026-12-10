@@ -21,6 +21,7 @@ import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValu
 
 import { RIGS } from '@/art/rigs';
 import { sfx } from '@/audio';
+import { translate } from '@/i18n';
 import { isNode, type RigNode } from '@/engine/rig';
 import { Character, clamp, evenEase, lifeIdle, restPose, rigParts, settle, smooth, applyMood, type Life, type Pose, type Rig } from '@/engine';
 
@@ -252,7 +253,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
         <Pressable
           testID="fence-lamb"
           accessibilityRole="button"
-          accessibilityLabel="🐑"
+          accessibilityLabel={translate(api.lang, 'a11y.lamb')}
           onPress={tap}
           style={[styles.abs, { left: a.x, top: g.oy + g.ground - S * 1.6, width: Math.max(queueRight - a.x, 122), height: Math.max(S * 1.9, 122) }]}
         >
