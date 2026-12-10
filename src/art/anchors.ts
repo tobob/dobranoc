@@ -1,0 +1,89 @@
+/**
+ * Where things are on each main character's picture (Bob, 2026-12-10: every main character animation-ready, props
+ * that fit exactly). Hand-measured on the library drawing, in its 100-unit box, checked by rendering the poses
+ * (`node tools/art/pose.mjs <slug>`). A picture without an entry falls back to the engine's rules of thumb.
+ *
+ *   - pivots: where a part turns (the joint), shared by every node of that part (two hooves move with their legs):
+ *     a tail at its root on the body, an arm at the shoulder, the head at the neck. Default: arms and legs at the
+ *     top middle of the part, the head at the bottom middle of its biggest node, a tail at its end nearest the middle.
+ *   - headK: how much of a head turn a picture takes (a whale's "head" is only its face on the body: a small turn).
+ *   - wave: the part that waves hello and how far it lifts (degrees; the direction is worked out from the part).
+ *   - body: the box a blanket covers (over the body, under the face); neck: the scarf's band (centre, width,
+ *     thickness, tilt, sag, which side the end hangs); lap: where a small thing (a leaf, a cloud) lies, its size and tilt.
+ *   - hide: node ids of the drawing that a tucked prop replaces (the snowman's own scarf under the new one).
+ */
+import type { PartName } from '@/engine/life';
+
+export interface NeckAnchor {
+  x: number;
+  y: number;
+  /** band length and thickness */
+  w: number;
+  h: number;
+  /** degrees, + clockwise */
+  rot?: number;
+  /** how much the band's middle hangs lower than its ends */
+  sag?: number;
+  /** drawn over the head's lower edge (a bird's round head on its body) instead of under the head */
+  over?: boolean;
+  /** the hanging end: 1 = on the right, −1 = left; its length */
+  end?: 1 | -1;
+  endLen?: number;
+}
+
+export interface BoxAnchor {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot?: number;
+}
+
+export interface RigAnchors {
+  pivots?: Partial<Record<PartName, [number, number]>>;
+  headK?: number;
+  /** the widest the mouth opens (0 … 1; a small chin keeps a yawn inside the face) */
+  mouthMax?: number;
+  wave?: { part: PartName | 'body'; lift: number };
+  body?: BoxAnchor;
+  neck?: NeckAnchor;
+  lap?: { x: number; y: number; size: number; rot?: number; top?: boolean };
+  hide?: Partial<Record<'scarf' | 'blanket', string[]>>;
+}
+
+/** the blanket box every picture had before (the sheep prototype): centre (50, 74), 86 × 40 */
+export const DEFAULT_BODY: BoxAnchor = { x: 50, y: 74, w: 86, h: 40 };
+
+export const ANCHORS: Record<string, RigAnchors> = {
+  sheep: { wave: { part: 'legR', lift: 26 }, body: DEFAULT_BODY },
+  cat: { pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 80, w: 58, h: 30 }, lap: { x: 50, y: 82, size: 40 } },
+  horse: { pivots: { tail: [21, 58] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 68, w: 56, h: 26 } },
+  hedgehog: { wave: { part: 'legL', lift: 32 }, lap: { x: 68, y: 52, size: 56, rot: 72 }, body: { x: 62, y: 62, w: 56, h: 30 } },
+  squirrel: { pivots: { tail: [62, 80] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 78, w: 44, h: 26 }, lap: { x: 44, y: 78, size: 34 } },
+  bee: { wave: { part: 'armR', lift: 26 } },
+  bazant: { pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 44, y: 66, w: 54, h: 26 } },
+  snail: { pivots: { head: [25, 64] }, headK: 0.45, wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 72, size: 52, rot: 70, top: true } },
+  swietlik: { pivots: { armL: [39, 40], armR: [61, 40] }, wave: { part: 'armR', lift: 40 } },
+  gil: {
+    pivots: { tail: [32, 65], armR: [55, 58] },
+    wave: { part: 'armR', lift: 28 },
+    neck: { x: 61, y: 57, w: 34, h: 9, rot: -14, sag: 2, end: -1, endLen: 14, over: true },
+  },
+  snowman: {
+    // the sticks turn where they come out of the body (they are drawn behind it), so a raised arm stays in sight
+    pivots: { armL: [27, 65], armR: [73, 65], head: [50, 55] },
+    wave: { part: 'armR', lift: 25 },
+    mouthMax: 0.72,
+    neck: { x: 50, y: 56.5, w: 42, h: 13, sag: 2.5, end: 1, endLen: 17 },
+    hide: { scarf: ['scarf'] },
+  },
+  'lis-polarny-zima': { pivots: { tail: [36, 78] }, wave: { part: 'legR', lift: 34 } },
+  whale: { headK: 0.3, wave: { part: 'body', lift: 1 } },
+  octopus: { wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
+  'konik-morski': { pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
+  koala: { pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
+  kangur: { pivots: { tail: [64, 70], armL: [34, 56], armR: [66, 56] }, wave: { part: 'armR', lift: 100 } },
+  owl: { wave: { part: 'armR', lift: 28 } },
+};
+
+export const anchorsOf = (slug: string | undefined): RigAnchors => (slug ? ANCHORS[slug] : undefined) ?? {};

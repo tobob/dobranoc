@@ -12,6 +12,7 @@ import { Card } from '../stage/Card';
 import { overAnimal, softHaptic, type MechanicProps } from '../stage/api';
 import { dragFeel, useAutoplay, useDemo } from './common';
 import { HandHint, useHint } from '../stage/HandHint';
+import { coverSpot } from '../stage/StoryAnimal';
 
 export function Tuck({ step, api, onDone }: MechanicProps) {
   const item = step.item ?? { key: 'blanket', prop: 'blanket' as const };
@@ -27,7 +28,10 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
   const handShow = useHint(!done && !api.auto);
   const { drag, demo } = useDemo(api);
   const feel = dragFeel(api);
-  const onAnimal = { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.26 };
+  // where the worn thing will lie (the picture's anchors: blanket over the body, scarf round the neck, leaf on the
+  // back), so the card lands exactly there and the prop takes its place
+  const spot = coverSpot(api.animal.pic, item, L.animal);
+  const onAnimal = { x: spot.x, y: spot.y };
   useEffect(() => {
     api.verbs.lookAt(x, y);
     api.later(6000, () => setIdle(true));
@@ -45,7 +49,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
       api.verbs.covered();
       api.verbs.lookAway();
       api.verbs.joy();
-      api.sparkle(L.animal.x, L.animal.feet - L.animal.size * 0.3);
+      api.sparkle(spot.x, spot.y);
       api.say(step.right ?? []).then(() => api.later(600, onDone));
     });
   };
@@ -65,7 +69,7 @@ export function Tuck({ step, api, onDone }: MechanicProps) {
       lang={api.lang}
       glow={idle && !done}
       to={done ? onAnimal : null}
-      toScale={(L.animal.size * 0.86) / size}
+      toScale={spot.box / size}
       bare={done}
       onTap={tuck}
       onDrop={(px, py) => {

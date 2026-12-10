@@ -10,6 +10,7 @@ import { BlendColor, Group, ImageSVG, Paint, Skia, type SkSVG } from 'react-nati
 import { useMemo, type ReactNode } from 'react';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
+import { anchorsOf } from '@/art/anchors';
 import { RIGS, SVGS } from '@/art/rigs';
 import { INK } from '@/constants/ui';
 import { applyMood, Character, lifeIdle, restPose, rigParts, type Life, type Rig } from '@/engine';
@@ -108,7 +109,7 @@ function LivingRig({ rig, x, y, size, clock, life, id, flip, joy, asleep }: { ri
     applyMood(p.parts, 1);
     return p;
   });
-  return <Character rig={rig} pose={pose} winged={rig.slug === 'owl' || rig.slug === 'bee' || rig.slug === 'butterfly'} />;
+  return <Character rig={rig} pose={pose} winged={rig.slug === 'owl' || rig.slug === 'bee' || rig.slug === 'butterfly'} anchors={anchorsOf(rig.slug)} />;
 }
 
 /** an SVG or a prop, breathing slowly from its bottom middle */

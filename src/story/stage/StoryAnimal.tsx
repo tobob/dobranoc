@@ -14,6 +14,7 @@ import { useAnimatedReaction, useDerivedValue, useReducedMotion, useSharedValue,
 
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { anchorsOf, DEFAULT_BODY, type RigAnchors } from '@/art/anchors';
 import { sfx } from '@/audio';
 import {
   applyMood,
@@ -27,21 +28,27 @@ import {
   lifeIdle,
   moodEnvelope,
   restPose,
+  rigJoints,
   rigParts,
+  partNodes,
+  unionBox,
   SLEEP_T,
   thinkHmm,
   travel,
   travelDur,
   wakeUp,
+  waveHello,
   WINGS,
   type Gait,
   type Life,
   type Pose,
+  type Rig,
   type RigSet,
 } from '@/engine';
 
-import { BLANKET_H, BLANKET_W, BlanketShape, blanketColor, TUCK_Y } from '../art/blanket';
+import { BLANKET_H, BLANKET_W, BlanketShape, blanketColor } from '../art/blanket';
 import { Picture, rigOf } from '../art/Picture';
+import { ScarfWrap } from '../art/scarf';
 import type { Pic } from '../types';
 
 const warnOnce = { done: false };
@@ -73,6 +80,8 @@ export interface AnimalCtl {
   wowAt: SharedValue<number>;
   thinkAt: SharedValue<number>;
   tiltAt: SharedValue<number>;
+  /** a hello wave (paw, wing, fin, front leg, tail or the whole body — the picture's anchors say which) */
+  waveAt: SharedValue<number>;
   talkFrom: SharedValue<number>;
   talkUntil: SharedValue<number>;
   /** −1 = awake; else the clock time it began falling asleep (a negative time = asleep long ago) */
@@ -97,6 +106,7 @@ export function useAnimalCtl(arrive?: { left: number; right: number }): AnimalCt
     wowAt: useSharedValue(-99),
     thinkAt: useSharedValue(-99),
     tiltAt: useSharedValue(-99),
+    waveAt: useSharedValue(-99),
     talkFrom: useSharedValue(-99),
     talkUntil: useSharedValue(-99),
     sleepAt: useSharedValue(-1),
@@ -122,6 +132,10 @@ export function animalVerbs(ctl: AnimalCtl, clock: SharedValue<number>) {
     /** a curious head tilt only (something was picked up) */
     curious: () => {
       if (clock.get() - ctl.tiltAt.get() > 1.6) ctl.tiltAt.set(clock.get());
+    },
+    /** waves hello with a paw (wing, fin, front leg; a tail wag or a happy sway when it has none) */
+    wave: () => {
+      if (clock.get() - ctl.waveAt.get() > 2) ctl.waveAt.set(clock.get());
     },
     /** "hmm…": thinking face, a lean back and a slow sway */
     think: () => ctl.thinkAt.set(clock.get()),
@@ -206,12 +220,15 @@ interface PoseArgs {
   act: number;
   ctl: AnimalCtl;
   seen: Seen;
+  /** the part that waves and its lift (degrees, signed so it rises) */
+  wave: { part: string; lift: number };
+  mouthMax: number;
 }
 
 /** the animal's pose at `now`: rest → the trip → attention → reactions → sleep → idle life → the face */
 function animalPose(now: number, a: PoseArgs): Pose {
   'worklet';
-  const { x, feet, size, facing, gait, parts, life, act, ctl, seen } = a;
+  const { x, feet, size, facing, gait, parts, life, act, ctl, seen, wave } = a;
   const p: Pose = restPose(x, feet, size);
   const v = p.parts;
   const at = seen;
@@ -248,6 +265,7 @@ function animalPose(now: number, a: PoseArgs): Pose {
   const wowL = now - ctl.wowAt.get();
   v.wow = Math.max(v.wow, moodEnvelope(wowL, 0.9));
   curiousTilt(p, now - ctl.tiltAt.get(), parts, at.gx * facing >= 0 ? 1 : -1, act);
+  waveHello(p, now - ctl.waveAt.get(), parts, wave.part, wave.lift, act);
   const thinkL = now - ctl.thinkAt.get();
   v.think = Math.max(v.think, moodEnvelope(thinkL, 1.8));
   thinkHmm(p, thinkL, parts, 1, act);
@@ -274,6 +292,7 @@ function animalPose(now: number, a: PoseArgs): Pose {
   else wakeUp(p, now - at.wokeAt, parts);
   lifeIdle(p, life, now, { calm: moving ? 0 : 1, sleep });
   applyMood(v, 1);
+  if (v.mouth > a.mouthMax) v.mouth = a.mouthMax;
   return p;
 }
 
@@ -286,6 +305,10 @@ export function StoryAnimal({ id, pic, x, feet, size, clock, ctl, cover }: Props
   const gait = useMemo(() => gaitOf(parts, !!WINGS[pic] || winged), [parts, pic, winged]);
   const life: Life = useMemo(() => ({ id, slug: pic, life: reduced ? 0.35 : 1, calm: 1, rig: parts }), [id, pic, reduced, parts]);
   const act = reduced ? 0.5 : 1;
+  const anchors = useMemo(() => anchorsOf(pic), [pic]);
+  const wave = useMemo(() => waveOf(rig, anchors, parts, facing), [rig, anchors, parts, facing]);
+  const kind = cover ? coverKind(cover.pic) : null;
+  const hide = kind ? anchors.hide?.[kind === 'scarf' ? 'scarf' : 'blanket'] : undefined;
 
   const seen = useSharedValue<Seen>({
     gx: 0,
@@ -342,27 +365,21 @@ export function StoryAnimal({ id, pic, x, feet, size, clock, ctl, cover }: Props
 
   const pose = useDerivedValue(() => {
     try {
-      return animalPose(clock.get(), { x, feet, size, facing, gait, parts, life, act, ctl, seen: seen.get() });
+      return animalPose(clock.get(), { x, feet, size, facing, gait, parts, life, act, ctl, seen: seen.get(), wave, mouthMax: anchors.mouthMax ?? 1 });
     } catch (e) {
       scheduleOnRN(poseError, String((e as Error).message));
       return restPose(x, feet, size);
     }
   });
 
-  const under = cover ? (
-    cover.pic.prop === 'blanket' ? (
-      <Group transform={[{ translateX: 50 - BLANKET_W / 2 }, { translateY: TUCK_Y - BLANKET_H / 2 }]}>
-        <BlanketShape c={blanketColor(cover.chosen ?? cover.pic.color ?? '#F29BB8')} opacity={ctl.cover} />
-      </Group>
-    ) : (
-      <Group opacity={ctl.cover}>
-        <Picture pic={cover.pic} x={18} y={48} size={64} clock={clock} life={0} />
-      </Group>
-    )
-  ) : null;
+  const worn = cover ? <Cover cover={cover} anchors={anchors} clock={clock} opacity={ctl.cover} /> : null;
+  // a scarf on a bird goes over the bottom of its head; everything else lies under the face
+  const overHead = kind === 'scarf' && anchors.neck?.over ? worn : null;
+  const onTop = kind === 'item' && anchors.lap?.top ? worn : null;
+  const under = overHead || onTop ? null : worn;
 
-  if (rig) return <Character rig={rig} pose={pose} beforeHead={under} winged={winged} />;
-  return <WholeBody pic={pic} pose={pose} clock={clock} under={under} />;
+  if (rig) return <Character rig={rig} pose={pose} beforeHead={under} overHead={overHead} onTop={onTop} winged={winged} anchors={anchors} hide={hide} />;
+  return <WholeBody pic={pic} pose={pose} clock={clock} under={worn} />;
 }
 
 /** no rig (an SVG-only or missing picture): the whole picture moves with the pose — breath, sway, hops, the trip */
@@ -387,4 +404,62 @@ function WholeBody({ pic, pose, clock, under }: { pic: string; pose: SharedValue
       {under}
     </Group>
   );
+}
+
+type CoverKind = 'blanket' | 'scarf' | 'item';
+const coverKind = (p: Pic): CoverKind => (p.prop === 'blanket' ? 'blanket' : /szalik|scarf/.test(p.slug ?? p.key) ? 'scarf' : 'item');
+
+/**
+ * A tucked thing on the animal, in its own 100-unit box (drawn under its head, breathing with it), placed by the
+ * picture's anchors (src/art/anchors.ts): a blanket over the body, a scarf wrapped round the neck, anything else
+ * (a leaf, a cloud) lying on its lap or back at the anchor's size and tilt.
+ */
+function Cover({ cover, anchors, clock, opacity }: { cover: { pic: Pic; chosen?: string }; anchors: RigAnchors; clock: SharedValue<number>; opacity: SharedValue<number> }) {
+  const kind = coverKind(cover.pic);
+  if (kind === 'scarf' && anchors.neck) return <ScarfWrap a={anchors.neck} opacity={opacity} />;
+  if (kind === 'blanket' || (kind === 'scarf' && !anchors.lap)) {
+    const b = anchors.body ?? DEFAULT_BODY;
+    return (
+      <Group transform={[{ translateX: b.x }, { translateY: b.y }, { rotate: ((b.rot ?? 0) * Math.PI) / 180 }, { scaleX: b.w / BLANKET_W }, { scaleY: b.h / BLANKET_H }, { translateX: -BLANKET_W / 2 }, { translateY: -BLANKET_H / 2 }]}>
+        <BlanketShape c={blanketColor(cover.chosen ?? cover.pic.color ?? '#F29BB8')} opacity={opacity} />
+      </Group>
+    );
+  }
+  const l = anchors.lap ?? { x: 50, y: 80, size: 64 };
+  return (
+    <Group opacity={opacity} transform={[{ translateX: l.x }, { translateY: l.y }, { rotate: ((l.rot ?? 0) * Math.PI) / 180 }]}>
+      <Picture pic={cover.pic} x={-l.size / 2} y={-l.size / 2} size={l.size} clock={clock} life={0} />
+    </Group>
+  );
+}
+
+/**
+ * Where a tucked thing lands on the animal (screen points) and how big its card is there (the size of the card's
+ * 100-unit picture box), so the flying card ends exactly where the worn prop appears. `a` = the stage's animal box.
+ */
+export function coverSpot(pic: string, item: Pic, a: { x: number; feet: number; size: number }): { x: number; y: number; box: number } {
+  const an = anchorsOf(pic);
+  const k = a.size / 100;
+  const at = (px: number, py: number) => ({ x: a.x + (px - 50) * k, y: a.feet + (py - 100) * k });
+  const kind = coverKind(item);
+  if (kind === 'scarf' && an.neck) return { ...at(an.neck.x, an.neck.y + an.neck.h * 0.6), box: (an.neck.w * k) / 0.8 };
+  if (kind === 'blanket' || (kind === 'scarf' && !an.lap)) {
+    const b = an.body ?? DEFAULT_BODY;
+    return { ...at(b.x, b.y), box: (b.w * k) / 0.946 };
+  }
+  const l = an.lap ?? { x: 50, y: 80, size: 64 };
+  return { ...at(l.x, l.y), box: l.size * k };
+}
+
+/** which part waves and how far, signed so it rises (the turn that lifts the part's far end) */
+function waveOf(rig: Rig | null, an: RigAnchors, parts: RigSet, facing: 1 | -1): { part: string; lift: number } {
+  const want = an.wave ?? (parts.armR ? { part: 'armR' as const, lift: 90 } : parts.armL ? { part: 'armL' as const, lift: 90 } : parts.tail ? { part: 'tail' as const, lift: 24 } : { part: 'body' as const, lift: 1 });
+  if (!rig || want.part === 'body' || want.part === 'tail' || !parts[want.part]) return parts[want.part] || want.part === 'body' ? want : { part: 'body', lift: 1 };
+  const joint = rigJoints(rig, an)[want.part];
+  const box = unionBox(partNodes(rig, want.part).map((n) => n.box!).filter(Boolean));
+  if (!joint || !box) return want;
+  const vx = box.x + box.width / 2 - joint[0];
+  const right = want.part.endsWith('R');
+  const sign = Math.abs(vx) > 1.5 ? -Math.sign(vx) : want.part.startsWith('leg') ? -facing : right ? -1 : 1;
+  return { part: want.part, lift: sign * want.lift };
 }

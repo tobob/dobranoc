@@ -163,6 +163,43 @@ export function thinkHmm(s: Pose, local: number, rig: RigSet, side: 1 | -1 = 1, 
   ears(s, 5 * e * k + 3 * sway * e * k, 5 * e * k - 3 * sway * e * k);
 }
 
+export const WAVE_DUR = 2.6;
+
+/**
+ * Waving hello (Bob 2026-12-10: every main character can wave): the arm — or the wing, the fin, a front leg — dips a
+ * little (anticipation), lifts out and up from its joint, waves two and a half times, and comes back down with one
+ * damped swing. The head tilts towards it, the body leans a touch the other way and stretches up, the ears perk.
+ * `part` = which part waves (anchors.ts), `lift` = degrees, signed so the part rises (StoryAnimal works it out).
+ * No limb: the tail wags wide ('tail'), or the whole body sways from the feet ('body').
+ */
+export function waveHello(s: Pose, local: number, rig: RigSet, part: string, lift: number, k = 1): void {
+  'worklet';
+  if (local <= 0 || local >= WAVE_DUR || k <= 0) return;
+  const v = s.parts;
+  const side = lift >= 0 ? 1 : -1;
+  // 0 … 1 raised: a dip, up by 0.75 s, held while waving, down from 2.0 s with a settle
+  let up: number;
+  if (local < 0.25) up = -0.08 * Math.sin((Math.PI * local) / 0.25);
+  else if (local < 2.0) up = smooth(0.25, 0.8, local);
+  else up = 1 - smooth(2.0, 2.45, local) + 0.06 * settle(local - 2.45, 1.4, 0.12);
+  const wav = Math.sin(TAU * 2.1 * Math.max(0, local - 0.7)) * smooth(0.7, 0.95, local) * (1 - smooth(1.8, 2.05, local));
+  const amp = Math.min(20, Math.abs(lift) * 0.35);
+  if (part === 'body') {
+    s.rot += 4.5 * wav * k;
+    squash(s, -0.02 * Math.max(0, up) * k);
+  } else if (part === 'tail') {
+    if (rig.tail) v.tail += (lift * 0.15 * up + Math.min(13, Math.abs(lift) * 0.5) * wav) * k;
+    s.rot += 1.2 * wav * k;
+  } else {
+    const key = part as 'armL' | 'armR' | 'legL' | 'legR';
+    v[key] += (lift * up + amp * side * wav) * k;
+    s.rot -= 1.4 * side * Math.max(0, up) * k;
+    squash(s, -0.015 * Math.max(0, up) * k);
+  }
+  if (rig.head) v.head += (part === 'body' ? 0 : -5 * side * Math.max(0, up)) * k;
+  ears(s, -8 * Math.max(0, up) * k, -8 * Math.max(0, up) * k);
+}
+
 /** the timeline of falling asleep, seconds after it began */
 export const SLEEP_T = {
   /** yawn: breath in from 0, the mouth opens from `mouth`, widest at `peak`, shut by `shut` */

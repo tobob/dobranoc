@@ -94,8 +94,11 @@ export function eyeShift(rig: Rig): number {
 /** Where a wing joins the body, and how far a wing turns at most (scene.ts WING_BODY, WING_TURN). */
 const WING_BODY: [number, number] = [50, 60];
 const WING_TURN = 28;
-/** how far each half of a beak opens (degrees) at a fully open mouth */
-const BEAK_OPEN = 20;
+/** how far the lower half of a beak opens (degrees) at a fully open mouth, and the upper half's share of it */
+export const BEAK_OPEN = 22;
+export const BEAK_TOP = 0.3;
+/** a front-view beak: how far the lower half drops (share of its height) */
+const BEAK_DROP = 0.6;
 
 /**
  * Where an ear, beak or wing tip turns (app addition), worked out once per part from the picture:
@@ -119,7 +122,8 @@ export function partPivot(part: PartName, b: Box, face: { x: number; y: number }
   if (part === 'beakTop' || part === 'beakBottom' || part === 'beak') {
     const [x, y] = edge();
     const horizontal = y === cy;
-    return [x, y, horizontal ? (cx > x ? 1 : -1) : 1];
+    // a beak seen from the front (an owl's, pointing down) opens by the lower half dropping: dir 0
+    return [x, y, horizontal ? (cx > x ? 1 : -1) : 0];
   }
   if (part === 'tipL' || part === 'tipR') {
     const [x, y] = edge();
@@ -171,7 +175,10 @@ export function partTransform(
   winged?: boolean,
   /** app: the eyes have lids (Character draws them), so a blink no longer squashes the eye */
   lids?: boolean,
-  /** app: a hinge [x, y, dir] for beaks (the base of the beak, dir 1 = it points right/down, −1 left) and ears */
+  /**
+   * app: a hinge [x, y, dir] for beaks (the base of the beak, dir 1 = it points right/down, −1 left) and ears; for
+   * arms, legs and tails the joint they turn round [x, y, 1], for the head [x, y, share of the turn] (anchors.ts)
+   */
   pivot?: [number, number, number],
 ): Transforms3d {
   'worklet';
@@ -190,8 +197,10 @@ export function partTransform(
       const open = Math.min(1, Math.max(0, v.mouth));
       if (open < 0.01 || !pivot) return [];
       if (part === 'beak') return scaleAt(pivot[0], pivot[1], 1 + 0.1 * open, 1 + 0.22 * open);
+      if (pivot[2] === 0) return part === 'beakBottom' ? [{ translateY: open * b.height * BEAK_DROP }] : [];
+      // the lower half does most of the opening, the upper one lifts a little (a jaw, not a clothes peg)
       const deg = BEAK_OPEN * open * pivot[2];
-      return rotateAt(part === 'beakTop' ? -deg : deg, pivot[0], pivot[1]);
+      return rotateAt(part === 'beakTop' ? -deg * BEAK_TOP : deg, pivot[0], pivot[1]);
     }
     case 'tipL':
     case 'tipR': {
@@ -222,16 +231,87 @@ export function partTransform(
         const rx = Math.min(w.x + w.width, Math.max(w.x, WING_BODY[0]));
         const ry = Math.min(w.y + w.height, Math.max(w.y, WING_BODY[1]));
         if (a) t = rotateAt(Math.max(-WING_TURN, Math.min(WING_TURN, a)), rx, ry);
-      } else if (a) t = rotateAt(a, cx, b.y);
+      } else if (a) t = pivot ? rotateAt(a, pivot[0], pivot[1]) : rotateAt(a, cx, b.y);
       if (v.flap > 0.002 && (part === 'armL' || part === 'armR')) t = [...t, ...wingBeat(wing ?? b, v.flap)];
       return t;
     }
     case 'head':
-      return v.head ? rotateAt(v.head, cx, b.y + b.height) : [];
+      if (!v.head) return [];
+      // pivot[2] = how much of the turn this picture takes (anchors headK)
+      return pivot ? rotateAt(v.head * pivot[2], pivot[0], pivot[1]) : rotateAt(v.head, cx, b.y + b.height);
     case 'tail': {
+      if (!v.tail) return [];
+      if (pivot) return rotateAt(v.tail, pivot[0], pivot[1]);
       const px = Math.abs(b.x - 50) < Math.abs(b.x + b.width - 50) ? b.x : b.x + b.width;
-      return v.tail ? rotateAt(v.tail, px, cy) : [];
+      return rotateAt(v.tail, px, cy);
     }
   }
   return [];
+}
+
+/**
+ * The inside of an open beak (app addition, 2026-12-10): a dark wedge drawn under the two halves, from the hinge to
+ * just inside both tips, so an open beak reads as a mouth and never as two loose pieces. Picture units; '' when shut.
+ */
+export function beakGap(top: Box, bottom: Box, pt: [number, number, number], pb: [number, number, number], open: number): string {
+  'worklet';
+  const o = Math.min(1, Math.max(0, open));
+  if (o < 0.04) return '';
+  const r = (n: number) => Math.round(n * 100) / 100;
+  if (pt[2] === 0 || pb[2] === 0) {
+    const drop = o * bottom.height * BEAK_DROP;
+    const y = bottom.y + 0.2;
+    const l = bottom.x + bottom.width * 0.08;
+    const rr = bottom.x + bottom.width * 0.92;
+    const inset = bottom.width * 0.22;
+    return `M${r(l)} ${r(y)} L${r(rr)} ${r(y)} L${r(rr - inset)} ${r(y + drop + bottom.height * 0.35)} L${r(l + inset)} ${r(y + drop + bottom.height * 0.35)} Z`;
+  }
+  const dir = pt[2];
+  const seam = (top.y + top.height + bottom.y) / 2;
+  const far = dir > 0 ? Math.max(top.x + top.width, bottom.x + bottom.width) : Math.min(top.x, bottom.x);
+  const hinge = pt[0];
+  const tipX = hinge + (far - hinge) * 0.86;
+  const turn = (x: number, y: number, deg: number, p: [number, number, number]) => {
+    const a = (deg * Math.PI) / 180;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    return [p[0] + (x - p[0]) * c - (y - p[1]) * s, p[1] + (x - p[0]) * s + (y - p[1]) * c];
+  };
+  const deg = BEAK_OPEN * o * dir;
+  const a = turn(tipX, seam, -deg * BEAK_TOP, pt);
+  const b = turn(tipX, seam, deg, pb);
+  const hx = hinge + (far - hinge) * 0.04;
+  return `M${r(hx)} ${r(seam - 0.6)} L${r(a[0]!)} ${r(a[1]!)} L${r(b[0]!)} ${r(b[1]!)} L${r(hx)} ${r(seam + 0.6)} Z`;
+}
+
+/** joints a part turns round: [x, y, 1] for arms, legs and the tail; [x, y, share of the turn] for the head */
+export type Joints = Partial<Record<PartName, [number, number, number]>>;
+
+/**
+ * The joints of a rig (once per rig, JS thread): one per part, shared by every node of the part (so hooves move with
+ * their legs and a head in two nodes turns as one). From the picture's anchors (src/art/anchors.ts) or the rules of
+ * thumb: arms and legs at the top middle of the part, the head at the bottom middle of its biggest node, a tail at
+ * its end nearest the picture's middle.
+ */
+export function rigJoints(rig: Rig, anchors?: { pivots?: Partial<Record<PartName, [number, number]>>; headK?: number }): Joints {
+  const out: Joints = {};
+  for (const part of ['armL', 'armR', 'legL', 'legR', 'tail', 'head'] as const) {
+    const nodes = partNodes(rig, part).filter((n) => n.box);
+    if (!nodes.length) continue;
+    const k = part === 'head' ? (anchors?.headK ?? 1) : 1;
+    const a = anchors?.pivots?.[part];
+    if (a) {
+      out[part] = [a[0], a[1], k];
+      continue;
+    }
+    const u = unionBox(nodes.map((n) => n.box!))!;
+    if (part === 'head') {
+      const big = nodes.reduce((m, n) => (n.box!.width * n.box!.height > m.box!.width * m.box!.height ? n : m));
+      out.head = [big.box!.x + big.box!.width / 2, big.box!.y + big.box!.height, k];
+    } else if (part === 'tail') {
+      const px = Math.abs(u.x - 50) < Math.abs(u.x + u.width - 50) ? u.x : u.x + u.width;
+      out.tail = [px, u.y + u.height / 2, 1];
+    } else out[part] = [u.x + u.width / 2, u.y, 1];
+  }
+  return out;
 }
