@@ -151,6 +151,7 @@ function frames(cover) {
     F.push(['wave up', 60.9, (c) => { if (c.waveAt) c.waveAt.value = 60; }]);
     F.push(['wave across', 61.25, (c) => { if (c.waveAt) c.waveAt.value = 60; }]);
   }
+  for (const [i, part] of ['tail', 'ear', 'nose', 'wing'].entries()) F.push([`touch ${part}`, 90 + i * 5 + 0.15, (c) => { c.wiggle.value = { at: 90 + i * 5, part }; }]);
   F.push(['extreme +', 70, (c) => { c.__extreme = 1; }]);
   F.push(['extreme −', 70, (c) => { c.__extreme = -1; }]);
   if (cover) {

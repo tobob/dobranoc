@@ -200,6 +200,46 @@ export function waveHello(s: Pose, local: number, rig: RigSet, part: string, lif
   ears(s, -8 * Math.max(0, up) * k, -8 * Math.max(0, up) * k);
 }
 
+export const WIGGLE_DUR = 1.3;
+
+/**
+ * The touched part answers (`touch`: "touch my tail / ear / nose / wing…", Bob 2026-12-10): a tail swish, an ear
+ * flick, a nose twitch with a tiny sneeze nod, a wing or paw flap, a beak that opens and shuts, a head shake, a
+ * body wobble — quick at first, settling with a damped swing (never more than one big move). `part` = the touch
+ * part name; a picture without that part wobbles its body instead.
+ */
+export function wiggle(s: Pose, local: number, rig: RigSet, part: string, winged = false, k = 1): void {
+  'worklet';
+  if (local <= 0 || local >= WIGGLE_DUR || k <= 0) return;
+  const v = s.parts;
+  const d = Math.exp(-local / 0.35);
+  const w = Math.sin(TAU * 2.4 * local) * d;
+  if (part === 'tail' && rig.tail) v.tail += 20 * w * k;
+  else if (part === 'ear' && (rig.earL || rig.earR)) ears(s, -18 * w * k, -18 * Math.sin(TAU * 2.4 * (local - 0.08)) * d * k);
+  else if (part === 'nose') {
+    // a twitch, then a tiny "atchoo" nod
+    const n = edge(local, 0.5, 0.12);
+    s.sy *= 1 + 0.02 * n * k;
+    v.mouth = Math.max(v.mouth, 0.25 * n);
+    v.blink = Math.max(v.blink, edge(local - 0.35, 0.35, 0.08));
+    const nod = edge(local - 0.4, 0.5, 0.12);
+    if (rig.head) v.head += 7 * nod * k;
+    else s.rot += 2.5 * nod * k;
+    squash(s, 0.03 * nod * k);
+  } else if ((part === 'wing' || part === 'paw') && (rig.armL || rig.armR)) {
+    if (winged) v.flap = Math.max(v.flap, 0.5 * Math.abs(w));
+    v.armL += 16 * w * k;
+    v.armR -= 16 * w * k;
+  } else if (part === 'paw' && (rig.legL || rig.legR)) {
+    v.legR -= 14 * Math.max(0, w) * k;
+  } else if (part === 'beak') v.mouth = Math.max(v.mouth, 0.6 * edge(local, 0.7, 0.15));
+  else if (part === 'head' && rig.head) v.head += 8 * w * k;
+  else {
+    s.rot += 3 * w * k;
+    squash(s, 0.03 * Math.abs(w) * k);
+  }
+}
+
 /** the timeline of falling asleep, seconds after it began */
 export const SLEEP_T = {
   /** yawn: breath in from 0, the mouth opens from `mouth`, widest at `peak`, shut by `shut` */

@@ -42,6 +42,8 @@ export interface BoxAnchor {
 export interface RigAnchors {
   pivots?: Partial<Record<PartName, [number, number]>>;
   headK?: number;
+  /** the nose (or beak tip / snout) to touch, picture units (`touch` reads it) */
+  nose?: [number, number];
   /** the widest the mouth opens (0 … 1; a small chin keeps a yawn inside the face) */
   mouthMax?: number;
   wave?: { part: PartName | 'body'; lift: number };
@@ -55,21 +57,21 @@ export interface RigAnchors {
 export const DEFAULT_BODY: BoxAnchor = { x: 50, y: 74, w: 86, h: 40 };
 
 export const ANCHORS: Record<string, RigAnchors> = {
-  sheep: { wave: { part: 'legR', lift: 26 }, body: DEFAULT_BODY },
-  cat: { pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 80, w: 58, h: 30 }, lap: { x: 50, y: 82, size: 40 } },
-  horse: { pivots: { tail: [21, 58] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 68, w: 56, h: 26 } },
-  hedgehog: { wave: { part: 'legL', lift: 32 }, lap: { x: 68, y: 52, size: 56, rot: 72 }, body: { x: 62, y: 62, w: 56, h: 30 } },
-  squirrel: { pivots: { tail: [62, 80] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 78, w: 44, h: 26 }, lap: { x: 44, y: 78, size: 34 } },
-  bee: { wave: { part: 'armR', lift: 26 } },
-  bazant: { pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 44, y: 66, w: 54, h: 26 } },
-  snail: { pivots: { head: [25, 64] }, headK: 0.45, wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 72, size: 52, rot: 70, top: true } },
-  swietlik: { pivots: { armL: [39, 40], armR: [61, 40] }, wave: { part: 'armR', lift: 40 } },
-  gil: {
+  sheep: { nose: [51, 60], wave: { part: 'legR', lift: 26 }, body: DEFAULT_BODY },
+  cat: { nose: [50, 50], pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 80, w: 58, h: 30 }, lap: { x: 50, y: 82, size: 40 } },
+  horse: { nose: [81, 44], pivots: { tail: [21, 58] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 68, w: 56, h: 26 } },
+  hedgehog: { nose: [14, 66], wave: { part: 'legL', lift: 32 }, lap: { x: 68, y: 52, size: 56, rot: 72 }, body: { x: 62, y: 62, w: 56, h: 30 } },
+  squirrel: { nose: [40, 46], pivots: { tail: [62, 80] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 78, w: 44, h: 26 }, lap: { x: 44, y: 78, size: 34 } },
+  bee: { nose: [32, 67], wave: { part: 'armR', lift: 26 } },
+  bazant: { nose: [12, 44], pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 44, y: 66, w: 54, h: 26 } },
+  snail: { nose: [25, 57], pivots: { head: [25, 64] }, headK: 0.45, wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 72, size: 52, rot: 70, top: true } },
+  swietlik: { nose: [50, 44], pivots: { armL: [39, 40], armR: [61, 40] }, wave: { part: 'armR', lift: 40 } },
+  gil: { nose: [86, 41],
     pivots: { tail: [32, 65], armR: [55, 58] },
     wave: { part: 'armR', lift: 28 },
     neck: { x: 61, y: 57, w: 34, h: 9, rot: -14, sag: 2, end: -1, endLen: 14, over: true },
   },
-  snowman: {
+  snowman: { nose: [57, 39],
     // the sticks turn where they come out of the body (they are drawn behind it), so a raised arm stays in sight
     pivots: { armL: [27, 65], armR: [73, 65], head: [50, 55] },
     wave: { part: 'armR', lift: 25 },
@@ -77,13 +79,13 @@ export const ANCHORS: Record<string, RigAnchors> = {
     neck: { x: 50, y: 56.5, w: 42, h: 13, sag: 2.5, end: 1, endLen: 17 },
     hide: { scarf: ['scarf'] },
   },
-  'lis-polarny-zima': { pivots: { tail: [36, 78] }, wave: { part: 'legR', lift: 34 } },
-  whale: { headK: 0.3, wave: { part: 'body', lift: 1 } },
-  octopus: { wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
-  'konik-morski': { pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
-  koala: { pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
-  kangur: { pivots: { tail: [64, 70], armL: [34, 56], armR: [66, 56] }, wave: { part: 'armR', lift: 100 } },
-  owl: { wave: { part: 'armR', lift: 28 } },
+  'lis-polarny-zima': { nose: [90, 43], pivots: { tail: [36, 78] }, wave: { part: 'legR', lift: 34 } },
+  whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
+  octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
+  'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
+  koala: { nose: [50, 51], pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
+  kangur: { nose: [50, 35], pivots: { tail: [64, 70], armL: [34, 56], armR: [66, 56] }, wave: { part: 'armR', lift: 100 } },
+  owl: { nose: [50, 56], wave: { part: 'armR', lift: 28 } },
 };
 
 export const anchorsOf = (slug: string | undefined): RigAnchors => (slug ? ANCHORS[slug] : undefined) ?? {};

@@ -38,6 +38,7 @@ import {
   travelDur,
   wakeUp,
   waveHello,
+  wiggle,
   WINGS,
   type Gait,
   type Life,
@@ -82,6 +83,8 @@ export interface AnimalCtl {
   tiltAt: SharedValue<number>;
   /** a hello wave (paw, wing, fin, front leg, tail or the whole body — the picture's anchors say which) */
   waveAt: SharedValue<number>;
+  /** a touched part answering (wiggle): when and which (`touch` part name) */
+  wiggle: SharedValue<{ at: number; part: string }>;
   talkFrom: SharedValue<number>;
   talkUntil: SharedValue<number>;
   /** −1 = awake; else the clock time it began falling asleep (a negative time = asleep long ago) */
@@ -107,6 +110,7 @@ export function useAnimalCtl(arrive?: { left: number; right: number }): AnimalCt
     thinkAt: useSharedValue(-99),
     tiltAt: useSharedValue(-99),
     waveAt: useSharedValue(-99),
+    wiggle: useSharedValue({ at: -99, part: 'body' }),
     talkFrom: useSharedValue(-99),
     talkUntil: useSharedValue(-99),
     sleepAt: useSharedValue(-1),
@@ -137,6 +141,8 @@ export function animalVerbs(ctl: AnimalCtl, clock: SharedValue<number>) {
     wave: () => {
       if (clock.get() - ctl.waveAt.get() > 2) ctl.waveAt.set(clock.get());
     },
+    /** the touched part answers: tail swish, ear flick, nose twitch + tiny sneeze, wing/paw flap, beak, head, body */
+    wiggle: (part: string) => ctl.wiggle.set({ at: clock.get(), part }),
     /** "hmm…": thinking face, a lean back and a slow sway */
     think: () => ctl.thinkAt.set(clock.get()),
     talk: (seconds: number) => {
@@ -223,6 +229,7 @@ interface PoseArgs {
   /** the part that waves and its lift (degrees, signed so it rises) */
   wave: { part: string; lift: number };
   mouthMax: number;
+  winged: boolean;
 }
 
 /** the animal's pose at `now`: rest → the trip → attention → reactions → sleep → idle life → the face */
@@ -266,6 +273,8 @@ function animalPose(now: number, a: PoseArgs): Pose {
   v.wow = Math.max(v.wow, moodEnvelope(wowL, 0.9));
   curiousTilt(p, now - ctl.tiltAt.get(), parts, at.gx * facing >= 0 ? 1 : -1, act);
   waveHello(p, now - ctl.waveAt.get(), parts, wave.part, wave.lift, act);
+  const wg = ctl.wiggle.get();
+  wiggle(p, now - wg.at, parts, wg.part, a.winged, act);
   const thinkL = now - ctl.thinkAt.get();
   v.think = Math.max(v.think, moodEnvelope(thinkL, 1.8));
   thinkHmm(p, thinkL, parts, 1, act);
@@ -365,7 +374,7 @@ export function StoryAnimal({ id, pic, x, feet, size, clock, ctl, cover }: Props
 
   const pose = useDerivedValue(() => {
     try {
-      return animalPose(clock.get(), { x, feet, size, facing, gait, parts, life, act, ctl, seen: seen.get(), wave, mouthMax: anchors.mouthMax ?? 1 });
+      return animalPose(clock.get(), { x, feet, size, facing, gait, parts, life, act, ctl, seen: seen.get(), wave, mouthMax: anchors.mouthMax ?? 1, winged });
     } catch (e) {
       scheduleOnRN(poseError, String((e as Error).message));
       return restPose(x, feet, size);
