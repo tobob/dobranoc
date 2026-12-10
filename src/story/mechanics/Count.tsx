@@ -48,8 +48,14 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
   const aloft = isAloft(item);
   const { pts, cell } = aloft ? (({ pts: p, size }) => ({ pts: p, cell: size }))(skyArch(n, L, 112, bodyRect(rigOf(api.animal.pic), L.animal))) : grid(n, box, Math.min(L.cell, 128), 12);
   const goal = tAt ?? { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.35 };
-  // where a drop counts: round the goal, or anywhere above the tray (towards the animal)
-  const goalZone: Rect = tAt ? { x: tAt.x - tSize * 0.75, y: tAt.y - tSize * 0.75, w: tSize * 1.5, h: tSize * 1.5 } : { x: 0, y: 0, w: L.width, h: L.tray.y - 8 };
+  // where a drop counts: round the goal, or anywhere out of the tray towards the animal (above it; in a wide layout
+  // left of it, where the animal stands)
+  const towardsAnimal = (x: number, y: number) => (L.wide ? x < L.tray.x - 8 : y < L.tray.y - 8);
+  const goalZone: Rect = tAt
+    ? { x: tAt.x - tSize * 0.75, y: tAt.y - tSize * 0.75, w: tSize * 1.5, h: tSize * 1.5 }
+    : L.wide
+      ? { x: 0, y: 0, w: L.tray.x - 8, h: L.height }
+      : { x: 0, y: 0, w: L.width, h: L.tray.y - 8 };
   const hover = useSharedValue(-1);
   const [taken, setTaken] = useState<number[]>([]);
   const takenRef = useRef<number[]>([]);
@@ -83,7 +89,8 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
     const z = goalZone;
     const inside = x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
     // a thing up in the sky is taken wherever it is let go (it was already "up"); a tray thing once it is lifted out
-    if (inside || aloft || y < L.tray.y - 8) {
+    // of the tray towards the animal
+    if (inside || aloft || towardsAnimal(x, y)) {
       take(i);
       return true;
     }
