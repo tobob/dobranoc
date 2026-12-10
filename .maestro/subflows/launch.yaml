@@ -1,0 +1,29 @@
+# Shared launch: a deterministic evening (fixed date → fixed seed and picks, memory wiped, release set, Polish,
+# no hot reload, the e2e probe on). Variables (env:) override per flow:
+#   AUTO (none|choose|evening|goodnight), ANIMAL, VARIANT, ENDING (sheep|stars), DATE, FAST, PACE, LAMBS, RESET, LENGTH
+appId: com.tobob.dobranoc
+---
+- launchApp:
+    appId: com.tobob.dobranoc
+    stopApp: true
+    arguments:
+      RCT_jsLocation: localhost:8097
+      dobranocE2E: "1"
+      dobranocNoHMR: "1"
+      dobranocRelease: "1"
+      dobranocLang: pl
+      dobranocDate: ${DATE || '2026-12-10'}
+      dobranocReset: ${RESET || '1'}
+      dobranocFast: ${FAST || '1'}
+      dobranocPace: ${PACE || '1'}
+      dobranocLambs: ${LAMBS || ''}
+      dobranocLength: ${LENGTH || ''}
+      dobranocAuto: ${AUTO || ''}
+      dobranocAnimal: ${ANIMAL || ''}
+      dobranocVariant: ${VARIANT || ''}
+      dobranocEnding: ${ENDING || ''}
+      dobranocRun: maestro
+- extendedWaitUntil:
+    visible:
+      id: e2e-errors
+    timeout: 60000

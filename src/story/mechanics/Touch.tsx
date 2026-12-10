@@ -126,8 +126,10 @@ export function Touch({ step, api, onDone }: MechanicProps) {
   return (
     <>
       <GestureDetector gesture={tap}>
-        <View accessibilityRole="button" accessibilityLabel={part} style={StyleSheet.absoluteFill} />
+        <View testID="mech-touch" accessibilityRole="button" accessibilityLabel={part} style={StyleSheet.absoluteFill} />
       </GestureDetector>
+      {/* e2e: where the part is (a tap on this spot reaches the touch area under it) */}
+      <View testID={done ? 'touch-target-done' : 'touch-target'} pointerEvents="none" style={[styles.target, { left: main.x - 6, top: main.y - 6 }]} />
       {ring && !done ? (
         <Animated.View pointerEvents="none" style={[styles.ring, { left: main.x - ringR, top: main.y - ringR, width: ringR * 2, height: ringR * 2, borderRadius: ringR }, ringStyle]} />
       ) : null}
@@ -137,6 +139,7 @@ export function Touch({ step, api, onDone }: MechanicProps) {
 }
 
 const styles = StyleSheet.create({
+  target: { position: 'absolute', width: 12, height: 12 },
   ring: {
     position: 'absolute',
     borderWidth: 3,

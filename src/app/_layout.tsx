@@ -1,3 +1,6 @@
+// DEV test hooks first (a fixed clock, a reset memory; nothing in release): src/story/e2e.ts
+import '@/story/e2e';
+
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -6,6 +9,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { INK, NIGHT } from '@/constants/ui';
+import { E2EProbe } from '@/story/E2EProbe';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ duration: 600, fade: true });
@@ -25,6 +29,7 @@ export default function RootLayout() {
         <Stack.Screen name="valley" options={{ gestureEnabled: true }} />
         <Stack.Screen name="grown-ups" options={{ contentStyle: { backgroundColor: NIGHT.bg } }} />
       </Stack>
+      <E2EProbe />
     </GestureHandlerRootView>
   );
 }

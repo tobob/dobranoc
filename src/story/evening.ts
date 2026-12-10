@@ -33,6 +33,8 @@ export interface Evening {
   ending: Ending;
   /** when the evening began (ms since epoch): the sheep ending sizes its flock by it */
   startedAt: number;
+  /** a fixed flock for the sheep ending (DEV tests, `-dobranocLambs`); otherwise sized by the time taken */
+  lambs?: number;
 }
 
 export type EveningEvent =
@@ -75,7 +77,7 @@ export function lambsFor(elapsedS: number, total: number): number {
 
 /** into the calm ending; the sheep ending fixes its flock size now, from the time the evening has taken */
 function toEnding(ev: Evening): Evening {
-  const lambs = ev.ending === 'sheep' ? lambsFor((Date.now() - ev.startedAt) / 1000, ev.total) : undefined;
+  const lambs = ev.ending === 'sheep' ? ev.lambs ?? lambsFor((Date.now() - ev.startedAt) / 1000, ev.total) : undefined;
   return { ...ev, phase: { k: 'ending', which: ev.ending, lambs } };
 }
 

@@ -14,7 +14,7 @@ import { grid, trayRows } from '../stage/layout';
 import type { MechanicProps } from '../stage/api';
 import { tx } from '../text';
 import type { Pic } from '../types';
-import { dragFeel, useAnswer, useAutoplay, useDemo, zoneAt } from './common';
+import { dragFeel, useAnswer, useAutoplay, useDemo, useE2EAnswer, zoneAt } from './common';
 import { HandHint, useHint } from '../stage/HandHint';
 
 export function Sort({ step, api, onDone }: MechanicProps) {
@@ -69,6 +69,8 @@ export function Sort({ step, api, onDone }: MechanicProps) {
   };
 
   const rightG = item && item.group >= 0 && item.group < groups.length ? item.group : 0;
+  // DEV e2e probe: the basket for the thing on top (a thing without a group fits either: no wrong basket)
+  useE2EAnswer(item && placed == null ? groups[rightG]?.key : null, item && placed == null && item.group >= 0 && groups.length > 1 ? groups[1 - rightG]?.key : null);
   // DEV autoplay: drag the thing into its basket; the first thing tries the other basket gently first
   useAutoplay(
     api,

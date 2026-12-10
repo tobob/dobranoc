@@ -69,7 +69,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
   return (
     <>
     <GestureDetector gesture={gesture}>
-      <Animated.View accessibilityRole="button" accessibilityLabel="♥" style={[styles.area, { left: box.x, top: box.y, width: box.w, height: box.h }]}>
+      <Animated.View testID="mech-stroke" accessibilityRole="button" accessibilityLabel="♥" style={[styles.area, { left: box.x, top: box.y, width: box.w, height: box.h }]}>
         {count < n ? <Animated.View pointerEvents="none" style={[styles.hint, { borderRadius: RADIUS.card * 3 }, hintStyle]} /> : null}
       </Animated.View>
     </GestureDetector>

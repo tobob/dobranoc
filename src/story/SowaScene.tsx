@@ -26,6 +26,7 @@ import { HandHint, noteTouch, useHint } from './stage/HandHint';
 import { grid, type Insets } from './stage/layout';
 import { animalVerbs, StoryAnimal, useAnimalCtl } from './stage/StoryAnimal';
 import { softHaptic, tapHaptic } from './stage/api';
+import { report } from './e2e';
 import { ENGINE_LINES, tx } from './text';
 import { useSpeech } from './voice';
 
@@ -140,6 +141,8 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
   }, [asleep, words]);
   const wordsStyle = useAnimatedStyle(() => ({ opacity: words.get(), transform: [{ translateY: (1 - words.get()) * 6 }] }));
   const showHand = useHint(asleep, 0, { idleMs: 5000 });
+  // DEV e2e probe: Pan Sowa dozing with the wake hint, or awake
+  useEffect(() => report({ sowa: mode === 'sunset' ? (asleep ? 'asleep' : 'awake') : null }), [mode, asleep]);
   const wordsBox = S.wide ? { left: S.tray.x, width: S.tray.w, top: S.tray.y + S.tray.h * 0.38 } : { left: 16 + insets.left, right: 16 + insets.right, top: S.owl.feet + 26 };
 
   const layout = { width, height, horizon: S.horizon, ground: S.ground };
@@ -167,7 +170,7 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
           {t('sowa.wakeHint')}
         </Animated.Text>
       </Animated.View>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.owl')} accessibilityHint={asleep ? t('sowa.wakeHint') : undefined} onPress={wake} style={[styles.abs, owlBox]} disabled={awake} />
+      <Pressable testID="owl" accessibilityRole="button" accessibilityLabel={t('a11y.owl')} accessibilityHint={asleep ? t('sowa.wakeHint') : undefined} onPress={wake} style={[styles.abs, owlBox]} disabled={awake} />
       <HandHint show={showHand} from={{ x: S.owl.x + S.owl.size * 0.08, y: S.owl.feet - S.owl.size * 0.42 }} size={Math.max(64, Math.min(84, S.owl.size * 0.45))} delay={2600} />
       {mode === 'choose'
         ? options.map((id, i) => {

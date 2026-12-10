@@ -1,0 +1,7 @@
+# Maestro workspace (docs/E2E.md §Harness). `npm run e2e:maestro` runs every flow in flows/ on the booted simulator.
+# Needs the DEV build (the launch arguments do nothing in a release build) and Metro on :8097
+# (`npx expo start --port 8097`, or let `npm run e2e` start it).
+flows:
+  - flows/*
+executionOrder:
+  continueOnFailure: true

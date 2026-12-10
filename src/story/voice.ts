@@ -12,6 +12,7 @@ import { music } from '@/audio';
 import type { Lang } from '@/i18n';
 
 import { VOICES } from './content';
+import { fast } from './e2e';
 import { tx } from './text';
 import type { CanonLine } from './types';
 
@@ -91,7 +92,8 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
         n.current++;
         setSaid({ line, text, n: n.current });
         const src = voiceOf(lang, line.id);
-        let ms = readMs(text) / speed;
+        // (DEV `-dobranocFast` shortens it for the e2e suites)
+        let ms = fast(readMs(text)) / speed;
         if (src != null) {
           audioMode();
           try {
@@ -103,7 +105,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
             // wait for the real length once it is known
             await new Promise((r) => setTimeout(r, 120));
             const d = player.current.duration;
-            if (d > 0) ms = d * 1000 + 250;
+            if (d > 0) ms = fast(d * 1000 + 250);
           } catch {
             // the bubble carries it
           }

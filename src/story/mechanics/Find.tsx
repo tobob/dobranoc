@@ -13,7 +13,7 @@ import { Card } from '../stage/Card';
 import { HandHint, useHint } from '../stage/HandHint';
 import { grid, trayRows } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
-import { answerIsAnimal, dragFeel, isAnswer, useAnswer, useAutoplay } from './common';
+import { answerIsAnimal, dragFeel, isAnswer, useAnswer, useAutoplay, useE2EAnswer } from './common';
 
 export function Find({ step, api, onDone }: MechanicProps) {
   const opts = (step.options ?? []).slice(0, 4);
@@ -53,6 +53,7 @@ export function Find({ step, api, onDone }: MechanicProps) {
 
   const right = Math.max(0, opts.findIndex((o) => isAnswer(step, o)));
   const wrongI = opts.findIndex((o) => !isAnswer(step, o));
+  useE2EAnswer(found == null ? opts[right]?.key : null, found == null && wrongI >= 0 ? opts[wrongI]!.key : null);
   const idleHand = useHint(found == null && !api.auto, 0, { fromStart: false, idleMs: 9000 });
   const handShow = found == null && !api.auto && (idleHand || ans.glow);
   useAutoplay(api, () => [

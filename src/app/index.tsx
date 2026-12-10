@@ -22,6 +22,7 @@ import { EveningScreen, type DevStart } from '@/story/EveningScreen';
  *   logs `[dobranoc timing]` at the end of an auto-played evening; edits elsewhere would otherwise reload it)
  * (`-dobranocAuto none` with an animal: open it without auto-play; `-dobranocAuto full` = the old Edyta prototype)
  * or the same as a link: dobranoc://?auto=evening, dobranoc://?devAnimal=edyta&variant=blanket.
+ * Test hooks for the e2e suites (fixed date, reset, faster waits, the probe): src/story/e2e.ts, docs/E2E.md.
  */
 export default function Evening() {
   const params = useLocalSearchParams<{ auto?: string; devAnimal?: string; variant?: string; ending?: string; animal?: string }>();

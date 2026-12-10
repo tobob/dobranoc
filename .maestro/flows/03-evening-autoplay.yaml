@@ -1,0 +1,31 @@
+# E2E-EVE-01, E2E-END-01, E2E-GN-01: a whole short evening auto-played (DEV autoplay, 6× faster waits) to the
+# goodnight sky's dimming, with no errors on the way.
+appId: com.tobob.dobranoc
+name: short evening (autoplay) to the goodnight dim
+---
+- runFlow:
+    file: ../subflows/launch.yaml
+    env:
+      AUTO: evening
+      FAST: "6"
+      PACE: "0.5"
+      LAMBS: "3"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 30000
+- extendedWaitUntil:
+    visible: { id: e2e-done, text: 1/2 }
+    timeout: 120000
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: ending }
+    timeout: 120000
+- assertVisible: { id: e2e-ending, text: sheep }
+- assertVisible: { id: e2e-lambs, text: "3" }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 120000
+- extendedWaitUntil:
+    visible: { id: e2e-night, text: dim }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }
+- takeScreenshot: goodnight-dim

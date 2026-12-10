@@ -27,6 +27,7 @@ import { useSkyLite } from '@/feel/power';
 import { pickSky } from '@/feel/skyMood';
 import { useLang } from '@/i18n';
 
+import { fast, report } from './e2e';
 import { eveningDate, getMemory } from './memory';
 import { Bubble } from './stage/Bubble';
 import { useAnimalCtl, StoryAnimal, animalVerbs } from './stage/StoryAnimal';
@@ -35,7 +36,9 @@ import { useSpeech } from './voice';
 
 /** the goodnight timeline, seconds from the start */
 // dimAt/dimDur: a longer float in the sky with the lullaby before the screen sinks (Bob, 2026-12-09: evenings 6 / 9–10 min)
-export const GOODNIGHT = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 56, dimDur: 30, dimTo: 0.86 } as const;
+// (DEV `-dobranocFast N` runs the whole timeline N times faster for the e2e suites, src/story/e2e.ts)
+const G = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 56, dimDur: 30 };
+export const GOODNIGHT = { ...(Object.fromEntries(Object.entries(G).map(([k, v]) => [k, fast(v * 1000) / 1000])) as typeof G), dimTo: 0.86 } as const;
 
 export function Goodnight({ clock, night, palette, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; children?: React.ReactNode }) {
   const lang = useLang();
@@ -74,6 +77,8 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
         reveal.set(withTiming(1, { duration: (GOODNIGHT.riseDur + GOODNIGHT.bloom) * 1000, easing: Easing.inOut(Easing.sin) }));
       }, GOODNIGHT.rise * 1000),
       setTimeout(() => sfx('sleep'), GOODNIGHT.dimAt * 1000),
+      // DEV e2e probe: the screen has sunk to dark, the evening is over
+      setTimeout(() => report({ night: 'dim' }), (GOODNIGHT.dimAt + GOODNIGHT.dimDur) * 1000),
     ];
     dark.set(withDelay(GOODNIGHT.dimAt * 1000, withTiming(GOODNIGHT.dimTo, { duration: GOODNIGHT.dimDur * 1000, easing: Easing.inOut(Easing.quad) })));
     return () => timers.forEach(clearTimeout);

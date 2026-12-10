@@ -66,6 +66,7 @@ function Land({ region, width, clock, met }: { region: Region; width: number; cl
         return (
           <Pressable
             key={a.id}
+            testID={`valley-${a.id}`}
             accessibilityRole="button"
             accessibilityLabel={tx(a.name, lang)}
             onPress={() => {
@@ -101,7 +102,7 @@ export function ValleyScreen() {
         ))}
       </ScrollView>
       <View style={[styles.header, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('grownups.back')} hitSlop={10} style={styles.back}>
+        <Pressable onPress={() => router.back()} testID="valley-back" accessibilityRole="button" accessibilityLabel={t('grownups.back')} hitSlop={10} style={styles.back}>
           <Text style={styles.backText}>‹</Text>
         </Pressable>
         <Text style={styles.title}>{t('valley.title')}</Text>

@@ -88,6 +88,8 @@ export interface CardProps {
   caption?: string;
   a11y?: string;
   delay?: number;
+  /** for the e2e suites (default `card-<pic key>`) */
+  testID?: string;
 }
 
 export function Card(p: CardProps) {
@@ -298,7 +300,7 @@ export function Card(p: CardProps) {
       <Animated.View pointerEvents="none" style={[styles.shadow, { borderRadius: RADIUS.tile + 6 }, shadowStyle]} />
       <Animated.View pointerEvents="none" style={[styles.halo, { borderRadius: RADIUS.tile + 10 }, haloStyle]} />
       <GestureDetector gesture={gesture}>
-        <Pressable accessibilityRole="button" accessibilityLabel={p.a11y ?? label ?? tx(pic.label, p.lang) ?? pic.key} style={[styles.fill, !p.bare && styles.frost, p.dim && styles.dim]}>
+        <Pressable testID={p.testID ?? `card-${pic.key}`} accessibilityRole="button" accessibilityLabel={p.a11y ?? label ?? tx(pic.label, p.lang) ?? pic.key} style={[styles.fill, !p.bare && styles.frost, p.dim && styles.dim]}>
           <Canvas style={{ position: 'absolute', left: pad, top: pad, width: inner, height: inner }}>
             {peeking ? (
               <PeekPicture pic={pic} inner={inner} clock={clock} peek={peeking} cover={p.cover ?? 'kamien'} />

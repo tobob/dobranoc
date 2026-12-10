@@ -9,6 +9,7 @@ import { Platform, Settings } from 'react-native';
 
 import { sfx } from '@/audio';
 
+import { report } from '../e2e';
 import { ENGINE_LINES } from '../text';
 import type { CanonStep, Pic } from '../types';
 import { softHaptic, tapHaptic, type StageApi } from '../stage/api';
@@ -61,7 +62,14 @@ export function useAnswer(api: StageApi, step: CanonStep) {
     busy.current = false;
     reset();
   }, [api, reset]);
+  // DEV e2e probe: wrong tries and the glow of the right answer
+  useEffect(() => report({ tries, glow: tries >= 2 }), [tries]);
   return { tries, glow: tries >= 2, wrong, right, busy, blocked, reset, partDone };
+}
+
+/** DEV e2e probe: the card key to tap for the right answer now, and a wrong one (src/story/e2e.ts) */
+export function useE2EAnswer(answer: string | undefined | null, wrong?: string | null) {
+  useEffect(() => report({ answer, wrong }), [answer, wrong]);
 }
 
 export const isAnswer = (step: CanonStep, o: Pic | undefined) => !!o && (step.answers ?? []).includes(o.key);

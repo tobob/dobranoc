@@ -23,6 +23,7 @@ import { endingPlan } from './endings';
 import { nightOf, startEvening, step, type Evening, type EveningEvent } from './evening';
 import { GpuFallback } from './GpuFallback';
 import { Goodnight, GOODNIGHT } from './Goodnight';
+import { DEV_LAMBS, report } from './e2e';
 import { eveningDate, getMemory, rememberAnimal, setMemory, syncLowPower } from './memory';
 import { regionInfo } from './regions';
 import { SowaScene } from './SowaScene';
@@ -60,8 +61,9 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   const [ev, setEv] = useState<Evening>(() => {
     let e = startEvening(eveningDate(), getMemory());
     if (dev?.animals) e = { ...e, total: dev.animals };
+    if (DEV_LAMBS) e = { ...e, lambs: DEV_LAMBS };
     if (dev?.animal) e = step(e, getMemory(), { e: 'pick', animal: dev.animal, variant: dev.variant });
-    if (dev?.ending) e = { ...e, phase: { k: 'ending', which: dev.ending } };
+    if (dev?.ending) e = { ...e, phase: { k: 'ending', which: dev.ending, lambs: DEV_LAMBS } };
     if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
@@ -70,6 +72,21 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   const lowPower = useLowPower();
   useEffect(() => syncLowPower(lowPower), [lowPower]);
   const send = useCallback((x: EveningEvent) => setEv((e) => step(e, getMemory(), x)), []);
+  // DEV e2e probe (src/story/e2e.ts; no-op unless -dobranocE2E 1)
+  useEffect(() => {
+    const p = ev.phase;
+    report({
+      phase: p.k,
+      options: p.k === 'choose' ? p.options.join(',') : null,
+      by: p.k === 'choose' ? (p.by ?? 'owl') : null,
+      story: p.k === 'story' ? `${p.animal}.${p.variant}` : null,
+      done: `${ev.done.length}/${ev.total}`,
+      ending: p.k === 'ending' ? p.which : ev.ending,
+      lambs: p.k === 'ending' ? (p.lambs ?? null) : null,
+      night: p.k === 'goodnight' ? 'rising' : null,
+      date: `${ev.date} ${ev.seed}`,
+    });
+  }, [ev]);
 
   // one clock for the whole evening (seconds), from the frame timestamps, and the ambient clock of the world around
   // (sky, clouds, grass, breathing) that slows down as the evening winds down (calm.ts)
@@ -161,6 +178,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
       <Pressable
         onPress={() => router.push('/grown-ups')}
+        testID="grownups-corner"
         accessibilityRole="button"
         accessibilityLabel={t('a11y.grownups')}
         hitSlop={8}
@@ -174,6 +192,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       {(ph.k === 'choose' || ph.k === 'sunset') && ev.done.length === 0 ? (
         <Pressable
           onPress={() => router.push('/valley')}
+          testID="valley-button"
           accessibilityRole="button"
           accessibilityLabel={t('a11y.valley')}
           hitSlop={8}

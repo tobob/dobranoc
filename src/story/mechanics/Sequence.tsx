@@ -18,7 +18,7 @@ import { FONT, RADIUS } from '@/constants/ui';
 import { Card } from '../stage/Card';
 import { trayRows, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
-import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo, zoneAt } from './common';
+import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo, useE2EAnswer, zoneAt } from './common';
 import { HandHint, useHint } from '../stage/HandHint';
 
 export function Sequence({ step, api, onDone }: MechanicProps) {
@@ -91,6 +91,10 @@ export function Sequence({ step, api, onDone }: MechanicProps) {
 
   // the hint after two tries: the picture last tried (or the next one) and its slot glow
   const glowIdx = ans.glow ? (hinted != null && !placed[hinted] ? hinted : placed.findIndex((p) => !p)) : -1;
+
+  // DEV e2e probe: tap the picture that comes next (a later one is a wrong try)
+  const laterOne = placed.findIndex((p, i) => !p && i !== nextSlot);
+  useE2EAnswer(nextSlot >= 0 ? steps[nextSlot]?.key : null, laterOne >= 0 ? steps[laterOne]!.key : null);
 
   // DEV autoplay: drag the first one in, try one gently in the wrong slot, then finish
   const at = (idx: number) => cards[order.indexOf(idx)]!;

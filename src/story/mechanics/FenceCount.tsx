@@ -247,6 +247,7 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
       </Animated.View>
       {landed < n ? (
         <Pressable
+          testID="fence-lamb"
           accessibilityRole="button"
           accessibilityLabel="🐑"
           onPress={tap}

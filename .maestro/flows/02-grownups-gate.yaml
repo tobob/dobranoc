@@ -1,0 +1,46 @@
+# E2E-GATE-01…04: the grown-ups corner opens the gate; hold 3 s, answer the multiplication in words; then close.
+# Then a wrong answer quietly leaves the gate.
+appId: com.tobob.dobranoc
+name: grown-ups gate open / wrong answer / close
+---
+- runFlow:
+    file: ../subflows/launch.yaml
+    env:
+      AUTO: none
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-hold }
+    timeout: 10000
+# a held press: a swipe that barely moves, 4 s long (longPressOn is shorter than the 3 s hold on some drivers)
+- swipe:
+    from: { id: gate-hold }
+    direction: RIGHT
+    duration: 4000
+- extendedWaitUntil:
+    visible: { id: gate-question }
+    timeout: 5000
+- copyTextFrom: { id: gate-question }
+- runScript: ../scripts/gate-answer.js
+- tapOn: { id: "gate-answer-${output.answer}" }
+- extendedWaitUntil:
+    visible: { id: setting-length-short }
+    timeout: 5000
+- assertVisible: { id: setting-reset }
+- tapOn: { id: grownups-close }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: sunset }
+    timeout: 10000
+# a wrong answer leaves the gate without opening it
+- tapOn: { id: grownups-corner }
+- swipe:
+    from: { id: gate-hold }
+    direction: RIGHT
+    duration: 4000
+- copyTextFrom: { id: gate-question }
+- runScript: ../scripts/gate-answer.js
+- tapOn: { id: "${output.notAnswer}" }
+- assertNotVisible: { id: setting-reset }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- assertVisible: { id: e2e-errors, text: "0" }

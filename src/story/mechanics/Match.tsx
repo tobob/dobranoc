@@ -12,7 +12,7 @@ import { sfx } from '@/audio';
 import { Card } from '../stage/Card';
 import { grid, trayRows } from '../stage/layout';
 import type { MechanicProps } from '../stage/api';
-import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo } from './common';
+import { dragFeel, mixedOrder, useAnswer, useAutoplay, useDemo, useE2EAnswer } from './common';
 import { HandHint, useHint } from '../stage/HandHint';
 
 export function Match({ step, api, onDone }: MechanicProps) {
@@ -73,6 +73,7 @@ export function Match({ step, api, onDone }: MechanicProps) {
 
   // DEV autoplay: drag the top card onto its partner; on the first pair, one gentle wrong try first
   const wrongI = choices.findIndex((_, i) => i !== right);
+  useE2EAnswer(!joined ? choices[right]?.key : null, !joined && wrongI >= 0 ? choices[wrongI]!.key : null);
   useAutoplay(
     api,
     () => {

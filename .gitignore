@@ -44,3 +44,6 @@ example
 
 # generated from content/scenarios by `npm run scenarios` (also on npm install)
 /src/story/generated/
+
+# e2e runner output (screenshots, logs)
+tools/e2e/.out/

@@ -107,6 +107,8 @@ In a development build the DEV launch arguments from "Adding a scenario" play th
 npm run check       # scenario validation + lint + typecheck
 npm run scenarios   # rebuild the scenario index and the rigs for the pictures they use
 npm run rig         # regenerate src/art/rigs from tools/art/src
+npm test            # unit tests (jest-expo): the evening state machine, the release set, the riddles
+npm run e2e         # headless end-to-end suites on the "Dobranoc E2E" simulator (plan and hooks: docs/E2E.md)
 ```
 
 ## Project structure

@@ -30,8 +30,11 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -45,7 +48,24 @@
     "check": "npm run scenarios:check && npm run lint && npm run typecheck",
     "scenarios": "node tools/scenarios/build-index.mjs && node tools/art/rig.mjs --content",
     "scenarios:check": "node tools/scenarios/build-index.mjs --check --quiet",
-    "postinstall": "node tools/scenarios/build-index.mjs --quiet || true"
+    "postinstall": "node tools/scenarios/build-index.mjs --quiet || true",
+    "test": "jest",
+    "e2e": "node tools/e2e/run.mjs",
+    "e2e:one": "node tools/e2e/run.mjs",
+    "e2e:list": "node tools/e2e/run.mjs --list",
+    "e2e:maestro": "~/.maestro/bin/maestro test .maestro"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/tests/unit"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/ios/",
+      "/android/"
+    ],
+    "watchman": false
+  }
 }

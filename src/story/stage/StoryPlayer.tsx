@@ -26,6 +26,7 @@ import { Picture } from '../art/Picture';
 import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
 import { hidesFirst } from '../mechanics/common';
+import { fast, report } from '../e2e';
 import { factLine } from '../text';
 import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
 import { useSpeech } from '../voice';
@@ -100,7 +101,8 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       }, ms),
     );
   }, []);
-  const wait = useCallback((ms: number) => new Promise<void>((r) => later(ms, r)), [later]);
+  // (DEV `-dobranocFast` shortens the story's waits for the e2e suites)
+  const wait = useCallback((ms: number) => new Promise<void>((r) => later(fast(ms), r)), [later]);
   // the falling-asleep moment: a tap ends it early (set while it runs)
   const skipBeat = useRef<(() => void) | null>(null);
 
@@ -140,6 +142,11 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
     [L, lang, clock, auto, who.id, who.pic, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
   );
 
+  // DEV e2e probe: a mechanic is waiting for the child
+  useEffect(() => {
+    if (current) report({ stage: 'mech' });
+  }, [current]);
+
   // ── the script ─────────────────────────────────────────────────────────────────────────────────────────
   const apiRef = useRef(api);
   useEffect(() => {
@@ -149,11 +156,13 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
     let n = 0;
     const facts: Fact[] = [];
     (async () => {
+      report({ stage: 'enter', step: null, answer: null, wrong: null });
       apiRef.current.verbs.enter();
       await wait(Math.round(arrival * 1000) - 600);
       if (opening?.length) await apiRef.current.say(opening);
       for (const st of variant.steps) {
         if (!alive.current) return;
+        report({ stage: 'intro', step: `${variant.steps.indexOf(st) + 1}:${st.mechanic}`, answer: null, wrong: null, tries: null, glow: null });
         if (hidesFirst(st, { id: who.id, pic: who.pic }) && MECHANIC_VIEWS[st.mechanic]) {
           // "who is hiding?" (and any riddle whose answer is the animal itself, "who says that?"): hide first, then ask —
           // never the question while the answer still stands on the stage
@@ -173,6 +182,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
           await wait(500);
         }
         if (st.fact) {
+          report({ stage: 'fact' });
           facts.push(st.fact);
           apiRef.current.verbs.wow();
           await apiRef.current.say([factLine(st.fact)]);
@@ -180,6 +190,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       }
       if (!alive.current) return;
       // goodnight: a yawn, heavy lids, closed eyes; the sky one step darker; fireflies
+      report({ stage: 'sleep', step: null, answer: null, wrong: null, tries: null, glow: null });
       const v = apiRef.current.verbs;
       v.lookAway();
       if (!awake) v.sleep();
@@ -196,7 +207,8 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       if (variant.sleep.length) await apiRef.current.say(variant.sleep);
       await wait(2200 + 3000 * hush);
       if (sleepBeat && !awake && alive.current) {
-        const beat = (SLEEP_BEAT.base + SLEEP_BEAT.late * hush) * 1000;
+        const beat = fast((SLEEP_BEAT.base + SLEEP_BEAT.late * hush) * 1000);
+        report({ stage: 'beat' });
         sfx('goodnight', { volume: 0.6 }); // the lullaby's phrase, the music dips under it
         await new Promise<void>((done) => {
           let over = false;
@@ -217,6 +229,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
             });
         });
       }
+      report({ stage: 'finished' });
       if (alive.current) onFinished({ facts, learning: variant.learning });
     })();
     // the script runs once per story

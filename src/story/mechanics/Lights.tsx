@@ -186,14 +186,19 @@ export function Lights({ step, api, onDone }: MechanicProps) {
           )
         : null}
       {hintAt >= 0 && pts[hintAt] ? <HandHint key={`hand-${hintAt}`} show from={pts[hintAt]!} delay={0} /> : null}
+      {/* e2e: where each light is (a tap on the spot reaches the touch area over it); `-on` once it is done */}
+      {pts.map((p, i) => (
+        <View key={`e2e-${i}`} testID={`light-${i}${doneList.includes(i) ? '-on' : ''}`} pointerEvents="none" style={[styles.spot, { left: p.x - 6, top: p.y - 6 }]} />
+      ))}
       <GestureDetector gesture={gesture}>
-        <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: area.x, top: area.y, width: area.w, height: area.h }]} />
+        <View testID="mech-lights" accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: area.x, top: area.y, width: area.w, height: area.h }]} />
       </GestureDetector>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  spot: { position: 'absolute', width: 12, height: 12 },
   // above the star cards (zIndex 1, 10 while flying) — Bob 2026-12-09: the cards sat on top and swallowed every tap, so
   // only a swipe started between the stars worked; the hand (zIndex 1000) still draws over it
   area: { position: 'absolute', zIndex: 20, elevation: 20 },

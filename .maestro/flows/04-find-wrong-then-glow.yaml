@@ -1,0 +1,31 @@
+# E2E-MECH-FIND-02/03, E2E-HINT-02: a riddle with real taps — two wrong answers, then the right one glows
+# (probe e2e-glow = true), the right tap finishes the step. Squirrel `home`: step 1 is `find`.
+appId: com.tobob.dobranoc
+name: find — wrong, wrong, glow, right
+---
+- runFlow:
+    file: ../subflows/launch.yaml
+    env:
+      AUTO: none
+      ANIMAL: squirrel
+      VARIANT: home
+- extendedWaitUntil:
+    visible: { id: e2e-stage, text: mech }
+    timeout: 30000
+- assertVisible: { id: e2e-step, text: "1:find" }
+- copyTextFrom: { id: e2e-wrong }
+- tapOn: { id: "card-${maestro.copiedText}" }
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "1" }
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: { id: "card-${maestro.copiedText}" }
+- extendedWaitUntil:
+    visible: { id: e2e-glow, text: "true" }
+    timeout: 10000
+- copyTextFrom: { id: e2e-answer }
+- tapOn: { id: "card-${maestro.copiedText}" }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "2:.*" }
+    timeout: 30000
+- assertVisible: { id: e2e-errors, text: "0" }

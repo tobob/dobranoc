@@ -12,6 +12,8 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 
 import { CREAM, INK } from '@/constants/ui';
 
+import { reportHand } from '../e2e';
+
 /**
  * the hand in a 100-unit box, the fingertip at (46, 8): ONE soft silhouette like a friendly emoji (Bob 2026-12-09: the
  * first hand looked like a glove made of pieces) — a long pointing finger, a rounded fist, the thumb tucked to the side,
@@ -39,6 +41,12 @@ export function HandHint({ show, from, to, size = 76, delay = 1500 }: { show: bo
     }),
     [],
   );
+  // DEV e2e probe: how many hands are showing
+  useEffect(() => {
+    if (!show) return;
+    reportHand(1);
+    return () => reportHand(-1);
+  }, [show]);
   useEffect(() => {
     if (show) {
       vis.set(withDelay(delay, withTiming(1, { duration: 400 })));
