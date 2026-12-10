@@ -311,18 +311,14 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
 }
 
 /**
- * the video's frames, one every EVERY seconds. simctl records the display as the device holds it; when the device was
- * turned with the recording already running the picture comes out sideways, so a portrait video of a landscape run
- * is turned back
+ * the video's frames, one every EVERY seconds (ffmpeg applies the recording's rotation, so a landscape run comes out
+ * landscape); the longer side is scaled to 900 px
  */
 function cutFrames(dir) {
   const video = join(dir, 'run.mp4');
   for (const f of readdirSync(dir)) if (/^\d+\.png$/.test(f)) rmSync(join(dir, f));
   try {
-    const [w, h] = sh('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', video]).trim().split(',').map(Number);
-    const turn = LANDSCAPE && h > w ? 'transpose=2,' : '';
-    const scale = turn || w > h ? 'scale=900:-2' : 'scale=-2:900';
-    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', `fps=1/${EVERY},${turn}${scale}`, join(dir, '%03d.png')]);
+    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-vf', `fps=1/${EVERY},scale='if(gt(iw,ih),900,-2)':'if(gt(iw,ih),-2,900)'`, join(dir, '%03d.png')]);
   } catch (e) {
     console.log(`  no frames from the video: ${String(e.message ?? e).slice(0, 200)}`);
   }
