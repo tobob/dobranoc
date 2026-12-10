@@ -17,7 +17,7 @@ import { useSharedValue, withTiming, type SharedValue } from 'react-native-reani
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
-import { CREAM, FONT, INK } from '@/constants/ui';
+import { FONT } from '@/constants/ui';
 
 import { Card } from '../stage/Card';
 import { HandHint } from '../stage/HandHint';
@@ -177,9 +177,11 @@ export function Lights({ step, api, onDone }: MechanicProps) {
       {ordered
         ? pts.map((p, i) =>
             doneList.includes(i) ? null : (
-              <View key={`num-${i}`} pointerEvents="none" style={[styles.num, { left: p.x - cell * 0.42, top: p.y - cell * 0.46 }]}>
-                <Text style={styles.numText}>{i + 1}</Text>
-              </View>
+              <Sway key={`num-${i}`} i={i} on={aloft}>
+                <View pointerEvents="none" style={[styles.num, { left: p.x + cell * 0.12, top: p.y + cell * 0.14 }]}>
+                  <Text style={styles.numText}>{i + 1}</Text>
+                </View>
+              </Sway>
             ),
           )
         : null}
@@ -196,6 +198,8 @@ const styles = StyleSheet.create({
   // only a swipe started between the stars worked; the hand (zIndex 1000) still draws over it
   area: { position: 'absolute', zIndex: 20, elevation: 20 },
   // the order badge: a small cream disc with the ink number, at the star's top-left
-  num: { position: 'absolute', width: 30, height: 30, borderRadius: 15, backgroundColor: CREAM[50], borderWidth: 2.5, borderColor: INK.DEFAULT, alignItems: 'center', justifyContent: 'center' },
-  numText: { color: INK.DEFAULT, fontFamily: FONT, fontSize: 17, fontWeight: '800', lineHeight: 20 },
+  // the order number: a small, soft moonlit dot at the star's lower right, swaying with it (Bob 2026-12-10: the
+  // cream discs with the thick ink ring were too loud) — readable for the grown-up, quiet for the child
+  num: { position: 'absolute', width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(255, 248, 236, 0.28)', borderWidth: 1, borderColor: 'rgba(255, 248, 236, 0.45)', alignItems: 'center', justifyContent: 'center' },
+  numText: { color: 'rgba(255, 248, 236, 0.92)', fontFamily: FONT, fontSize: 13, fontWeight: '700', lineHeight: 16 },
 });
