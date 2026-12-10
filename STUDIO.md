@@ -17,7 +17,7 @@ Spokojny rytuał przed snem (5–10 min) dla dzieci 2–6 lat: Pan Sowa prosi o 
 
 ## Architektura i pułapki
 
-- `src/engine/` — port silnika animacji z filmów Pastelek (Skia 2.14 + Reanimated 4 worklety): oddech, mrugnięcia, miny, usta, cząsteczki, wiatr, skrzydła. Zasada: liczby trzymamy zgodne z `pastelki/frontend/src/video` (komentarz na górze każdego pliku mówi, skąd).
+- `src/engine/` — port silnika animacji z filmów Pastelek (Skia 3, wcześniej 2.14, + Reanimated 4 worklety): oddech, mrugnięcia, miny, usta, cząsteczki, wiatr, skrzydła. Zasada: liczby trzymamy zgodne z `pastelki/frontend/src/video` (komentarz na górze każdego pliku mówi, skąd).
 - Postaci: rysunki z biblioteki → `tools/art/rig.mjs` → `src/art/rigs/*.ts` (wygenerowane, nie edytować). Źródło: `tools/art/src/<slug>.svg` + wersja w `SOURCES`.
 - Scena prototypu: `src/scenes/edyta-blanket/`; nastrój „w chmurce” (Bob 2026-12-08): `src/feel/` (DuskMeadow, TouchGlow). Układ liczony z rozmiaru okna (iOS 27).
 - Pułapki Skii 2.14: `createPicture` w worklecie (UI) wywalał się na metodach canvasu → cząsteczki to pula `<Circle>`; `SkPath` jest niemutowalny (budowanie przez `Skia.PathBuilder`); `useFrameCallback().timeSinceFirstFrame` zeruje się przy ponownej rejestracji — zegar liczyć od `f.timestamp`.
@@ -34,3 +34,4 @@ Spokojny rytuał przed snem (5–10 min) dla dzieci 2–6 lat: Pan Sowa prosi o 
 ## Historia
 
 - 2026-12-08: utworzona (`studio new`), koncepcja `docs/CONCEPT.md` (szkic), prototyp sceny „Edyta pod kocykiem” z portem silnika animacji z filmów.
+- 2026-12-10: przegląd przed 1.0 → `docs/REVIEW-1.0.md` (BLOCKER / SHOULD / LATER). Szkice sklepu: `store.config.json` (pl, en-US, en-GB, notatka dla App Review z sekcją Kids 1.3, bez kontaktu), `store/whats-new.json`, `store/privacy-policy.md` (do wstawienia na `dobranoc-site`). Brakuje: projektu EAS (`studio link`), `ascAppId`, polityki na stronie, zrzutów, decyzji o głosach.

@@ -1,5 +1,12 @@
 # Części do animacji czekające na Boba (2026-12-08)
 
+> **Stan 2026-12-10 (przegląd przed 1.0):** wszystkie 80 obrazków, których używa zestaw wydania 1.0 (17 zwierzątek,
+> 33 warianty, ich domki, rekwizyty i obrazki silnika), są **zatwierdzone i opublikowane** w bibliotece w tej samej
+> wersji co w `tools/art/src/versions.json` (sprawdzone z `janusz:/srv/pastelki/data/public`, czyli tylko wersje
+> z werdyktem „ok”; pliki identyczne poza końcowym znakiem nowej linii). Dotyczy też niżej opisanych owl v6 (skrzydła),
+> cat v6, snowman v5, lis-polarny-zima v3, lis-polarny-latem v3 i zaspa-z-norka v1. Tabele poniżej to historia.
+> W bibliotece są nowsze wersje dwóch obrazków spoza wydania: `giraffe` v6 i `tygrys` v2 (`npm run sync-art -- --dry`).
+
 Uszy (`pk-ear-l`, `pk-ear-r`, w `pk-head`), dzioby (`pk-beak-top` + `pk-beak-bottom`, małe/hakowate: jeden `pk-beak`),
 brakujące skrzydło kogut (`pk-arm-r`). Wygląd bez zmian (raster 512 px, resvg). Każdy rysunek jest w kolejce
 „Do oceny” (pastelki.club/admin/ocena) jako NOWA WERSJA `[revise]`, oczekuje na Boba; stara wersja zostaje na żywo.

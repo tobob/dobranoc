@@ -126,8 +126,8 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
       `squirrel.nut`, `koala.mama`, `kangaroo.kocyk`).
 - [ ] Ośmiornica `colors`: wybrany kolor nie zmienia ośmiornicy. Po dodaniu przyciemnienia (tint) w silniku byłoby
       pięknie, bo fakt mówi właśnie o zmianie kolorów we śnie.
-- [ ] Kangur `skoki`: „Policzmy skoki” liczy przeciągane obrazki kangurów, a nie skoki. Lepiej byłoby liczyć
-      podskoki kangura po stuknięciu (funkcja silnika).
+- [x] Kangur `skoki`: liczymy teraz podskoki kangura po stuknięciu (mechanika `touch` z `n`), nie przeciągane
+      obrazki (zob. wyżej „Zagadki bez infantylnych par”).
 - [x] Wieloryb `mama`: ma teraz fakt (śpiew humbaków).
 - [x] Pan Sowa nie pojawia się już na kartach wyboru.
 - [ ] Głosy: dopóki nie ma nagrań, kwestie są w dymkach. Wydanie potrzebuje nagrań pl i en (§7).
