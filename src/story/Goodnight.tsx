@@ -7,8 +7,12 @@
  *
  * The sky up there is different every evening (Bob, 2026-12-09): tonight's mood comes from src/feel/skyMood.ts
  * (the date plus the animals met tonight) and is drawn by src/feel/GoodnightSky.tsx (lighter in low-power mode).
+ *
+ * The end (Bob 2026-12-10, "a final slow fade"): as the screen sinks, the night first closes softly round the moon,
+ * like eyes slowly closing — the edges go first, the moon's light stays longest — and then everything sinks to almost
+ * dark (the same timing as before: `dimAt` / `dimDur`).
  */
-import { Canvas, Group } from 'react-native-skia';
+import { Canvas, Group, RadialGradient, Rect, vec } from 'react-native-skia';
 import { useCallback, useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
@@ -17,6 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { music, sfx } from '@/audio';
 import { INK } from '@/constants/ui';
 import { Particles, type Emitter } from '@/engine';
+import { rgba } from '@/feel/color';
 import { DuskMeadow, LIFT, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { useSkyLite } from '@/feel/power';
 import { pickSky } from '@/feel/skyMood';
@@ -76,6 +81,18 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const darkStyle = useAnimatedStyle(() => ({ opacity: dark.get() }));
+  // the night closes round the moon (0 open … 1 closed), a little ahead of the overall dimming
+  const close = useSharedValue(0);
+  useEffect(() => {
+    close.set(withDelay((GOODNIGHT.dimAt - 4) * 1000, withTiming(1, { duration: GOODNIGHT.dimDur * 800, easing: Easing.inOut(Easing.sin) })));
+  }, [close]);
+  const diag = Math.hypot(width, height);
+  const closeC = vec(plan.moon.x * width, plan.moon.y * height);
+  const closeR = useDerivedValue(() => diag * (1.3 - 0.75 * close.get()));
+  const closeColors = useDerivedValue(() => {
+    const k = close.get();
+    return [rgba(INK.deep, 0), rgba(INK.deep, 0.25 * k), rgba(INK.deep, 0.9 * k)];
+  });
   const groundT = useDerivedValue(() => [{ translateY: lift.get() * LIFT.ground * height }]);
   const layout = { width, height, horizon: height * 0.55, ground: owl.feet - size * 0.08 };
   const emitters: Emitter[] = useMemo(() => [{ id: 'ff', type: 'fireflies', start: 0, dur: 1e6, rate: 1.2, area: { x: 0, y: height * 0.45, w: width, h: height * 0.45 } }], [width, height]);
@@ -90,6 +107,9 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
           <Particles t={clock} emitters={emitters} short={Math.min(width, height)} />
         </Group>
         <Vignette layout={layout} night={night} />
+        <Rect x={0} y={0} width={width} height={height}>
+          <RadialGradient c={closeC} r={closeR} colors={closeColors} positions={[0, 0.3, 1]} />
+        </Rect>
       </Canvas>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dark, darkStyle]} />
       <Bubble speech={speech} top={insets.top + 62} clock={clock} maxWidth={Math.min(width - 32, 640)} />

@@ -1,14 +1,20 @@
 /**
- * A very gentle tilt parallax for the sky and the background (Bob, 2026-12-08): when the phone tilts a little, the
- * layers behind the characters slide a few points, the far ones more than the near ones (stars ≈ 8 pt, the back hill
- * ≈ 2 pt; the characters' plane and the front hill stay put). Translation only, no rotation or zoom.
+ * The tilt parallax of the sky and the background: the screen as a window into another world (Bob, 2026-12-08 → 10).
+ *
+ * Each layer has its own way of answering the tilt (`TiltDepth`): far layers slide the most and near ones less, the
+ * front hill and the near clouds the OTHER way, so the scene pivots round the characters' plane. Roll (sideways) and
+ * pitch (forwards/back) act differently per layer: clouds slide mostly with the roll, the mist and the moon's light
+ * mostly with the pitch, and the far sky (stars, nebulae) turns a little round a point far below the screen and
+ * leans in with the pitch, like a dome seen in perspective. Bob 2026-12-10: "when I tilt sideways it still moves very
+ * little" → far layers ≈ 2× the old offsets (stars 22 → 44 pt + the dome's turn) and full effect at ≈ 10° (was ≈ 20°).
  *
  * Gravity from Reanimated's `useAnimatedSensor` (no extra native module), heavily low-passed (≈ 0.6 s) and measured
  * against a slowly re-centring rest pose (≈ 10 s), so any way of holding the phone feels neutral. Off with iOS Reduce
  * Motion, with the grown-ups' switch „Ruch przy przechylaniu”, and while the app is in the background (the sensor
  * component unmounts).
  *
- * DEV: `-dobranocTilt sweep` fakes a slow tilt sweep (the simulator has no accelerometer).
+ * DEV: `-dobranocTilt sweep` fakes a slow tilt sweep (the simulator has no accelerometer); `-dobranocTilt 1,0` holds a
+ * fixed tilt (`t-1,0`: x, y in −1 … 1) for side-by-side screenshots.
  */
 import { useEffect, useState } from 'react';
 import { AppState, Platform, Settings } from 'react-native';
@@ -19,19 +25,49 @@ import { useMemory } from '@/story/memory';
 /** x, y: the tilt (−1 … 1); m: how much the phone is moving right now (0 … 1, the magic dust glints with it) */
 export type Tilt = { x: number; y: number; m?: number };
 
-/** how far each depth slides at full tilt, in points */
-// Bob 2026-12-09: the first values (stars 8 pt) were too subtle to notice — about 2.5× now
-// Bob 2026-12-09 (b): "a pane of glass into another world" — both axes, and the front hill moves the OTHER way (negative),
-// so the scene pivots round the characters' plane instead of only the sky sliding
-export const TILT_PX = { cosmos: 24, stars: 22, moon: 18, farClouds: 15, glow: 12, nearClouds: 10, mist: 6, backHill: 4, frontHill: -7, dust: 30 } as const;
-/** vertical parallax reads weaker than horizontal on a tall screen: a little more of it */
-const Y_GAIN = 1.35;
+/** how a layer answers the tilt: x, y = points at full roll / pitch (negative: the other way), rot = the dome's turn
+ * (rad at full roll, round a point far below the screen), zoom = the dome leaning in with the pitch (scale at full) */
+export type TiltDepth = { x: number; y: number; rot?: number; zoom?: number };
+
+/** the meadow's and the sea's layers, far → near (Bob 2026-12-10: about 2× the 2026-12-09 values for the far ones) */
+export const TILT = {
+  cosmos: { x: 50, y: 40, rot: 0.015, zoom: 0.05 },
+  stars: { x: 44, y: 36, rot: 0.013, zoom: 0.04 },
+  // the moon and its light lean with the pitch more than the stars do
+  moon: { x: 30, y: 40 },
+  moonGlow: { x: 12, y: 16 },
+  // the clouds slide with the roll, each depth at its own pace
+  farClouds: { x: 36, y: 8 },
+  glow: { x: 22, y: 26 },
+  nearClouds: { x: 20, y: 5 },
+  // the mist answers the pitch
+  mist: { x: 8, y: 18 },
+  farHill: { x: 11, y: 6 },
+  backHill: { x: 8, y: 4 },
+  frontHill: { x: -14, y: -8 },
+  // the sea: the far water room, the near kelp, the bubbles at the animal's plane
+  seaFar: { x: 18, y: 14 },
+  seaMid: { x: 9, y: 6 },
+  seaNear: { x: -8, y: -5 },
+} as const satisfies Record<string, TiltDepth>;
+/** the magic dust (TiltGlints): the deepest parallax, in points */
+export const TILT_DUST = 56;
+/** how far outside the screen the far layers are drawn, so no edge ever shows at full tilt (points) */
+export const TILT_MARGIN = 80;
 
 const SMOOTH = 0.6; // s, low-pass of the reading
 const RECENTER = 10; // s, how slowly the rest pose follows
-const FULL = 0.15; // ≈ 9° of roll (sideways) or pitch (forwards/back) = full tilt
+// ≈ 5° of roll or pitch reads 0.7, ≈ 10° 0.9 of the full effect (soft knee); was 0.15 (≈ 20° for 0.9)
+const FULL = 0.09;
 
-const fakeSweep = __DEV__ && Platform.OS === 'ios' && Settings.get('dobranocTilt') === 'sweep';
+const devTilt = __DEV__ && Platform.OS === 'ios' ? (Settings.get('dobranocTilt') as string | undefined) : undefined;
+const fakeSweep = devTilt === 'sweep';
+/** DEV: `-dobranocTilt t1,0` holds a fixed tilt (x, y in −1 … 1, already filtered) for side-by-side screenshots
+ * (the leading letter keeps a negative value like `t-1,0` from reading as another launch argument) */
+const fakeHold = (() => {
+  const m = devTilt?.match(/^t?(-?[\d.]+),(-?[\d.]+)$/);
+  return m ? { x: Number(m[1]), y: Number(m[2]) } : null;
+})();
 
 function useAppActive() {
   const [active, setActive] = useState(AppState.currentState === 'active');
@@ -95,6 +131,7 @@ function step(f: Filter, gx: number, pitch: number, dt: number): Tilt {
 
 /** mounted only while tilt is on: reads gravity and writes the smoothed tilt */
 export function TiltSensor({ tilt }: { tilt: SharedValue<Tilt> }) {
+  if (fakeHold) return <HoldTilt tilt={tilt} />;
   return fakeSweep ? <FakeTilt tilt={tilt} /> : <RealTilt tilt={tilt} />;
 }
 
@@ -114,6 +151,13 @@ function RealTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
   return null;
 }
 
+function HoldTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
+  useEffect(() => {
+    if (fakeHold) tilt.set({ x: fakeHold.x, y: fakeHold.y, m: 0 });
+  }, [tilt]);
+  return null;
+}
+
 function FakeTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
   const f = useSharedValue<Filter>({ fx: 0, fy: 0, bx: 0, by: 0, init: 0, px: 0, py: 0, m: 0 });
   useFrameCallback((fr) => {
@@ -128,8 +172,27 @@ function FakeTilt({ tilt }: { tilt: SharedValue<Tilt> }) {
   return null;
 }
 
-/** a translate for a layer at depth `px` (moves against the tilt) */
-export function tiltShift(t: Tilt, px: number): { x: number; y: number } {
+/** a plain translate for a layer (moves against the tilt) */
+export function tiltShift(t: Tilt, d: TiltDepth): { x: number; y: number } {
   'worklet';
-  return { x: -t.x * px, y: t.y * px * Y_GAIN };
+  return { x: -t.x * d.x, y: t.y * d.y };
+}
+
+/**
+ * The full transform of a layer: its translate, plus (far layers) the dome's turn round a point far below the screen
+ * and its lean with the pitch. `extraY` adds the layer's own vertical offset (the camera lift).
+ */
+export function tiltLayer(t: Tilt, d: TiltDepth, W: number, H: number, extraX = 0, extraY = 0) {
+  'worklet';
+  const sx = -t.x * d.x + extraX;
+  const sy = t.y * d.y + extraY;
+  if (!d.rot && !d.zoom) return [{ translateX: sx }, { translateY: sy }];
+  // the turn: round a point far below the screen; the lean: a scale round the middle of the sky
+  const cx = W / 2;
+  const py = H * 1.6;
+  const cy = H * 0.42;
+  const z = 1 + (d.zoom ?? 0) * t.y;
+  return [
+    { translateX: sx + cx }, { translateY: sy + py }, { rotate: -t.x * (d.rot ?? 0) }, { translateY: cy - py }, { scale: z }, { translateX: -cx }, { translateY: -cy },
+  ];
 }

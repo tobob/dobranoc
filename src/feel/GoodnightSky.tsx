@@ -18,6 +18,15 @@
  * tiny and stretched, drawn with `plus`. Per frame only transforms, opacities and path trims change. Normal mode
  * keeps ≤ 5 baked textures per mood; `lite` (low power) drops bloom, second curtains, near snow and extra stars.
  * Reduce Motion: no tilt, every drift 40 % slower.
+ *
+ * Bob 2026-12-10 ("8/10 → make it 10/10"): a far dust of tiny stars behind the field and the bright stars a little
+ * nearer, so the tilt shows real depth between them; the star field shimmers slowly bucket by bucket; every moon has
+ * a luminous halo whose light leans with the tilt; the low clouds catch the moonlight along their edges; motes of
+ * light rise slowly from the clouds; one or two slow falling stars on the nights without a meteor shower; tonight's
+ * animals form their constellations on every night without the comet (their stars stay); and at the end the night
+ * closes softly round the moon (src/story/Goodnight.tsx). The tilt: each layer answers roll and pitch its own way
+ * (`GN` below, tilt.tsx `tiltLayer`): the deep sky slides most and turns like a dome, the clouds slide with the roll,
+ * the moon's light with the pitch, the ridges and the cloud bank the other way.
  */
 import { BlurMask, Circle, Group, Image, LinearGradient, Oval, Path, RadialGradient, Rect, Skia, vec } from 'react-native-skia';
 import { useMemo } from 'react';
@@ -33,7 +42,7 @@ import { mix, rgba } from './color';
 import { CONSTELLATIONS } from './constellations';
 import { SleepyMoon } from './Moon';
 import { TEAL, TEAL_SOFT, type SkyPlan } from './skyMood';
-import { tiltShift, type Tilt } from './tilt';
+import { tiltLayer, type Tilt, type TiltDepth } from './tilt';
 
 const TAU = Math.PI * 2;
 type V = SharedValue<number>;
@@ -73,19 +82,42 @@ function beatsOf(rise: { at: number; dur: number }, starsFirst: boolean) {
 }
 type Beats = ReturnType<typeof beatsOf>;
 
-/** a layer's transform: its depth's share of the rise, the tilt parallax and the camera drift (which settles to 0) */
-const TILT_GAIN = 2.5;
+/**
+ * How each layer answers the tilt (points at full roll / pitch; tilt.tsx `TiltDepth`). Bob 2026-12-10: "it still
+ * moves very little" → the far sky ≈ 2× the old 20 pt plus the dome's turn and lean; the near things move the other
+ * way, so the sky pivots round the viewer instead of everything sliding together.
+ */
+const GN = {
+  deep: { x: 54, y: 42, rot: 0.016, zoom: 0.05 },
+  dome: { x: 46, y: 36, rot: 0.014, zoom: 0.045 },
+  bright: { x: 38, y: 30, rot: 0.012, zoom: 0.04 },
+  aurora: { x: 38, y: 12, rot: 0.01 },
+  moon: { x: 30, y: 40 },
+  moonLight: { x: 14, y: 18 },
+  glow: { x: 20, y: 28 },
+  clouds: { x: 30, y: 8 },
+  motes: { x: 16, y: 10 },
+  ridgeFar: { x: 8, y: 5 },
+  ridgeNear: { x: -8, y: -5 },
+  bank: { x: -14, y: -8 },
+  snowFar: { x: 46, y: 36 },
+  snowMid: { x: 24, y: 16 },
+  snowNear: { x: -14, y: -8 },
+} as const satisfies Record<string, TiltDepth>;
+/** the cloud sea's rows, far → near: the far rows with the sky, the nearest the other way */
+const SEA_TILT: TiltDepth[] = [{ x: 18, y: 8 }, { x: 9, y: 5 }, { x: 1, y: 2 }, { x: -10, y: -6 }];
+/** star fields reach this far past the screen's sides (fraction of W), so no empty strip shows at full tilt */
+const OVER = 0.24;
 
-function useLayer(p: SkyProps, depth: number, px: number) {
+/** a layer's transform: its depth's share of the rise, the tilt parallax and the camera drift (which settles to 0) */
+function useLayer(p: SkyProps, depth: number, d: TiltDepth) {
   const { W, H, lift, tilt, t, plan } = p;
   return useDerivedValue(() => {
     const q = lift.get();
     const e = q * q * (3 - 2 * q);
-    // Bob 2026-12-09: the tilt has to be clearly visible here (about 2.5× the first values)
-    const s = tiltShift(tilt.get(), px * TILT_GAIN);
     const drift = plan.drift * W * 0.18 * depth * (1 - e);
     const float = depth * H * 0.02 * Math.sin((TAU * t.get()) / 67) * e;
-    return [{ translateX: s.x + drift }, { translateY: s.y + (q - 1) * depth * H + float }];
+    return tiltLayer(tilt.get(), d, W, H, drift, (q - 1) * depth * H + float);
   });
 }
 
@@ -103,14 +135,14 @@ const BUCKETS = 6;
 function StarField({ p, b }: { p: SkyProps; b: Beats }) {
   const { W, H, plan, lite, tau } = p;
   const short = Math.min(W, H);
-  const n = lite ? 70 : 150;
+  const n = lite ? 100 : 215;
   const paths = useMemo(() => {
     const fx = plan.first.x * W, fy = plan.first.y * H;
-    const span = H * 0.8;
+    const span = H * 0.88;
     const stars = Array.from({ length: n }, (_, i) => {
-      // denser towards the zenith
-      const y = span * rand(plan.seed, i, 2) ** 1.35;
-      const x = rand(plan.seed, i, 1) * W;
+      // denser towards the zenith; the field reaches past the sides and the top for the tilt
+      const y = -H * 0.08 + span * rand(plan.seed, i, 2) ** 1.35;
+      const x = (-OVER + (1 + 2 * OVER) * rand(plan.seed, i, 1)) * W;
       return { x, y, r: short * (0.0016 + 0.0028 * rand(plan.seed, i, 3) ** 2), d: Math.hypot(x - fx, y - fy) };
     });
     const maxD = Math.max(...stars.map((s) => s.d)) + 1;
@@ -122,22 +154,45 @@ function StarField({ p, b }: { p: SkyProps; b: Beats }) {
     });
     return { early: early.build(), buckets: buckets.map((x) => x.build()) };
   }, [W, H, short, n, plan.seed, plan.first.x, plan.first.y]);
-  const t = useLayer(p, 0.25, 8);
+  const t = useLayer(p, 0.25, GN.dome);
   const earlyO = useDerivedValue(() => 0.55 + 0.35 * smooth(b.fill, b.fill + 4, tau.get()));
   return (
     <Group transform={t}>
       <Path path={paths.early} color={rgba(CREAM[200], 0.85)} opacity={earlyO} />
       {paths.buckets.map((path, k) => (
-        <Bucket key={k} path={path} k={k} tau={tau} b={b} />
+        <Bucket key={k} path={path} k={k} tau={tau} t={p.t} b={b} />
       ))}
     </Group>
   );
 }
 
-function Bucket({ path, k, tau, b }: { path: ReturnType<typeof Skia.Path.Make>; k: number; tau: V; b: Beats }) {
+/** the far dust: a veil of tiny faint stars behind the field, the deepest layer of the tilt (normal mode only) */
+function DustStars({ p, b }: { p: SkyProps; b: Beats }) {
+  const { W, H, plan, tau, t } = p;
+  const short = Math.min(W, H);
+  const path = useMemo(() => {
+    const pb = Skia.PathBuilder.Make();
+    for (let i = 0; i < 280; i++) {
+      const x = (-OVER - 0.04 + (1 + 2 * OVER + 0.08) * rand(plan.seed, i, 11)) * W;
+      const y = -H * 0.12 + H * 0.95 * rand(plan.seed, i, 12) ** 1.2;
+      pb.addCircle(x, y, short * (0.0008 + 0.0009 * rand(plan.seed, i, 13)));
+    }
+    return pb.build();
+  }, [W, H, short, plan.seed]);
+  const layer = useLayer(p, 0.2, GN.deep);
+  const o = useDerivedValue(() => smooth(b.fill - 1, b.fill + b.fillDur, tau.get()) * (0.6 + 0.15 * Math.sin((TAU * t.get()) / 19)));
+  return (
+    <Group transform={layer}>
+      <Path path={path} color={rgba(mix(CREAM[200], ACCENTS.sky.tint, 0.4), 0.75)} opacity={o} />
+    </Group>
+  );
+}
+
+function Bucket({ path, k, tau, t, b }: { path: ReturnType<typeof Skia.Path.Make>; k: number; tau: V; t: V; b: Beats }) {
+  // each bucket breathes on its own slow period (6–15 s): the field shimmers, it never blinks
   const opacity = useDerivedValue(() => {
     const a = b.fill + (k * b.fillDur) / BUCKETS;
-    return smooth(a, a + 1.8, tau.get()) * 0.9;
+    return smooth(a, a + 1.8, tau.get()) * (0.78 + 0.17 * Math.sin((TAU * t.get()) / (6 + 1.8 * k) + k * 1.9));
   });
   return <Path path={path} color={CREAM[200]} opacity={opacity} />;
 }
@@ -161,7 +216,7 @@ function BrightStars({ p, b }: { p: SkyProps; b: Beats }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [W, H, short, n, plan.seed, b.fill, b.fillDur],
   );
-  const t = useLayer(p, 0.25, 8);
+  const t = useLayer(p, 0.28, GN.bright);
   return (
     <Group transform={t}>
       {list.map((s, i) => (
@@ -203,7 +258,7 @@ function FirstStar({ p, b }: { p: SkyProps; b: Beats }) {
     return u < 0.3 ? 0 : 0.55 * smooth(0.3, 1.2, u) * (1 - smooth(1.2, 4.5, u));
   });
   const c = vec(x, y);
-  const layer = useLayer(p, 0.25, 8);
+  const layer = useLayer(p, 0.28, GN.bright);
   useAnimatedReaction(
     () => tau.get() > b.first + 0.4,
     (on, was) => {
@@ -252,15 +307,24 @@ function HeroMoon({ p, b, big }: { p: SkyProps; b: Beats; big?: boolean }) {
     return smooth(1.0, 2.0, u) * (1 - smooth(4.4, 5.6, u));
   });
   const c = useDerivedValue(() => vec(mx, my.get()));
+  // the moon's light leans with the tilt a little further than the moon itself (a glow on the glass)
+  const light = useDerivedValue(() => {
+    const k = p.tilt.get();
+    return vec(mx - k.x * GN.moonLight.x, my.get() + k.y * GN.moonLight.y);
+  });
   const glowO = useDerivedValue(() => 0.75 + 0.25 * Math.sin((TAU * t.get()) / 29));
-  const layer = useLayer(p, big ? 0.32 : 0.18, 7);
+  const layer = useLayer(p, big ? 0.32 : 0.18, GN.moon);
   const rot = plan.moon.rot;
   const poseT = useDerivedValue(() => [{ translateX: mx }, { translateY: my.get() }, { rotate: rot }, { translateX: -mx }, { translateY: -my.get() }]);
   return (
     <Group transform={layer}>
-      {big || plan.mood === 'snow' ? <MoonHalo c={c} size={big ? size : size * 1.5} p={p} /> : null}
-      <Circle c={c} r={size * 1.9} opacity={glowO} blendMode="plus">
-        <RadialGradient c={c} r={size * 1.9} colors={[rgba(ACCENTS.sun.tint, big ? 0.5 : 0.42), rgba(plan.palette.glow, 0.14), rgba(plan.palette.glow, 0)]} />
+      <MoonHalo c={light} size={big ? size : size * 1.35} p={p} soft={!big && plan.mood !== 'snow'} />
+      <Circle c={light} r={size * 1.9} opacity={glowO} blendMode="plus">
+        <RadialGradient c={light} r={size * 1.9} colors={[rgba(ACCENTS.sun.tint, big ? 0.5 : 0.42), rgba(plan.palette.glow, 0.14), rgba(plan.palette.glow, 0)]} />
+      </Circle>
+      {/* a luminous rim right round the moon */}
+      <Circle c={c} r={size * 0.72} opacity={glowO} blendMode="plus">
+        <RadialGradient c={c} r={size * 0.72} colors={[rgba(CREAM[50], 0.16), rgba(ACCENTS.sun.tint, 0.08), rgba(ACCENTS.sun.tint, 0)]} positions={[0, 0.55, 1]} />
       </Circle>
       <Group transform={poseT}>
         <SleepyMoon x={mx} y={my} size={size} t={t} vis={vis} eye={eye} smile={smile} />
@@ -270,17 +334,19 @@ function HeroMoon({ p, b, big }: { p: SkyProps; b: Beats; big?: boolean }) {
 }
 
 /** the moonrise's halo: a soft corona and a faint pastel ring (like a 22° halo), breathing very slowly */
-function MoonHalo({ c, size, p }: { c: SharedValue<ReturnType<typeof vec>>; size: number; p: SkyProps }) {
+function MoonHalo({ c, size, p, soft }: { c: SharedValue<ReturnType<typeof vec>>; size: number; p: SkyProps; soft?: boolean }) {
   const { t, plan, tau } = p;
   const R = size * 1.55;
   const R2 = size * 2.8;
-  const o = useDerivedValue(() => smooth(p.rise.at, p.rise.at + 10, tau.get()) * (0.8 + 0.2 * Math.sin((TAU * t.get()) / 37)));
+  // `soft`: the everyday halo (every mood but the moonrise and snow), a little fainter
+  const o = useDerivedValue(() => (soft ? 0.5 : 1) * smooth(p.rise.at, p.rise.at + 10, tau.get()) * (0.8 + 0.2 * Math.sin((TAU * t.get()) / 37)));
   const ring = rgba(mix(plan.palette.b, ACCENTS.rose.soft, 0.4), 0.3);
   return (
     <Group opacity={o} blendMode="plus">
       <Circle c={c} r={R2}>
         <RadialGradient c={c} r={R2} colors={[rgba(plan.palette.glow, 0.3), rgba(plan.palette.glow, 0.1), rgba(plan.palette.glow, 0)]} positions={[0, 0.45, 1]} />
       </Circle>
+      {soft ? null : (
       <Circle c={c} r={R}>
         <RadialGradient
           c={c}
@@ -289,6 +355,7 @@ function MoonHalo({ c, size, p }: { c: SharedValue<ReturnType<typeof vec>>; size
           positions={[0, 0.62, 0.78, 0.86, 0.93, 1]}
         />
       </Circle>
+      )}
     </Group>
   );
 }
@@ -311,7 +378,7 @@ function Nebula({ p, b, seed, ramp, hi, core, coreAmt, maskLo, depth, x, y, w, h
   const bake = { kind: 0, seed, w, h, scale, thresh: 0.38, ramp, hi, core, coreAmt, gain: 0.42, maskLo };
   const tex = useBaked({ ...bake, res: 0.3 });
   const glow = useBaked({ ...bake, res: bloom ? 0.06 : 0.02 });
-  const layer = useLayer(p, depth, 9);
+  const layer = useLayer(p, depth, GN.deep);
   const drift = useDerivedValue(() => {
     const tt = t.get();
     const s = 1 + 0.025 * Math.sin((TAU * tt) / (58 + 7 * k) + k);
@@ -363,7 +430,7 @@ function Aurora({ p, b }: { p: SkyProps; b: Beats }) {
   const A = useBaked({ ...bakeA, res: 0.45 });
   const glowA = useBaked({ ...bakeA, res: lite ? 0.02 : 0.05 });
   const B = useBaked({ kind: 6, seed: 7.9 + (plan.seed % 5), w, h, res: 0.45, ramp: [TEAL, mix(TEAL, ACCENTS.plum.DEFAULT, 0.5), ACCENTS.plum.DEFAULT, mix(ACCENTS.plum.DEFAULT, ACCENTS.rose.DEFAULT, 0.5)], hi: ACCENTS.plum.tint });
-  const layer = useLayer(p, 0.3, 6);
+  const layer = useLayer(p, 0.3, GN.aurora);
   // the hem (0.78 of the texture) rises from behind the far hills (≈ 0.8 H in the final sky)
   const y0 = H * 0.8 - h * 0.78;
   const tA = useDerivedValue(() => {
@@ -397,18 +464,18 @@ function Aurora({ p, b }: { p: SkyProps; b: Beats }) {
 function MilkyArch({ p, b }: { p: SkyProps; b: Beats }) {
   const { W, H, plan, t, tau } = p;
   const pal = plan.palette;
-  const w = W * 1.2, h = H * 1.05;
+  const w = W * 1.5, h = H * 1.05;
   const bake = { kind: 7, seed: 5.5 + (plan.seed % 11), w, h, scale: 0.78, core: [0.5, -0.04], ramp: [pal.a, mix(pal.a, ACCENTS.sun.tint, 0.5), mix(pal.b, ACCENTS.sun.tint, 0.4), pal.b] as Ramp, hi: CREAM[50] };
   const tex = useBaked({ ...bake, res: p.lite ? 0.5 : 0.8 });
   const glow = useBaked({ ...bake, res: 0.05 });
-  const layer = useLayer(p, 0.2, 9);
+  const layer = useLayer(p, 0.2, GN.dome);
   const o = useDerivedValue(() => moodVis(tau, b) * (0.7 + 0.12 * Math.sin((TAU * t.get()) / 37)));
   const rot = (plan.moon.x > 0.5 ? -1 : 1) * 0.05;
   return (
     <Group transform={layer}>
       <Group opacity={o} blendMode="plus" transform={[{ translateX: W / 2 }, { translateY: H * 0.9 }, { rotate: rot }, { translateX: -W / 2 }, { translateY: -H * 0.9 }]}>
-        <Image image={tex} x={-W * 0.1} y={-H * 0.05} width={w} height={h} fit="fill" sampling={LINEAR} />
-        {p.lite ? null : <Image image={glow} x={-W * 0.1} y={-H * 0.05} width={w} height={h} fit="fill" sampling={LINEAR} opacity={0.8} />}
+        <Image image={tex} x={-W * 0.25} y={-H * 0.05} width={w} height={h} fit="fill" sampling={LINEAR} />
+        {p.lite ? null : <Image image={glow} x={-W * 0.25} y={-H * 0.05} width={w} height={h} fit="fill" sampling={LINEAR} opacity={0.8} />}
       </Group>
     </Group>
   );
@@ -425,28 +492,37 @@ function Meteors({ p, b }: { p: SkyProps; b: Beats }) {
 }
 
 const METEOR_DUR = 2.8;
-function meteorOf(seed: number, k: number, start: number) {
+/** the lone falling star of the other nights: slower, one at a time, well apart */
+const LONE_DUR = 3.8;
+function meteorOf(seed: number, k: number, start: number, lone: boolean) {
   'worklet';
+  if (lone) return { at: start + k * 22 + 4 * rand(seed, k, 34), x: 0.2 + 0.55 * rand(seed, k, 35), y: 0.08 + 0.25 * rand(seed, k, 36) };
   return { at: start + k * 3.4 + 1.4 * rand(seed, k, 31), x: 0.12 + 0.7 * rand(seed, k, 32), y: 0.06 + 0.4 * rand(seed, k, 33) };
 }
 
-function Meteor({ p, b, slot }: { p: SkyProps; b: Beats; slot: number }) {
+/** one or two slow falling stars on the nights without a meteor shower (not during the comet) */
+function LoneStar({ p, b }: { p: SkyProps; b: Beats }) {
+  return <Meteor p={p} b={b} slot={0} lone />;
+}
+
+function Meteor({ p, b, slot, lone = false }: { p: SkyProps; b: Beats; slot: number; lone?: boolean }) {
   const { W, H, plan, tau, onFall } = p;
+  const dur = lone ? LONE_DUR : METEOR_DUR;
   const short = Math.min(W, H);
   const trail = short * 0.3;
   const head = short * 0.008;
   const radiant = { x: plan.moon.x > 0.5 ? -0.1 * W : 1.1 * W, y: -0.15 * H };
-  const start = b.mood + 3;
+  const start = lone ? b.special + 7 : b.mood + 3;
   const wedge = useMemo(() => Skia.PathBuilder.Make().moveTo(0, -head).lineTo(0, head).lineTo(-trail, head * 0.1).lineTo(-trail, -head * 0.1).close().build(), [trail, head]);
   const st = useDerivedValue(() => {
     const tt = tau.get();
     // which meteor of this slot is up now (slot 0: even ones, slot 1: odd ones)
     let found = -1;
     let u = 0;
-    for (let j = 0; j < 6; j++) {
-      const k = j * 2 + slot;
-      const m = meteorOf(plan.seed, k, start);
-      const v = (tt - m.at) / METEOR_DUR;
+    for (let j = 0; j < (lone ? 2 : 6); j++) {
+      const k = lone ? j : j * 2 + slot;
+      const m = meteorOf(plan.seed, k, start, lone);
+      const v = (tt - m.at) / dur;
       if (v >= 0 && v <= 1) {
         found = k;
         u = v;
@@ -454,7 +530,7 @@ function Meteor({ p, b, slot }: { p: SkyProps; b: Beats; slot: number }) {
       }
     }
     if (found < 0) return { on: 0, x: -999, y: 0, rot: 0, len: 0, id: -1 };
-    const m = meteorOf(plan.seed, found, start);
+    const m = meteorOf(plan.seed, found, start, lone);
     const sx = m.x * W, sy = m.y * H;
     const ang = Math.atan2(sy - radiant.y, sx - radiant.x);
     const travel = short * 0.36 * (1 - (1 - u) ** 2);
@@ -471,7 +547,7 @@ function Meteor({ p, b, slot }: { p: SkyProps; b: Beats; slot: number }) {
       if (onFall && cur >= 0 && cur !== prev && cur < 4) scheduleOnRN(onFall);
     },
   );
-  const layer = useLayer(p, 0.25, 8);
+  const layer = useLayer(p, 0.25, GN.dome);
   return (
     <Group transform={layer}>
       <Group transform={transform} opacity={opacity} blendMode="plus">
@@ -510,7 +586,7 @@ function Comet({ p, b }: { p: SkyProps; b: Beats }) {
   });
   const o = useDerivedValue(() => smooth(b.special - 3, b.special + 3, tau.get()));
   const tailO = useDerivedValue(() => 0.8 + 0.2 * Math.sin((TAU * t.get()) / 26));
-  const layer = useLayer(p, 0.24, 8);
+  const layer = useLayer(p, 0.24, GN.dome);
   return (
     <Group transform={layer}>
       <Group transform={transform} opacity={o} blendMode="plus">
@@ -553,7 +629,7 @@ function Constellations({ p, b }: { p: SkyProps; b: Beats }) {
     });
   }, [plan, W, H, short]);
   const size = short * 0.4;
-  const layer = useLayer(p, 0.25, 8);
+  const layer = useLayer(p, 0.25, GN.dome);
   return (
     <Group transform={layer}>
       {items.map((it) => (
@@ -574,7 +650,8 @@ function Constellation({ p, b, shape, cx, cy, size, i }: { p: SkyProps; b: Beats
     return pb.build();
   }, [shape, pts]);
   const drawEnd = useDerivedValue(() => smooth(s0 + 1.4, s0 + 5, tau.get()));
-  const lineO = useDerivedValue(() => (1 - smooth(s0 + 12, s0 + 17, tau.get())) * (0.85 + 0.15 * Math.sin((TAU * t.get()) / 9)));
+  // the lines glow for a while and melt away; the animal's stars stay in the sky
+  const lineO = useDerivedValue(() => (1 - smooth(s0 + 20, s0 + 27, tau.get())) * (0.85 + 0.15 * Math.sin((TAU * t.get()) / 9)));
   const glowO = useDerivedValue(() => {
     const u = tau.get() - (s0 + 5);
     return lineO.get() * (0.35 + 0.45 * Math.exp(-(u * u) / 2.5));
@@ -614,14 +691,16 @@ function CStar({ x, y, at, r, tau, t, k }: { x: number; y: number; at: number; r
 }
 
 /** snow drifting slowly through the star sky: three depths, each one static path tiled twice and moved */
-function Snow({ p, depth, n, r, speed, blur, seed }: { p: SkyProps; depth: number; n: number; r: number; speed: number; blur: number; seed: number }) {
+function Snow({ p, depth, n, r, speed, blur, seed, tilt }: { p: SkyProps; depth: number; n: number; r: number; speed: number; blur: number; seed: number; tilt: TiltDepth }) {
   const { W, H, t, tau } = p;
   const short = Math.min(W, H);
   const path = useMemo(() => {
     const pb = Skia.PathBuilder.Make();
-    for (let i = 0; i < n; i++) pb.addCircle(rand(seed, i, 1) * W, rand(seed, i, 2) * H, short * r * (0.6 + 0.8 * rand(seed, i, 3)));
+    // past the sides too, so the tilt never shows an empty strip
+    for (let i = 0; i < n; i++) pb.addCircle((-0.12 + 1.24 * rand(seed, i, 1)) * W, rand(seed, i, 2) * H, short * r * (0.6 + 0.8 * rand(seed, i, 3)));
     return pb.build();
   }, [W, H, short, n, r, seed]);
+  const layer = useLayer(p, 0, tilt);
   const fall = H / speed;
   const tA = useDerivedValue(() => {
     const tt = t.get();
@@ -637,7 +716,7 @@ function Snow({ p, depth, n, r, speed, blur, seed }: { p: SkyProps; depth: numbe
   const color = rgba(CREAM[50], 0.55 + 0.35 * depth);
   const halo = rgba(ACCENTS.sky.tint, 0.22);
   return (
-    <Group opacity={o}>
+    <Group opacity={o} transform={layer}>
       {depth > 0.5 ? (
         <Group blendMode="plus">
           <Path path={path} color={halo} transform={tA} style="stroke" strokeWidth={short * r * 2.2}>
@@ -663,7 +742,7 @@ function HorizonGlow({ p, b }: { p: SkyProps; b: Beats }) {
   const { W, H, plan, t, tau } = p;
   const c = vec(W * 0.5, H * 0.98);
   const R = Math.max(W, H) * 0.75;
-  const layer = useLayer(p, 0.5, 9);
+  const layer = useLayer(p, 0.5, GN.glow);
   const o = useDerivedValue(() => (0.45 + 0.55 * moodVis(tau, b)) * (0.85 + 0.15 * Math.sin((TAU * t.get()) / 43)));
   return (
     <Group transform={layer} opacity={o}>
@@ -693,8 +772,8 @@ function Ridge({ p, snowy }: { p: SkyProps; snowy?: boolean }) {
     };
     return { far: ridge(H * 0.84, H * 0.08, 0), near: ridge(H * 0.93, H * 0.06, 1) };
   }, [W, H, plan.seed]);
-  const far = useLayer(p, 0.62, 10);
-  const near = useLayer(p, 0.75, 12);
+  const far = useLayer(p, 0.62, GN.ridgeFar);
+  const near = useLayer(p, 0.75, GN.ridgeNear);
   const farCols = snowy ? [rgba(mix(pal.cloudTop, pal.sky[2], 0.4), 1), rgba(mix(pal.cloudLow, pal.sky[2], 0.3), 1)] : [rgba(mix(pal.sky[2], pal.cloudLow, 0.55), 1), rgba(mix(pal.cloudLow, INK.deep, 0.2), 1)];
   const nearCols = snowy ? [rgba(mix(pal.cloudTop, CREAM[200], 0.3), 1), rgba(mix(pal.cloudLow, pal.cloudTop, 0.3), 1)] : [rgba(mix(pal.cloudLow, INK.deep, 0.25), 1), rgba(mix(pal.cloudLow, INK.deep, 0.45), 1)];
   return (
@@ -757,7 +836,7 @@ function CloudSea({ p }: { p: SkyProps }) {
 
 function SeaMist({ p, k, y }: { p: SkyProps; k: number; y: number }) {
   const { W, H, plan, t } = p;
-  const layer = useLayer(p, 0.6 + 0.08 * k, 9 + k);
+  const layer = useLayer(p, 0.6 + 0.08 * k, SEA_TILT[k]!);
   const o = useDerivedValue(() => 0.5 + 0.2 * Math.sin((TAU * t.get()) / (37 + 9 * k) + k));
   const c = plan.palette.cloudTop;
   return (
@@ -772,7 +851,7 @@ function SeaMist({ p, k, y }: { p: SkyProps; k: number; y: number }) {
 function SeaRow({ p, k, path, y, top, low }: { p: SkyProps; k: number; path: ReturnType<typeof Skia.Path.Make>; y: number; top: string; low: string }) {
   const { W, H, t } = p;
   const short = Math.min(W, H);
-  const layer = useLayer(p, 0.6 + 0.08 * k, 10 + 1.5 * k);
+  const layer = useLayer(p, 0.6 + 0.08 * k, SEA_TILT[k]!);
   const sway = useDerivedValue(() => [{ translateX: W * (0.025 + 0.012 * k) * Math.sin((TAU * t.get()) / (64 - 10 * k) + k) }]);
   const drop = short * (0.012 + 0.006 * k);
   return (
@@ -794,7 +873,7 @@ function SeaRow({ p, k, path, y, top, low }: { p: SkyProps; k: number; path: Ret
 function MoonPath({ p, t }: { p: SkyProps; t: V }) {
   const { W, H, plan } = p;
   const x = plan.moon.x * W;
-  const layer = useLayer(p, 0.66, 8);
+  const layer = useLayer(p, 0.66, SEA_TILT[1]!);
   const o = useDerivedValue(() => 0.75 + 0.25 * Math.sin((TAU * t.get()) / 11));
   const sx = useDerivedValue(() => [{ translateX: x }, { translateY: H * 0.8 }, { scaleX: 0.24 + 0.02 * Math.sin((TAU * t.get()) / 17) }, { scaleY: 1 }, { translateX: -x }, { translateY: -H * 0.8 }]);
   const c = vec(x, H * 0.8);
@@ -810,13 +889,57 @@ function MoonPath({ p, t }: { p: SkyProps; t: V }) {
 }
 
 /** soft low clouds in the mood's colours (two depths) */
+/** soft low clouds in the mood's colours, their edges catching the moonlight (normal mode) */
 function LowClouds({ p, band, n, size = [0.4, 0.62] }: { p: SkyProps; band: [number, number]; n: number; size?: [number, number] }) {
-  const { W, H, t, plan } = p;
-  const colors = useDerivedValue(() => [rgba(plan.palette.cloudTop, 0.5), rgba(plan.palette.cloudLow, 0.42)]);
-  const layer = useLayer(p, 0.42, 12);
+  const { W, H, t, plan, lite } = p;
+  const colors = useDerivedValue(() => [rgba(mix(plan.palette.cloudTop, ACCENTS.sun.tint, 0.18), 0.55), rgba(plan.palette.cloudLow, 0.42)]);
+  const moonlit = rgba(mix(ACCENTS.sun.tint, plan.palette.glow, 0.35), 0.34);
+  const glow = useDerivedValue(() => moonlit);
+  const layer = useLayer(p, 0.42, GN.clouds);
   return (
     <Group transform={layer}>
-      <CloudLayer W={W} H={H} t={t} seed={plan.seed % 97} n={n} band={band} size={size} speed={0.005} colors={colors} breathId="sky" />
+      <CloudLayer W={W} H={H} t={t} seed={plan.seed % 97} n={n} band={band} size={size} speed={0.005} colors={colors} breathId="sky" glow={lite ? undefined : glow} />
+    </Group>
+  );
+}
+
+/** motes of light rising very slowly from the clouds into the sky, each on its own 22–34 s journey */
+function Motes({ p, n }: { p: SkyProps; n: number }) {
+  const layer = useLayer(p, 0, GN.motes);
+  return (
+    <Group transform={layer} blendMode="plus">
+      {Array.from({ length: n }, (_, i) => (
+        <Mote key={i} p={p} i={i} />
+      ))}
+    </Group>
+  );
+}
+
+function Mote({ p, i }: { p: SkyProps; i: number }) {
+  const { W, H, t, tau, plan, rise } = p;
+  const short = Math.min(W, H);
+  const seed = plan.seed + 7;
+  const x0 = (-0.05 + 1.1 * rand(seed, i, 1)) * W;
+  const per = 22 + 12 * rand(seed, i, 2);
+  const ph = rand(seed, i, 3);
+  const r = short * (0.006 + 0.007 * rand(seed, i, 4));
+  const color = [ACCENTS.sun.tint, plan.palette.glow, ACCENTS.rose.tint][i % 3]!;
+  const start = rise.at + rise.dur * 0.7;
+  const st = useDerivedValue(() => {
+    const u = (((t.get() / per + ph) % 1) + 1) % 1;
+    return { u, x: x0 + short * 0.05 * Math.sin((TAU * t.get()) / (11 + 3 * (i % 4)) + i), y: H * (0.95 - 0.6 * u) };
+  });
+  const transform = useDerivedValue(() => {
+    const s = st.get();
+    return [{ translateX: s.x }, { translateY: s.y }, { scale: r * (1 - 0.35 * s.u) }];
+  });
+  const opacity = useDerivedValue(() => smooth(start, start + 8, tau.get()) * 0.75 * Math.sin(Math.PI * st.get().u) ** 1.5);
+  return (
+    <Group transform={transform} opacity={opacity}>
+      <Circle cx={0} cy={0} r={4}>
+        <RadialGradient c={vec(0, 0)} r={4} colors={[rgba(color, 0.4), rgba(color, 0.1), rgba(color, 0)]} />
+      </Circle>
+      <Circle cx={0} cy={0} r={1} color={rgba(CREAM[50], 0.85)} />
     </Group>
   );
 }
@@ -852,7 +975,8 @@ export function GoodnightSky(raw: SkyProps & { part: 'back' | 'front' }) {
         {m === 'cloudsea' ? <CloudSea p={props} /> : null}
         {m === 'nebula' || m === 'meteors' || m === 'moonrise' ? <BankTilt p={props}><CloudBank W={W} H={H} t={props.t} opacity={bankVis} colors={bankColors} /></BankTilt> : null}
         {m === 'aurora' || m === 'milkyway' || m === 'snow' ? <Ridge p={props} snowy={m === 'snow'} /> : null}
-        {m === 'snow' && !lite ? <Snow p={props} depth={1} n={14} r={0.009} speed={26} blur={0.006} seed={5} /> : null}
+        {m === 'snow' && !lite ? <Snow p={props} depth={1} n={16} r={0.009} speed={26} blur={0.006} seed={5} tilt={GN.snowNear} /> : null}
+        {m === 'snow' ? null : <Motes p={props} n={lite ? 5 : 12} />}
       </Group>
     );
   }
@@ -862,6 +986,7 @@ export function GoodnightSky(raw: SkyProps & { part: 'back' | 'front' }) {
       {m === 'nebula' ? <NebulaGarden p={props} b={b} /> : null}
       {!lite && (m === 'meteors' || m === 'snow' || m === 'cloudsea') ? <Wash p={props} b={b} alpha={m === 'meteors' ? 0.35 : 0.5} /> : null}
       {(m === 'meteors' || m === 'snow' || m === 'cloudsea') && !lite ? <FaintMilky p={props} b={b} /> : null}
+      {lite ? null : <DustStars p={props} b={b} />}
       {m === 'milkyway' ? <MilkyArch p={props} b={b} /> : null}
       <StarField p={props} b={b} />
       {m === 'aurora' ? <Aurora p={props} b={b} /> : null}
@@ -870,14 +995,15 @@ export function GoodnightSky(raw: SkyProps & { part: 'back' | 'front' }) {
       {m === 'moonrise' ? <MoonRays p={props} /> : null}
       <HeroMoon p={props} b={b} big={m === 'moonrise'} />
       {m === 'moonrise' ? <LowClouds p={props} band={[H * 0.56, H * 0.7]} n={lite ? 2 : 3} size={[0.45, 0.7]} /> : null}
-      {m === 'nebula' || m === 'cloudsea' ? <LowClouds p={props} band={[H * 0.42, H * 0.6]} n={lite ? 1 : 2} size={[0.32, 0.5]} /> : null}
-      {m === 'meteors' ? <Meteors p={props} b={b} /> : null}
+      {m === 'nebula' || m === 'cloudsea' || m === 'meteors' ? <LowClouds p={props} band={[H * 0.42, H * 0.6]} n={lite ? 1 : 2} size={[0.32, 0.5]} /> : null}
+      {m === 'meteors' ? <Meteors p={props} b={b} /> : plan.special === 'comet' ? null : <LoneStar p={props} b={b} />}
       {plan.special === 'comet' ? <Comet p={props} b={b} /> : null}
-      {plan.special === 'constellations' ? <Constellations p={props} b={b} /> : null}
+      {/* tonight's animals as constellations on every night without the comet (Bob 2026-12-10) */}
+      {plan.special !== 'comet' ? <Constellations p={props} b={b} /> : null}
       {m === 'snow' ? (
         <>
-          <Snow p={props} depth={0.2} n={lite ? 40 : 70} r={0.0028} speed={70} blur={0} seed={1} />
-          <Snow p={props} depth={0.55} n={lite ? 16 : 30} r={0.005} speed={44} blur={0.002} seed={3} />
+          <Snow p={props} depth={0.2} n={lite ? 48 : 85} r={0.0028} speed={70} blur={0} seed={1} tilt={GN.snowFar} />
+          <Snow p={props} depth={0.55} n={lite ? 20 : 36} r={0.005} speed={44} blur={0.002} seed={3} tilt={GN.snowMid} />
         </>
       ) : null}
     </Group>
@@ -888,10 +1014,13 @@ export function GoodnightSky(raw: SkyProps & { part: 'back' | 'front' }) {
 function FaintMilky({ p, b }: { p: SkyProps; b: Beats }) {
   const { W, H, t, tau } = p;
   const vis = useDerivedValue(() => moodVis(tau, b) * 1.1);
-  const layer = useLayer(p, 0.16, 9);
+  const layer = useLayer(p, 0.16, GN.dome);
+  // drawn wider than the screen: its edge must never show at full tilt
   return (
     <Group transform={layer}>
-      <MilkyWay W={W} H={H} tall={0.1} t={t} vis={vis} />
+      <Group transform={[{ translateX: -W * OVER }]}>
+        <MilkyWay W={W * (1 + 2 * OVER)} H={H} tall={0.1} t={t} vis={vis} />
+      </Group>
     </Group>
   );
 }
@@ -901,7 +1030,7 @@ function MoonRays({ p }: { p: SkyProps }) {
   const { W, H, plan, t, tau } = p;
   const cy = useDerivedValue(() => plan.moon.y * H + H * 0.1 * (1 - smooth(p.rise.at, p.rise.at + 36, tau.get())));
   const vis = useDerivedValue(() => 0.5 + 0.9 * smooth(p.rise.at + 4, p.rise.at + 16, tau.get()));
-  const layer = useLayer(p, 0.32, 7);
+  const layer = useLayer(p, 0.32, GN.moon);
   return (
     <Group transform={layer}>
       <GodRays cx={plan.moon.x * W} cy={cy} size={Math.max(W, H) * 1.2} t={t} vis={vis} />
@@ -911,9 +1040,7 @@ function MoonRays({ p }: { p: SkyProps }) {
 
 /** the cloud bank follows the tilt too (the clouds slide when the phone is tilted, Bob 2026-12-09) */
 function BankTilt({ p, children }: { p: SkyProps; children: React.ReactNode }) {
-  const tf = useDerivedValue(() => {
-    const s = tiltShift(p.tilt.get(), 12 * TILT_GAIN);
-    return [{ translateX: s.x }, { translateY: s.y * 0.5 }];
-  });
+  // the nearest thing in the sky: it moves the other way (the sky pivots round the viewer)
+  const tf = useDerivedValue(() => tiltLayer(p.tilt.get(), GN.bank, p.W, p.H));
   return <Group transform={tf}>{children}</Group>;
 }

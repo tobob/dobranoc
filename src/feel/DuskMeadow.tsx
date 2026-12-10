@@ -29,7 +29,7 @@ import { SleepyMoon } from './Moon';
 import { FirstStars, Floaters, Ray, ShootingStar, SkyGlow, Sparkles, TiltGlints, TwinkleStars } from './NightSky';
 import type { SkyPlan } from './skyMood';
 import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
-import { sharedTilt, TiltSensor, TILT_PX, tiltShift, useTilt, type Tilt } from './tilt';
+import { sharedTilt, TiltSensor, TILT, TILT_DUST, TILT_MARGIN, tiltLayer, tiltShift, useTilt, type Tilt, type TiltDepth } from './tilt';
 
 const TAU = Math.PI * 2;
 
@@ -76,7 +76,7 @@ function Tuft({ x, y, h, t, i, night, grass }: { x: number; y: number; h: number
 export const LIFT = { stars: 0.25, aurora: 0.25, moon: 0.18, farClouds: 0.38, nearClouds: 0.62, ground: 0.82 } as const;
 /** the nebula layers' rise and tilt, far → near */
 const NEB_LIFT = [0.07, 0.12, 0.17, 0.23];
-const NEB_TILT = [10, 9, 8, 7];
+const NEB_TILT: TiltDepth[] = [0, 1, 2, 3].map((i) => ({ x: TILT.cosmos.x - 3 * i, y: TILT.cosmos.y - 2 * i, rot: TILT.cosmos.rot, zoom: TILT.cosmos.zoom }));
 
 // skies (tokens and their mixes only): night at 0.6, deep night at 1, and the goodnight sky high above it all
 const NIGHT = [INK.soft, mix(ACCENTS.plum.soft, ACCENTS.plum.DEFAULT, 0.35), mix(ACCENTS.plum.soft, ACCENTS.sky.soft, 0.5)] as const;
@@ -118,12 +118,9 @@ const BOKEH = [rgba(ACCENTS.rose.tint, 0.32), rgba(mix(ACCENTS.rose.tint, ACCENT
 const BOKEH_POS = [0, 0.72, 1];
 const BANK = [rgba(mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.35), 0.95), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.35), 0.97)];
 
-/** a layer's offset: the camera lift (fraction of H) and the tilt parallax (px) */
-function useShift(H: number, lift: SharedValue<number> | undefined, range: number, tilt: SharedValue<Tilt>, px: number) {
-  return useDerivedValue(() => {
-    const s = tiltShift(tilt.get(), px);
-    return [{ translateX: s.x }, { translateY: s.y + (lift ? lift.get() : 0) * range * H }];
-  });
+/** a layer's offset: the camera lift (fraction of H) and the tilt parallax (tilt.tsx `TILT`) */
+function useShift(W: number, H: number, lift: SharedValue<number> | undefined, range: number, tilt: SharedValue<Tilt>, d: TiltDepth) {
+  return useDerivedValue(() => tiltLayer(tilt.get(), d, W, H, 0, (lift ? lift.get() : 0) * range * H));
 }
 
 type MeadowProps = P & {
@@ -241,7 +238,6 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const beams = useDerivedValue(() => moonGlow.get() * (1 - 0.7 * p.get()));
   const moonRise = useDerivedValue(() => (1 - night.get()) * short * 0.08);
   const moonY = useDerivedValue(() => moon.y + moonRise.get());
-  const moonC = useDerivedValue(() => vec(moon.x, moonY.get()));
   const starsOpacity = useDerivedValue(() => smooth(0.3, 0.8, night.get()) * (0.85 + 0.15 * breath.get()));
   const mistOpacity = useDerivedValue(() => (0.55 + 0.25 * breath.get()) * (1 - 0.6 * smooth(0.5, 1, night.get())));
   const dreamVis = useDerivedValue(() => smooth(0.15, 0.9, p.get()));
@@ -333,26 +329,34 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   // ── depth: the camera lift and the tilt parallax per layer ──────────────────────────────────────────────
   const nebT = NEB_LIFT.map((r, i) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks -- a fixed list, same hooks every render
-    useShift(H, lift, r, tilt, NEB_TILT[i]!),
+    useShift(W, H, lift, r, tilt, NEB_TILT[i]!),
   );
-  const milkyT = useShift(H, lift, 0.12, tilt, TILT_PX.cosmos);
-  const auroraT = useShift(H, lift, LIFT.aurora, tilt, TILT_PX.farClouds);
-  const starsT = useShift(H, lift, LIFT.stars, tilt, TILT_PX.stars);
+  const milkyT = useShift(W, H, lift, 0.12, tilt, TILT.cosmos);
+  const auroraT = useShift(W, H, lift, LIFT.aurora, tilt, TILT.farClouds);
+  const starsT = useShift(W, H, lift, LIFT.stars, tilt, TILT.stars);
+  // the moon's glow leans with the tilt a little further than the moon (its light on the glass)
+  const moonGlowC = useDerivedValue(() => {
+    const k = tilt.get();
+    return vec(moon.x - k.x * TILT.moonGlow.x, moonY.get() + k.y * TILT.moonGlow.y);
+  });
   // the moon also grows a little as we rise towards it
   const moonT = useDerivedValue(() => {
-    const s = tiltShift(tilt.get(), TILT_PX.moon);
+    const s = tiltShift(tilt.get(), TILT.moon);
     const q = p.get();
     const cy = moonY.get() + q * LIFT.moon * H;
     return [{ translateX: s.x + moon.x }, { translateY: s.y + cy }, { scale: 1 + 0.3 * smooth(0, 1, q) }, { translateX: -moon.x }, { translateY: -moonY.get() }];
   });
-  const farT = useShift(H, lift, LIFT.farClouds, tilt, TILT_PX.farClouds);
-  const nearT = useShift(H, lift, LIFT.nearClouds, tilt, TILT_PX.nearClouds);
-  const glowT = useShift(H, undefined, 0, tilt, TILT_PX.glow);
-  const farHillT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.backHill + 1.5);
-  const backT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.backHill);
-  const mistT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.mist);
+  const farT = useShift(W, H, lift, LIFT.farClouds, tilt, TILT.farClouds);
+  const nearT = useShift(W, H, lift, LIFT.nearClouds, tilt, TILT.nearClouds);
+  const glowT = useShift(W, H, undefined, 0, tilt, TILT.glow);
+  const farHillT = useShift(W, H, lift, LIFT.ground, tilt, TILT.farHill);
+  const backT = useShift(W, H, lift, LIFT.ground, tilt, TILT.backHill);
+  const mistT = useShift(W, H, lift, LIFT.ground, tilt, TILT.mist);
   // the front hill moves a little WITH the tilt (the sky against it): the scene pivots round the characters' plane
-  const groundT = useShift(H, lift, LIFT.ground, tilt, TILT_PX.frontHill);
+  const groundT = useShift(W, H, lift, LIFT.ground, tilt, TILT.frontHill);
+  // the star fields are drawn wider than the screen, so the tilt never shows an empty strip at a side
+  const SW = W + 2 * TILT_MARGIN;
+  const wide = useMemo(() => [{ translateX: -TILT_MARGIN }], []);
   const nebN = dream ? NEBULA_LAYERS.length : 3;
   const grassy = land === 'meadow' || land === 'farm' || land === 'faraway';
 
@@ -383,20 +387,24 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
               <ColorCycle W={W} H={H} tall={tall} t={t} vis={cycleVis} />
             </Group>
             <Group transform={milkyT}>
-              <MilkyWay W={W} H={H} tall={tall} t={t} vis={milkyVis} />
+              <Group transform={wide}>
+                <MilkyWay W={SW} H={H} tall={tall} t={t} vis={milkyVis} />
+              </Group>
             </Group>
           </>
         ) : null}
 
         {/* stars in depth: a far field, clusters with bloom, galaxies, spiked and hero stars, single twinkles */}
         <Group transform={starsT}>
-          <FarStars W={W} H={H} tall={tall} vis={farStarsVis} n={dream ? 140 : 90} />
+          <Group transform={wide}>
+            <FarStars W={SW} H={H} tall={tall} vis={farStarsVis} n={Math.round(((dream ? 140 : 90) * SW) / W)} />
+            <TwinkleStars W={SW} band={starBand} n={Math.round(((dream ? 36 : 18) * SW) / W)} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
+          </Group>
           {D ? <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} /> : null}
           {D ? <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} /> : null}
           <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} n={D ? 5 : 3} />
           {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
           {D ? null : <FirstStars W={W} H={H} t={t} vis={firstStarsVis} n={lite ? 3 : 5} />}
-          <TwinkleStars W={W} band={starBand} n={dream ? 36 : 18} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
         </Group>
 
         {/* the sun: a warm radial glow and a soft disc, sinking behind the hill */}
@@ -428,8 +436,8 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         {/* the moon: god-rays through the mist, a bloom, moonbeams, the channel's sleepy crescent that peeks */}
         <Group transform={moonT}>
           {D ? <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} /> : null}
-          <Circle c={moonC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
-            <RadialGradient c={moonC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
+          <Circle c={moonGlowC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
+            <RadialGradient c={moonGlowC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
           </Circle>
           {[0, 1, 2].map((i) => (
             <Ray key={i} i={i} n={3} from={moon} len={Math.hypot(W, H) * 0.8} spread={0.5} color={ACCENTS.plum.tint} vis={beams} t={t} breathId={breathId} flip />
@@ -454,7 +462,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
             <Floaters W={W} t={t} vis={bokehVis} n={lite ? 3 : 6} seed={57} band={[H * 0.08, horizon * 0.95]} size={[short * 0.045, short * 0.09]} colors={BOKEH} positions={BOKEH_POS} wander={short * 0.05} pulse={[7, 11]} blend="screen" />
           </Group>
         )}
-        {lite ? null : <TiltGlints W={W} H={H} t={t} tilt={tilt} vis={dream ? dustVis : duskDustVis} n={dream ? 14 : 18} px={TILT_PX.dust} />}
+        {lite ? null : <TiltGlints W={W} H={H} t={t} tilt={tilt} vis={dream ? dustVis : duskDustVis} n={dream ? 14 : 18} px={TILT_DUST} />}
         <Group transform={nearT} opacity={0.85}>
           <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} glow={D || lite ? undefined : cloudGlow} />
         </Group>

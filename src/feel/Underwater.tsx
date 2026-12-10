@@ -20,7 +20,7 @@ import { LINEAR, useBaked } from './Cosmos';
 import { mix, rgba } from './color';
 import { TEAL, TEAL_SOFT } from './skyMood';
 import { floatShadow } from './env';
-import { TiltSensor, tiltShift, useTilt, type Tilt } from './tilt';
+import { TiltSensor, TILT, tiltShift, useTilt, type Tilt, type TiltDepth } from './tilt';
 
 const TAU = Math.PI * 2;
 type V = SharedValue<number>;
@@ -35,9 +35,9 @@ const WATER = {
 const SAND = { dusk: [mix(mix(ACCENTS.sun.soft, ACCENTS.peach.soft, 0.4), TEAL, 0.22), mix(mix(ACCENTS.peach.soft, ACCENTS.plum.soft, 0.4), TEAL, 0.3)], night: [mix(ACCENTS.plum.DEFAULT, ACCENTS.peach.soft, 0.3), mix(ACCENTS.plum.deep, INK.deep, 0.3)] };
 const KELP = { dusk: [mix(ACCENTS.leaf.deep, TEAL, 0.35), mix(ACCENTS.leaf.DEFAULT, TEAL, 0.5)], night: [mix(INK.deep, ACCENTS.leaf.deep, 0.45), mix(TEAL, ACCENTS.plum.soft, 0.35)] };
 
-function useShift(tilt: SharedValue<Tilt>, px: number) {
+function useShift(tilt: SharedValue<Tilt>, d: TiltDepth) {
   return useDerivedValue(() => {
-    const s = tiltShift(tilt.get(), px);
+    const s = tiltShift(tilt.get(), d);
     return [{ translateX: s.x }, { translateY: s.y }];
   });
 }
@@ -50,8 +50,10 @@ export function Underwater({ layout, t, night, lite = false, shadow }: { layout:
     const n = night.get();
     return [0, 1, 2].map((k) => interpolateColor(n, [0, 0.5, 1], [WATER.dusk[k]!, WATER.eve[k]!, WATER.night[k]!]));
   });
-  const far = useShift(tilt, 6);
-  const mid = useShift(tilt, 3);
+  // far water slides most, the near kelp less, the bubbles at the animal's plane the other way (tilt.tsx TILT)
+  const far = useShift(tilt, TILT.seaFar);
+  const mid = useShift(tilt, TILT.seaMid);
+  const near = useShift(tilt, TILT.seaNear);
   const sandTop = ground - H * 0.015;
   return (
     <Group>
@@ -69,7 +71,9 @@ export function Underwater({ layout, t, night, lite = false, shadow }: { layout:
       </Group>
       <Sand W={W} H={H} top={sandTop} t={t} night={night} lite={lite} />
       {shadow ? <Shadow {...shadow} t={t} /> : null}
-      <Bubbles W={W} H={H} bottom={sandTop} t={t} n={lite ? 5 : 11} />
+      <Group transform={near}>
+        <Bubbles W={W} H={H} bottom={sandTop} t={t} n={lite ? 5 : 11} />
+      </Group>
     </Group>
   );
 }
