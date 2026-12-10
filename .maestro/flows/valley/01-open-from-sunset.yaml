@@ -1,0 +1,28 @@
+# E2E-VALLEY-01: the valley button (the moon at the top right) opens Dolina Snów at sunset: the title, the back button and the
+# animals' touch areas are there. First launch: nobody has been met, so every animal is in mist (screenshot for the review
+# of "met animals asleep, others in mist, no 'new!' marks").
+appId: com.tobob.dobranoc
+name: valley - opens from the sunset, all in mist on a fresh install
+tags: [valley]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- extendedWaitUntil:
+    visible: { id: valley-button }
+    timeout: 20000
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- assertVisible: { id: e2e-screen, text: "/valley" }
+- assertVisible: { text: "Dolina Snów" }
+- assertVisible: { id: "valley-.*", index: 3 }
+- assertNotVisible: { text: ".*[Nn]owe.*" }
+- takeScreenshot: valley-fresh
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: valley-squirrel }
+- takeScreenshot: valley-forest
+- assertVisible: { id: e2e-errors, text: "0" }

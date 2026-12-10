@@ -1,0 +1,12 @@
+# One story with real taps: the dev start (a fixed animal and variant, no autoplay), release set, 6x faster waits.
+# env: ANIMAL, VARIANT (and any launch variable).
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: ../launch.yaml
+    env:
+      AUTO: none
+      FAST: "6"
+      ANIMAL: ${ANIMAL}
+      VARIANT: ${VARIANT}
+      RELEASE: ${RELEASE || '1'}

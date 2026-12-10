@@ -1,0 +1,19 @@
+# E2E-END-09 (the M half): after the ending — on the goodnight sky — there is no valley button and no call to play more
+# („jeszcze raz" / „again" / „zagraj"), only the grown-ups corner.
+appId: com.tobob.dobranoc
+name: ending - nothing to press for more after the ending
+tags: [ending, goodnight]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: goodnight
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 60000
+- assertNotVisible: { id: valley-button }
+- assertNotVisible: { id: owl }
+- assertNotVisible: { text: ".*([Jj]eszcze raz|[Zz]agraj|[Aa]gain|[Pp]lay).*" }
+- assertVisible: { id: grownups-corner }
+- assertVisible: { id: e2e-errors, text: "0" }

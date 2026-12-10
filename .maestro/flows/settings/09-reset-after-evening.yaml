@@ -1,0 +1,45 @@
+# E2E-SET-09 (+ MEM-04): after one animal has fallen asleep (its story plays itself, DEV autoplay) the grown-ups screen
+# lists tonight's animal with its fact and the skills practised; „Zacznij od nowa" says „Gotowe. Dolina jest znów świeża." and
+# tonight's facts and met animals are gone („Dziś jeszcze nikt nie zasnął…"); the valley is all mist again (screenshot).
+appId: com.tobob.dobranoc
+name: settings - reset after an evening forgets the animals and the facts
+tags: [settings, memory]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      ANIMAL: squirrel
+      VARIANT: count
+      FAST: "6"
+      PACE: "0.5"
+# one animal asleep: the friends' choice follows (phase=choose, by=squirrel), done 1/2
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: choose }
+    timeout: 240000
+- assertVisible: { id: e2e-done, text: "1/2" }
+- runFlow: ../../subflows/gate-open.yaml
+- assertVisible: { text: "Czego dziś się dowiedzieliśmy" }
+- assertVisible: { text: "Wiewiórka" }
+- assertVisible: { text: ".*Wiewiórki chowają orzechy na zimę.*" }
+- assertVisible: { text: "Ćwiczyliśmy: .*liczenie.*" }
+- assertNotVisible: { text: "Dziś jeszcze nikt nie zasnął.*" }
+- takeScreenshot: grownups-tonight
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-reset }
+- tapOn: { id: setting-reset }
+- assertVisible: { text: "Gotowe. Dolina jest znów świeża." }
+- runFlow:
+    file: ../../subflows/scroll-up-to.yaml
+    env: { ID: setting-lang-auto }
+- assertVisible: { text: "Dziś jeszcze nikt nie zasnął.*" }
+- assertNotVisible: { text: "Wiewiórka" }
+- runFlow: ../../subflows/gate-close.yaml
+# the valley, all in mist again
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- takeScreenshot: valley-after-reset
+- tapOn: { id: valley-back }
+- assertVisible: { id: e2e-errors, text: "0" }

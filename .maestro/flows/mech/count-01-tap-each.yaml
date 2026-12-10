@@ -1,0 +1,23 @@
+# E2E-MECH-COUNT-01: squirrel.count step 1: five nuts, a real tap on each (from the last to the first, so a nut that has been
+# gathered can never shift the index of the next one): each is gathered, after the fifth the step is done. The counting voice in the
+# right gender („jeden, dwa, trzy, cztery, pięć") is for the ear (D).
+appId: com.tobob.dobranoc
+name: mech count - tap every nut
+tags: [mech, count]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: count }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:count" }
+- tapOn: { id: "card-orzech-laskowy", index: 4 }
+- tapOn: { id: "card-orzech-laskowy", index: 3 }
+- tapOn: { id: "card-orzech-laskowy", index: 2 }
+- assertVisible: { id: e2e-step, text: "1:count" }
+- tapOn: { id: "card-orzech-laskowy", index: 1 }
+- tapOn: { id: "card-orzech-laskowy", index: 0 }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

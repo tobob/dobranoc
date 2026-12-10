@@ -1,7 +1,9 @@
-# Maestro workspace (docs/E2E.md §Harness). `npm run e2e:maestro` runs every flow in flows/ on the booted simulator.
+# Maestro workspace (docs/E2E.md §Harness, .maestro/README.md). `npm run e2e:maestro` runs every flow below on the booted simulator.
 # Needs the DEV build (the launch arguments do nothing in a release build) and Metro on :8097
-# (`npx expo start --port 8097`, or let `npm run e2e` start it).
+# (`npx expo start --port 8097`, or let `npm run e2e` start it). Groups: flows/*.yaml (the first four), flows/<group>/*.yaml.
+# One group: `maestro test .maestro/flows/mech`; one tag: `maestro test --include-tags=gate .maestro`.
 flows:
-  - flows/*
+  - flows/*.yaml
+  - flows/*/*.yaml
 executionOrder:
   continueOnFailure: true

@@ -1,0 +1,46 @@
+# E2E-SET-07 (explicit Polish): choosing „polski" is a choice of its own, not the phone's language. After a relaunch whose
+# phone language is English (-dobranocLang en) the chosen Polish still wins; automatic then follows the phone's English.
+appId: com.tobob.dobranoc
+name: settings - language pl chosen beats the phone's English
+tags: [settings, lang]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lang-pl }
+- tapOn: { id: setting-lang-pl }
+- assertVisible: { id: setting-lang-pl, selected: true }
+- runFlow: ../../subflows/gate-close.yaml
+# the same memory, the phone's language is English now (the launch override is the only way a flow can change it)
+- launchApp:
+    appId: com.tobob.dobranoc
+    stopApp: true
+    arguments:
+      RCT_jsLocation: localhost:8097
+      dobranocE2E: "1"
+      dobranocNoHMR: "1"
+      dobranocRelease: "1"
+      dobranocLang: en
+      dobranocDate: "2026-12-10"
+      dobranocReset: "0"
+      dobranocFast: "1"
+      dobranocAuto: none
+      dobranocRun: maestro
+- extendedWaitUntil:
+    visible: { id: e2e-errors }
+    timeout: 60000
+- assertVisible: { id: owl, text: "Pan Sowa" }
+- assertNotVisible: { id: owl, text: "Mr Owl" }
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lang-pl }
+- assertVisible: { id: setting-lang-pl, selected: true }
+# automatic would follow the phone's English now
+- tapOn: { id: setting-lang-auto }
+- assertVisible: { id: setting-lang-auto, text: "Automatic \\(phone language\\)" }
+- assertVisible: { id: e2e-errors, text: "0" }

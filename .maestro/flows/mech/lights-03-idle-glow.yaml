@@ -1,0 +1,23 @@
+# E2E-MECH-LIGHTS-03: firefly.light step 2, nobody touches for 4.5 s: the next light glows with the little hand on it (hand=1) and
+# the owl says „Popatrz, coś tu świeci." once. Then every light is tapped.
+appId: com.tobob.dobranoc
+name: mech lights - idle hint after 4.5 s
+tags: [mech, lights, hint]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: firefly, VARIANT: light }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:lights" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 20000
+- extendedWaitUntil:
+    visible: { text: "Popatrz, coś tu świeci." }
+    timeout: 20000
+- runFlow: ../../subflows/do/lights-tap.yaml
+- extendedWaitUntil:
+    notVisible: { id: e2e-step, text: "2:lights" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

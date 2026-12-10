@@ -1,0 +1,39 @@
+# E2E-VALLEY-04: the valley's back button returns to the evening exactly as it was: at the sunset (the owl still asleep) and
+# at the choice (the same cards, no new offer, the phase unchanged).
+appId: com.tobob.dobranoc
+name: valley - back keeps the evening's state
+tags: [valley]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- assertVisible: { id: e2e-screen, text: "/valley" }
+- tapOn: { id: valley-back }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- assertVisible: { id: e2e-phase, text: sunset }
+- assertVisible: { id: e2e-sowa, text: asleep }
+# at the choice
+- tapOn: { id: owl }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: choose }
+    timeout: 60000
+- copyTextFrom: { id: e2e-options }
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- tapOn: { id: valley-back }
+- extendedWaitUntil:
+    visible: { id: grownups-corner }
+    timeout: 10000
+- assertVisible: { id: e2e-phase, text: choose }
+- assertVisible: { id: e2e-options, text: "${maestro.copiedText}" }
+- assertVisible: { id: valley-button }
+- assertVisible: { id: e2e-errors, text: "0" }

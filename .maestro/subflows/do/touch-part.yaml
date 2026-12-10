@@ -1,0 +1,10 @@
+# The part the animal asked for: a real tap on the spot the probe shows (`touch-target`; it turns `touch-target-done`
+# when the part has answered).
+appId: com.tobob.dobranoc
+---
+- tapOn:
+    id: touch-target
+- extendedWaitUntil:
+    visible:
+      id: touch-target-done
+    timeout: 10000

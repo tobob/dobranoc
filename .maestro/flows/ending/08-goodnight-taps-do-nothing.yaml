@@ -1,0 +1,32 @@
+# E2E-GN-05: on the dimmed goodnight sky a tap (anywhere) does not restart the evening: the phase stays goodnight, the sky stays
+# dim, nothing appears; only the grown-ups corner is alive (it still opens the gate).
+appId: com.tobob.dobranoc
+name: goodnight - taps on the dimmed sky restart nothing
+tags: [goodnight]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: goodnight
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-night, text: dim }
+    timeout: 180000
+- tapOn: { point: "50%,50%" }
+- tapOn: { point: "50%,80%" }
+- tapOn: { point: "20%,30%" }
+- tapOn: { point: "85%,15%" }
+- doubleTapOn: { point: "50%,60%" }
+- runFlow: ../../subflows/pause.yaml
+- assertVisible: { id: e2e-phase, text: goodnight }
+- assertVisible: { id: e2e-night, text: dim }
+- assertNotVisible: { id: owl }
+- assertNotVisible: { id: valley-button }
+- assertNotVisible: { id: "card-.*" }
+- assertVisible: { id: e2e-errors, text: "0" }
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-hold }
+    timeout: 10000
+- tapOn: { id: gate-cancel }
+- assertVisible: { id: e2e-phase, text: goodnight }

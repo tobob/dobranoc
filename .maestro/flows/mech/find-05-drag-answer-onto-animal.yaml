@@ -1,0 +1,34 @@
+# E2E-MECH-FIND-05: squirrel.home step 1: the right card dragged onto the squirrel does the same as a tap. The three choices lie at
+# 32 % / 68 % across, 67 % down and 50 %, 84 % (iPhone 17 Pro, portrait), in the order of the scenario (the nest, the bed, the kennel);
+# which one is right comes from the probe. The squirrel stands over the middle of the screen (50 %, 45 %).
+appId: com.tobob.dobranoc
+name: mech find - drag the answer onto the animal
+tags: [mech, find, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: home }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:find" }
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-answer }
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'gajno-wiewiorki'}
+    commands:
+      - swipe: { start: "32%,67%", end: "50%,45%", duration: 700 }
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'bed'}
+    commands:
+      - swipe: { start: "68%,67%", end: "50%,45%", duration: 700 }
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'doghouse'}
+    commands:
+      - swipe: { start: "50%,84%", end: "50%,45%", duration: 700 }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

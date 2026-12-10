@@ -1,0 +1,27 @@
+# E2E-MECH-CHOOSE-03: bob.feathers step 2: a real drag of a feather onto Bob does the same as a tap, and the blanket later has the
+# feather's colour (screenshot `tuck-orange` at the tuck step, S). Portrait phone (iPhone 17 Pro): three choices lie at
+# 32 % / 68 % across, 67 % down and 50 %, 84 %; Bob stands over the middle of the screen.
+appId: com.tobob.dobranoc
+name: mech choose - drag a feather onto Bob
+tags: [mech, choose, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: bob, VARIANT: feathers }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:choose" }
+- swipe:
+    start: "32%,67%"
+    end: "50%,45%"
+    duration: 700
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:touch" }
+- runFlow: ../../subflows/do/touch-part.yaml
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "4:tuck" }
+- takeScreenshot: tuck-orange
+- assertVisible: { id: "card-chosen" }
+- assertVisible: { id: e2e-errors, text: "0" }

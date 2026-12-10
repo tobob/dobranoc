@@ -1,0 +1,34 @@
+# E2E-MECH-SEQ-02 (DEV set): dinosaur.jajko step 2: the hatchling dragged into slot 1 (the egg's) floats back (tries=1); again until
+# the second try is taken: that slot and picture glow (glow=true); then the pictures are tapped in order. Layout (iPhone 17 Pro,
+# portrait, three pictures): slots at 17 % / 50 % / 83 % across, 66 % down; the pictures below at 84 %, in the engine's fixed order
+# for this step (mixedOrder(3, 3 + len("dinosaur.jajko.3")) = hatchling, egg, little dinosaur from the left).
+appId: com.tobob.dobranoc
+name: mech sequence - drag into a wrong slot, then the glow (DEV set)
+tags: [mech, sequence, drag, dev]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: dinosaur, VARIANT: jajko, RELEASE: '0' }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:sequence" }
+- runFlow: ../../subflows/await-answer.yaml
+- assertVisible: { id: e2e-wrong, text: "dinozaurek-w-skorupce" }
+- repeat:
+    times: 8
+    while:
+      notVisible: { id: e2e-tries, text: "2" }
+    commands:
+      - swipe: { start: "17%,84%", end: "17%,66%", duration: 700 }
+      - runFlow: ../../subflows/pause.yaml
+- assertVisible: { id: e2e-glow, text: "true" }
+- repeat:
+    times: 8
+    while:
+      visible: { id: e2e-step, text: "2:sequence" }
+    commands:
+      - runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

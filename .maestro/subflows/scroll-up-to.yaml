@@ -1,0 +1,8 @@
+# Scrolls the grown-ups screen (or the valley map: a ScrollView taller than the phone) UP until an element is on it. env: ID.
+appId: com.tobob.dobranoc
+---
+- scrollUntilVisible:
+    element:
+      id: ${ID}
+    direction: UP
+    timeout: 30000

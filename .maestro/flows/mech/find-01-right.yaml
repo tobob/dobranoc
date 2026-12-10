@@ -1,0 +1,17 @@
+# E2E-MECH-FIND-01: squirrel.home step 1, a real tap on the right card (the probe names it): sparkle, the right line, done.
+appId: com.tobob.dobranoc
+name: mech find - tap the right card
+tags: [mech, find]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: home }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:find" }
+- assertVisible: { id: e2e-tries, text: "0" }
+- runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

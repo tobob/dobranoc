@@ -1,0 +1,31 @@
+# E2E-SET-10: the back button of the grown-ups screen returns to the very same place in the evening, nothing restarted:
+# in the middle of a riddle (same step, stage mech, tries 0) and at the choice (same cards).
+appId: com.tobob.dobranoc
+name: settings - close returns to the same phase
+tags: [settings]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: home }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:find" }
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow: ../../subflows/gate-close.yaml
+- assertVisible: { id: e2e-phase, text: story }
+- assertVisible: { id: e2e-step, text: "1:find" }
+- assertVisible: { id: e2e-stage, text: mech }
+- assertVisible: { id: e2e-tries, text: "0" }
+- assertVisible: { id: e2e-story, text: "squirrel\\.home" }
+# the choice
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/wake-owl.yaml
+- copyTextFrom: { id: e2e-options }
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow: ../../subflows/gate-close.yaml
+- assertVisible: { id: e2e-phase, text: choose }
+- assertVisible: { id: e2e-options, text: "${maestro.copiedText}" }
+- assertVisible: { id: e2e-errors, text: "0" }

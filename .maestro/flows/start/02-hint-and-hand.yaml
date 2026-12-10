@@ -1,0 +1,25 @@
+# E2E-START-02/03 (+ HINT-02): first launch — Pan Sowa dozes (probe sowa=asleep, the hint text itself is hidden from
+# accessibility), after ~5 s without a touch the little hand shows (hand=1); any touch makes it go (hand=0).
+appId: com.tobob.dobranoc
+name: start - dozing owl, idle hand, the hand goes at a touch
+tags: [start, hint]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- extendedWaitUntil:
+    visible: { id: e2e-sowa, text: asleep }
+    timeout: 20000
+- assertVisible: { id: e2e-phase, text: sunset }
+# the hand appears after 5 s of idling + 2.6 s delay
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 40000
+# a touch on the meadow (not on the owl) takes it away at once
+- tapOn: { point: "80%,70%" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "0" }
+    timeout: 5000
+- assertVisible: { id: e2e-sowa, text: asleep }
+- assertVisible: { id: e2e-errors, text: "0" }

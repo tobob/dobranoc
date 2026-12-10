@@ -1,0 +1,32 @@
+# E2E-MECH-TOUCH-02: cat.nap step 2. A tap far from the nose: nothing is wrong — the hand points at the nose (hand=1), tries stay 0,
+# the answer does not glow as a wrong-answer hint. Then two taps on the cat's body: after the second miss on the animal the owl
+# says where the nose is, once („Nosek jest pod oczkami."). Then the nose itself.
+appId: com.tobob.dobranoc
+name: mech touch - misses are gentle, the hint comes once
+tags: [mech, touch, hint]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: cat, VARIANT: nap }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- tapOn: { point: "8%,20%" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 8000
+- assertVisible: { id: e2e-tries, text: "0" }
+- assertVisible: { id: e2e-glow, text: "false" }
+# on the animal's belly, away from the nose (the second miss, the first on the animal)
+- tapOn: { point: "50%,57%" }
+- extendedWaitUntil:
+    visible: { text: "Nosek jest pod oczkami." }
+    timeout: 15000
+- tapOn: { point: "50%,57%" }
+- assertVisible: { id: e2e-tries, text: "0" }
+- assertVisible: { id: e2e-step, text: "2:touch" }
+- runFlow: ../../subflows/do/touch-part.yaml
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- assertVisible: { id: e2e-errors, text: "0" }

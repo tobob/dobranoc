@@ -1,0 +1,18 @@
+# E2E-MECH-MATCH-03: whale.mama step 2: the wrong partner twice (the second only counts once the gentle „hmm…" has been said, so
+# the tap repeats): tries=2 and the right partner glows (glow=true); then the right one.
+appId: com.tobob.dobranoc
+name: mech match - two wrong, the partner glows
+tags: [mech, match, hint]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: whale, VARIANT: mama }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:match" }
+- runFlow: ../../subflows/do/wrong-until-glow.yaml
+- runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "0" }
+    timeout: 20000
+- assertVisible: { id: e2e-errors, text: "0" }

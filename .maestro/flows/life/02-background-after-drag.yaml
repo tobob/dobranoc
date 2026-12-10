@@ -1,0 +1,40 @@
+# E2E-LIFE-02 (as far as Maestro can reach it): a drag that is let go in a wrong basket (the card floats back, tries=1), the
+# home button at once, back after ~14 s: the card is back at its place, the riddle is still the same one and can be solved.
+# NOT reachable: the home button WHILE the finger is down (a Maestro swipe is one atomic command) — that case stays for a person (D).
+appId: com.tobob.dobranoc
+name: life - background right after a drag, back
+tags: [life, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: snowman, VARIANT: warm-cold }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:sort" }
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-wrong }
+# the item on top (50 %, 66 %) dragged into the basket the probe calls wrong (baskets: 28 % / 72 % across, 84 % down)
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'warm'}
+    commands:
+      - swipe: { start: "50%,66%", end: "72%,84%", duration: 700 }
+- runFlow:
+    when:
+      true: ${maestro.copiedText != 'warm'}
+    commands:
+      - swipe: { start: "50%,66%", end: "28%,84%", duration: 700 }
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "1" }
+    timeout: 10000
+- pressKey: Home
+- runFlow: ../../subflows/pause.yaml
+- runFlow: ../../subflows/pause.yaml
+- launchApp:
+    appId: com.tobob.dobranoc
+    stopApp: false
+- assertVisible: { id: e2e-step, text: "2:sort" }
+- assertVisible: { id: e2e-stage, text: mech }
+- assertVisible: { id: "card-.*", index: 2 }
+- runFlow: ../../subflows/do/answer-tap.yaml
+- assertVisible: { id: e2e-errors, text: "0" }

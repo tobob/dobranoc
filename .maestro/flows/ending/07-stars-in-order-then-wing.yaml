@@ -1,0 +1,32 @@
+# E2E-END-07: the stars ending, all of it with real taps: the five stars in order (each turns light-<i>-on), then Pan Sowa asks for
+# his wing: a tap on it (touch-target) makes him wave (the marker turns touch-target-done) and the goodnight sky follows.
+appId: com.tobob.dobranoc
+name: ending - stars in order, then the wing, then goodnight
+tags: [ending]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      ENDING: stars
+      FAST: "6"
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:lights" }
+- tapOn: { id: "light-0" }
+- assertVisible: { id: "light-0-on" }
+- tapOn: { id: "light-1" }
+- assertVisible: { id: "light-1-on" }
+- tapOn: { id: "light-2" }
+- assertVisible: { id: "light-2-on" }
+- tapOn: { id: "light-3" }
+- assertVisible: { id: "light-3-on" }
+- tapOn: { id: "light-4" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- runFlow: ../../subflows/do/touch-part.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 240000
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,22 @@
+# E2E-GATE-01 (the choice): the gate opens over the cards; cancel brings the same offer back (same options).
+appId: com.tobob.dobranoc
+name: gate - opens at the choice, cancel keeps the offer
+tags: [gate]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/wake-owl.yaml
+- copyTextFrom: { id: e2e-options }
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-hold }
+    timeout: 10000
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: grownups-corner }
+    timeout: 10000
+- assertVisible: { id: e2e-phase, text: choose }
+- assertVisible: { id: e2e-options, text: "${maestro.copiedText}" }
+- assertVisible: { id: e2e-errors, text: "0" }

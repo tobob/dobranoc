@@ -1,0 +1,25 @@
+# E2E-MECH-TUCK-01: edyta.blanket step 3, a real tap on the blanket: it floats over and settles on Edyta (the card is gone, the
+# story goes on). The settling and the breathing are for the eye (S).
+appId: com.tobob.dobranoc
+name: mech tuck - tap the blanket
+tags: [mech, tuck]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: edyta, VARIANT: blanket }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:choose" }
+- tapOn: { id: "card-pink" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- tapOn: { id: "card-chosen" }
+- extendedWaitUntil:
+    notVisible: { id: "card-chosen" }
+    timeout: 10000
+- takeScreenshot: tucked
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "5:stroke" }
+- assertVisible: { id: e2e-errors, text: "0" }

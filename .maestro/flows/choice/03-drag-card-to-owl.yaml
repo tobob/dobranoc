@@ -1,0 +1,35 @@
+# E2E-CHOICE-03: a real drag of the first card onto the owl does the same as a tap. The cards are laid out by SowaScene
+# (portrait phone, iPhone 17 Pro): the first card is at 25 % across, 58 % down with three cards, 70 % down with two;
+# the owl sits at 50 %, 36 %. A drop anywhere counts (pick on drop), so the aim only has to start on the card.
+appId: com.tobob.dobranoc
+name: choice - drag a card onto the owl
+tags: [choice, drag]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/wake-owl.yaml
+- copyTextFrom: { id: e2e-options }
+- runScript: ../../scripts/first-option.js
+- runFlow:
+    when:
+      true: ${output.count == '3'}
+    commands:
+      - swipe:
+          start: "25%,58%"
+          end: "50%,36%"
+          duration: 700
+- runFlow:
+    when:
+      true: ${output.count != '3'}
+    commands:
+      - swipe:
+          start: "25%,70%"
+          end: "50%,36%"
+          duration: 700
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 20000
+- assertVisible: { id: e2e-story, text: "${output.first}\\..*" }
+- assertVisible: { id: e2e-errors, text: "0" }

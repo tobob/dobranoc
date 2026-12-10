@@ -1,0 +1,35 @@
+# E2E-SET-03 (+ SET-11 for it): the sound-effects switch. Off: the music switch stays on; still off after a relaunch.
+appId: com.tobob.dobranoc
+name: settings - sounds off, persists
+tags: [settings, audio]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-sounds }
+- assertVisible: { id: setting-sounds, checked: true }
+- assertVisible: { id: setting-music, checked: true }
+- tapOn: { id: setting-sounds }
+- assertVisible: { id: setting-sounds, checked: false }
+- assertVisible: { id: setting-music, checked: true }
+- takeScreenshot: settings-sounds-off
+- runFlow: ../../subflows/gate-close.yaml
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-sounds }
+- assertVisible: { id: setting-sounds, checked: false }
+- assertVisible: { id: setting-music, checked: true }
+# and on again
+- tapOn: { id: setting-sounds }
+- assertVisible: { id: setting-sounds, checked: true }
+- assertVisible: { id: e2e-errors, text: "0" }

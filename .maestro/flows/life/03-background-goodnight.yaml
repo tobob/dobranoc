@@ -1,0 +1,30 @@
+# E2E-LIFE-03: the home button on the goodnight sky and back: still the goodnight sky (the evening does not start again), and
+# the screen goes on to dim as it would have.
+appId: com.tobob.dobranoc
+name: life - background on the goodnight sky and back
+tags: [life, goodnight]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: goodnight
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 60000
+- copyTextFrom: { id: e2e-date }
+- pressKey: Home
+- runFlow: ../../subflows/pause.yaml
+- launchApp:
+    appId: com.tobob.dobranoc
+    stopApp: false
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 20000
+- assertNotVisible: { id: e2e-phase, text: "sunset|choose|story" }
+- assertNotVisible: { id: owl }
+- assertVisible: { id: e2e-date, text: "${maestro.copiedText}" }
+- extendedWaitUntil:
+    visible: { id: e2e-night, text: dim }
+    timeout: 180000
+- assertVisible: { id: e2e-errors, text: "0" }

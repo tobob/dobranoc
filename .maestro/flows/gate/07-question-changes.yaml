@@ -1,0 +1,33 @@
+# E2E-GATE-07: the question is new every time. Three openings; the flow fails only if all three are the same question
+# (chance about 1 in 3000 by luck; a fixed question would always fail).
+appId: com.tobob.dobranoc
+name: gate - a new question at every opening
+tags: [gate]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-hold.yaml
+- copyTextFrom: { id: gate-question }
+- runScript: ../../scripts/remember-question.js
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- runFlow: ../../subflows/gate-hold.yaml
+- copyTextFrom: { id: gate-question }
+- runScript: ../../scripts/remember-question.js
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- runFlow: ../../subflows/gate-hold.yaml
+- copyTextFrom: { id: gate-question }
+- runScript: ../../scripts/remember-question.js
+- runScript:
+    file: ../../scripts/expect-distinct.js
+    env:
+      MIN: "2"
+- tapOn: { id: gate-cancel }
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,22 @@
+# E2E-MECH-SORT-01: firefly.daynight step 2: four things (bee, firefly, butterfly, star), each one tapped into its basket (day or
+# night: the probe names the right basket); each goes in, the next comes, after the fourth the step is done.
+appId: com.tobob.dobranoc
+name: mech sort - tap the right basket for each thing
+tags: [mech, sort]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: firefly, VARIANT: daynight }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:sort" }
+- repeat:
+    times: 8
+    while:
+      visible: { id: e2e-step, text: "2:sort" }
+    commands:
+      - runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

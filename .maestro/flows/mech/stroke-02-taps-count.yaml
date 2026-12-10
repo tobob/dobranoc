@@ -1,0 +1,20 @@
+# E2E-MECH-STROKE-02: edyta.wool step 2 (four strokes): taps count too — four taps on the stroking area finish the step.
+appId: com.tobob.dobranoc
+name: mech stroke - taps count as strokes
+tags: [mech, stroke]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: edyta, VARIANT: wool }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:stroke" }
+- tapOn: { id: mech-stroke }
+- tapOn: { id: mech-stroke }
+- tapOn: { id: mech-stroke }
+- assertVisible: { id: e2e-step, text: "2:stroke" }
+- tapOn: { id: mech-stroke }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

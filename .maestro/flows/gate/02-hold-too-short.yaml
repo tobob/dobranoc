@@ -1,0 +1,28 @@
+# E2E-GATE-02: a press shorter than 3 s (1.5 s) lets go: the fill runs back, no question appears, the hold button stays.
+# Then a full hold still works (the gate is not spoiled by the short one).
+appId: com.tobob.dobranoc
+name: gate - hold under 3 s shows no question
+tags: [gate]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-hold }
+    timeout: 10000
+- swipe:
+    start: "50%,54%"
+    end: "51%,54%"
+    duration: 1500
+- assertNotVisible: { id: gate-question }
+- assertVisible: { id: gate-hold }
+- swipe:
+    start: "50%,54%"
+    end: "51%,54%"
+    duration: 4000
+- extendedWaitUntil:
+    visible: { id: gate-question }
+    timeout: 5000
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,20 @@
+# E2E-MECH-CHOOSE-01: edyta.blanket step 2, a real tap on a colour (the blue one): every option is good, the step is done and the
+# story goes on to the tuck step (3). The glow and the animal naming the colour are for the eye (S) and the ear (D).
+appId: com.tobob.dobranoc
+name: mech choose - tap a colour
+tags: [mech, choose]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: edyta, VARIANT: blanket }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:choose" }
+- assertVisible: { id: "card-pink" }
+- assertVisible: { id: "card-blue" }
+- assertVisible: { id: "card-yellow" }
+- tapOn: { id: "card-blue" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,61 @@
+# E2E-SET-11: every setting survives a relaunch (expo-sqlite kv): evening length long, music off, sounds off, tilt off,
+# low-power on, English. The app is killed and started again with the memory kept (RESET 0), then every choice is read back.
+appId: com.tobob.dobranoc
+name: settings - every setting persists over a relaunch
+tags: [settings, memory]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- tapOn: { id: setting-length-long }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-tilt-off }
+- tapOn: { id: setting-tilt-off }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lowpower-on }
+- tapOn: { id: setting-lowpower-on }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- tapOn: { id: setting-music }
+- tapOn: { id: setting-sounds }
+- runFlow:
+    file: ../../subflows/scroll-up-to.yaml
+    env: { ID: setting-lang-en }
+- tapOn: { id: setting-lang-en }
+- runFlow: ../../subflows/gate-close.yaml
+# relaunch with the memory kept
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- assertVisible: { id: owl, text: "Mr Owl" }
+- assertVisible: { id: e2e-done, text: "0/4" }
+- runFlow: ../../subflows/gate-open.yaml
+- assertVisible: { id: setting-lang-en, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- assertVisible: { id: setting-length-long, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-tilt-off }
+- assertVisible: { id: setting-tilt-off, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lowpower-on }
+- assertVisible: { id: setting-lowpower-on, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- assertVisible: { id: setting-music, checked: false }
+- assertVisible: { id: setting-sounds, checked: false }
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,30 @@
+# E2E-VALLEY-02 (+ END-09 for the valley button): the valley button is there at the start of the evening only. During the first
+# story and at the choice after it (done=1/2) it is gone: no new animal calls from the valley after the first one.
+appId: com.tobob.dobranoc
+name: valley - the button is gone after the first animal
+tags: [valley]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- assertVisible: { id: valley-button }
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      ANIMAL: squirrel
+      VARIANT: count
+      FAST: "6"
+      PACE: "0.5"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 30000
+- assertNotVisible: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: choose }
+    timeout: 240000
+- assertVisible: { id: e2e-done, text: "1/2" }
+- assertVisible: { id: e2e-by, text: squirrel }
+- assertNotVisible: { id: valley-button }
+- assertVisible: { id: grownups-corner }
+- assertVisible: { id: e2e-errors, text: "0" }

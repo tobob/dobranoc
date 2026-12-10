@@ -1,0 +1,24 @@
+# E2E-MECH-TOUCH-03: kangaroo.skoki step 2 (touch the body, 4 hops): every touch that comes more than 0.65 s after the last one is
+# a hop and a counted number; taps repeat until the marker says done (after four), then the story goes on. The counted voice is for
+# the ear (D).
+appId: com.tobob.dobranoc
+name: mech touch - four counted hops
+tags: [mech, touch]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: kangaroo, VARIANT: skoki }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- repeat:
+    times: 10
+    while:
+      notVisible: { id: touch-target-done }
+    commands:
+      - tapOn: { point: "50%,50%" }
+- assertVisible: { id: touch-target-done }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

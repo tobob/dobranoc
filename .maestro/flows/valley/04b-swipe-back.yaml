@@ -1,0 +1,25 @@
+# E2E-VALLEY-04 (the other way back): the iOS edge swipe from the left edge leaves the valley like the back button.
+appId: com.tobob.dobranoc
+name: valley - edge swipe goes back
+tags: [valley]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- swipe:
+    start: "1%,50%"
+    end: "85%,50%"
+    duration: 400
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- assertNotVisible: { id: valley-back }
+- assertVisible: { id: e2e-screen, text: "/" }
+- assertVisible: { id: e2e-phase, text: sunset }
+- assertVisible: { id: e2e-sowa, text: asleep }
+- assertVisible: { id: e2e-errors, text: "0" }

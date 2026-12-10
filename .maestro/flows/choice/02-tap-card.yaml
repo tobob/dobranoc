@@ -1,0 +1,23 @@
+# E2E-CHOICE-02 (+ CHOICE-09 caption): a real tap on the first card starts that animal's story; the cards carry the animal's
+# name in the UI language (the card's label = its name, Polish here).
+appId: com.tobob.dobranoc
+name: choice - tap a card, its story starts
+tags: [choice]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/wake-owl.yaml
+- copyTextFrom: { id: e2e-options }
+- runScript: ../../scripts/first-option.js
+- assertVisible: { id: "card-${output.first}" }
+- tapOn: { id: "card-${output.first}" }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 20000
+- assertVisible: { id: e2e-story, text: "${output.first}\\..*" }
+- extendedWaitUntil:
+    visible: { id: e2e-stage, text: "intro|mech" }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }

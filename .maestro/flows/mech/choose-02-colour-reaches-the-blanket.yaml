@@ -1,0 +1,23 @@
+# E2E-MECH-CHOOSE-02: pick pink, then tuck: the blanket of the tuck step has the chosen colour. Maestro picks and tucks; the colour
+# itself is a picture — the flow saves a screenshot of the tuck step (`tuck-pink`) for the visual review (S).
+appId: com.tobob.dobranoc
+name: mech choose - pink reaches the tuck step
+tags: [mech, choose, tuck]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: edyta, VARIANT: blanket }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:choose" }
+- tapOn: { id: "card-pink" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- assertVisible: { id: "card-chosen" }
+- takeScreenshot: tuck-pink
+- tapOn: { id: "card-chosen" }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[4-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

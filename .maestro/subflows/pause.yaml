@@ -1,0 +1,7 @@
+# A pause of about 7 s (Maestro 1.30 has no sleep command): an optional tap on something that never exists waits the
+# optional-lookup timeout (Orchestra.optionalLookupTimeoutMs = 7000) and then goes on.
+appId: com.tobob.dobranoc
+---
+- tapOn:
+    id: e2e-pause-never-exists
+    optional: true

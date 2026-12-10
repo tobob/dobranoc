@@ -1,0 +1,30 @@
+# E2E-VALLEY-03 + E2E-EVE-07: in the valley a touch on an animal goes back to the evening and that animal's story starts
+# (the wish). The squirrel lives in the forest, a little way down the map.
+appId: com.tobob.dobranoc
+name: valley - pick an animal, its story starts
+tags: [valley]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- extendedWaitUntil:
+    visible: { id: valley-button }
+    timeout: 20000
+- tapOn: { id: valley-button }
+- extendedWaitUntil:
+    visible: { id: valley-back }
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: valley-squirrel }
+- tapOn: { id: valley-squirrel }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 30000
+- assertVisible: { id: e2e-story, text: "squirrel\\..*" }
+- assertNotVisible: { id: valley-back }
+- extendedWaitUntil:
+    visible: { id: e2e-stage, text: "intro|mech" }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,22 @@
+# E2E-MECH-MATCH-01: horse.foal step 1, two pairs (mare - foal, cow - calf): for each pair a real tap on the partner the probe names;
+# it snaps, the next pair comes, after the last the step is done.
+appId: com.tobob.dobranoc
+name: mech match - tap the partner of each pair
+tags: [mech, match]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: horse, VARIANT: foal }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:match" }
+- repeat:
+    times: 6
+    while:
+      visible: { id: e2e-step, text: "1:match" }
+    commands:
+      - runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

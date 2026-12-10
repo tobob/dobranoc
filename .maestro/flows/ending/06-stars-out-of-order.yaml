@@ -1,0 +1,32 @@
+# E2E-END-06: the stars ending with real taps: the stars are ordered 1…5. A tap on star 4 first lights nothing; the right star (1)
+# glows and the little hand points at it (hand=1). Then star 1 itself lights (light-0-on).
+appId: com.tobob.dobranoc
+name: ending - stars, a wrong star first lights nothing
+tags: [ending]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      ENDING: stars
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: ending }
+    timeout: 60000
+- assertVisible: { id: e2e-ending, text: stars }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:lights" }
+- assertVisible: { id: "light-0" }
+- assertVisible: { id: "light-4" }
+- tapOn: { id: "light-3" }
+- assertVisible: { id: "light-3" }
+- assertNotVisible: { id: "light-[0-9]-on" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 10000
+- tapOn: { id: "light-0" }
+- extendedWaitUntil:
+    visible: { id: "light-0-on" }
+    timeout: 10000
+- assertVisible: { id: e2e-errors, text: "0" }

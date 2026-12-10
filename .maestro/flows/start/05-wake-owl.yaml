@@ -1,0 +1,25 @@
+# E2E-START-05: a real tap on Pan Sowa wakes him: sowa=awake at once, the hint and the hand are gone (hand=0), he greets
+# and asks (phase=choose, by=owl), the cards appear.
+appId: com.tobob.dobranoc
+name: start - tap the owl, he wakes
+tags: [start]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- extendedWaitUntil:
+    visible: { id: e2e-sowa, text: asleep }
+    timeout: 20000
+- tapOn: { id: owl }
+- extendedWaitUntil:
+    visible: { id: e2e-sowa, text: awake }
+    timeout: 5000
+- assertVisible: { id: e2e-hand, text: "0" }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: choose }
+    timeout: 60000
+- assertVisible: { id: e2e-by, text: owl }
+- assertVisible: { id: "card-.*" }
+- assertNotVisible: { id: e2e-sowa, text: asleep }
+- assertVisible: { id: e2e-errors, text: "0" }

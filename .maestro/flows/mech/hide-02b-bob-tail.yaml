@@ -1,0 +1,23 @@
+# E2E-MECH-HIDE-02: bob.tail step 2 (a tail at the side): "who is hiding?". A wrong card first (tries=1, a gentle „hmm… może inny?"), the wrong one again
+# until the second try is taken (tries=2, the right card glows: glow=true), then the right card: the animal comes back with its
+# home and the story goes on. The coming back is for the eye (S).
+appId: com.tobob.dobranoc
+name: mech hide - bob.tail wrong, wrong, right
+tags: [mech, hide]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: bob, VARIANT: tail }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:hide" }
+- runFlow: ../../subflows/do/wrong-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "1" }
+    timeout: 10000
+- runFlow: ../../subflows/do/wrong-until-glow.yaml
+- runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    notVisible: { id: e2e-step, text: "2:hide" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

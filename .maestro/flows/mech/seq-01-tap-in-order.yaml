@@ -1,0 +1,22 @@
+# E2E-MECH-SEQ-01 (DEV set: no release variant uses `sequence`): dinosaur.jajko step 2, three pictures (egg, hatchling, little
+# dinosaur): a real tap on the picture that comes next (the probe names it), three times; each floats into the next slot.
+appId: com.tobob.dobranoc
+name: mech sequence - tap the pictures in order (DEV set)
+tags: [mech, sequence, dev]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: dinosaur, VARIANT: jajko, RELEASE: '0' }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:sequence" }
+- repeat:
+    times: 8
+    while:
+      visible: { id: e2e-step, text: "2:sequence" }
+    commands:
+      - runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

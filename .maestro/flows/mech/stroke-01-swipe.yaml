@@ -1,0 +1,18 @@
+# E2E-MECH-STROKE-01: hedgehog.stroke step 1, three real strokes across the hedgehog's back (each is a finger drawn about 40 % of
+# its size): after the third the step is done and the story goes on to the counting. The lids getting heavier are for the eye (S).
+appId: com.tobob.dobranoc
+name: mech stroke - three strokes
+tags: [mech, stroke]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: hedgehog, VARIANT: stroke }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:stroke" }
+- assertVisible: { id: mech-stroke }
+- runFlow: ../../subflows/do/stroke-3.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "2:count" }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }

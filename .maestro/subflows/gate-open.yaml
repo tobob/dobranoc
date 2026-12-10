@@ -1,0 +1,16 @@
+# Corner → hold 4 s → the question in words → the right answer → the grown-ups screen (works in pl and en).
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: gate-hold.yaml
+- copyTextFrom:
+    id: gate-question
+- runScript: ../scripts/gate-answer.js
+- tapOn:
+    id: gate-answer-${output.answer}
+- extendedWaitUntil:
+    visible:
+      id: grownups-screen
+    timeout: 10000
+- assertVisible:
+    id: setting-reset

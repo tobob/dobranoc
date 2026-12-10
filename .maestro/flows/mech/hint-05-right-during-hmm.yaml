@@ -1,0 +1,20 @@
+# E2E-HINT-05: horse.foal step 1: a wrong partner (the owl starts „hmm…") and at once the right one: the right answer is taken even
+# though the hint is still being said — the pair is joined and the tries start again (tries back to 0).
+appId: com.tobob.dobranoc
+name: hint - a right answer while the hmm is said
+tags: [mech, match, hint]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: horse, VARIANT: foal }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:match" }
+- runFlow: ../../subflows/do/wrong-tap.yaml
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-answer }
+- tapOn: { id: "card-${maestro.copiedText}" }
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "0" }
+    timeout: 15000
+- assertVisible: { id: e2e-errors, text: "0" }

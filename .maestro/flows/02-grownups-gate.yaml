@@ -1,7 +1,9 @@
-# E2E-GATE-01…04: the grown-ups corner opens the gate; hold 3 s, answer the multiplication in words; then close.
-# Then a wrong answer quietly leaves the gate.
+# E2E-GATE-01, 03, 04, 05: the grown-ups corner opens the gate; hold 3 s (a 4 s press), the multiplication in words with
+# four number buttons, the right answer opens the grown-ups screen (GATE-04), close; then a wrong answer quietly leaves
+# the gate without opening anything (GATE-05).
 appId: com.tobob.dobranoc
 name: grown-ups gate open / wrong answer / close
+tags: [gate]
 ---
 - runFlow:
     file: ../subflows/launch.yaml
@@ -11,36 +13,40 @@ name: grown-ups gate open / wrong answer / close
 - extendedWaitUntil:
     visible: { id: gate-hold }
     timeout: 10000
-# a held press: a swipe that barely moves, 4 s long (longPressOn is shorter than the 3 s hold on some drivers)
+- assertVisible: { id: gate }
+- assertNotVisible: { id: gate-question }
 - swipe:
-    from: { id: gate-hold }
-    direction: RIGHT
+    start: "50%,54%"
+    end: "51%,54%"
     duration: 4000
 - extendedWaitUntil:
     visible: { id: gate-question }
     timeout: 5000
+- assertVisible: { id: gate-question, text: "Ile to jest .* razy .*\\?" }
+# four number buttons, no fifth
+- assertVisible: { id: "gate-answer-.*", index: 3 }
+- assertNotVisible: { id: "gate-answer-.*", index: 4 }
 - copyTextFrom: { id: gate-question }
 - runScript: ../scripts/gate-answer.js
 - tapOn: { id: "gate-answer-${output.answer}" }
 - extendedWaitUntil:
     visible: { id: setting-length-short }
     timeout: 5000
+- assertVisible: { id: grownups-screen }
 - assertVisible: { id: setting-reset }
 - tapOn: { id: grownups-close }
 - extendedWaitUntil:
     visible: { id: e2e-phase, text: sunset }
     timeout: 10000
 # a wrong answer leaves the gate without opening it
-- tapOn: { id: grownups-corner }
-- swipe:
-    from: { id: gate-hold }
-    direction: RIGHT
-    duration: 4000
+- runFlow: ../subflows/gate-hold.yaml
 - copyTextFrom: { id: gate-question }
 - runScript: ../scripts/gate-answer.js
-- tapOn: { id: "${output.notAnswer}" }
+- tapOn: { id: "${output.notAnswer}", index: 0 }
 - assertNotVisible: { id: setting-reset }
+- assertNotVisible: { id: gate }
 - extendedWaitUntil:
     visible: { id: owl }
     timeout: 10000
+- assertVisible: { id: e2e-phase, text: sunset }
 - assertVisible: { id: e2e-errors, text: "0" }

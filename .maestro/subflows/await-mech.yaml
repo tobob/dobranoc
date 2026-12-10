@@ -1,0 +1,14 @@
+# Waits until the story has reached a mechanic and it is waiting for the child: the probe's step (`<n>:<mechanic>`, n from
+# 1, the engine's ritual star counts too) is STEP and the stage is `mech`. env: STEP (a regex, e.g. "2:choose").
+appId: com.tobob.dobranoc
+---
+- extendedWaitUntil:
+    visible:
+      id: e2e-step
+      text: ${STEP}
+    timeout: 240000
+- extendedWaitUntil:
+    visible:
+      id: e2e-stage
+      text: mech
+    timeout: 240000

@@ -1,0 +1,11 @@
+# Leaves the grown-ups screen with its back button and waits for the evening to be there again.
+appId: com.tobob.dobranoc
+---
+- tapOn:
+    id: grownups-close
+- extendedWaitUntil:
+    visible:
+      id: grownups-corner
+    timeout: 10000
+- assertNotVisible:
+    id: grownups-screen

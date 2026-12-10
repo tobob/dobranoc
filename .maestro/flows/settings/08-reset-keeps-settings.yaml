@@ -1,0 +1,46 @@
+# E2E-SET-08: „Zacznij od nowa" sends the language back to automatic and keeps the other settings. Set English, long evening,
+# music off; reset; then: the screen is in the phone's language (Polish here), length long and music off are still chosen.
+appId: com.tobob.dobranoc
+name: settings - reset puts the language back to automatic, keeps the rest
+tags: [settings, lang]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lang-en }
+- tapOn: { id: setting-lang-en }
+- assertVisible: { id: setting-lang-en, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- tapOn: { id: setting-length-long }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- tapOn: { id: setting-music }
+- assertVisible: { id: setting-music, checked: false }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-reset }
+- tapOn: { id: setting-reset }
+- assertVisible: { text: "Done. The valley is fresh again." }
+- runFlow:
+    file: ../../subflows/scroll-up-to.yaml
+    env: { ID: setting-lang-auto }
+# language: automatic again → the phone's (Polish in this run)
+- assertVisible: { id: setting-lang-auto, selected: true }
+- assertVisible: { id: setting-lang-auto, text: "Automatycznie \\(język telefonu\\)" }
+# the other settings stay
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- assertVisible: { id: setting-length-long, selected: true }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- assertVisible: { id: setting-music, checked: false }
+- assertVisible: { id: e2e-errors, text: "0" }

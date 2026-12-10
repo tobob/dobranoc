@@ -1,0 +1,9 @@
+# Taps a card the probe names as a wrong answer (find, hide, match; for a sort the wrong basket, for a sequence a later picture).
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: ../await-answer.yaml
+- copyTextFrom:
+    id: e2e-wrong
+- tapOn:
+    id: card-${maestro.copiedText}

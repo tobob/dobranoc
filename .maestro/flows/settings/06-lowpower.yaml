@@ -1,0 +1,46 @@
+# E2E-SET-06: low-power mode on / off / auto (default auto). Every choice shows in the radio group, persists over a relaunch, and the
+# evening behind it still plays (a screenshot of the sunset meadow in each mode for the visual review: fewer layers / particles).
+appId: com.tobob.dobranoc
+name: settings - low-power auto / on / off
+tags: [settings]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lowpower-auto }
+- assertVisible: { id: setting-lowpower-auto, selected: true }
+- tapOn: { id: setting-lowpower-on }
+- assertVisible: { id: setting-lowpower-on, selected: true }
+- assertVisible: { id: setting-lowpower-auto, selected: false }
+- assertVisible: { id: setting-lowpower-off, selected: false }
+- runFlow: ../../subflows/gate-close.yaml
+- takeScreenshot: sunset-lowpower-on
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lowpower-off }
+- assertVisible: { id: setting-lowpower-on, selected: true }
+- tapOn: { id: setting-lowpower-off }
+- assertVisible: { id: setting-lowpower-off, selected: true }
+- assertVisible: { id: setting-lowpower-on, selected: false }
+- runFlow: ../../subflows/gate-close.yaml
+- takeScreenshot: sunset-lowpower-off
+# persisted over a relaunch
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lowpower-off }
+- assertVisible: { id: setting-lowpower-off, selected: true }
+- tapOn: { id: setting-lowpower-auto }
+- assertVisible: { id: setting-lowpower-auto, selected: true }
+- assertVisible: { id: setting-lowpower-off, selected: false }
+- assertVisible: { id: e2e-errors, text: "0" }

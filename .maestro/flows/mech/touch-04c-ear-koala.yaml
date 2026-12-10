@@ -1,0 +1,18 @@
+# E2E-MECH-TOUCH-04: the ear (koala.liscie, step 2): a real tap on the part the animal asks for answers (the marker turns `touch-target-done`) and
+# the story goes on. The wiggle of that part is for the eye (S).
+appId: com.tobob.dobranoc
+name: mech touch - the ear
+tags: [mech, touch]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: koala, VARIANT: liscie }
+
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- runFlow: ../../subflows/do/touch-part.yaml
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:count" }
+- assertVisible: { id: e2e-errors, text: "0" }

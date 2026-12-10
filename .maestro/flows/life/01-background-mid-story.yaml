@@ -1,0 +1,35 @@
+# E2E-LIFE-01: the home button in the middle of a story, ~14 s away, and back (the app is NOT restarted): the same story, the same
+# step, the same riddle (the probe still has the answer), no errors; the mechanic still works afterwards. The music pausing in the
+# background and no double audio are for a person (D).
+appId: com.tobob.dobranoc
+name: life - background mid-story and back
+tags: [life]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: home }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:find" }
+- copyTextFrom: { id: e2e-date }
+- pressKey: Home
+- runFlow: ../../subflows/pause.yaml
+- runFlow: ../../subflows/pause.yaml
+- launchApp:
+    appId: com.tobob.dobranoc
+    stopApp: false
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "1:find" }
+    timeout: 20000
+- assertVisible: { id: e2e-story, text: "squirrel\\.home" }
+- assertVisible: { id: e2e-stage, text: mech }
+- assertVisible: { id: e2e-phase, text: story }
+# the same evening (the app was not started again)
+- assertVisible: { id: e2e-date, text: "${maestro.copiedText}" }
+- assertVisible: { id: e2e-errors, text: "0" }
+# and the riddle can still be answered
+- runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }

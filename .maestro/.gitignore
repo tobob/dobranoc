@@ -1,0 +1,5 @@
+# Maestro output (screenshots, reports, recordings)
+*.png
+*.mp4
+out/
+report.xml

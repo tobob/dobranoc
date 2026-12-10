@@ -1,0 +1,34 @@
+# E2E-SET-04: tilt off / on (default on). The parallax itself is a picture (S: with `-dobranocTilt sweep`) and a real sensor (D); the
+# flow checks the radio state and that it persists.
+appId: com.tobob.dobranoc
+name: settings - tilt off and on, persists
+tags: [settings]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-tilt-on }
+- assertVisible: { id: setting-tilt-on, selected: true }
+- assertVisible: { id: setting-tilt-off, selected: false }
+- tapOn: { id: setting-tilt-off }
+- assertVisible: { id: setting-tilt-off, selected: true }
+- assertVisible: { id: setting-tilt-on, selected: false }
+- runFlow: ../../subflows/gate-close.yaml
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-tilt-on }
+- assertVisible: { id: setting-tilt-off, selected: true }
+- tapOn: { id: setting-tilt-on }
+- assertVisible: { id: setting-tilt-on, selected: true }
+- assertVisible: { id: setting-tilt-off, selected: false }
+- assertVisible: { id: e2e-errors, text: "0" }

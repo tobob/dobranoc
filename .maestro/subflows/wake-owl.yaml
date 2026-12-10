@@ -1,0 +1,19 @@
+# A real tap on the dozing Pan Sowa; waits until he has greeted and asked (the choice, phase=choose).
+appId: com.tobob.dobranoc
+---
+- extendedWaitUntil:
+    visible:
+      id: e2e-sowa
+      text: asleep
+    timeout: 20000
+- tapOn:
+    id: owl
+- extendedWaitUntil:
+    visible:
+      id: e2e-phase
+      text: choose
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: "card-.*"
+    timeout: 20000

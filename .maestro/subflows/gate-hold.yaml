@@ -1,0 +1,20 @@
+# Opens the grown-ups gate and holds the button for 4 s (the hold must be 3 s), so the question appears when the finger
+# lifts. The hold is a swipe that barely moves (1 % of the width) and lasts 4 s: a swipe FROM the element would travel
+# to the screen edge and slide off the button, which ends the press (onPressOut). The button is in the middle of the
+# screen; if a device lays the gate out differently, change the two points here (and in gate/02, flows/02).
+appId: com.tobob.dobranoc
+---
+- tapOn:
+    id: grownups-corner
+- extendedWaitUntil:
+    visible:
+      id: gate-hold
+    timeout: 10000
+- swipe:
+    start: "50%,54%"
+    end: "51%,54%"
+    duration: 4000
+- extendedWaitUntil:
+    visible:
+      id: gate-question
+    timeout: 5000

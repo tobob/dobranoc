@@ -1,0 +1,19 @@
+# E2E-MECH-TOUCH-01: cat.nap step 2 (the nose), a real tap on the spot the probe marks (`touch-target`): the nose answers (a
+# wiggle, for the eye), the marker turns `touch-target-done`, the story goes on to the tuck.
+appId: com.tobob.dobranoc
+name: mech touch - tap the nose
+tags: [mech, touch]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: cat, VARIANT: nap }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- assertVisible: { id: mech-touch }
+- assertVisible: { id: touch-target }
+- runFlow: ../../subflows/do/touch-part.yaml
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,40 @@
+# E2E-SET-01: "Długo" (long) in the grown-ups screen; the change counts from the NEXT evening, so this evening stays as it
+# is (tonight's total unchanged) and a relaunch (memory kept) is an evening of 4 animals (probe done=0/4).
+appId: com.tobob.dobranoc
+name: settings - evening length long (from the next evening)
+tags: [settings]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- assertVisible: { id: e2e-done, text: "0/2" }
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- assertVisible: { id: setting-length-short, selected: true }
+- assertVisible: { id: setting-length-long, selected: false }
+- tapOn: { id: setting-length-long }
+- assertVisible: { id: setting-length-long, selected: true }
+- assertVisible: { id: setting-length-short, selected: false }
+- assertVisible: { text: "Zmiana działa od następnego wieczoru." }
+- runFlow: ../../subflows/gate-close.yaml
+# this evening is unchanged
+- assertVisible: { id: e2e-done, text: "0/2" }
+# the next evening: the same memory (RESET 0), no launch override of the length
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- assertVisible: { id: e2e-done, text: "0/4" }
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-length-long }
+- assertVisible: { id: setting-length-long, selected: true }
+# and back to short
+- tapOn: { id: setting-length-short }
+- assertVisible: { id: setting-length-short, selected: true }
+- assertVisible: { id: e2e-errors, text: "0" }

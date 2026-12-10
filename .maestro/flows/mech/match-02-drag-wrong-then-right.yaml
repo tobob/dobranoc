@@ -1,0 +1,56 @@
+# E2E-MECH-MATCH-02: arcticfox.seasons step 2: the top card (the arctic fox in winter) dragged onto the wrong partner (the sun)
+# floats back with a gentle word (tries=1); then onto the right one (the snowflake): it snaps. Layout (iPhone 17 Pro, portrait): the
+# top card at 50 %, 66 %; the two partners in the bottom row at 32 % and 68 % across, 84 % down — which is which comes from the probe.
+appId: com.tobob.dobranoc
+name: mech match - drag onto a wrong partner floats back
+tags: [mech, match, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: arcticfox, VARIANT: seasons }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:match" }
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-wrong }
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'sun'}
+    commands:
+      - swipe: { start: "50%,66%", end: "32%,84%", duration: 700 }
+- runFlow:
+    when:
+      true: ${maestro.copiedText != 'sun'}
+    commands:
+      - swipe: { start: "50%,66%", end: "68%,84%", duration: 700 }
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "1" }
+    timeout: 10000
+- assertVisible: { id: e2e-step, text: "2:match" }
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-answer }
+- repeat:
+    times: 6
+    while:
+      notVisible: { id: e2e-tries, text: "0" }
+    commands:
+      - runFlow:
+          when:
+            true: ${maestro.copiedText == 'snowflake'}
+          commands:
+            - swipe: { start: "50%,66%", end: "68%,84%", duration: 700 }
+      - runFlow:
+          when:
+            true: ${maestro.copiedText != 'snowflake'}
+          commands:
+            - swipe: { start: "50%,66%", end: "32%,84%", duration: 700 }
+- repeat:
+    times: 6
+    while:
+      visible: { id: e2e-step, text: "2:match" }
+    commands:
+      - runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[3-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

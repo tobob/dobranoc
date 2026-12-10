@@ -1,0 +1,26 @@
+# E2E-MECH-LIGHTS-02: firefly.light step 2 (lights on): a finger drawn across the sky lights what it passes. The sweeps start on a
+# light that is still waiting and run down the screen (so everything in that column is passed); at most four, the step ends when all
+# three are lit. (How many one sweep passes depends on where the sky puts the lights — the flow only asserts the result.)
+appId: com.tobob.dobranoc
+name: mech lights - sweep a finger across the lights
+tags: [mech, lights, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: firefly, VARIANT: light }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:lights" }
+- repeat:
+    times: 4
+    while:
+      visible: { id: "light-[0-9]" }
+    commands:
+      - swipe:
+          from: { id: "light-[0-9]", index: 0 }
+          direction: DOWN
+          duration: 700
+- extendedWaitUntil:
+    notVisible: { id: e2e-step, text: "2:lights" }
+    timeout: 60000
+- assertVisible: { id: e2e-errors, text: "0" }

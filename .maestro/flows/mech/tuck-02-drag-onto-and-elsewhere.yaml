@@ -1,0 +1,36 @@
+# E2E-MECH-TUCK-02: cat.nap step 3. A real drag that is let go somewhere else (the sky, top left) floats back: the blanket is still
+# there, the step is still 3. Then a drag onto the cat: done, the story goes on. The item lies at the middle of the tray (50 %, 75 %),
+# the cat over the middle of the screen (50 %, 45 %).
+appId: com.tobob.dobranoc
+name: mech tuck - drag elsewhere floats back, onto the cat is done
+tags: [mech, tuck, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: cat, VARIANT: nap }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:touch" }
+- runFlow: ../../subflows/do/touch-part.yaml
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- swipe:
+    start: "50%,75%"
+    end: "12%,22%"
+    duration: 700
+- runFlow: ../../subflows/pause.yaml
+- assertVisible: { id: "card-chosen" }
+- assertVisible: { id: e2e-step, text: "3:tuck" }
+- assertVisible: { id: e2e-stage, text: mech }
+- swipe:
+    start: "50%,75%"
+    end: "50%,45%"
+    duration: 700
+- extendedWaitUntil:
+    notVisible: { id: "card-chosen" }
+    timeout: 10000
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[4-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

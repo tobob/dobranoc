@@ -1,0 +1,9 @@
+# The probe has the right answer (e2e-answer / e2e-wrong) for the riddle on the screen: it shows "-" until the mechanic
+# has mounted and again between two rounds (find, hide, match, sort, sequence).
+appId: com.tobob.dobranoc
+---
+- extendedWaitUntil:
+    notVisible:
+      id: e2e-answer
+      text: "-"
+    timeout: 90000

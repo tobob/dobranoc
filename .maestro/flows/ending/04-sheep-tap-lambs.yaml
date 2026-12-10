@@ -1,0 +1,41 @@
+# E2E-END-04: the sheep ending with real taps (no autoplay; three lambs). Nobody touches: the little hand shows the line of lambs
+# (hand=1). Then one tap per lamb: two taps send two lambs over the fence — the counting is not over (the step is still 1:count and
+# the lambs' line is still there); the third tap sends the last one and the ending goes on to Edyta's goodnight and the sky.
+appId: com.tobob.dobranoc
+name: ending - sheep, one lamb per tap
+tags: [ending]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      ENDING: sheep
+      LAMBS: "3"
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: ending }
+    timeout: 60000
+- assertVisible: { id: e2e-ending, text: sheep }
+- assertVisible: { id: e2e-lambs, text: "3" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:count" }
+- assertVisible: { id: fence-lamb }
+# idle: the hand on the next lamb
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 30000
+- tapOn: { id: fence-lamb }
+- runFlow: ../../subflows/pause.yaml
+- tapOn: { id: fence-lamb }
+- runFlow: ../../subflows/pause.yaml
+# two lambs have crossed; one is still waiting, the counting goes on
+- assertVisible: { id: e2e-step, text: "1:count" }
+- assertVisible: { id: fence-lamb }
+- assertVisible: { id: e2e-phase, text: ending }
+- tapOn: { id: fence-lamb }
+# the last one lands, Edyta says goodnight, the sky follows
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 240000
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,24 @@
+# E2E-GATE-01 (the goodnight sky): only the grown-ups corner is alive there; it opens the gate and cancel returns to the
+# same sky (phase stays goodnight).
+appId: com.tobob.dobranoc
+name: gate - opens on the goodnight sky
+tags: [gate, goodnight]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: goodnight
+      FAST: "6"
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: goodnight }
+    timeout: 60000
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-hold }
+    timeout: 10000
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: grownups-corner }
+    timeout: 10000
+- assertVisible: { id: e2e-phase, text: goodnight }
+- assertVisible: { id: e2e-errors, text: "0" }

@@ -1,0 +1,47 @@
+# E2E-SET-07: English at once in the whole app, and automatic back. The launch forces Polish (-dobranocLang pl) as the "phone's
+# language"; a chosen language beats it, automatic falls back to it. Checks the grown-ups screen, the owl's label, the gate's
+# question and the evening after closing.
+appId: com.tobob.dobranoc
+name: settings - language en, then automatic
+tags: [settings, lang]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- assertVisible: { id: owl, text: "Pan Sowa" }
+- runFlow: ../../subflows/gate-open.yaml
+- assertVisible: { id: setting-lang-auto, selected: true }
+- assertVisible: { text: "Czego dziś się dowiedzieliśmy" }
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-lang-en }
+- tapOn: { id: setting-lang-en }
+# at once: this screen is English now
+- assertVisible: { id: setting-lang-en, selected: true }
+- assertVisible: { id: e2e-lang, text: en }
+- assertVisible: { id: setting-lang-auto, text: "Automatic \\(phone language\\)" }
+- takeScreenshot: grownups-en
+- runFlow: ../../subflows/gate-close.yaml
+- assertVisible: { id: owl, text: "Mr Owl" }
+- assertNotVisible: { id: owl, text: "Pan Sowa" }
+# the gate speaks English too
+- runFlow: ../../subflows/gate-hold.yaml
+- assertVisible: { id: gate-question, text: "How much is .* times .*\\?" }
+- copyTextFrom: { id: gate-question }
+- runScript: ../../scripts/gate-answer.js
+- tapOn: { id: "gate-answer-${output.answer}" }
+- extendedWaitUntil:
+    visible: { id: grownups-screen }
+    timeout: 10000
+# automatic: back to the phone's language (Polish in this run)
+- runFlow:
+    file: ../../subflows/scroll-up-to.yaml
+    env: { ID: setting-lang-auto }
+- tapOn: { id: setting-lang-auto }
+- assertVisible: { id: setting-lang-auto, selected: true }
+- assertVisible: { id: e2e-lang, text: pl }
+- assertVisible: { id: setting-lang-auto, text: "Automatycznie \\(język telefonu\\)" }
+- runFlow: ../../subflows/gate-close.yaml
+- assertVisible: { id: owl, text: "Pan Sowa" }
+- assertVisible: { id: e2e-errors, text: "0" }

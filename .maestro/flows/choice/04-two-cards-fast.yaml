@@ -1,0 +1,26 @@
+# E2E-CHOICE-04: two quick taps on two different cards: only the first counts (the story is the first card's). The second
+# tap may come after the story has begun and the cards are gone, so it is optional.
+appId: com.tobob.dobranoc
+name: choice - two cards tapped fast, only the first counts
+tags: [choice]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/wake-owl.yaml
+- copyTextFrom: { id: e2e-options }
+- runScript: ../../scripts/first-option.js
+- tapOn: { id: "card-${output.first}" }
+- tapOn:
+    id: "card-${output.second}"
+    optional: true
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: story }
+    timeout: 20000
+- assertVisible: { id: e2e-story, text: "${output.first}\\..*" }
+- assertNotVisible: { id: e2e-story, text: "${output.second}\\..*" }
+- runFlow: ../../subflows/pause.yaml
+# still the first animal's story, one story only
+- assertVisible: { id: e2e-story, text: "${output.first}\\..*" }
+- assertVisible: { id: e2e-errors, text: "0" }

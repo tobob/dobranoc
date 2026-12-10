@@ -1,0 +1,29 @@
+# E2E-MECH-COUNT-02 (tray things): squirrel.count step 1. A nut dragged DOWN into the tray floats back (nothing is counted: the
+# step stays 1:count and all five nuts are still there); dragged UP out of the tray it is gathered. Five drags up finish the step —
+# if the dropped-in-the-tray one had been counted, the fifth nut would be missing and the step would never end.
+appId: com.tobob.dobranoc
+name: mech count - drop in the tray floats back, up is gathered
+tags: [mech, count, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: squirrel, VARIANT: count }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "1:count" }
+- swipe:
+    from: { id: "card-orzech-laskowy", index: 4 }
+    direction: DOWN
+    duration: 600
+- runFlow: ../../subflows/pause.yaml
+- assertVisible: { id: e2e-step, text: "1:count" }
+- assertVisible: { id: "card-orzech-laskowy", index: 4 }
+- swipe: { from: { id: "card-orzech-laskowy", index: 4 }, direction: UP, duration: 600 }
+- swipe: { from: { id: "card-orzech-laskowy", index: 3 }, direction: UP, duration: 600 }
+- swipe: { from: { id: "card-orzech-laskowy", index: 2 }, direction: UP, duration: 600 }
+- swipe: { from: { id: "card-orzech-laskowy", index: 1 }, direction: UP, duration: 600 }
+- swipe: { from: { id: "card-orzech-laskowy", index: 0 }, direction: UP, duration: 600 }
+- extendedWaitUntil:
+    visible: { id: e2e-step, text: "[2-9]:.*" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

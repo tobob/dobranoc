@@ -1,0 +1,20 @@
+# Wrong answers until the second one has been taken (tries=2, glow=true). A wrong try is ignored while the gentle "hmm…" is
+# still being said, so the tap repeats until the probe shows two tries.
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: ../await-answer.yaml
+- copyTextFrom:
+    id: e2e-wrong
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        id: e2e-tries
+        text: "2"
+    commands:
+      - tapOn:
+          id: card-${maestro.copiedText}
+- assertVisible:
+    id: e2e-glow
+    text: "true"

@@ -1,0 +1,27 @@
+# E2E-GATE-06: the cancel button leaves the gate from both stages (the hold button, and the question), back to the evening.
+appId: com.tobob.dobranoc
+name: gate - cancel from the hold and from the question
+tags: [gate]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- tapOn: { id: grownups-corner }
+- extendedWaitUntil:
+    visible: { id: gate-cancel }
+    timeout: 10000
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- assertNotVisible: { id: gate }
+- runFlow: ../../subflows/gate-hold.yaml
+- tapOn: { id: gate-cancel }
+- extendedWaitUntil:
+    visible: { id: owl }
+    timeout: 10000
+- assertNotVisible: { id: gate }
+- assertNotVisible: { id: setting-reset }
+- assertVisible: { id: e2e-phase, text: sunset }
+- assertVisible: { id: e2e-errors, text: "0" }

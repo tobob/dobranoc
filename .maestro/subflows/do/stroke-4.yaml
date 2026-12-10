@@ -1,0 +1,10 @@
+# Four real strokes (horse.doze, edyta.wool): see stroke-3.
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: stroke-3.yaml
+- swipe:
+    from:
+      id: mech-stroke
+    direction: LEFT
+    duration: 500

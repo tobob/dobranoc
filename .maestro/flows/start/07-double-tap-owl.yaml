@@ -1,0 +1,23 @@
+# E2E-START-07: two quick taps on the owl wake him once: one greeting, one choice. Seen from the outside: the phase goes
+# sunset → choose once and stays there (no second round of the question: the cards stay the same ones), no errors.
+appId: com.tobob.dobranoc
+name: start - double tap on the owl wakes him once
+tags: [start]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- extendedWaitUntil:
+    visible: { id: e2e-sowa, text: asleep }
+    timeout: 20000
+- doubleTapOn: { id: owl }
+- extendedWaitUntil:
+    visible: { id: e2e-phase, text: choose }
+    timeout: 60000
+- copyTextFrom: { id: e2e-options }
+- runFlow: ../../subflows/pause.yaml
+- assertVisible: { id: e2e-phase, text: choose }
+- assertVisible: { id: e2e-by, text: owl }
+- assertVisible: { id: e2e-options, text: "${maestro.copiedText}" }
+- assertVisible: { id: e2e-errors, text: "0" }

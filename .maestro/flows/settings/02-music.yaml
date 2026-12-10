@@ -1,0 +1,37 @@
+# E2E-SET-02 (+ SET-11 for it): the music switch. Off: only the music goes (the sounds switch stays on; the voices have no
+# switch); still off after a relaunch. The hearing of it is for a person (D); the flow checks the switch state, which is
+# what the audio layer reads. Switch role: `checked`.
+appId: com.tobob.dobranoc
+name: settings - music off, persists
+tags: [settings, audio]
+---
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- assertVisible: { id: setting-music, checked: true }
+- assertVisible: { id: setting-sounds, checked: true }
+- tapOn: { id: setting-music }
+- assertVisible: { id: setting-music, checked: false }
+- assertVisible: { id: setting-sounds, checked: true }
+- takeScreenshot: settings-music-off
+- runFlow: ../../subflows/gate-close.yaml
+- runFlow:
+    file: ../../subflows/launch.yaml
+    env:
+      AUTO: none
+      RESET: "0"
+- runFlow: ../../subflows/gate-open.yaml
+- runFlow:
+    file: ../../subflows/scroll-down-to.yaml
+    env: { ID: setting-music }
+- assertVisible: { id: setting-music, checked: false }
+- assertVisible: { id: setting-sounds, checked: true }
+# and on again
+- tapOn: { id: setting-music }
+- assertVisible: { id: setting-music, checked: true }
+- assertVisible: { id: e2e-errors, text: "0" }

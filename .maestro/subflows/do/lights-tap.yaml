@@ -1,0 +1,13 @@
+# Taps every light that is still waiting (`light-<i>`; a done one is `light-<i>-on`, which this regex does not match), in
+# order, until none is left (at most 8). Works for lights on and off, windows, fireflies and stars.
+appId: com.tobob.dobranoc
+---
+- repeat:
+    times: 8
+    while:
+      visible:
+        id: "light-[0-9]"
+    commands:
+      - tapOn:
+          id: "light-[0-9]"
+          index: 0

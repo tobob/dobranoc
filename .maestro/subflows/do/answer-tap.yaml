@@ -1,0 +1,9 @@
+# Taps the card the probe names as the right answer now (find, hide, match, sort, sequence).
+appId: com.tobob.dobranoc
+---
+- runFlow:
+    file: ../await-answer.yaml
+- copyTextFrom:
+    id: e2e-answer
+- tapOn:
+    id: card-${maestro.copiedText}

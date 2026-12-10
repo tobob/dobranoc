@@ -1,0 +1,25 @@
+# E2E-MECH-LIGHTS-01: firefly.light has both modes: step 2 lights the three fireflies UP, step 5 puts three OUT. A real tap on each
+# light (`light-<i>` turns `light-<i>-on` as it is done); the voice counts (D); after the last one the step is done.
+appId: com.tobob.dobranoc
+name: mech lights - tap each light, on and off
+tags: [mech, lights]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: firefly, VARIANT: light }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:lights" }
+- assertVisible: { id: "light-0" }
+- assertVisible: { id: "light-2" }
+- runFlow: ../../subflows/do/lights-tap.yaml
+- assertVisible: { id: "light-0-on" }
+- assertVisible: { id: e2e-lit, text: "3/3#.*" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "5:lights" }
+- runFlow: ../../subflows/do/lights-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-stage, text: "sleep|beat|finished" }
+    timeout: 90000
+- assertVisible: { id: e2e-errors, text: "0" }

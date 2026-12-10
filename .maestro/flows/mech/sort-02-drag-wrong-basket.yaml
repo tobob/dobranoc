@@ -1,0 +1,36 @@
+# E2E-MECH-SORT-02: snowman.warm-cold step 2: the first thing (an icicle, cold) dragged into the wrong basket (the warm one)
+# floats back with a gentle word (tries=1); again until the second try is taken: the right basket glows (glow=true); then it is
+# tapped. Layout (iPhone 17 Pro, portrait): the thing on top at 50 %, 66 %; the baskets in the bottom row at 28 % (cold) and
+# 72 % (warm) across, 84 % down; the probe names the wrong basket.
+appId: com.tobob.dobranoc
+name: mech sort - drag into the wrong basket, then the glow
+tags: [mech, sort, drag]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: snowman, VARIANT: warm-cold }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:sort" }
+- runFlow: ../../subflows/await-answer.yaml
+- copyTextFrom: { id: e2e-wrong }
+- runFlow:
+    when:
+      true: ${maestro.copiedText == 'warm'}
+    commands:
+      - swipe: { start: "50%,66%", end: "72%,84%", duration: 700 }
+- runFlow:
+    when:
+      true: ${maestro.copiedText != 'warm'}
+    commands:
+      - swipe: { start: "50%,66%", end: "28%,84%", duration: 700 }
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "1" }
+    timeout: 10000
+- assertVisible: { id: e2e-step, text: "2:sort" }
+- runFlow: ../../subflows/do/wrong-until-glow.yaml
+- runFlow: ../../subflows/do/answer-tap.yaml
+- extendedWaitUntil:
+    visible: { id: e2e-tries, text: "0" }
+    timeout: 20000
+- assertVisible: { id: e2e-errors, text: "0" }

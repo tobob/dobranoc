@@ -1,0 +1,24 @@
+# E2E-MECH-TUCK-03: nobody touches the blanket: after a quiet while the little hand shows the drag (probe hand=1; the item's own
+# glow is for the eye). A tap on the blanket then finishes the step.
+appId: com.tobob.dobranoc
+name: mech tuck - idle hand shows the drag
+tags: [mech, tuck, hint]
+---
+- runFlow:
+    file: ../../subflows/do/story-start.yaml
+    env: { ANIMAL: edyta, VARIANT: blanket }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "2:choose" }
+- tapOn: { id: "card-yellow" }
+- runFlow:
+    file: ../../subflows/await-mech.yaml
+    env: { STEP: "3:tuck" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "1" }
+    timeout: 40000
+- tapOn: { id: "card-chosen" }
+- extendedWaitUntil:
+    visible: { id: e2e-hand, text: "0" }
+    timeout: 10000
+- assertVisible: { id: e2e-errors, text: "0" }

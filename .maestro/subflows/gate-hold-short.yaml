@@ -1,0 +1,13 @@
+# Opens the gate and presses the hold button for only 1.5 s (less than the 3 s): the fill runs back, no question. Same point as gate-hold.yaml.
+appId: com.tobob.dobranoc
+---
+- tapOn:
+    id: grownups-corner
+- extendedWaitUntil:
+    visible:
+      id: gate-hold
+    timeout: 10000
+- swipe:
+    start: "50%,54%"
+    end: "51%,54%"
+    duration: 1500

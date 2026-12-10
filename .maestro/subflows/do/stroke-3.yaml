@@ -1,0 +1,19 @@
+# Three real strokes: a finger drawn across the animal's back (a pan of more than 40 % of the animal's size counts one
+# stroke; from the middle of the area to the screen edge is about 200 pt). Alternates the direction.
+appId: com.tobob.dobranoc
+---
+- swipe:
+    from:
+      id: mech-stroke
+    direction: RIGHT
+    duration: 500
+- swipe:
+    from:
+      id: mech-stroke
+    direction: LEFT
+    duration: 500
+- swipe:
+    from:
+      id: mech-stroke
+    direction: RIGHT
+    duration: 500
