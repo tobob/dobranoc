@@ -1,14 +1,16 @@
 /**
- * UI strings for the 17 Pastelki languages (same setup as Kolorowanki). The language follows the device
- * (expo-localization), otherwise English. Prototype: only pl and en exist (DRAFTS for Bob); the other 15 fall back to
- * English until the texts are approved and translated (docs/CONCEPT.md → languages). A grown-ups' override and a
- * second language come with the settings screen.
+ * UI strings for the 17 Pastelki languages (same setup as Kolorowanki). The app speaks one of SUPPORTED: the grown-ups'
+ * choice (memory settings.lang, src/app/grown-ups.tsx), otherwise the first supported device language
+ * (expo-localization), otherwise English. Prototype: only pl and en exist (DRAFTS for Bob); the other 15 come after
+ * the texts are approved and translated (docs/CONCEPT.md → languages).
  */
 import { useLocales, type Locale as DeviceLocale } from 'expo-localization';
 import { Platform, Settings } from 'react-native';
 
 import en from './locales/en';
 import pl from './locales/pl';
+import { useMemory } from '@/story/memory';
+
 import type { Key, Locale } from './types';
 
 export type { Key, Locale };
@@ -19,12 +21,26 @@ export type Lang = (typeof LANGS)[number];
 /** TODO(17 languages): add the other 15 after Bob approves pl+en (auto-gate flow as for the channel). */
 export const LOCALES: Partial<Record<Lang, Locale>> = { pl, en };
 
+/**
+ * The languages every story text carries: scenario lines, facts, names, the engine's lines, learning words, counting
+ * words (Texts in src/story/types.ts requires them; tools/scenarios/build-index.mjs validates them). Add a language
+ * here only when all of that exists in it — then, with its locale in LOCALES, it shows up in SUPPORTED by itself.
+ */
+export const STORY_LANGS: readonly Lang[] = ['pl', 'en'];
+
+/** the languages the app speaks end to end (UI + story): what the grown-ups can pick, what the device can get */
+export const SUPPORTED: readonly Lang[] = LANGS.filter((l) => LOCALES[l] && STORY_LANGS.includes(l));
+
 export const isLang = (x: string | null | undefined): x is Lang => !!x && (LANGS as readonly string[]).includes(x);
+export const isSupported = (x: string | null | undefined): x is Lang => isLang(x) && SUPPORTED.includes(x);
+
+/** a language's own name (Polski, English), from its locale */
+export const langName = (lang: Lang) => LOCALES[lang]?.strings['lang.name'] ?? lang;
 
 export function langFromLocales(locales: readonly DeviceLocale[]): Lang {
   for (const l of locales) {
     const code = l.languageCode?.toLowerCase();
-    if (isLang(code)) return code;
+    if (isSupported(code)) return code;
   }
   return 'en';
 }
@@ -32,9 +48,12 @@ export function langFromLocales(locales: readonly DeviceLocale[]): Lang {
 /** DEV only: `-dobranocLang pl` (launch argument) forces a language for screenshots */
 const DEV_LANG = __DEV__ && Platform.OS === 'ios' ? (Settings.get('dobranocLang') as string | undefined) : undefined;
 
+/** the app's language now: the grown-ups' choice, else (DEV launch argument, else) the device's; re-renders on change */
 export function useLang(): Lang {
   const device = langFromLocales(useLocales());
-  return isLang(DEV_LANG) ? DEV_LANG : device;
+  const chosen = useMemory().settings.lang;
+  if (isSupported(chosen)) return chosen;
+  return isSupported(DEV_LANG) ? DEV_LANG : device;
 }
 
 export type Vars = Record<string, string | number>;

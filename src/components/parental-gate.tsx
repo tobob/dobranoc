@@ -5,6 +5,8 @@
  *
  * API: `<ParentalGate onPass onFail />` inline (the grown-ups screen). Kolorowanki also has a full-screen modal
  * variant; copy it from there when a gated action inside the evening needs one.
+ *
+ * testIDs (E2E, keep stable): gate, gate-hold, gate-question, gate-answer-<n> (n = the number on the button), gate-cancel.
  */
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -56,29 +58,37 @@ export function ParentalGate({ onPass, onFail }: { onPass: () => void; onFail: (
   };
   const fillStyle = useAnimatedStyle(() => ({ width: `${hold.value * 100}%` }));
 
+  const cancel = (
+    <Pressable onPress={onFail} accessibilityRole="button" accessibilityLabel={t('gate.cancel')} testID="gate-cancel" style={styles.cancel}>
+      <AppText style={styles.cancelText}>{t('gate.cancel')}</AppText>
+    </Pressable>
+  );
+
   if (stage === 'hold') {
     return (
-      <View style={styles.box}>
+      <View style={styles.box} testID="gate">
         <AppText style={styles.title}>{t('gate.title')}</AppText>
         <AppText style={styles.body}>{t('gate.hold')}</AppText>
-        <Pressable onPressIn={startHold} onPressOut={stopHold} accessibilityRole="button" accessibilityLabel={t('gate.holdButton')}>
+        <Pressable onPressIn={startHold} onPressOut={stopHold} accessibilityRole="button" accessibilityLabel={t('gate.holdButton')} testID="gate-hold">
           <View style={styles.holdButton}>
             <Animated.View style={[styles.holdFill, fillStyle]} />
             <AppText style={styles.holdText}>{t('gate.holdButton')}</AppText>
           </View>
         </Pressable>
+        {cancel}
       </View>
     );
   }
 
   return (
-    <View style={styles.box}>
+    <View style={styles.box} testID="gate">
       <AppText style={styles.title}>{t('gate.title')}</AppText>
-      <AppText style={styles.body}>{t('gate.question', { a: numberWord(lang, question.a), b: numberWord(lang, question.b) })}</AppText>
+      <AppText style={styles.body} testID="gate-question">{t('gate.question', { a: numberWord(lang, question.a), b: numberWord(lang, question.b) })}</AppText>
       <View style={styles.options}>
         {question.options.map((n) => (
           <Pressable
             key={n}
+            testID={`gate-answer-${n}`}
             onPress={() => (n === question.answer ? onPass() : onFail())}
             accessibilityRole="button"
             accessibilityLabel={String(n)}
@@ -88,6 +98,7 @@ export function ParentalGate({ onPass, onFail }: { onPass: () => void; onFail: (
           </Pressable>
         ))}
       </View>
+      {cancel}
     </View>
   );
 }
@@ -123,6 +134,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     boxShadow: '0px 4px 14px rgba(0, 0, 0, 0.25)',
   },
+  cancel: { paddingHorizontal: 24, paddingVertical: 12, minHeight: 48, justifyContent: 'center' },
+  cancelText: { fontSize: 18, fontWeight: '600', color: NIGHT.faint },
   pressed: { transform: [{ scale: 0.96 }] },
   optionText: { fontSize: 34, fontWeight: '700', color: NIGHT.text },
 });

@@ -3,8 +3,8 @@
  *   - which animals and variants the child has met (so Pan Sowa offers new ones, and the valley shows them asleep);
  *   - the last land and the last ending (variety);
  *   - tonight's animals, facts and skills, for the grown-ups' "Czego dziś się dowiedzieliśmy";
- *   - the grown-ups' settings (evening length).
- * A reset in the grown-ups' area wipes it all.
+ *   - the grown-ups' settings (evening length, tilt, the app's language).
+ * A reset in the grown-ups' area wipes it all and puts the language back on automatic (the other settings stay).
  */
 import Storage from 'expo-sqlite/kv-store';
 import { useSyncExternalStore } from 'react';
@@ -31,6 +31,8 @@ export interface Memory {
     tilt?: boolean;
     /** read-only mirror of the low-power mode (src/engine/power.ts owns it; kept in sync by syncLowPower) */
     lowPower?: boolean;
+    /** the app's language picked by the grown-ups (one of SUPPORTED in src/i18n); undefined = automatic (the phone's) */
+    lang?: string;
   };
 }
 
@@ -62,7 +64,7 @@ export function setMemory(f: (m: Memory) => Memory) {
 }
 
 export function resetMemory() {
-  setMemory(() => ({ ...EMPTY, settings: current.settings }));
+  setMemory(() => ({ ...EMPTY, settings: { ...current.settings, lang: undefined } }));
 }
 
 export function useMemory(): Memory {

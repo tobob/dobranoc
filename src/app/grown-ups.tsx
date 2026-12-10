@@ -8,7 +8,7 @@ import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
 import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
 import { isLowPower, setPowerMode, usePowerMode, type PowerMode } from '@/engine/power';
-import { useLang, useT } from '@/i18n';
+import { isSupported, langName, SUPPORTED, useLang, useT, type Lang } from '@/i18n';
 import { animal } from '@/story/content';
 import { EVENING_LENGTH } from '@/story/evening';
 import { learningWords } from '@/story/learning';
@@ -17,8 +17,12 @@ import { tx } from '@/story/text';
 
 /**
  * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" (tonight's facts and skills, kept only
- * on this device), the evening length (2 or 4 animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second language, lock
- * until morning — docs/CONCEPT.md §7) come later.
+ * on this device), the app's language (automatic or one of SUPPORTED, each by its own name), the evening length (2 or 4
+ * animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second
+ * language, lock until morning — docs/CONCEPT.md §7) come later.
+ *
+ * testIDs (E2E, keep stable): grownups-screen, grownups-close, setting-lang-auto / -<lang>, setting-length-short/long,
+ * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset.
  */
 export default function GrownUps() {
   const t = useT();
@@ -34,10 +38,12 @@ export default function GrownUps() {
   const setTilt = (tilt: boolean) => setMemory((m) => ({ ...m, settings: { ...m.settings, tilt } }));
   const tiltOn = mem.settings.tilt !== false;
   const power = usePowerMode();
+  const chosenLang = isSupported(mem.settings.lang) ? mem.settings.lang : undefined;
+  const setLang = (l: Lang | undefined) => setMemory((m) => ({ ...m, settings: { ...m.settings, lang: l } }));
 
   return (
-    <SafeAreaView style={styles.root}>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.back}>
+    <SafeAreaView style={styles.root} testID="grownups-screen">
+      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('grownups.back')} testID="grownups-close" style={styles.back}>
         <AppText style={styles.backText}>‹ {t('grownups.back')}</AppText>
       </Pressable>
       <ScrollView contentContainerStyle={styles.body}>
@@ -61,11 +67,35 @@ export default function GrownUps() {
             </View>
 
             <View style={styles.card}>
+              <AppText style={styles.title} accessibilityRole="header">{t('grownups.language')}</AppText>
+              <View style={styles.list} accessibilityRole="radiogroup">
+                {([undefined, ...SUPPORTED] as (Lang | undefined)[]).map((l) => {
+                  const on = chosenLang === l;
+                  return (
+                    <Pressable
+                      key={l ?? 'auto'}
+                      testID={`setting-lang-${l ?? 'auto'}`}
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected: on, checked: on }}
+                      accessibilityLanguage={l}
+                      onPress={() => setLang(l)}
+                      style={[styles.option, on && styles.pillOn]}
+                    >
+                      <AppText style={[styles.pillText, on && styles.pillTextOn]}>{l ? langName(l) : t('grownups.langAuto')}</AppText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <AppText style={styles.note}>{t('grownups.langNote')}</AppText>
+            </View>
+
+            <View style={styles.card}>
               <AppText style={styles.title}>{t('grownups.length')}</AppText>
               <View style={styles.row}>
                 {(['short', 'long'] as const).map((l) => (
                   <Pressable
                     key={l}
+                    testID={`setting-length-${l}`}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: mem.settings.length === l }}
                     onPress={() => setLength(l)}
@@ -80,10 +110,11 @@ export default function GrownUps() {
 
             <View style={styles.card}>
               <AppText style={styles.title}>{t('grownups.tilt')}</AppText>
-              <View style={styles.row}>
+              <View style={styles.row} testID="setting-tilt" accessibilityRole="radiogroup">
                 {([true, false] as const).map((on) => (
                   <Pressable
                     key={String(on)}
+                    testID={`setting-tilt-${on ? 'on' : 'off'}`}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: tiltOn === on }}
                     onPress={() => setTilt(on)}
@@ -98,10 +129,11 @@ export default function GrownUps() {
 
             <View style={styles.card}>
               <AppText style={styles.title}>{t('grownups.power')}</AppText>
-              <View style={styles.row}>
+              <View style={styles.row} testID="setting-lowpower" accessibilityRole="radiogroup">
                 {(['auto', 'on', 'off'] as PowerMode[]).map((m) => (
                   <Pressable
                     key={m}
+                    testID={`setting-lowpower-${m}`}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: power === m }}
                     onPress={() => {
@@ -123,6 +155,7 @@ export default function GrownUps() {
                 {(['music', 'sounds'] as const).map((k) => (
                   <Pressable
                     key={k}
+                    testID={`setting-${k}`}
                     accessibilityRole="switch"
                     accessibilityState={{ checked: sound[k] }}
                     onPress={() => setAudioSettings({ [k]: !sound[k] })}
@@ -137,6 +170,7 @@ export default function GrownUps() {
 
             <View style={styles.card}>
               <Pressable
+                testID="setting-reset"
                 accessibilityRole="button"
                 onPress={() => {
                   resetMemory();
@@ -172,6 +206,8 @@ const styles = StyleSheet.create({
   check: { fontSize: 15, color: ACCENTS.peach.soft },
   skills: { fontSize: 17, lineHeight: 24, color: NIGHT.text, fontWeight: '700', paddingTop: 6 },
   row: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  list: { gap: 10 },
+  option: { paddingHorizontal: 20, paddingVertical: 14, borderRadius: RADIUS.pill, borderWidth: 2, borderColor: ACCENTS.plum.soft, minHeight: 56, justifyContent: 'center' },
   pill: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: RADIUS.pill, borderWidth: 2, borderColor: ACCENTS.plum.soft, minHeight: 48, justifyContent: 'center' },
   pillOn: { backgroundColor: ACCENTS.plum.soft },
   pillText: { fontSize: 17, fontWeight: '700', color: NIGHT.soft },
