@@ -12,7 +12,7 @@ ekran nie gaśnie w trakcie wieczoru, pod ikoną „Dobranoc”). Kontakt do App
 | Polityka prywatności aplikacji (pl/en) | https://tobob.github.io/dobranoc-site/privacy/ · https://tobob.github.io/dobranoc-site/en/privacy/ | ✅ opublikowana 2026-12-10 (w skrzynce „Do sprawdzenia” r56) |
 | Strona wsparcia (support URL) | https://tobob.github.io/dobranoc-site/ · /en/ | ✅ mówi prawdę o 1.0 (dymki, brak linków, 6–10 min) |
 | Teksty sklepu, notatka dla App Review (z sekcją KIDS CATEGORY 1.3, bez kontaktu) | `store.config.json` | ✅ w limitach (tytuły ≤ 30, słowa kluczowe ≤ 100, notatka 3475/4000) |
-| Zrzuty iPhone 6,9" i iPad 13", pl i en-US | `store/screenshots/<locale>/<device>/` | ⏳ nie zrobione: czekają na commit drugiego agenta (keep-awake, poprawki treści); narzędzie gotowe: `node tools/store/screenshots.mjs capture|compose --device iphone|ipad --lang pl|en` |
+| Zrzuty iPhone 6,9" (1320×2868) i iPad 13" (2064×2752), po 6 na język | `store/screenshots/<pl|en-US>/<iphone-6.9|ipad-13>/` | ✅ prawdziwe klatki z aplikacji (autoplay DEV, `-dobranocRelease 1`) na nocnym tle z podpisem 3–5 słów; wgrane do ASC dla pl, en-US i en-GB (en-GB = zestaw en-US, bo językiem głównym jest polski). Wszystkie 36 plików ma w ASC stan COMPLETE. Narzędzie: `tools/store/screenshots.mjs` |
 | Scenariusz App Preview i nagrania dla App Review | `store/app-preview-script.md` | ✅ |
 | App ID w Developer portal | https://developer.apple.com/account/resources/identifiers/list | ✅ `com.tobob.dobranoc` („Dobranoc zwierzatka”, bez capabilities) |
 | Rekord aplikacji w ASC | https://appstoreconnect.apple.com/apps/6845745393 | ✅ iOS, „Dobranoc, zwierzątka”, polski, SKU `dobranoc-ios`, Full Access |
@@ -51,12 +51,12 @@ automatically”: tak.
 - Copyright: **2026 tobob**.
 - Version Release: **Automatically release this version** (`AFTER_APPROVAL`, stała zasada Boba).
 - App Review Information → Notes: `store.config.json` → `apple.review.notes` (bez kontaktu). Sign-in required: **nie**.
-- Screenshots: `store/screenshots/pl/…` i `store/screenshots/en-US/…` (iPhone 6,9" i iPad 13"); en-GB bierze en-US.
+- Screenshots: `store/screenshots/pl/…` i `store/screenshots/en-US/…` (iPhone 6,9" i iPad 13"); en-GB dostaje zestaw
+  en-US (wgrany osobno, bo bez tego en-GB pokazałby polskie zrzuty języka głównego).
 
 ## 3. Co musi zrobić Bob, po kolei
 
-1. ~~Zaloguj się do App Store Connect~~ ✅ (2026-12-10). Rekord aplikacji i strony z punktu 2 są wypełnione; zrzuty
-   wgra Claude po commicie drugiego agenta.
+1. ~~Zaloguj się do App Store Connect~~ ✅ (2026-12-10). Rekord aplikacji, strony z punktu 2 i zrzuty są w ASC.
 2. **Umowy:** Business → Agreements, Tax, and Banking: brak czerwonych banerów do zaakceptowania (darmowym aplikacjom
    wystarcza Free Apps Agreement z umowy programu).
 3. **App Privacy** (App Store → App Privacy → Get Started): „Do you or your third-party partners collect data from
@@ -86,7 +86,9 @@ automatically”: tak.
 12. **Claude:** dołącza build do wersji 1.0.0 (iris), sprawdza zrzuty, teksty i „Automatically release”.
 13. **Add for Review → Submit to App Review** (Bob). Po akceptacji wydanie jest automatyczne.
 
-Opcjonalnie: App Preview (część A scenariusza) w pl i en-US przed punktem 13.
+Opcjonalnie: App Preview (część A scenariusza) w pl i en-US przed punktem 13. Strona „App Accessibility”
+(etykiety dostępności, nowość w ASC) nie jest wymagana do zgłoszenia; można ją wypełnić później.
+Nagłówek strony produktu („Header”, 5244 × 2950) na stronie wersji też jest opcjonalny.
 
 ## 4. Po wysłaniu
 

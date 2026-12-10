@@ -228,7 +228,14 @@ function compose() {
     // `frame` is "NNN.png" in the scene's folder, or "<folder>/NNN.png" for a retake (e.g. "sheep-r1/012.png")
     const src = frame.startsWith('/') ? frame : frame.includes('/') ? join(OUT, `${DEVICE}-${LANG}`, frame) : join(OUT, `${DEVICE}-${LANG}`, scene, frame);
     const html = join(tmp, `${DEVICE}-${LANG}-${i}.html`);
-    writeFileSync(html, page(src, caption ?? CAPTIONS[LANG][scene]));
+    let frameSrc = src;
+    if (DEVICE === 'ipad') {
+      // iPadOS draws its window resize handle (a small grey arc) in the bottom-right corner of a multitasking app: system
+      // chrome, not the app. Cover it with the patch of the app's own background just left of it.
+      frameSrc = join(tmp, `${DEVICE}-${LANG}-${i}-frame.png`);
+      sh('magick', [src, '(', '+clone', '-crop', `130x130+${D.w - 270}+${D.h - 130}`, '+repage', ')', '-geometry', `+${D.w - 130}+${D.h - 130}`, '-composite', frameSrc]);
+    }
+    writeFileSync(html, page(frameSrc, caption ?? CAPTIONS[LANG][scene]));
     const png = join(tmp, `${DEVICE}-${LANG}-${i}.png`);
     const jpg = join(dest, `${String(i + 1).padStart(2, '0')}-${scene}.jpg`);
     rmSync(png, { force: true });

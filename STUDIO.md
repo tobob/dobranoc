@@ -28,7 +28,7 @@ Spokojny rytuał przed snem (5–10 min) dla dzieci 2–6 lat: Pan Sowa prosi o 
 
 ## Sklepy
 
-- **iOS:** nie wydana. **Pierwsze wydanie: `studio release dobranoc ios --version 1.0.0`** (Bob 2026-12-10: pierwsza wersja 1.0.0; bez flagi studio podbiłoby na 1.0.1). 1.0 z dymkami (bez głosów), Kids „5 i mniej”, pod ikoną „Dobranoc” (`plugins/with-icon-name.js`), w sklepie pełna nazwa.
+- **iOS:** nie wydana; App Store Connect: https://appstoreconnect.apple.com/apps/6845745393 (ascAppId 6845745393, EAS `@tobobu/dobranoc`). **Pierwsze wydanie: `studio release dobranoc ios --version 1.0.0`** (Bob 2026-12-10: pierwsza wersja 1.0.0; bez flagi studio podbiłoby na 1.0.1). 1.0 z dymkami (bez głosów), Kids „5 i mniej”, pod ikoną „Dobranoc” (`plugins/with-icon-name.js`), w sklepie pełna nazwa.
 - **Android:** nie wydana
 
 ## Historia
@@ -36,3 +36,4 @@ Spokojny rytuał przed snem (5–10 min) dla dzieci 2–6 lat: Pan Sowa prosi o 
 - 2026-12-08: utworzona (`studio new`), koncepcja `docs/CONCEPT.md` (szkic), prototyp sceny „Edyta pod kocykiem” z portem silnika animacji z filmów.
 - 2026-12-10: przegląd przed 1.0 → `docs/REVIEW-1.0.md` (BLOCKER / SHOULD / LATER). Szkice sklepu: `store.config.json` (pl, en-US, en-GB, notatka dla App Review z sekcją Kids 1.3, bez kontaktu), `store/whats-new.json`, `store/privacy-policy.md` (do wstawienia na `dobranoc-site`). Brakuje: projektu EAS (`studio link`), `ascAppId`, polityki na stronie, zrzutów, decyzji o głosach.
 - 2026-12-10: decyzje Boba do 1.0 (`docs/REVIEW-1.0.md`): z dymkami, Kids 5 i mniej, ekran nie gaśnie w trakcie wieczoru (`expo-keep-awake`), pierwsza wersja 1.0.0 (`--version 1.0.0`), pod ikoną „Dobranoc”. Wyciek pamięci w długiej sesji naprawiony (`src/engine/jsCall.ts`), owieczki przeliczone z pomiarów, poprawki treści z przeglądu klatek.
+- 2026-12-10: App Store Connect przygotowany do 1.0.0 (Claude): App ID `com.tobob.dobranoc`, rekord 6845745393, nazwy i podtytuły pl/en-US/en-GB, Education + Entertainment, Kids 5 i mniej, Free w 174 krajach bez Chin, teksty wersji 1.0.0, notatka dla App Review (bez kontaktu), wydanie automatyczne, 36 zrzutów (`store/screenshots`, `tools/store/screenshots.mjs`); projekt EAS podłączony; polityka prywatności na dobranoc-site. Bob: deklaracje (lista w `store/ASC-CHECKLIST.md`), build, TestFlight, nagranie (`store/app-preview-script.md`), zgłoszenie.
