@@ -66,13 +66,13 @@ automatically”: tak.
 5. **DSA** (App Compliance → Digital Services Act): ASC już pokazuje „This developer has identified itself as a
    non-trader for this app”; tylko sprawdź. Wiersze „Security Assessment” i „AI Generated or Synthetic Content”
    (China mainland, „Missing Info”) pomiń: Chin nie ma w dostępności. „Regulated Medical Devices”: nie dotyczy.
-6. **Age Rating:** sprawdź, że wszystko jest „None/No” i **Made for Kids → 5 and under** (Claude ustawi; Apple pokaże
-   wynik 4+). Pytania o Chiny (Security Assessment, AIGC) pomiń, bo Chin nie ma w dostępności.
+6. **Age Rating** (App Information → Age Rating): sprawdź, że wszystko jest „None/No” i **Made for Kids → 5 and under**
+   (ustawione przez Claude'a jak w Kolorowankach; Apple pokazuje wynik 4+).
 7. **Export compliance:** nic do wpisywania: `ITSAppUsesNonExemptEncryption = false` w Info.plist, więc ASC nie pyta
    przy buildzie. Gdyby zapytał („Missing Compliance”): **None of the algorithms mentioned above**.
 8. **App Review Information → Contact Information:** imię, nazwisko, telefon, e-mail (tylko w ASC). Notatki są już
    wpisane przez Claude'a; nie usuwaj sekcji KIDS CATEGORY.
-9. **Build** (gdy drugi agent skończy i wszystko jest zacommitowane; Claude buduje na Twoje „zbuduj”):
+9. **Build** (gdy praca nad aplikacją jest zacommitowana i `studio check dobranoc` jest zielone; Claude buduje na Twoje „zbuduj”):
    `! cd ~/.openclaw/workspace/studio && bin/studio release dobranoc ios --version 1.0.0`
    (bez `--version` studio podbiłoby na 1.0.1). Pierwszy build iOS tej aplikacji na EAS może poprosić o logowanie do
    Apple (certyfikat dystrybucyjny i profil dla nowego bundle ID): wtedy uruchom go sam w terminalu z `!` albo przed
