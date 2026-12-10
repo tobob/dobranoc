@@ -47,3 +47,7 @@ example
 
 # e2e runner output (screenshots, logs)
 tools/e2e/.out/
+
+# App Store preview recordings (raw, large; store/app-preview-script.md)
+store/preview/
+tools/store/.out/
