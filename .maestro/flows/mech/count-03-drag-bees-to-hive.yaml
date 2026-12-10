@@ -1,5 +1,6 @@
 # E2E-MECH-COUNT-02 (things with a target): bees.home step 2, three bees to take to the hive. They fly in the sky (they are
-# "aloft"), so a drag that is let go anywhere above the tray takes them: three real drags, the step is done.
+# "aloft"), so a drag that is let go anywhere above the tray takes them: three real drags, the step is done. They fly into the
+# bees' own hive on the stage (`count-target` marks it; there is no second hive in the tray any more).
 appId: com.tobob.dobranoc
 name: mech count - drag the bees to the hive
 tags: [mech, count, drag]
@@ -10,10 +11,10 @@ tags: [mech, count, drag]
 - runFlow:
     file: ../../subflows/await-mech.yaml
     env: { STEP: "2:count" }
-- assertVisible: { id: "card-beehive" }
-- swipe: { from: { id: "card-bee", index: 2 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-bee", index: 1 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-bee", index: 0 }, direction: UP, duration: 600 }
+- assertVisible: { id: count-target }
+- swipe: { from: { id: "count-item-2" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-1" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-0" }, direction: UP, duration: 600 }
 - runFlow:
     file: ../../subflows/await-mech.yaml
     env: { STEP: "3:find" }

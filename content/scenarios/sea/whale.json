@@ -273,7 +273,7 @@
         {
           "mechanic": "lights",
           "params": {
-            "items": "star",
+            "items": "meduza",
             "n": 3,
             "mode": "on",
             "gender": "f"
@@ -282,8 +282,8 @@
             {
               "id": "whale.bubbles.3",
               "who": "owl",
-              "pl": "Zapalmy gwiazdki nad morzem.",
-              "en": "Let's light the stars over the sea."
+              "pl": "Niech meduzy zaświecą.",
+              "en": "Let's make the jellyfish glow."
             }
           ]
         },

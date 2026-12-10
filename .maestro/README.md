@@ -30,9 +30,11 @@ Needs the **DEV build** (the launch arguments do nothing in a release build), iO
 * `subflows/do/story-start.yaml` = one story with real taps (`AUTO: none`, `FAST: 6`). `await-mech.yaml` waits for `e2e-step = <n>:<mechanic>`
   and `e2e-stage = mech`. `await-answer.yaml` waits for the riddle's right answer in `e2e-answer` / `e2e-wrong` (find, hide, match, sort, sequence;
   the key is the card's testID `card-<key>`).
-* Taps use testIDs (`card-<key>`, `light-<i>`, `touch-target`, `fence-lamb`, `gate-answer-<n>`, `setting-…`). Drags that must END on something
-  use **percent coordinates** (Maestro cannot drag element-to-element); they assume **iPhone 17 Pro, portrait** (402 × 874): the animal is over
-  the middle of the screen (50 %, 45 %), the tray cards at 32 % / 68 % across and 67 % / 84 % down (three), 50 %, 75 % (one), the sort baskets at
+* Taps use testIDs (`card-<key>`, `count-item-<i>`, `light-<i>`, `touch-target`, `stage-animal`, `fence-lamb`, `gate-answer-<n>`, `setting-…`).
+  `stage-animal` is the stage animal's picture box (not touchable): `tapOn: { id: stage-animal }` taps the middle of the body (hops), and
+  drag flows assert it before dropping. Drags that must END on something use **percent coordinates** (Maestro 1.30 cannot drag
+  element-to-element); they assume **iPhone 17 Pro, portrait** (402 × 874): the animal's box (`stage-animal`) runs from 29 % to 57 % down,
+  its centre at (50 %, 43 %), so the drop point (50 %, 45 %) lies inside it, the tray cards at 32 % / 68 % across and 67 % / 84 % down (three), 50 %, 75 % (one), the sort baskets at
   28 % / 72 %, 84 %. The numbers are in each flow's header comment. Drags that only need to LEAVE something (count: up out of the tray = gathered,
   down = floats back) use `swipe from: <element>, direction`.
 * The gate's 3 s hold is a swipe that barely moves, 4 s long, at (50 %, 54 %) → (51 %, 54 %) (`subflows/gate-hold.yaml`): a swipe *from the
@@ -42,7 +44,8 @@ Needs the **DEV build** (the launch arguments do nothing in a release build), iO
   The back button stays on screen.
 * Maestro 1.30 has no sleep: `subflows/pause.yaml` is an optional tap on nothing = ~7 s (Orchestra's optional lookup timeout). A `when: visible`
   that is false also costs up to 7 s.
-* Counts: gathered items of one count step share one testID (`card-<item key>`), so flows tap/drag by `index`, from the last to the first.
+* Counts: every item has its own testID (`count-item-<i>`); flows tap/drag from the last to the first. `count-target` marks where they go
+  (a target card, the animal's own home on the stage such as the bees' hive, or the part the step names).
 
 ## Flows and the E2E items they cover
 
@@ -94,7 +97,6 @@ the real tilt sensor; Reduce Motion (SET-05); exact simultaneity (CHOICE-04's se
 1. The gate hold point (50 %, 54 %) really is on the hold button on the target device.
 2. `checked:` on the two sound switches (`accessibilityRole="switch"`): if Maestro/iOS reports them as `selected`, change `checked` → `selected`
    in `settings/02-music`, `03-sounds`, `08`, `11`.
-3. Cards of one count step share a testID; flows rely on the index order and on gathered items either leaving the hierarchy or keeping their place
-   (tapping from the last index downwards works in both cases).
+3. Count items (`count-item-<i>`) are tapped from the last to the first, so a gathered item can never shift the next one.
 4. Probe fields used that exist only in the working tree of the probe work (`e2e-lit`, `e2e-lang`, `e2e-screen`): `lint.mjs` reads them from
    `src/story/E2EProbe.tsx`, so `check-syntax.sh` fails if they go away.

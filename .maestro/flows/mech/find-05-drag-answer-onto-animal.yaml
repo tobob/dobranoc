@@ -1,6 +1,7 @@
 # E2E-MECH-FIND-05: squirrel.home step 1: the right card dragged onto the squirrel does the same as a tap. The three choices lie at
 # 32 % / 68 % across, 67 % down and 50 %, 84 % (iPhone 17 Pro, portrait), in the order of the scenario (the nest, the bed, the kennel);
-# which one is right comes from the probe. The squirrel stands over the middle of the screen (50 %, 45 %).
+# which one is right comes from the probe. The drop point (50 %, 45 %) lies inside `stage-animal`, the squirrel's picture box (its
+# centre is at 50 %, 43 % on this phone; Maestro 1.30 cannot swipe from one element to another, so the end stays a screen point).
 appId: com.tobob.dobranoc
 name: mech find - drag the answer onto the animal
 tags: [mech, find, drag]
@@ -12,6 +13,7 @@ tags: [mech, find, drag]
     file: ../../subflows/await-mech.yaml
     env: { STEP: "1:find" }
 - runFlow: ../../subflows/await-answer.yaml
+- assertVisible: { id: stage-animal }
 - copyTextFrom: { id: e2e-answer }
 - runFlow:
     when:

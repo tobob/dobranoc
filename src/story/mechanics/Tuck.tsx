@@ -16,7 +16,8 @@ import { coverSpot } from '../stage/StoryAnimal';
 
 export function Tuck({ step, api, onDone }: MechanicProps) {
   const item = step.item ?? { key: 'blanket', prop: 'blanket' as const };
-  const chosen = item.prop === 'blanket' ? (api.chosen()?.color ?? item.color) : undefined;
+  // the colour picked just before reaches the cover: a blanket, or a cloud duvet (octopus.colors)
+  const chosen = item.prop === 'blanket' ? (api.chosen()?.color ?? item.color) : item.slug === 'cloud' ? api.chosen()?.color : undefined;
   const { L } = api;
   const x = L.tray.x + L.tray.w / 2;
   const y = L.tray.y + L.tray.h / 2;

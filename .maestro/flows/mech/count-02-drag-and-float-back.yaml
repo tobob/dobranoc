@@ -12,17 +12,17 @@ tags: [mech, count, drag]
     file: ../../subflows/await-mech.yaml
     env: { STEP: "1:count" }
 - swipe:
-    from: { id: "card-orzech-laskowy", index: 4 }
+    from: { id: "count-item-4" }
     direction: DOWN
     duration: 600
 - runFlow: ../../subflows/pause.yaml
 - assertVisible: { id: e2e-step, text: "1:count" }
-- assertVisible: { id: "card-orzech-laskowy", index: 4 }
-- swipe: { from: { id: "card-orzech-laskowy", index: 4 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-orzech-laskowy", index: 3 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-orzech-laskowy", index: 2 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-orzech-laskowy", index: 1 }, direction: UP, duration: 600 }
-- swipe: { from: { id: "card-orzech-laskowy", index: 0 }, direction: UP, duration: 600 }
+- assertVisible: { id: "count-item-4" }
+- swipe: { from: { id: "count-item-4" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-3" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-2" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-1" }, direction: UP, duration: 600 }
+- swipe: { from: { id: "count-item-0" }, direction: UP, duration: 600 }
 - extendedWaitUntil:
     visible: { id: e2e-step, text: "[2-9]:.*" }
     timeout: 90000

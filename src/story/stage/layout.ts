@@ -112,10 +112,10 @@ export function trayRows(L: StageLayout): { top: Rect; bottom: Rect } {
 
 /**
  * Things that live up in the sky or the air (Bob, 2026-12-10: "catch the star in the sky, not on the ground"): stars,
- * snowflakes, fireflies, bees and butterflies, bubbles (in the sea's water). `lights` and `count` place these in an
- * arch over the animal (skyArch) instead of the bottom tray.
+ * snowflakes, fireflies, bees and butterflies, bubbles and jellyfish (in the sea's water). `lights` and `count` place
+ * these in an arch over the animal (skyArch) instead of the bottom tray.
  */
-const ALOFT = new Set(['star', 'snowflake', 'gwiazdka-zimowa', 'firefly', 'swietlik', 'bee', 'butterfly', 'banki-mydlane']);
+const ALOFT = new Set(['star', 'snowflake', 'gwiazdka-zimowa', 'firefly', 'swietlik', 'bee', 'butterfly', 'banki-mydlane', 'meduza']);
 export const isAloft = (p: { prop?: string; slug?: string; key?: string } | undefined): boolean =>
   !!p && (ALOFT.has(p.prop ?? '') || ALOFT.has(p.slug ?? '') || ALOFT.has(p.key ?? ''));
 

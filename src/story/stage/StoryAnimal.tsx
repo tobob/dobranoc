@@ -439,7 +439,7 @@ function Cover({ cover, anchors, clock, opacity }: { cover: { pic: Pic; chosen?:
   const l = anchors.lap ?? { x: 50, y: 80, size: 64 };
   return (
     <Group opacity={opacity} transform={[{ translateX: l.x }, { translateY: l.y }, { rotate: ((l.rot ?? 0) * Math.PI) / 180 }]}>
-      <Picture pic={cover.pic} x={-l.size / 2} y={-l.size / 2} size={l.size} clock={clock} life={0} />
+      <Picture pic={cover.pic} x={-l.size / 2} y={-l.size / 2} size={l.size} clock={clock} life={0} chosen={cover.chosen} />
     </Group>
   );
 }

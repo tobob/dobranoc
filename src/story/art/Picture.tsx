@@ -12,8 +12,9 @@ import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { anchorsOf } from '@/art/anchors';
 import { RIGS, SVGS } from '@/art/rigs';
-import { INK } from '@/constants/ui';
+import { CREAM, INK } from '@/constants/ui';
 import { applyMood, Character, lifeIdle, restPose, rigParts, type Life, type Rig } from '@/engine';
+import { mix } from '@/feel/color';
 
 import type { Pic } from '../types';
 import { BLANKET_H, BLANKET_W, BlanketShape, blanketColor } from './blanket';
@@ -179,5 +180,23 @@ export function Picture(props: PictureProps) {
       </Breathing>
     );
   }
+  // a soft cover in the colour picked just before (octopus.colors: the cloud duvet turns pink or blue)
+  if (chosen && !pic.prop && !pic.color && !sil) body = <Tint color={chosen}>{body}</Tint>;
   return <Silhouette on={sil}>{body}</Silhouette>;
+}
+
+/** a picture dyed a soft pastel of `color`: white parts take the colour, the ink outline stays dark (modulate: colour ×
+ * pixel, alpha × alpha, so the transparent rest of the layer stays transparent; `multiply` would paint the whole canvas) */
+function Tint({ color, children }: { color: string; children: ReactNode }) {
+  return (
+    <Group
+      layer={
+        <Paint>
+          <BlendColor color={mix(color, CREAM[50], 0.25)} mode="modulate" />
+        </Paint>
+      }
+    >
+      {children}
+    </Group>
+  );
 }

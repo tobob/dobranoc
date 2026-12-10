@@ -128,7 +128,8 @@ export interface CanonStep {
   n?: number;
   gender?: Gender;
   strokes?: number;
-  // touch: the part of the animal on the stage to touch (taps counted when `n` > 1: each tap is a hop, the voice counts)
+  // touch: the part of the animal on the stage to touch (taps counted when `n` > 1: each tap is a hop, the voice counts);
+  // count: the part the gathered things go to ("three flakes on the tail"), else the chest
   part?: TouchPart;
   /** touch: the spot in the picture's 100 units when the rig has no such part (a nose) or the guess is off */
   at?: [number, number];

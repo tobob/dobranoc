@@ -198,6 +198,12 @@ export function normalize(sc, ctx) {
       out.n = Math.max(1, Math.min(10, Number(p.n) || 3));
       out.gender = ['m', 'f', 'n'].includes(p.gender) ? p.gender : 'm';
       if (p.target != null) out.target = option(p.target, `${where} target`) ?? undefined;
+      // the things go to a part of the animal ("three flakes on the tail") instead of its chest
+      if (p.part != null) {
+        const part = TOUCH_PARTS[String(p.part).toLowerCase()];
+        if (!part) guess(`${where}: part "${p.part}" unknown — the chest`);
+        else out.part = part;
+      }
     } else if (m === 'match') {
       const pairs = (Array.isArray(p.pairs) ? p.pairs : []).map((pr, k) => {
         const [a, b] = Array.isArray(pr) ? pr : isObj(pr) ? [pr.a ?? pr.left ?? pr.from ?? pr.mama, pr.b ?? pr.right ?? pr.to ?? pr.baby] : [];

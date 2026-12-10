@@ -29,6 +29,8 @@ export const ENGINE_LINES = {
   wingWhere: L('sowa.wing.where', 'owl', 'Skrzydło mam z boku.', 'My wing is at my side.'),
   watch: L('sowa.watch', 'owl', 'Popilnuję lasu. Możesz spać spokojnie.', "I'll watch over the forest. You can sleep tight."),
   star: L('sowa.star', 'owl', 'Zapalmy gwiazdkę na dobranoc.', "Let's light a star for goodnight."),
+  // the same ritual underwater, where no star shines: a glowing jellyfish (the sea's stories)
+  glow: L('sowa.glow', 'owl', 'Niech meduza zaświeci na dobranoc.', "Let's make the jellyfish glow for goodnight."),
   end: L('sowa.end', 'owl', 'Dobranoc. Kolorowych snów.', 'Goodnight. Sweet dreams.'),
   shh: L('sowa.shh', 'owl', 'Ćśś… Wszyscy już śpią.', "Shh… Everyone's asleep."),
 } as const;

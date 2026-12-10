@@ -1,6 +1,6 @@
 # E2E-MECH-TUCK-02: cat.nap step 3. A real drag that is let go somewhere else (the sky, top left) floats back: the blanket is still
 # there, the step is still 3. Then a drag onto the cat: done, the story goes on. The item lies at the middle of the tray (50 %, 75 %),
-# the cat over the middle of the screen (50 %, 45 %).
+# the drop point on the cat (50 %, 45 %) inside `stage-animal`, its picture box (Maestro 1.30 cannot swipe from one element to another).
 appId: com.tobob.dobranoc
 name: mech tuck - drag elsewhere floats back, onto the cat is done
 tags: [mech, tuck, drag]
@@ -23,6 +23,7 @@ tags: [mech, tuck, drag]
 - assertVisible: { id: "card-chosen" }
 - assertVisible: { id: e2e-step, text: "3:tuck" }
 - assertVisible: { id: e2e-stage, text: mech }
+- assertVisible: { id: stage-animal }
 - swipe:
     start: "50%,75%"
     end: "50%,45%"

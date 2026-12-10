@@ -184,7 +184,8 @@
           "params": {
             "item": "snowflake",
             "n": 3,
-            "gender": "m"
+            "gender": "m",
+            "part": "tail"
           },
           "lines": [
             {

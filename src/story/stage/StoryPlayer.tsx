@@ -118,6 +118,11 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
     [L, clock],
   );
 
+  const homeAt = useMemo(() => {
+    if (!who.home) return undefined;
+    const h = homeBox(who.home, L.animal.x, L.animal.size);
+    return { slug: who.home, x: h.x + h.size / 2, y: L.animal.feet - h.size * 0.96 + h.size / 2, size: h.size };
+  }, [who.home, L]);
   const api: StageApi = useMemo(
     () => ({
       L,
@@ -125,6 +130,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       clock,
       auto,
       animal: { id: who.id, pic: who.pic },
+      home: homeAt,
       head: { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.55 },
       verbs,
       follow: ctl.follow,
@@ -139,7 +145,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       },
       setCover,
     }),
-    [L, lang, clock, auto, who.id, who.pic, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
+    [L, lang, clock, auto, who.id, who.pic, homeAt, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
   );
 
   // DEV e2e probe: a mechanic is waiting for the child
@@ -275,11 +281,18 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
         <Vignette layout={L} night={night} />
         <TouchGlow glow={glow} size={Math.min(L.width, L.height) * 0.3} />
       </Canvas>
-      {Mech && current ? <Mech key={current.n} step={current.step} api={api} onDone={current.done} /> : null}
+      {/* e2e: where the animal stands (its picture box; the centre is inside overAnimal: a tap / drop target for Maestro) */}
+      <View
+        testID="stage-animal"
+        pointerEvents="none"
+        collapsable={false}
+        style={[styles.marker, { left: L.animal.x - L.animal.size / 2, top: L.animal.feet - L.animal.size * 0.92, width: L.animal.size, height: L.animal.size * 0.92 }]}
+      />
+      {Mech && current ?<Mech key={current.n} step={current.step} api={api} onDone={current.done} /> : null}
       <Bubble speech={speech} top={L.bubbleTop} clock={clock} maxWidth={Math.min(L.width - 32, 640)} />
       {children}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ root: { flex: 1 } });
+const styles = StyleSheet.create({ root: { flex: 1 }, marker: { position: 'absolute' } });

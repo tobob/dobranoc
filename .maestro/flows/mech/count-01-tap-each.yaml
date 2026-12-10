@@ -11,12 +11,12 @@ tags: [mech, count]
 - runFlow:
     file: ../../subflows/await-mech.yaml
     env: { STEP: "1:count" }
-- tapOn: { id: "card-orzech-laskowy", index: 4 }
-- tapOn: { id: "card-orzech-laskowy", index: 3 }
-- tapOn: { id: "card-orzech-laskowy", index: 2 }
+- tapOn: { id: "count-item-4" }
+- tapOn: { id: "count-item-3" }
+- tapOn: { id: "count-item-2" }
 - assertVisible: { id: e2e-step, text: "1:count" }
-- tapOn: { id: "card-orzech-laskowy", index: 1 }
-- tapOn: { id: "card-orzech-laskowy", index: 0 }
+- tapOn: { id: "count-item-1" }
+- tapOn: { id: "count-item-0" }
 - extendedWaitUntil:
     visible: { id: e2e-step, text: "[2-9]:.*" }
     timeout: 90000
