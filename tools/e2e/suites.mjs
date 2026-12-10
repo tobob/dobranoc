@@ -279,6 +279,8 @@ const MORE = [
       args: { ...evening(), ...(k ? { dobranocReset: '0' } : {}), dobranocDate: `2026-12-${d}` },
       expect: ['phase=choose', 'phase=ending', 'night=dim'],
       must: [`date=2026-12-${d} `],
+      // about variety, not frames (perf-evening and soak watch the freezes): 7 evenings × 90 s on a busy Mac
+      allow: ['stall='],
       check: ({ lines, prev }) => {
         if (k < 6) return undefined;
         const all = [...prev.map((p) => p.lines), lines];

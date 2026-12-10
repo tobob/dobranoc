@@ -130,7 +130,7 @@ yawn and sleep (`stage=sleep`), the falling-asleep beat (`stage=beat`), `finishe
 | E2E-VAR-31 | faraway | koala.liscie | say, touch:ear, count, say, lights:on, stroke, +lights | ✅ H |
 | E2E-VAR-32 | faraway | kangaroo.torba | say, hide, count, say, stroke, +lights | ✅ H |
 | E2E-VAR-33 | faraway | kangaroo.skoki | say, touch:body (n hops), say, say, lights:on, stroke, +lights | ✅ H |
-| E2E-VAR-34 | all 33 | the same with `-dobranocLang en` | every line has English text, no empty bubble, no `undefined` | H (lang en) + U (texts present) | ⬜ |
+| E2E-VAR-34 | all 33 | the same with `-dobranocLang en` | every line has English text, no empty bubble, no `undefined` | H (lang en) + U (texts present) | ✅ H `en-<animal>.<variant>` ×33 (`-dobranocLang en`; every line said is checked in the app: `badLine` when it has no English text or leaves `undefined`/`{…}`; 33/33, 0 bad lines) / U by stream C |
 | E2E-VAR-35 | all 33 | visual pass at pace 2.5, a frame every 2–3 s | props sit on the animal, the hiding animal really leaves, answers never stand on the stage, sea animals underwater | S `node tools/e2e/shots.mjs var` (screen recording → a frame every 2.5 s → `tools/e2e/.out/shots/iphone/var-*.sheet.jpg`), all 33 reviewed 2026-12-10 | ✅ S |
 | E2E-VAR-36 | DEV (no release flag) | every playable non-release variant | plays to the end without errors (regression net for the next releases) | H (generated, optional nightly) | ⬜ |
 
@@ -185,7 +185,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 |---|---|---|---|---|---|
 | E2E-HINT-01 | a mechanic waiting (`AUTO: none`) | do nothing | the hand appears (`hand=1`) after the mechanic's idle time | H `idle-hand` (choose) | ✅ |
 | E2E-HINT-02 | the hand showing | touch the screen | hand fades within 0.4 s (`hand=0`) | M | ⬜ |
-| E2E-HINT-03 | every mechanic type | idle | a hand per mechanic (choose, tuck, stroke, touch, count, find, hide, match, sort, sequence, lights, fence) | H (one `idle-<mech>` suite each, `AUTO: none`) | ⬜ |
+| E2E-HINT-03 | every mechanic type | idle | a hand per mechanic (choose, tuck, stroke, touch, count, find, hide, match, sort, sequence, lights, fence) | H (one `idle-<mech>` suite each, `AUTO: none`) | ✅ H `idle-tuck`, `-stroke`, `-touch`, `-count`, `-find`, `-hide`, `-match`, `-sort`, `-sequence`, `-lights`, `-fence`, `-stars` (12/12) (+ `idle-hand` choose; tuck and sequence from DEV variants bear.pillow, dinosaur.jajko) |
 | E2E-HINT-04 | two wrong tries | — | right answer glows (`glow=true`) and the hand points at it | M `04` | ⬜ |
 | E2E-HINT-05 | a right answer arrives while "hmm…" is said | — | the hmm stops, the right answer is taken | M | ⬜ |
 
@@ -194,10 +194,10 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-END-01 | sheep evening | autoplay to the ending | Edyta invites, lambs hop the fence one by one, counted, each sleeps on the far side, Edyta „Dobranoc…”, then goodnight | H `evening-short` | ✅ |
-| E2E-END-02 | `-dobranocEnding sheep -dobranocLambs N` for N = 3…9 | autoplay | exactly N lambs, counted 1…N (gender f) | H (one suite per N) | ⬜ |
+| E2E-END-02 | `-dobranocEnding sheep -dobranocLambs N` for N = 3…9 | autoplay | exactly N lambs, counted 1…N (gender f) | H (one suite per N) | ✅ H `end-sheep-3`…`-9` (probe `said=count.f.k` exactly 1…N) + `end-sheep-bounds` (2 and 10 ignored → default 4) |
 | E2E-END-03 | time-based flock | — | lambsFor clamps 3…9, quick evening → more lambs | U | ✅ |
 | E2E-END-04 | sheep, `AUTO: none` | tap `fence-lamb` N times | one lamb per tap; idle → the hand on the next lamb | M | ⬜ |
-| E2E-END-05 | stars ending | autoplay | 5 numbered stars light in order 1…5 over Pan Sowa, then „touch my wing”, he waves, stays awake | H (`-dobranocEnding stars`) | ⬜ |
+| E2E-END-05 | stars ending | autoplay | 5 numbered stars light in order 1…5 over Pan Sowa, then „touch my wing”, he waves, stays awake | H (`-dobranocEnding stars`) | ✅ H `end-stars` (`lit=1/5#0`…`5/5#4`, wing, Pan Sowa awake) + `end-stars-order` (DEV `-dobranocAutoOrder wrong`: star 5 first → `litSkip=4`, nothing lights, then 1…5) |
 | E2E-END-06 | stars, `AUTO: none` | tap `light-3` first | nothing lights; star 1 glows and the hand points at it (ordered) | M | ⬜ |
 | E2E-END-07 | stars | tap `light-0` … `light-4` in order, then the wing (`touch-target`) | each lights (`light-i-on`), wing wave, goodnight | M | ⬜ |
 | E2E-END-08 | short vs long | `-dobranocLength long` | sheep default 5 (long) vs 4 (short) without the time-based count | U `choice-ending-date.test` (endingPlan) | ✅ U |
@@ -208,7 +208,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-GN-01 | ending done | wait | Pan Sowa „Dobranoc. Kolorowych snów.”, camera rises into the sky, lullaby, screen sinks to almost dark (`night=dim`) | H `evening-short` | ✅ |
-| E2E-GN-02 | `-dobranocAuto goodnight` | wait 90 s at real speed | dims at 56 s over 30 s; no stall, no flash | H (goodnight suite, FAST 1) + S | ⬜ |
+| E2E-GN-02 | `-dobranocAuto goodnight` | wait 90 s at real speed | dims at 56 s over 30 s; no stall, no flash | H (goodnight suite, FAST 1) + S | ✅ H `goodnight-timing` (FAST 1: dim at 86 s ±2, no stall) |
 | E2E-GN-03 | different dates / animals | goodnight | the sky mood differs (skyMood) | S (two dates) + U `sky.test` (pickSky deterministic, never the same mood two evenings in a row) | ✅ U / ⬜ S |
 | E2E-GN-04 | dimmed | leave the app open 10 min | stays dark and calm, no audio restart, no crash | D (+ S at 10 min) | ⬜ |
 | E2E-GN-05 | dimmed | tap the screen | nothing restarts the evening (only the grown-ups corner works) | M | ⬜ |
@@ -219,11 +219,11 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-EVE-01 | short (default) | autoplay evening | 2 animals → ending → goodnight; `done` 0/2 → 1/2 → 2/2 | H `evening-short`, M `03` | ✅ H |
-| E2E-EVE-02 | `-dobranocLength long` | autoplay | 4 animals, then the ending | H (evening-long) | ⬜ |
+| E2E-EVE-02 | `-dobranocLength long` | autoplay | 4 animals, then the ending | H (evening-long) | ✅ H `evening-long` (done 1/4…4/4, 4 different animals, ending, dim) |
 | E2E-EVE-03 | — | — | the sky one step darker per animal, a warmer grade, fewer particles, softer music | S (frames at each phase) + D | ⬜ |
-| E2E-EVE-04 | timing | `-dobranocPace 2.5`, FAST 1 | short ≈ 6 min, long ≈ 10 min to the dim (RELEASE-1.0 §4) | H (timing suite reads the `[dobranoc timing]` total or the probe ms) | ⬜ |
+| E2E-EVE-04 | timing | `-dobranocPace 2.5`, FAST 1 | short ≈ 6 min, long ≈ 10 min to the dim (RELEASE-1.0 §4) | H (timing suite reads the `[dobranoc timing]` total or the probe ms) | ✅ H `timing-short` 7 min 44 s (9 lambs, the max: see note) / `timing-long` 10 min 36 s (6 lambs); bounds 4.5–8 / 8–12 min. Note 2026-12-10: the short evening hits the 9-lamb cap and still lands above the 7 min target: a lamb takes ≈ 15.7 s, not `LAMBS.perLamb` 9 s, and the tail is ≈ 140 s, not 62 s (evening.ts) |
 | E2E-EVE-05 | — | 30 dates × short/long, pure | never the same animal twice in an evening, never Pan Sowa, always 2–3 options | U | ✅ |
-| E2E-EVE-06 | DEV `-dobranocAnimals 1` | autoplay | one animal then the ending | H | ⬜ |
+| E2E-EVE-06 | DEV `-dobranocAnimals 1` | autoplay | one animal then the ending | H | ✅ H `evening-one` |
 | E2E-EVE-07 | wish from the valley | pick an animal in the valley | the evening starts with that animal's story | M (valley) | ⬜ |
 
 ## 9. Memory and the next day — E2E-MEM, E2E-DAY
@@ -234,11 +234,11 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-MEM-02 | a met animal picked again | — | an unseen variant is preferred | U | ✅ |
 | E2E-MEM-03 | evening 1 ended with sheep | next evening | stars (and back) | U + H `evening-alternates` | ✅ |
 | E2E-MEM-04 | after an evening | grown-ups → „Czego dziś się dowiedzieliśmy” | tonight's animals, their facts, the skills practised | M (gate + assert texts) | ⬜ |
-| E2E-MEM-05 | app killed mid-evening | relaunch the same evening | same date → same offer; already-asleep animals stay in the valley and in tonight's facts | H (two launches) | ⬜ |
-| E2E-MEM-06 | evening runs past midnight | clock 00:30 next day (`-dobranocTime 00:30`) | still yesterday's evening (until 6:00) | U `choice-ending-date.test` (eveningDate) + H | ✅ U / ⬜ H |
+| E2E-MEM-05 | app killed mid-evening | relaunch the same evening | same date → same offer; already-asleep animals stay in the valley and in tonight's facts | H (two launches) | ✅ H `mem-relaunch-asleep` (memory keeps tonight's animal; Pan Sowa no longer offers it again: fixed in evening.ts sowaOptions 2026-12-10) |
+| E2E-MEM-06 | evening runs past midnight | clock 00:30 next day (`-dobranocTime 00:30`) | still yesterday's evening (until 6:00) | U `choice-ending-date.test` (eveningDate) + H | ✅ U / ✅ H `mem-past-midnight` (00:30 next day = same date, seed and offer; 06:30 = new day) |
 | E2E-DAY-01 | evening done on D | launch on D+1 | new offer (different seed), tonight's facts empty, ending alternated | H `evening-alternates` | ✅ |
-| E2E-DAY-02 | 7 evenings in a row | — | variety: lands rotate, endings alternate, animals mostly new | H (7 launches) or U | ⬜ |
-| E2E-MEM-07 | corrupted store | write garbage to `dobranoc.memory.v1` | app starts fresh, no crash | H (sqlite write before launch) | ⬜ |
+| E2E-DAY-02 | 7 evenings in a row | — | variety: lands rotate, endings alternate, animals mostly new | H (7 launches) or U | ✅ H `days-7` (endings alternate 7/7, 11 different animals in 14, every first offer has another land) |
+| E2E-MEM-07 | corrupted store | write garbage to `dobranoc.memory.v1` | app starts fresh, no crash | H (sqlite write before launch) | ✅ H `mem-corrupt` (garbage, null, array, number, wrong types; fixed: `settings: null` crashed at launch → memory.ts saneMemory 2026-12-10) |
 
 ## 10. Dolina Snów (valley) — E2E-VALLEY
 
@@ -281,14 +281,14 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-LIFE-03 | goodnight | background, return | stays on the goodnight sky (no restart) | M | ⬜ |
 | E2E-LIFE-04 | sunset | lock the phone 1 min | returns asleep owl, night bed resumes softly | D | ⬜ |
 | E2E-LIFE-05 | an incoming call / Siri | — | audio pauses and resumes; app state kept | D | ⬜ |
-| E2E-LIFE-06 | kill mid-evening | relaunch | starts at sunset of the same evening (same offer), memory of asleep animals kept | H | ⬜ |
+| E2E-LIFE-06 | kill mid-evening | relaunch | starts at sunset of the same evening (same offer), memory of asleep animals kept | H | ✅ H `life-kill-relaunch` (killed at a mechanic: sunset again, same offer) |
 
 ## 13. Audio — E2E-AUDIO (as far as testable)
 
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|
 | E2E-AUDIO-01 | DEV `-dobranocAudioTest 1` | launch | every sound loads, every scene plays, levels logged (`[audio-test]`) | H (Metro log) | ⬜ |
-| E2E-AUDIO-02 | scenes | an evening | sunset bed → dusk on wake → story / night (later) → night (ending) → lullaby (goodnight), slow crossfades | D + H (expose `music` scene in the probe) | ⬜ |
+| E2E-AUDIO-02 | scenes | an evening | sunset bed → dusk on wake → story / night (later) → night (ending) → lullaby (goodnight), slow crossfades | D + H (expose `music` scene in the probe) | ✅ H `audio-scenes` (probe `music`: sunset → dusk → story → dusk → night (later story) → night in the ending → lullaby) |
 | E2E-AUDIO-03 | voice line | a recorded line plays | music ducks to 0.12 and comes back (never stays ducked: 20 s safety) | D (needs recorded voices) | ⬜ |
 | E2E-AUDIO-04 | silent switch on | evening | everything silent (follows the mute switch) | D | ⬜ |
 | E2E-AUDIO-05 | another app playing music | open the app | mixes, does not stop the other app | D | ⬜ |
@@ -317,9 +317,9 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-OFF-03 | app.json | — | no permissions requested (no mic, camera, location, tracking; Android no INTERNET-dependent features) | U `offline-privacy.test` (app.json, privacy manifest, expo-audio without mic, Android blocked permissions, no analytics/ads SDKs, generated Info.plist/Manifest) | ✅ U |
 | E2E-STAB-01 | every H/M run | — | `e2e-errors = 0` (console.error, uncaught) | H, M (every flow ends with it) | ✅ H |
 | E2E-STAB-02 | every H/M run | — | no red box / LogBox fatal | H (errors), S | ✅ H |
-| E2E-STAB-03 | 20 evenings back to back (`npm run e2e` loop, different dates) | — | no crash, no memory growth that stalls | H (soak) | ⬜ |
-| E2E-STAB-04 | no GPU (`gpuOk` false) | DEV force | the calm plain-view fallback, grown-ups corner works | S (DEV flag needed) | ⬜ |
-| E2E-PERF-01 | sim, autoplay evening | measure JS/UI frame drops (`useFrameCallback` dt > 50 ms counter in the probe) | ≤ 1 % long frames, no stall > 500 ms (the pick → tap freeze regression) | H (probe `stalls`) | ⬜ |
+| E2E-STAB-03 | 20 evenings back to back (`npm run e2e` loop, different dates) | — | no crash, no memory growth that stalls | H (soak) | ❌ H `soak` (8 evenings in one process, DEV `-dobranocSoak 8`): no errors, no freeze, but the JS heap grows ≈ 35 MB per evening (live 104 → 384 MB, RSS 0.9 → 1.3 GB after 8 evenings); idle on the goodnight sky it stays flat (≈ 44 MB). A leak per story/scene, open: needs a Hermes heap snapshot and a Release-build check |
+| E2E-STAB-04 | no GPU (`gpuOk` false) | DEV force | the calm plain-view fallback, grown-ups corner works | S (DEV flag needed) | ✅ H `gpu-fallback` (DEV `-dobranocNoGpu 1`: `gpu=fallback`, lullaby (fixed: it played the sunset bed), grown-ups route opens) / ⬜ S |
+| E2E-PERF-01 | sim, autoplay evening | measure JS/UI frame drops (`useFrameCallback` dt > 50 ms counter in the probe) | ≤ 1 % long frames, no stall > 500 ms (the pick → tap freeze regression) | H (probe `stalls`) | ✅ H `perf-evening` (0–0.05 % long frames, worst UI frame 42–390 ms) and every suite fails on `stall=` (UI frame > 500 ms or JS blocked > 1.5 s; JS 0.5–1.5 s logged as `jsSlow`: scene mounts in a DEV build take 0.5–0.9 s). A stall while other simulators run or the host load is > 1.5/core is retried once (another agent's `simctl io` froze our frames for 15–30 s) |
 | E2E-PERF-02 | older iPhone / Android mid-range | full evening | smooth enough, low power helps | D | ⬜ |
 | E2E-PERF-03 | cold start | release build | first frame < 2 s, splash fades | D | ⬜ |
 | E2E-REL-01 | release catalog (`__DEV__` false) | — | exactly 17 animals, 33 variants, no Pan Sowa, no stand-ins, all playable | U `release.test` | ✅ |

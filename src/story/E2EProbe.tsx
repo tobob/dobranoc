@@ -51,10 +51,12 @@ function ProbeView() {
   }, []);
   // the JS heap (Hermes), every 10 s
   useEffect(() => {
-    const h = (globalThis as unknown as { HermesInternal?: { getInstrumentedStats?: () => { js_heapSize?: number } } }).HermesInternal;
+    const h = (globalThis as unknown as { HermesInternal?: { getInstrumentedStats?: () => Record<string, number> } }).HermesInternal;
+    const mb = (b: number | undefined) => (b ? Math.round(b / 1e5) / 10 : undefined);
     const sample = () => {
-      const b = h?.getInstrumentedStats?.().js_heapSize;
-      if (b) report({ heap: Math.round(b / 1e5) / 10 });
+      const st = h?.getInstrumentedStats?.();
+      // allocated = live objects after the last collection (what a leak grows); heapSize = what Hermes has reserved
+      if (st) report({ heap: mb(st.js_allocatedBytes), heapSize: `${mb(st.js_heapSize)}/gc${st.js_numGCs ?? '?'}` });
     };
     sample();
     const id = setInterval(sample, 10000);
@@ -73,14 +75,14 @@ function ProbeView() {
     if (dt > worst.get()) worst.set(dt);
   });
   useEffect(() => {
-    const t0 = Date.now();
+    const t0 = performance.now();
     let stalls = 0;
     let slow = 0;
-    let last = Date.now();
+    let last = performance.now();
     let tick = 0;
     const stall = (ms: number, where: string) => report({ stall: `${++stalls}:${Math.round(ms)}ms@${where}` });
     const id = setInterval(() => {
-      const now = Date.now();
+      const now = performance.now();
       const late = now - last - 100;
       last = now;
       if (now - t0 < WARMUP_MS) {

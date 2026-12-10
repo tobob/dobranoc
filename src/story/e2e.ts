@@ -159,8 +159,9 @@ export interface Probe {
   screen?: string;
   /** DEV soak: the evening number in this process */
   soak?: string;
-  /** JS heap (MB, Hermes), sampled every 10 s */
+  /** JS heap (MB, Hermes), sampled every 10 s: allocated (live) and the reserved size with the number of collections */
   heap?: string;
+  heapSize?: string;
   /** frames: `<long frames>/<frames>/<worst dt>ms` every 10 s (UI thread, long = dt > 50 ms); `stall` = one freeze
    * (`<n>:<ms>ms@ui|js`: a UI frame > 500 ms or the JS thread blocked > 1.5 s), `jsSlow` = JS blocked 0.5–1.5 s
    * (E2EProbe.tsx) */
@@ -200,11 +201,12 @@ export function report(patch: Partial<Record<keyof Probe, string | number | bool
 // per line, cleared at every launch): the headless runner (tools/e2e/run.mjs) reads it from the simulator's app
 // container, so a run needs neither Metro's log nor a UI driver
 export const E2E_LOG_KEY = 'dobranoc.e2e.log';
-const t0 = Date.now();
+// (the monotonic clock: the shifted Date jumps a day in the soak test)
+const t0 = performance.now();
 let pending: string[] = [];
 let flushAt: ReturnType<typeof setTimeout> | undefined;
 function keep(line: string) {
-  pending.push(`${Date.now() - t0} ${line}`);
+  pending.push(`${Math.round(performance.now() - t0)} ${line}`);
   if (flushAt) return;
   flushAt = setTimeout(() => {
     flushAt = undefined;

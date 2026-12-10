@@ -99,7 +99,8 @@ const readLog = () => kvRead(LOG_KEY);
 function appRss() {
   try {
     const out = sh('ps', ['-axo', 'rss=,comm=']);
-    const l = out.split('\n').find((x) => /Dobranoczwierzatka\.app\/Dobranoczwierzatka$/.test(x.trim()));
+    // this simulator's app only (another agent's simulator may run the same app)
+    const l = out.split('\n').find((x) => x.includes(`/Devices/${udid}/`) && /Dobranoczwierzatka\.app\/Dobranoczwierzatka$/.test(x.trim()));
     return l ? Math.round(Number(l.trim().split(/\s+/)[0]) / 1024) : undefined;
   } catch {
     return undefined;
