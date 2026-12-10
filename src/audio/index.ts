@@ -20,6 +20,14 @@ import { rand } from '@/engine/seeded';
 import { MUSIC_FILES, MUSIC_SCENES, SFX_FILES } from './files';
 import { getAudioSettings, onAudioSettings, setAudioSettings } from './settings';
 
+/**
+ * DEV builds (the agents' test runs on simulators, Debug + Metro) play silently: Bob heard the simulators he can't see
+ * through the Mac's speakers (2026-12-10). Everything still runs (players, levels, the probe's music scene) — only the
+ * output volume is 0. `-dobranocSound 1` turns the sound back on for a listening check. Release builds are untouched.
+ */
+const DEV_SILENT = __DEV__ && Platform.OS === 'ios' && String(Settings.get('dobranocSound') ?? '') !== '1';
+const out = (v: number) => (DEV_SILENT ? 0 : v);
+
 export { setAudioSettings, useAudioSettings, type AudioSettings } from './settings';
 
 export type SfxName =
@@ -222,7 +230,7 @@ const pitchOf = (file: string) => SFX[file.replace(/-\d+$/, '') as SfxName]?.pit
 function start(v: Voice, volume: number) {
   const p = v.player;
   try {
-    p.volume = volume;
+    p.volume = out(volume);
     p.play();
     const ms = (lengthMs.get(v.file) ?? GUESS_MS) / v.rate + 60;
     v.busyUntil = Date.now() + ms;
@@ -412,7 +420,10 @@ function tick() {
     d.mix = d.target > d.mix ? Math.min(d.target, d.mix + step) : Math.max(d.target, d.mix - step);
     const v = level * Math.sin((d.mix * Math.PI) / 2); // equal-power crossfade
     try {
-      if (Math.abs(d.vol - v) > 0.0005) d.player.volume = d.vol = v;
+      if (Math.abs(d.vol - v) > 0.0005) {
+        d.vol = v;
+        d.player.volume = out(v);
+      }
       if (d.mix <= 0 && d.target === 0 && d.playing) {
         d.player.pause();
         d.playing = false;
