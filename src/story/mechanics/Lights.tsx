@@ -26,6 +26,7 @@ import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine, ENGINE_LINES } from '../text';
 import { rigOf } from '../art/Picture';
 import { useAnswer, useAutoplay } from './common';
+import { Sway } from './Sway';
 import { bodyRect } from './touchParts';
 
 const MAX = 8;
@@ -155,22 +156,23 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   return (
     <>
       {pts.map((p, i) => (
-        <Card
-          key={i}
-          pic={item}
-          x={p.x}
-          y={p.y}
-          size={cell}
-          clock={api.clock}
-          lang={api.lang}
-          delay={i * 80}
-          bare
-          lit={lits[i]}
-          dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
-          glow={(on ? hintAt === i || ans.glow : hintAt === i) && !doneList.includes(i)}
-          to={on && !aloft && doneList.includes(i) ? sky[i] : null}
-          toScale={on && !aloft ? skySize / cell : undefined}
-        />
+        <Sway key={i} i={i} on={aloft}>
+          <Card
+            pic={item}
+            x={p.x}
+            y={p.y}
+            size={cell}
+            clock={api.clock}
+            lang={api.lang}
+            delay={i * 80}
+            bare
+            lit={lits[i]}
+            dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
+            glow={(on ? hintAt === i || ans.glow : hintAt === i) && !doneList.includes(i)}
+            to={on && !aloft && doneList.includes(i) ? sky[i] : null}
+            toScale={on && !aloft ? skySize / cell : undefined}
+          />
+        </Sway>
       ))}
       {ordered
         ? pts.map((p, i) =>

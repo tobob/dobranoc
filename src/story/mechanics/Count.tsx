@@ -17,6 +17,7 @@ import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
 import { rigOf } from '../art/Picture';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
+import { Sway } from './Sway';
 import { bodyRect } from './touchParts';
 import { FenceCount } from './FenceCount';
 import { HandHint, useHint } from '../stage/HandHint';
@@ -94,26 +95,27 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
     <>
       {target && tAt ? <Card key="target" pic={target} x={tAt.x} y={tAt.y} size={tSize} clock={api.clock} lang={api.lang} bare target={{ hover, i: 0 }} /> : null}
       {pts.map((p, i) => (
-        <Card
-          key={`i-${i}`}
-          pic={item}
-          x={p.x}
-          y={p.y}
-          size={cell}
-          clock={api.clock}
-          lang={api.lang}
-          delay={i * 90}
-          bare={aloft || taken.includes(i)}
-          to={taken.includes(i) ? goal : null}
-          toScale={0.35}
-          vanish
-          onTap={() => take(i)}
-          onDrop={(x, y) => dropAt(i, x, y)}
-          zones={tAt ? [goalZone] : undefined}
-          hover={tAt ? hover : undefined}
-          demo={demo(`i-${i}`)}
-          {...feel}
-        />
+        <Sway key={`i-${i}`} i={i} on={aloft && !taken.includes(i)}>
+          <Card
+            pic={item}
+            x={p.x}
+            y={p.y}
+            size={cell}
+            clock={api.clock}
+            lang={api.lang}
+            delay={i * 90}
+            bare={aloft || taken.includes(i)}
+            to={taken.includes(i) ? goal : null}
+            toScale={0.35}
+            vanish
+            onTap={() => take(i)}
+            onDrop={(x, y) => dropAt(i, x, y)}
+            zones={tAt ? [goalZone] : undefined}
+            hover={tAt ? hover : undefined}
+            demo={demo(`i-${i}`)}
+            {...feel}
+          />
+        </Sway>
       ))}
       {nextFree >= 0 && pts[nextFree] ? <HandHint key={`hand-${nextFree}`} show={handShow} from={pts[nextFree]!} to={goal} delay={2200} /> : null}
     </>

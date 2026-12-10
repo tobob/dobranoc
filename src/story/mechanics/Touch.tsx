@@ -28,6 +28,8 @@ import { partSpots, toScreen, type Spot } from './touchParts';
 const MIN_REACH = 46;
 /** a counted touch waits for the hop before the next one counts (ms) */
 const HOP_GAP = 650;
+/** the wiggle plays alone this long before the happy bounce (ms) */
+const WIGGLE_FIRST = 900;
 
 export function Touch({ step, api, onDone }: MechanicProps) {
   const { L } = api;
@@ -100,7 +102,8 @@ export function Touch({ step, api, onDone }: MechanicProps) {
     // the touched part answers: a tail swish, an ear flick, a nose twitch with a tiny sneeze, a wing flap…
     api.verbs.wiggle(part);
     if (n === 1) {
-      ans.right().then(() => api.later(500, onDone));
+      // the touched part answers first; the happy bounce and the line come a moment later, so the wiggle reads
+      api.later(WIGGLE_FIRST, () => ans.right().then(() => api.later(500, onDone)));
       return;
     }
     // counted touches: a hop each, the voice counts
