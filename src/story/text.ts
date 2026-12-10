@@ -18,7 +18,7 @@ export const ENGINE_LINES = {
   sunset: L('sowa.sunset', 'owl', 'Słońce idzie spać. Zwierzątka też są śpiące.', 'The sun is going to bed. The animals are sleepy too.'),
   help: L('sowa.help', 'owl', 'Komu dziś pomożemy zasnąć?', 'Who shall we help to sleep tonight?'),
   next: L('sowa.next', 'owl', 'Kto jeszcze jest śpiący?', 'Who else is sleepy?'),
-  friends: L('sowa.friends', 'owl', 'Jego przyjaciele też są śpiący…', 'Some friends are sleepy too…'),
+  friends: L('sowa.friends', 'owl', 'Przyjaciele też są śpiący…', 'Some friends are sleepy too…'),
   another: L('hint.another', 'owl', 'Hmm… może inny?', 'Hmm… maybe another one?'),
   look: L('hint.look', 'owl', 'Popatrz, coś tu świeci.', 'Look, something is glowing.'),
   yes: L('hint.yes', 'owl', 'Tak!', 'Yes!'),
