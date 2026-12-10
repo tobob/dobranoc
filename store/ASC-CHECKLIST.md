@@ -1,6 +1,7 @@
 # Dobranoc, zwierzątka — App Store Connect: lista do wydania 1.0.0
 
-Stan: 2026-12-10. Bundle ID `com.tobob.dobranoc`, zespół `2WC7QCX72J`, konto EAS `tobobu`. Teksty sklepu:
+Stan: 2026-12-10. Aplikacja w ASC: **https://appstoreconnect.apple.com/apps/6845745393** (ascAppId `6845745393`).
+Bundle ID `com.tobob.dobranoc` (zarejestrowany 2026-12-10), zespół `2WC7QCX72J`, konto EAS `tobobu`. Teksty sklepu:
 `store.config.json` (pl, en-US, en-GB). Decyzje: `docs/REVIEW-1.0.md` (1.0.0, dymki zamiast głosów, Kids „5 i mniej”,
 ekran nie gaśnie w trakcie wieczoru, pod ikoną „Dobranoc”). Kontakt do App Review **nigdy** nie trafia do repo.
 
@@ -13,8 +14,16 @@ ekran nie gaśnie w trakcie wieczoru, pod ikoną „Dobranoc”). Kontakt do App
 | Teksty sklepu, notatka dla App Review (z sekcją KIDS CATEGORY 1.3, bez kontaktu) | `store.config.json` | ✅ w limitach (tytuły ≤ 30, słowa kluczowe ≤ 100, notatka 3475/4000) |
 | Zrzuty iPhone 6,9" i iPad 13", pl i en-US | `store/screenshots/<locale>/<device>/` | ⏳ nie zrobione: czekają na commit drugiego agenta (keep-awake, poprawki treści); narzędzie gotowe: `node tools/store/screenshots.mjs capture|compose --device iphone|ipad --lang pl|en` |
 | Scenariusz App Preview i nagrania dla App Review | `store/app-preview-script.md` | ✅ |
-| Rekord aplikacji w ASC, strony ASC | — | ⏳ nie zrobione: sesja Apple w Chrome wygasła (strona logowania 2026-12-10); nic nie założone |
-| Projekt EAS (`extra.eas.projectId`) i `ascAppId` w `eas.json` | `app.json`, `eas.json`, `studio/apps.json` | ⏳ nie zrobione: `studio link dobranoc` zapisuje do `app.json`, w którym drugi agent ma niezacommitowane zmiany; po jego commicie |
+| App ID w Developer portal | https://developer.apple.com/account/resources/identifiers/list | ✅ `com.tobob.dobranoc` („Dobranoc zwierzatka”, bez capabilities) |
+| Rekord aplikacji w ASC | https://appstoreconnect.apple.com/apps/6845745393 | ✅ iOS, „Dobranoc, zwierzątka”, polski, SKU `dobranoc-ios`, Full Access |
+| App Information: nazwy, podtytuły, polityka (pl, en-US, en-GB), kategorie Education + Entertainment | https://appstoreconnect.apple.com/apps/6845745393/distribution/info | ✅ (iris) |
+| Age Rating: wszystko None/No, Made for Kids 5 and under | App Information → Age Rating | ✅ (iris, jak Kolorowanki); Bob tylko sprawdza |
+| Cena Free, dostępność 174 kraje bez Chin kontynentalnych, nowe kraje automatycznie | https://appstoreconnect.apple.com/apps/6845745393/distribution/pricing | ✅ (iris; decyzja Boba 2026-12-10) |
+| Wersja 1.0.0: opis, słowa kluczowe, tekst promocyjny, support i marketing URL (pl, en-US, en-GB), copyright „2026 tobob”, wydanie automatyczne po akceptacji | https://appstoreconnect.apple.com/apps/6845745393/distribution/ios/version/inflight | ✅ (iris); What's New brak (pierwsza wersja) |
+| Notatka dla App Review (3475/4000, sekcja KIDS CATEGORY), Sign-in required: nie | wersja 1.0.0 → App Review Information | ✅ (iris), **bez kontaktu**: Bob wpisuje |
+| DSA | App Compliance | ✅ ASC pokazuje „non-trader for this app” (dziedziczone z konta); Bob tylko sprawdza |
+| `ascAppId` | `eas.json` → `submit.production.ios.ascAppId`, `studio/apps.json` → `stores.ios_asc_app_id` | ✅ `6845745393` |
+| Projekt EAS (`extra.eas.projectId`) | `app.json`, `studio/apps.json` | ⏳ `studio link dobranoc` zapisuje do `app.json`, w którym drugi agent ma niezacommitowane zmiany; po jego commicie (konieczne przed buildem) |
 
 ## 2. Wartości w App Store Connect (wpisuje Claude przez iris API; tu do wglądu albo do ręcznego wpisania)
 
@@ -31,8 +40,8 @@ ekran nie gaśnie w trakcie wieczoru, pod ikoną „Dobranoc”). Kontakt do App
   & Wellness, Parental Controls), **Made for Kids: Yes, 5 and under** (`kidsAgeBand: FIVE_AND_UNDER`). Wynik: 4+.
 
 **Pricing and Availability:** Price **Free (0,00)**; Availability: wszystkie kraje i regiony **oprócz Chin
-kontynentalnych** (tam potrzebny numer ICP; ta sama zasada co dla pozostałych aplikacji studia). „Make available in new
-countries and regions automatically”: tak.
+kontynentalnych** (tam potrzebny numer ICP; decyzja Boba 2026-12-10). „Make available in new countries and regions
+automatically”: tak.
 
 **Wersja 1.0.0 (iOS App → 1.0 Prepare for Submission)**
 - Version: **1.0.0** (musi się zgadzać z `expo.version` buildu).
@@ -46,20 +55,17 @@ countries and regions automatically”: tak.
 
 ## 3. Co musi zrobić Bob, po kolei
 
-1. **Zaloguj się do App Store Connect w Chrome** (sesja wygasła; Claude nie wpisuje haseł ani kodów 2FA) i daj znać.
-   Claude wtedy zakłada rekord aplikacji (punkt 2), wypełnia strony i wgrywa zrzuty.
-   - Jeśli w oknie „New App” nie ma bundle ID `com.tobob.dobranoc` na liście, trzeba go zarejestrować:
-     https://developer.apple.com/account/resources/identifiers/add/bundleId → **App IDs** → **App** → Description
-     `Dobranoc zwierzatka`, Bundle ID **Explicit** `com.tobob.dobranoc`, bez dodatkowych Capabilities → Continue →
-     Register. (Albo zrobi to EAS przy pierwszym buildzie, po zalogowaniu do Apple w punkcie 9.)
+1. ~~Zaloguj się do App Store Connect~~ ✅ (2026-12-10). Rekord aplikacji i strony z punktu 2 są wypełnione; zrzuty
+   wgra Claude po commicie drugiego agenta.
 2. **Umowy:** Business → Agreements, Tax, and Banking: brak czerwonych banerów do zaakceptowania (darmowym aplikacjom
    wystarcza Free Apps Agreement z umowy programu).
 3. **App Privacy** (App Store → App Privacy → Get Started): „Do you or your third-party partners collect data from
    this app?” → **No, we do not collect data from this app** → Save → **Publish**. Wynik na stronie: „Data Not Collected”.
 4. **Content Rights** (App Information → Content Rights Information): **No, it does not contain, show, or access
    third-party content.** (obrazki z własnej biblioteki Pastelek, muzyka i dźwięki własne, font systemowy).
-5. **DSA** (App Information → App Store Regulations & Permits → Digital Services Act): **not a trader** (konto ma to
-   od 2026-11-16, ale status jest też per aplikacja; bez niego brak dystrybucji w UE).
+5. **DSA** (App Compliance → Digital Services Act): ASC już pokazuje „This developer has identified itself as a
+   non-trader for this app”; tylko sprawdź. Wiersze „Security Assessment” i „AI Generated or Synthetic Content”
+   (China mainland, „Missing Info”) pomiń: Chin nie ma w dostępności. „Regulated Medical Devices”: nie dotyczy.
 6. **Age Rating:** sprawdź, że wszystko jest „None/No” i **Made for Kids → 5 and under** (Claude ustawi; Apple pokaże
    wynik 4+). Pytania o Chiny (Security Assessment, AIGC) pomiń, bo Chin nie ma w dostępności.
 7. **Export compliance:** nic do wpisywania: `ITSAppUsesNonExemptEncryption = false` w Info.plist, więc ASC nie pyta
