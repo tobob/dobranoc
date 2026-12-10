@@ -274,7 +274,9 @@ function animalPose(now: number, a: PoseArgs): Pose {
   curiousTilt(p, now - ctl.tiltAt.get(), parts, at.gx * facing >= 0 ? 1 : -1, act);
   waveHello(p, now - ctl.waveAt.get(), parts, wave.part, wave.lift, act);
   const wg = ctl.wiggle.get();
-  wiggle(p, now - wg.at, parts, wg.part, a.winged, act);
+  // "touch my wing, I'll wave": a touched wing waves goodnight (the waving part is that wing), not a small flutter
+  if (wg.part === 'wing' && (wave.part === 'armL' || wave.part === 'armR')) waveHello(p, now - wg.at, parts, wave.part, wave.lift, act);
+  else wiggle(p, now - wg.at, parts, wg.part, a.winged, act);
   const thinkL = now - ctl.thinkAt.get();
   v.think = Math.max(v.think, moodEnvelope(thinkL, 1.8));
   thinkHmm(p, thinkL, parts, 1, act);

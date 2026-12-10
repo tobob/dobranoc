@@ -35,6 +35,7 @@ import {
   type Rig,
   type RigNode,
   type RigShape,
+  type WingK,
 } from './rig';
 
 const INK = '#4B4453';
@@ -65,12 +66,15 @@ type Ctx = {
   hide: Set<string>;
   /** the eyes have ink rings (owl): joy closes the lids over them instead of hiding them */
   ringed: boolean;
+  /** a wing that turns at its shoulder joint and opens bigger as it rises (anchors `wing`) */
+  wingK?: WingK;
 };
 
 /** the anchors Character needs from src/art/anchors.ts (kept structural: the engine does not import app data) */
 export interface CharacterAnchors {
   pivots?: Partial<Record<PartName, [number, number]>>;
   headK?: number;
+  wing?: WingK;
 }
 
 function ShapeView({ s }: { s: RigShape }) {
@@ -142,7 +146,7 @@ function NodeView({ node, ctx, beforeHead, overHead }: { node: RigNode; ctx: Ctx
 }
 
 function PartView({ node, ctx, children }: { node: RigNode; ctx: Ctx; children: ReactNode }) {
-  const { pose, eyeK, winged, faceAt, bodyAt, joints } = ctx;
+  const { pose, eyeK, winged, faceAt, bodyAt, joints, wingK } = ctx;
   const part = node.part!;
   const box = node.box!;
   const side = node.side;
@@ -153,7 +157,7 @@ function PartView({ node, ctx, children }: { node: RigNode; ctx: Ctx; children: 
   const beaky = useMemo(() => part === 'mouth' && hasPart({ items: node.items }, 'beakTop'), [part, node]);
   const transform = useDerivedValue(() => {
     const p = pose.value;
-    const t = beaky ? [] : partTransform(part, box, p.parts, p.face, eyeK, false, undefined, winged, lids, pivot);
+    const t = beaky ? [] : partTransform(part, box, p.parts, p.face, eyeK, false, undefined, winged, lids, pivot, wingK);
     if (!head || !p.parts.head) return t;
     const a = (p.parts.head * head[2] * Math.PI) / 180;
     return [{ translateX: head[0] }, { translateY: head[1] }, { rotate: a }, { translateX: -head[0] }, { translateY: -head[1] }, ...t];
@@ -370,8 +374,8 @@ export function Character({
   const hidden = useMemo(() => new Set(hideKey ? hideKey.split(',') : []), [hideKey]);
   const ringed = useMemo(() => !!lids && [...lids.values()].some((ls) => ls.some((l) => l.eyeball)), [lids]);
   const ctx = useMemo(
-    () => ({ pose, eyeK, winged, lids, faceAt, bodyAt, joints, followHead, hide: hidden, ringed }),
-    [pose, eyeK, winged, lids, faceAt, bodyAt, joints, followHead, hidden, ringed],
+    () => ({ pose, eyeK, winged, lids, faceAt, bodyAt, joints, followHead, hide: hidden, ringed, wingK: anchors?.wing }),
+    [pose, eyeK, winged, lids, faceAt, bodyAt, joints, followHead, hidden, ringed, anchors?.wing],
   );
   const transform = useDerivedValue(() => {
     const p = pose.value;

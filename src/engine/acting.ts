@@ -437,6 +437,8 @@ export function travel(s: Pose, local: number, dur: number, dx: number, arrive: 
     s.parts.tipR = (s.parts.tipR ?? 0) - 18 * wTip * env;
     // the wing reaches out on the downstroke and gathers on the upstroke
     s.parts.flap = Math.max(s.parts.flap, (0.12 + 0.12 * Math.cos(ph)) * burst * env);
+    // the wings are held wide open the whole flight (a wing with a shoulder opens big, rig.ts WingK)
+    s.parts.spread = Math.max(s.parts.spread ?? 0, env);
     s.y -= s.size * 0.9 * lift * lift;
     s.y += w * s.size * 0.028 * env - glide * s.size * 0.01 * env;
     squash(s, -0.03 * w * env);

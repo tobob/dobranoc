@@ -144,6 +144,16 @@ function rotateAt(deg: number, cx: number, cy: number): Transforms3d {
   return [{ translateX: cx }, { translateY: cy }, { rotate: (deg * Math.PI) / 180 }, { translateX: -cx }, { translateY: -cy }];
 }
 
+/**
+ * A wing with a shoulder (anchors `wing`, app 2026-12-10, Bob: Pan Sowa's wing must wave clearly and open bigger
+ * when he spreads it): the wing turns at its anchored joint up to `turn` degrees and grows from that joint as it
+ * rises, up to 1 + `grow` times its size when fully raised (a folded wing opening out).
+ */
+export interface WingK {
+  turn: number;
+  grow: number;
+}
+
 /** A wing beat (Parts.flap 0…1): the wing folds towards its root along its own length and swings out a little. */
 function wingBeat(b: Box, flap: number): Transforms3d {
   'worklet';
@@ -180,6 +190,8 @@ export function partTransform(
    * arms, legs and tails the joint they turn round [x, y, 1], for the head [x, y, share of the turn] (anchors.ts)
    */
   pivot?: [number, number, number],
+  /** app: a wing that turns at its shoulder (`pivot`) and opens bigger as it rises */
+  wingK?: WingK,
 ): Transforms3d {
   'worklet';
   const cx = b.x + b.width / 2;
@@ -226,7 +238,18 @@ export function partTransform(
     case 'armR': {
       const a = v[part];
       let t: Transforms3d = [];
-      if (winged && (part === 'armL' || part === 'armR')) {
+      if (winged && wingK && pivot && (part === 'armL' || part === 'armR')) {
+        // in flight the wing is held wide open (spread) and beats from there; a flutter (flap) opens it a little
+        // instead of folding it
+        const out = part === 'armL' ? 1 : -1;
+        const open = 75 * Math.max(0, v.spread ?? 0) + 60 * Math.max(0, v.flap);
+        const turn = Math.max(-wingK.turn, Math.min(wingK.turn, a + out * open));
+        if (turn) {
+          const g = 1 + wingK.grow * Math.min(1, (1.6 * Math.abs(turn)) / wingK.turn);
+          t = rotateAt(turn, pivot[0], pivot[1]).concat(scaleAt(pivot[0], pivot[1], g, g));
+        }
+        return t;
+      } else if (winged && (part === 'armL' || part === 'armR')) {
         const w = wing ?? b;
         const rx = Math.min(w.x + w.width, Math.max(w.x, WING_BODY[0]));
         const ry = Math.min(w.y + w.height, Math.max(w.y, WING_BODY[1]));

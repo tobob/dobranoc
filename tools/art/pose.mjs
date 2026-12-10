@@ -152,6 +152,10 @@ function frames(cover) {
     F.push(['wave across', 61.25, (c) => { if (c.waveAt) c.waveAt.value = 60; }]);
   }
   for (const [i, part] of ['tail', 'ear', 'nose', 'wing'].entries()) F.push([`touch ${part}`, 90 + i * 5 + 0.15, (c) => { c.wiggle.value = { at: 90 + i * 5, part }; }]);
+  // a touched wing waves (StoryAnimal): mid-wave, a second in
+  F.push(['touch wing 1s', 95 + 1.1, (c) => { c.wiggle.value = { at: 95, part: 'wing' }; }]);
+  // flight (birds): wings down, up and the glide, landing from a short hop in the air
+  for (const [label, dt] of [['fly beat', 0.9], ['fly beat 2', 1.1], ['fly glide', 1.6]]) F.push([label, 110 + dt, (c) => { c.trip.value = { at: 110, arrive: 1, left: 25, right: 25 }; }]);
   F.push(['extreme +', 70, (c) => { c.__extreme = 1; }]);
   F.push(['extreme −', 70, (c) => { c.__extreme = -1; }]);
   if (cover) {

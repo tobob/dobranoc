@@ -39,6 +39,8 @@ export interface Parts {
   sad: number;
   dizzy?: number;
   dizzyT?: number;
+  /** app addition: wings held open in flight, 0 … 1 (a wing with a shoulder, anchors `wing`, spreads out and grows) */
+  spread?: number;
   /** app addition: fast asleep — the eyes are drawn as closed arcs ‿ (face.ts sleepArc) instead of a squashed blink */
   asleep?: number;
   /** app addition (`pk-ear-*`): degrees, positive = drooping outwards, negative = perked up */

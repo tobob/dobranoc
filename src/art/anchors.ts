@@ -51,6 +51,9 @@ export interface RigAnchors {
   neck?: NeckAnchor;
   lap?: { x: number; y: number; size: number; rot?: number; top?: boolean };
   hide?: Partial<Record<'scarf' | 'blanket', string[]>>;
+  /** a bird's wing that turns at its shoulder (pivots armL/armR) up to `turn` degrees and opens bigger as it rises
+   * (1 + `grow` times when fully raised): waves and flight show a big open wing, not a flap against the body */
+  wing?: { turn: number; grow: number };
 }
 
 /** the blanket box every picture had before (the sheep prototype): centre (50, 74), 86 × 40 */
@@ -92,7 +95,9 @@ export const ANCHORS: Record<string, RigAnchors> = {
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
   koala: { nose: [50, 51], pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
   kangur: { nose: [50, 35], pivots: { tail: [64, 70], armL: [34, 56], armR: [66, 56] }, wave: { part: 'armR', lift: 100 } },
-  owl: { nose: [50, 56], wave: { part: 'armR', lift: 28 } },
+  // Bob 2026-12-10: touching his wing makes him wave (StoryAnimal: a `wing` wiggle is the wave), clearly, from the
+  // shoulder, and an open wing is bigger than the folded one
+  owl: { nose: [50, 56], pivots: { armL: [22, 52], armR: [78, 52] }, wave: { part: 'armR', lift: 100 }, wing: { turn: 130, grow: 0.4 } },
 };
 
 /**
