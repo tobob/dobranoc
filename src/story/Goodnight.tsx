@@ -13,7 +13,7 @@
  * dark (the same timing as before: `dimAt` / `dimDur`).
  */
 import { Canvas, Group, RadialGradient, Rect, vec } from 'react-native-skia';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,7 +40,11 @@ import { useSpeech } from './voice';
 const G = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 56, dimDur: 30 };
 export const GOODNIGHT = { ...(Object.fromEntries(Object.entries(G).map(([k, v]) => [k, fast(v * 1000) / 1000])) as typeof G), dimTo: 0.86 } as const;
 
-/** `onDim`: the screen has sunk to dark (the evening is over; DEV soak starts the next one from here) */
+// called from worklets (the sky's twinkles and falling stars): module-level, so native code never holds this screen (jsCall.ts)
+const twinkle = () => sfx('star', { volume: 0.5 });
+const fall = () => sfx('shooting-star');
+
+/** `onDim`: the screen has sunk to dark (the evening is over: the screen may sleep; DEV soak starts the next one from here) */
 export function Goodnight({ clock, night, palette, onDim, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; onDim?: () => void; children?: React.ReactNode }) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
@@ -105,8 +109,6 @@ export function Goodnight({ clock, night, palette, onDim, children }: { clock: S
   const groundT = useDerivedValue(() => [{ translateY: lift.get() * LIFT.ground * height }]);
   const layout = { width, height, horizon: height * 0.55, ground: owl.feet - size * 0.08 };
   const emitters: Emitter[] = useMemo(() => [{ id: 'ff', type: 'fireflies', start: 0, dur: 1e6, rate: 1.2, area: { x: 0, y: height * 0.45, w: width, h: height * 0.45 } }], [width, height]);
-  const twinkle = useCallback(() => sfx('star', { volume: 0.5 }), []);
-  const fall = useCallback(() => sfx('shooting-star'), []);
   return (
     <View style={styles.root}>
       <Canvas style={StyleSheet.absoluteFill}>

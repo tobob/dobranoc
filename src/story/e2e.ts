@@ -18,6 +18,10 @@
  *   -dobranocSoak 5         after the goodnight sky has dimmed, the next day's evening starts in the same process,
  *                           that many evenings in all (the soak test: errors, memory, stalls over a long session)
  *   -dobranocAutoOrder wrong   the autoplay of ordered stars (the stars ending) touches the last star first
+ *   -dobranocNoDevTools 1   switch React DevTools' commit hooks off (the soak test): in a DEV build its backend keeps
+ *                           every Skia node it has ever seen (react-devtools-core publicInstanceToDevToolsInstanceMap
+ *                           never sees a Skia canvas's nodes unmount), ≈ 25 MB of JS heap per evening that a release
+ *                           build (no DevTools hook) never has; the soak measures the app, not the DEV tooling
  *
  * The other DEV arguments (autoplay, one story, an ending, the release set…) are listed in src/app/index.tsx.
  */
@@ -65,6 +69,12 @@ export const DEV_SOAK: number = (() => {
 })();
 /** DEV: the autoplay of ordered lights touches a wrong one first (mechanics/Lights.tsx) */
 export const DEV_AUTO_WRONG_ORDER = devArg('dobranocAutoOrder') === 'wrong';
+/** DEV soak: React DevTools' commit hooks off (see the header); before the first render, so nothing is tracked */
+export const DEV_NO_DEVTOOLS = on(devArg('dobranocNoDevTools'));
+if (DEV_NO_DEVTOOLS) {
+  const hook = (globalThis as { __REACT_DEVTOOLS_GLOBAL_HOOK__?: Record<string, unknown> }).__REACT_DEVTOOLS_GLOBAL_HOOK__;
+  if (hook) for (const k of ['onCommitFiberRoot', 'onCommitFiberUnmount', 'onPostCommitFiberRoot']) hook[k] = () => {};
+}
 
 // ── a fixed clock: -dobranocDate (and -dobranocTime) ──────────────────────────────────────────────────────────
 // Shifts Date (new Date(), Date.now()) by a constant offset, so time still runs; frame timestamps (Reanimated) and
@@ -155,6 +165,8 @@ export interface Probe {
   music?: string;
   /** gpu: ok | fallback (the plain-view night) */
   gpu?: string;
+  /** keep: 1 while the screen is kept on (the evening, from waking Pan Sowa to the dimmed goodnight sky), else 0 */
+  keep?: string;
   /** the route on screen (/, /valley, /grown-ups) */
   screen?: string;
   /** DEV soak: the evening number in this process */
@@ -253,7 +265,7 @@ if (E2E) {
   } catch {
     // no store: the probe on screen still works
   }
-  keep(`launch run=${devArg('dobranocRun') ?? '-'} date=${DEV_DATE ?? '-'} fast=${FAST}`);
+  keep(`launch run=${devArg('dobranocRun') ?? '-'} date=${DEV_DATE ?? '-'} fast=${FAST}${DEV_NO_DEVTOOLS ? ' devtools=off' : ''}`);
   // LogBox toasts would sit over the cards; the probe counts errors instead (flows assert e2e-errors = 0)
   LogBox.ignoreAllLogs(true);
   let errors = 0;

@@ -30,6 +30,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { ACCENTS, FONT, INK, RADIUS, TOUCH_2CM } from '@/constants/ui';
+import { callJs, useJsCall } from '@/engine/jsCall';
 import type { Lang } from '@/i18n';
 
 import { hasDrawing, Picture } from '../art/Picture';
@@ -220,6 +221,9 @@ export function Card(p: CardProps) {
   );
 
   const slop = Math.max(0, Math.ceil((TOUCH_2CM - size) / 2));
+  // (never a closure of this card inside a worklet: it would keep the card and the whole stage in memory, jsCall.ts)
+  const liftedId = useJsCall(lifted);
+  const droppedId = useJsCall(dropped);
   const pan = usePanGesture({
     enabled: !!p.onDrop && !p.to,
     minDistance: 6,
@@ -229,7 +233,7 @@ export function Card(p: CardProps) {
       oy.set(dy.get());
       active.set(1);
       lift.set(withSpring(1, LIFT));
-      scheduleOnRN(lifted);
+      scheduleOnRN(callJs, liftedId);
     },
     onUpdate: (e) => {
       dx.set(ox.get() + e.translationX);
@@ -249,14 +253,15 @@ export function Card(p: CardProps) {
       if (!active.get()) return;
       active.set(0);
       if (hover) hover.set(-1);
-      scheduleOnRN(dropped, e.absoluteX, e.absoluteY);
+      scheduleOnRN(callJs, droppedId, e.absoluteX, e.absoluteY);
     },
   });
   const tapped = () => {
     sfx('tap');
     latest.current.onTap?.();
   };
-  const tap = useTapGesture({ enabled: !!p.onTap && !p.to, hitSlop: slop, onActivate: () => scheduleOnRN(tapped) });
+  const tappedId = useJsCall(tapped);
+  const tap = useTapGesture({ enabled: !!p.onTap && !p.to, hitSlop: slop, onActivate: () => scheduleOnRN(callJs, tappedId) });
   const gesture = useExclusiveGestures(pan, tap);
 
   const style = useAnimatedStyle(() => {

@@ -18,6 +18,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { FONT } from '@/constants/ui';
+import { callJs, useJsCall } from '@/engine/jsCall';
 import { translate } from '@/i18n';
 
 import { Card } from '../stage/Card';
@@ -151,8 +152,9 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     toggle(best);
   };
   // a touch lights the star under the finger at once (tap), and sweeping across lights every star it passes
-  const pan = usePanGesture({ minDistance: 4, onActivate: (e) => scheduleOnRN(at, e.x, e.y), onUpdate: (e) => scheduleOnRN(at, e.x, e.y) });
-  const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(at, e.x, e.y) });
+  const atId = useJsCall(at);
+  const pan = usePanGesture({ minDistance: 4, onActivate: (e) => scheduleOnRN(callJs, atId, e.x, e.y), onUpdate: (e) => scheduleOnRN(callJs, atId, e.x, e.y) });
+  const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(callJs, atId, e.x, e.y) });
   const gesture = useExclusiveGestures(pan, tap);
 
   useAutoplay(api, () => [

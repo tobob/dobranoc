@@ -146,6 +146,7 @@ describe('a release build ignores the DEV launch arguments (E2E-REL-02, code)', 
         expect(e2e.E2E).toBe(false);
         expect(e2e.FAST).toBe(1);
         expect(e2e.DEV_LAMBS).toBeUndefined();
+        expect(e2e.DEV_NO_DEVTOOLS).toBe(false);
         expect(e2e.DEV_DATE).toBeUndefined();
         expect(globalThis.Date).toBe(realDate);
         const rel = require('@/story/release') as typeof import('@/story/release');

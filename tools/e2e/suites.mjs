@@ -394,7 +394,8 @@ const MORE = [
     timeout: 1500,
     launches: [
       {
-        args: { ...evening(), dobranocSoak: '8' },
+        // React DevTools off: in DEV its backend keeps every Skia node it has seen (src/story/e2e.ts), a release has no DevTools
+        args: { ...evening(), dobranocSoak: '8', dobranocNoDevTools: '1' },
         expect: [...[1, 2, 3, 4, 5, 6, 7, 8].map((k) => `soak=${k}/8`), 'night=dim'],
         check: ({ lines, rss }) => {
           // the JS heap at each evening's start (after the first) and the app's resident memory
@@ -440,7 +441,7 @@ export const SUITES = [
   },
   {
     id: 'evening-short',
-    title: 'a whole short evening, auto-played: 2 animals → sheep (3 lambs) → goodnight sky dims (E2E-EVE-01, E2E-END-01, E2E-GN-01)',
+    title: 'a whole short evening, auto-played: 2 animals → sheep (3 lambs) → goodnight sky dims; the screen kept on from waking Pan Sowa to the dim (E2E-EVE-01, E2E-END-01, E2E-GN-01, E2E-LIFE-07)',
     timeout: 300,
     launches: [
       {
@@ -456,7 +457,17 @@ export const SUITES = [
           'phase=ending.*ending=sheep.*lambs=3|phase=ending.*lambs=3',
           'phase=goodnight',
           'night=dim',
+          // the screen may sleep again once the goodnight sky has sunk to dark
+          'keep=0',
         ],
+        // the screen is kept on through the evening (from waking Pan Sowa), never on the sunset screen before that
+        check: ({ lines }) => {
+          const on = lines.findIndex((l) => /keep=1/.test(l));
+          const woke = lines.findIndex((l) => /sowa=awake/.test(l));
+          if (on < 0) return 'the screen was never kept on';
+          if (woke < 0 || on < woke) return 'the screen was kept on before Pan Sowa woke';
+          return undefined;
+        },
       },
     ],
   },

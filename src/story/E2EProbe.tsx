@@ -18,7 +18,7 @@ import { useLang } from '@/i18n';
 
 import { E2E, report, useProbe, type Probe } from './e2e';
 
-const FIELDS: (keyof Probe)[] = ['phase', 'sowa', 'options', 'by', 'story', 'done', 'stage', 'step', 'answer', 'wrong', 'tries', 'glow', 'hand', 'busy', 'count', 'landed', 'ending', 'lambs', 'lit', 'litSkip', 'night', 'music', 'lang', 'screen', 'gpu', 'date', 'perf', 'stall', 'errors', 'lastError'];
+const FIELDS: (keyof Probe)[] = ['phase', 'sowa', 'options', 'by', 'story', 'done', 'stage', 'step', 'answer', 'wrong', 'tries', 'glow', 'hand', 'busy', 'count', 'landed', 'ending', 'lambs', 'lit', 'litSkip', 'night', 'music', 'lang', 'screen', 'gpu', 'keep', 'date', 'perf', 'stall', 'errors', 'lastError'];
 
 /**
  * A UI frame later than this is a freeze the child sees (animations stop). The JS thread may be busy longer while the

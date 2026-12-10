@@ -16,6 +16,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { CREAM } from '@/constants/ui';
+import { callJs, useJsCall } from '@/engine/jsCall';
 import { translate } from '@/i18n';
 
 import { rigOf } from '../art/Picture';
@@ -114,7 +115,8 @@ export function Touch({ step, api, onDone }: MechanicProps) {
     if (c >= n) say.then(() => ans.right()).then(() => api.later(500, onDone));
   };
 
-  const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(touch, e.absoluteX, e.absoluteY) });
+  const touchId = useJsCall(touch);
+  const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(callJs, touchId, e.absoluteX, e.absoluteY) });
 
   // DEV autoplay: one gentle miss beside the animal (the ring and the hand show), then the part itself
   useAutoplay(api, () => {

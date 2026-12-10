@@ -10,6 +10,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';
 import { RADIUS } from '@/constants/ui';
+import { callJs, useJsCall } from '@/engine/jsCall';
 import { translate } from '@/i18n';
 
 import { tapHaptic, type MechanicProps } from '../stage/api';
@@ -46,6 +47,7 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
     } else api.verbs.joy();
   };
 
+  const strokeId = useJsCall(stroke);
   const pan = usePanGesture({
     minDistance: 6,
     onActivate: () => dist.set(0),
@@ -53,11 +55,11 @@ export function Stroke({ step, api, onDone }: MechanicProps) {
       dist.set(dist.get() + Math.hypot(e.changeX, e.changeY));
       if (dist.get() > a.size * 0.4) {
         dist.set(0);
-        scheduleOnRN(stroke, e.absoluteX, e.absoluteY);
+        scheduleOnRN(callJs, strokeId, e.absoluteX, e.absoluteY);
       }
     },
   });
-  const tap = useTapGesture({ onActivate: (e) => scheduleOnRN(stroke, e.absoluteX, e.absoluteY) });
+  const tap = useTapGesture({ onActivate: (e) => scheduleOnRN(callJs, strokeId, e.absoluteX, e.absoluteY) });
   const gesture = useExclusiveGestures(pan, tap);
   const hintStyle = useAnimatedStyle(() => ({ opacity: hint.get() * 0.8 }));
 
