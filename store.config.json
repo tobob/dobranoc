@@ -1,0 +1,113 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "copyright": "2026 tobob",
+    "categories": [
+      "EDUCATION",
+      "ENTERTAINMENT"
+    ],
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "NONE",
+      "gamblingSimulated": "NONE",
+      "gunsOrOtherWeapons": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "medicalOrTreatmentInformation": "NONE",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "advertising": false,
+      "ageAssurance": false,
+      "gambling": false,
+      "healthOrWellnessTopics": false,
+      "lootBox": false,
+      "messagingAndChat": false,
+      "parentalControls": false,
+      "unrestrictedWebAccess": false,
+      "userGeneratedContent": false,
+      "kidsAgeBand": "FIVE_AND_UNDER",
+      "ageRatingOverride": "NONE",
+      "ageRatingOverrideV2": "NONE",
+      "koreaAgeRatingOverride": "NONE",
+      "developerAgeRatingInfoUrl": null
+    },
+    "release": {
+      "automaticRelease": true
+    },
+    "review": {
+      "demoRequired": false,
+      "notes": "SCREEN RECORDING (to be attached): physical iPhone, latest iOS, from app launch: waking Mr Owl, choosing an animal, its mini-games, falling asleep, the ending, the goodnight sky, the parental gate and the grown-ups' area.\n\nPURPOSE AND AUDIENCE\nA calm bedtime wind-down for children aged 2-6, played together with a parent in bed (about 6 or 10 minutes). Mr Owl asks the child to help sleepy animals go to bed; each animal has one simple game (tap or drag) and one true fact about how it sleeps; the evening ends with counting sheep or lighting stars and a calm night sky. Made for Kids (5 and under). Free: no in-app purchases, ads, accounts or data collection. The app makes no network requests and asks for no permissions.\n\nNO LOGIN NEEDED. HOW TO TEST\n1. Launch: Mr Owl dozes at sunset. Tap him (a line under him says so).\n2. He offers 2-3 animal cards. Tap one (or drag it).\n3. The animal's short story plays. Its lines appear as speech bubbles (this version has no recorded voices; a parent reads them aloud). Do what it asks: tuck it in, stroke it, count, find who is hiding, light the stars. Every game works by tap and by drag. There is no wrong answer: after two tries the right one glows and a small hand shows it.\n4. The animal yawns and falls asleep (about 25-35 s; a tap moves on). Its friends are offered next.\n5. After 2 animals (default \"Short\"; \"Long\" = 4, in the grown-ups' area) comes counting sheep with Edyta or lighting stars, then the goodnight sky. The screen slowly dims: the evening is over on purpose, there is no \"play again\".\n6. To play another evening, close the app in the app switcher and open it again (tonight's animals stay asleep, others are offered), or open it the next day.\nThe moon button (top right, only at the start of an evening) opens \"Dolina Snow\" (the Valley of Dreams), a map of the animals; tapping one starts it next.\n\nPARENTAL GATE AND GROWN-UPS' AREA\n- Tap the three dots in the top-left corner.\n- Press and HOLD the button for 3 seconds, lift the finger, then answer a multiplication written in words (e.g. \"How much is seven times four?\") by tapping one of 4 numbers; random each time. A wrong answer or Cancel returns to the evening.\n- Inside: what we learned tonight (facts and skills), language (automatic, Polski, English), evening length, tilt motion, low-power mode, music and sound effects, start over, how it works, about and privacy. There are no links out of the app.\n\nAUDIO AND MOTION\nOur own synthesised music and sounds. Nothing plays before the first touch except a very quiet night ambience on the start screen. Ambient audio session: follows the silent switch, mixes with other audio, stops in the background; no microphone, no background audio. \"Move with tilt\" reads the motion sensor for a slight parallax while the app is open; no permission is needed, nothing is stored, and it is off with Reduce Motion.\n\nEXTERNAL SERVICES, REGIONS, REGULATION\nNo third-party services, SDKs, analytics or payments; the app contacts no server. Same in every region (the UI is in Polish or English); not a regulated industry.\n\nKIDS CATEGORY (GUIDELINE 1.3)\n- Third-party analytics: none (no analytics of any kind).\n- Third-party advertising: none.\n- Data shared with third parties: none; the app sends nothing and has no links out of the app.\n- Other user/device data: nothing leaves the device; the settings and the animals met are stored only on the device; no accounts, IDs or IDFA. App Privacy: Data Not Collected."
+    },
+    "info": {
+      "pl": {
+        "title": "Dobranoc, zwierzątka",
+        "subtitle": "Spokojny rytuał przed snem",
+        "description": "Dobranoc, zwierzątka to spokojny wieczorny rytuał dla dzieci w wieku od 2 do 6 lat.\n\nO zachodzie słońca budzi się Pan Sowa i prosi dziecko o pomoc: zwierzątka są śpiące i trzeba je położyć spać. Każde ma jedną prostą rzecz do zrobienia i jeden prawdziwy fakt o tym, jak śpi. Owca Edyta dostaje kocyk w kolorze, który wybierze dziecko, jeżyk dostaje listki na kołderkę, pszczółki wracają do ula, a lis polarny przykrywa nosek puszystym ogonem. Po każdym zwierzątku robi się trochę ciemniej i ciszej. Na koniec liczycie owieczki z owcą Edytą albo zapalacie gwiazdki, a aplikacja sama zasypia pod spokojnym nocnym niebem.\n\nCO JEST W ŚRODKU\n• 16 zwierzątek i bałwanek z sześciu krain: zagroda, las, łąka, zimowe wzgórze, morze i daleka podróż.\n• Proste zabawy jednym palcem: otulanie kocykiem, głaskanie, liczenie, szukanie, kto się schował, zapalanie światełek. Działa stuknięcie i przeciąganie.\n• Prawdziwe fakty o śnie zwierząt, sprawdzone w źródłach.\n• Dolina Snów: mapka, na której śpią zwierzątka, którym dziecko już pomogło.\n• Własna, spokojna muzyka i kołysanka, trochę inna każdego wieczoru.\n\nSPOKOJNIE, BEZ POŚPIECHU\nWieczór trwa około 6 albo 10 minut i zawsze ma koniec. Nie ma punktów, nagród, serii ani pytania „jeszcze raz?”. Nie da się nic zrobić źle: po dwóch próbach właściwa odpowiedź delikatnie się świeci. Z każdym zwierzątkiem świat robi się ciemniejszy, cichszy i wolniejszy.\n\nDLA RODZICÓW\n• Za darmo, bez reklam i bez zakupów w aplikacji.\n• Działa całkowicie offline i nie zbiera żadnych danych.\n• Na razie Pan Sowa i zwierzątka mówią w dymkach z tekstem. Najlepiej czytać je dziecku na głos.\n• Ustawienia są za bramką rodzicielską: krótki albo długi wieczór, muzyka i odgłosy, język (polski albo angielski), oszczędny tryb. Tam też zobaczysz, czego dziecko dowiedziało się dziś wieczorem.\n\nPostacie i obrazki pochodzą z Pastelek, darmowej biblioteki łagodnych ilustracji dla małych dzieci.\nDobranoc, zwierzątka to aplikacja open source: github.com/tobob/dobranoc",
+        "keywords": [
+          "usypianka",
+          "sen",
+          "wieczór",
+          "zasypianie",
+          "kołysanka",
+          "zwierzęta",
+          "przedszkolak",
+          "owieczki",
+          "sowa",
+          "pastelki"
+        ],
+        "promoText": "Spokojny wieczorny rytuał dla dzieci od 2 do 6 lat. Pan Sowa i dziecko usypiają zwierzątka, a potem aplikacja sama zasypia. Bez reklam i bez zbierania danych.",
+        "supportUrl": "https://tobob.github.io/dobranoc-site/",
+        "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/privacy/",
+        "marketingUrl": "https://pastelki.club/pl/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+      },
+      "en-US": {
+        "title": "Dobranoc – Goodnight Animals",
+        "subtitle": "A calm bedtime ritual for kids",
+        "description": "Dobranoc, zwierzątka (Goodnight, little animals) is a calm bedtime ritual for children aged 2 to 6.\n\nAt sunset Mr Owl wakes up and asks your child for help: the animals are sleepy and need to go to bed. Each one has one simple thing to do and one true fact about how it sleeps. Edyta the sheep gets a blanket in the color your child picks, the hedgehog gets leaves for a quilt, the bees fly home to their hive, and the Arctic fox covers its nose with its fluffy tail. After every animal the world gets a little darker and quieter. At the end you count sheep with Edyta or light the stars, and the app falls asleep under a calm night sky.\n\nWHAT'S INSIDE\n• 16 animals and a snowman from six lands: the farm, the forest, the meadow, a winter hill, the sea and far away.\n• Simple one-finger games: tucking in, stroking, counting, finding, who is hiding, lighting little lights. Tap or drag, both work.\n• True facts about how animals sleep, checked against sources.\n• The Valley of Dreams: a little map where the animals your child has helped are asleep.\n• Our own calm music and lullaby, a little different every evening.\n\nCALM BY DESIGN\nAn evening takes about 6 or 10 minutes and always ends. No scores, no rewards, no streaks and no \"play again?\". There is no wrong answer: after two tries the right one glows softly. With every animal the world gets darker, quieter and slower.\n\nFOR PARENTS\n• Free, with no ads and no in-app purchases.\n• Works fully offline and collects no data.\n• For now Mr Owl and the animals speak in speech bubbles. They are best read aloud to your child.\n• Settings are behind a parental gate: a short or long evening, music and sound effects, language (Polish or English), low-power mode. There you can also see what your child learned tonight.\n\nThe characters and pictures come from Pastelki, a free library of gentle illustrations for small children.\nDobranoc, zwierzątka is open source: github.com/tobob/dobranoc",
+        "keywords": [
+          "bedtime",
+          "sleep",
+          "goodnight",
+          "lullaby",
+          "toddler",
+          "preschool",
+          "animals",
+          "calm",
+          "routine",
+          "sheep",
+          "owl"
+        ],
+        "promoText": "A calm bedtime ritual for children aged 2 to 6. Mr Owl and your child put sleepy animals to bed, then the app falls asleep too. No ads, and no data collected.",
+        "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
+        "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
+        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+      },
+      "en-GB": {
+        "title": "Dobranoc – Goodnight Animals",
+        "subtitle": "A calm bedtime ritual for kids",
+        "description": "Dobranoc, zwierzątka (Goodnight, little animals) is a calm bedtime ritual for children aged 2 to 6.\n\nAt sunset Mr Owl wakes up and asks your child for help: the animals are sleepy and need to go to bed. Each one has one simple thing to do and one true fact about how it sleeps. Edyta the sheep gets a blanket in the colour your child picks, the hedgehog gets leaves for a quilt, the bees fly home to their hive, and the Arctic fox covers its nose with its fluffy tail. After every animal the world gets a little darker and quieter. At the end you count sheep with Edyta or light the stars, and the app falls asleep under a calm night sky.\n\nWHAT'S INSIDE\n• 16 animals and a snowman from six lands: the farm, the forest, the meadow, a winter hill, the sea and far away.\n• Simple one-finger games: tucking in, stroking, counting, finding, who is hiding, lighting little lights. Tap or drag, both work.\n• True facts about how animals sleep, checked against sources.\n• The Valley of Dreams: a little map where the animals your child has helped are asleep.\n• Our own calm music and lullaby, a little different every evening.\n\nCALM BY DESIGN\nAn evening takes about 6 or 10 minutes and always ends. No scores, no rewards, no streaks and no \"play again?\". There is no wrong answer: after two tries the right one glows softly. With every animal the world gets darker, quieter and slower.\n\nFOR PARENTS\n• Free, with no ads and no in-app purchases.\n• Works fully offline and collects no data.\n• For now Mr Owl and the animals speak in speech bubbles. They are best read aloud to your child.\n• Settings are behind a parental gate: a short or long evening, music and sound effects, language (Polish or English), low-power mode. There you can also see what your child learned tonight.\n\nThe characters and pictures come from Pastelki, a free library of gentle illustrations for small children.\nDobranoc, zwierzątka is open source: github.com/tobob/dobranoc",
+        "keywords": [
+          "bedtime",
+          "sleep",
+          "goodnight",
+          "lullaby",
+          "toddler",
+          "preschool",
+          "animals",
+          "calm",
+          "routine",
+          "sheep",
+          "owl"
+        ],
+        "promoText": "A calm bedtime ritual for children aged 2 to 6. Mr Owl and your child put sleepy animals to bed, then the app falls asleep too. No ads, and no data collected.",
+        "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
+        "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
+        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+      }
+    }
+  }
+}

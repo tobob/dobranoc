@@ -6,7 +6,17 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+### Fixed
+
+- An app left open overnight on the dimmed goodnight sky starts tonight's evening at sunset when it comes back the next day (after 6:00), instead of staying on yesterday's dark screen. Within the same evening it still carries on where it was.
+- Polish wake hint: "Dotknij Pana Sowy, żeby go obudzić" (was "Pana Sowę").
+
 ### Changed
+
+- Release 1.0 speaks Polish and English, so the iOS and Android language lists (the per-app language setting, the languages the App Store shows) name only those two until the other 15 languages arrive.
+- The iOS privacy manifest also declares the required-reason APIs of React Native and expo-file-system (file timestamps, system boot time, disk space) next to UserDefaults. Still no tracking and no collected data.
+- VoiceOver names the mini-games' touch areas in words ("Stroke gently", "Touch the nose", "Lights: 2 of 5", "A lamb hops over the fence") instead of symbols and English ids.
+- `expo-asset` is a direct dependency (a peer of `expo-audio`, flagged by expo-doctor; it was already installed and linked through `expo`).
 
 - Music that is a little different every evening (Bob, 2026-12-10): 14 own calm variations (dusk 4, story 4, night 3, lullaby 3; soft pads that breathe, a seeded original melody, music box, soft piano, celesta, harp or bell, 52–62 bpm), one picked per scene for each evening and started at a different place; the lullaby keeps the stars' opening.
 - The start screen has a soft night bed while Pan Sowa dozes (crickets near and far, wind in the grass, a rare wind chime), fading into the dusk music when he wakes, and a line under him says "Tap Mr Owl to wake him up" (the little hand shows the tap after a moment).
@@ -25,6 +35,9 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ### Added
 
+- For grown-ups: "How it works" (the evening explained for a parent, with a note to read the speech bubbles aloud while a language has no recorded voices) and "About and privacy" (the version, what stays on the device, the privacy policy address and the source code, as plain text: nothing links out of the app). Drafts for Bob.
+- If something on a screen fails while drawing, the child sees a calm night with the lullaby and a quiet "Try again" instead of a blank screen (Expo Router error boundaries).
+- Store drafts: `store.config.json` (pl, en-US, en-GB listing, age rating for Kids 5 and under, review notes with the Kids Category answers; no review contact), `store/whats-new.json` and the app's privacy policy text (`store/privacy-policy.md`) for the app site.
 - The sea's swimmers (whale, octopus, seahorse…) now float underwater instead of standing on a beach: light rays from the surface, swaying kelp, a sandy bottom with shells, a caustic shimmer and rising bubbles, deep teal turning to dusk plum as the evening darkens (lighter in low-power mode; crab, walrus, seal and penguin keep the shore). The stories keep a calm dusk-to-night sky with stars and the moon; the deep magical sky is saved for the goodnight ending.
 - The goodnight sky is different every evening: seven designed moods (a teal-and-rose nebula garden, an aurora rising behind the hills, a slow meteor shower, a big moonrise with a halo, a cloud sea under the moon, a Milky Way arch, snow drifting into the stars in winter) picked by the date and tonight's animals, never the same mood two evenings in a row, each with its own palette, moon pose, camera drift and reveal order. The first star lights up and the sky fills from it, the moon slowly opens one eye, smiles and sleeps again; now and then a soft comet, or tonight's animals drawn as constellations that glow and fade. Lighter in low-power mode, slower with Reduce Motion (DEV: `-dobranocSky`, `-dobranocSkySpecial`).
 - Low-power mode for grown-ups (automatic on Android): fewer layers and particles. On a device where Skia has no GPU the app shows a calm night drawn with plain views instead of a blank screen.
