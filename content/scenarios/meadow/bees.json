@@ -425,30 +425,29 @@
           ]
         },
         {
-          "mechanic": "memory",
+          "mechanic": "match",
           "params": {
             "pairs": [
               [
                 "bee",
-                "bee"
-              ],
-              [
-                "flower",
                 "flower"
               ],
               [
-                "beehive",
-                "beehive"
+                "squirrel",
+                "orzech-laskowy"
+              ],
+              [
+                "rabbit",
+                "carrot"
               ]
-            ],
-            "cards": 6
+            ]
           },
           "lines": [
             {
               "id": "bees.queen.2",
               "who": "owl",
-              "pl": "Znajdźmy pary.",
-              "en": "Let's find the pairs."
+              "pl": "Kto co je? Pszczółka pije z kwiatka.",
+              "en": "Who eats what? A bee drinks from a flower."
             }
           ]
         },
@@ -498,7 +497,9 @@
       "pszczolka-na-kwiatku",
       "kropla-miodu-na-lyzeczce",
       "mala-pszczolka-w-ulu",
-      "koc-piknikowy"
+      "koc-piknikowy",
+      "orzech-laskowy",
+      "carrot"
     ],
     "missing": [
       {

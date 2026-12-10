@@ -247,8 +247,8 @@
     {
       "id": "memory",
       "title": {
-        "pl": "Para świetlików",
-        "en": "Pairs of fireflies"
+        "pl": "Kto co je?",
+        "en": "Who eats what?"
       },
       "age": "4+",
       "steps": [
@@ -258,36 +258,35 @@
             {
               "id": "firefly.memory.1",
               "who": "firefly",
-              "pl": "Pobawimy się w pary?",
-              "en": "Shall we play pairs?"
+              "pl": "Zanim zgasną światełka, pobawimy się?",
+              "en": "Shall we play before the lights go out?"
             }
           ]
         },
         {
-          "mechanic": "memory",
+          "mechanic": "match",
           "params": {
             "pairs": [
               [
-                "swietlik",
-                "swietlik"
+                "hedgehog",
+                "worm"
               ],
               [
-                "moon",
-                "moon"
+                "bee",
+                "flower"
               ],
               [
-                "star",
-                "star"
+                "rabbit",
+                "carrot"
               ]
-            ],
-            "cards": 6
+            ]
           },
           "lines": [
             {
               "id": "firefly.memory.2",
               "who": "owl",
-              "pl": "Znajdź dwa takie same.",
-              "en": "Find two that match."
+              "pl": "Kto co je na kolację?",
+              "en": "Who eats what for dinner?"
             }
           ]
         },
@@ -336,7 +335,10 @@
       "moon",
       "sun",
       "star",
-      "kepka-trawy"
+      "kepka-trawy",
+      "worm",
+      "flower",
+      "carrot"
     ],
     "missing": [
       {

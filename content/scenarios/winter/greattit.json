@@ -208,15 +208,15 @@
                 "group": "yes"
               },
               {
+                "slug": "pizza",
+                "group": "no"
+              },
+              {
                 "slug": "miseczka-z-ziarenkami",
                 "group": "yes"
               },
               {
-                "slug": "ciastko",
-                "group": "no"
-              },
-              {
-                "slug": "pizza",
+                "slug": "sandwich",
                 "group": "no"
               }
             ]
@@ -333,7 +333,8 @@
       "ciastko",
       "pizza",
       "tree",
-      "bed"
+      "bed",
+      "sandwich"
     ],
     "missing": [
       {

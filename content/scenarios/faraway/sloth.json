@@ -214,15 +214,15 @@
                 "group": "night"
               },
               {
-                "art": "sun",
+                "art": "butterfly",
                 "group": "day"
               },
               {
-                "art": "moon",
+                "art": "owl",
                 "group": "night"
               },
               {
-                "art": "flower",
+                "art": "slonecznik",
                 "group": "day"
               }
             ]
@@ -275,7 +275,9 @@
       "sun",
       "moon",
       "star",
-      "flower"
+      "flower",
+      "butterfly",
+      "slonecznik"
     ],
     "missing": [
       {

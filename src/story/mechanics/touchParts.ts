@@ -3,8 +3,10 @@
  * library rig (src/art/rigs, `pk-*` parts with their boxes in the picture's 100 units) and turned into screen spots.
  * The nose has no rig part: it is guessed from the face — between the eyes above the mouth for a face drawn from the
  * front, the tip of the snout (the head's far side, at the mouth) for one drawn from the side. A scenario can name
- * the spot itself (`params.at`, picture units) when a guess is off. Read-only: the rigs belong to the art pipeline.
+ * the spot itself (`params.at`, picture units) when a guess is off; a nose measured by hand in src/art/anchors.ts wins
+ * over the guess. Read-only: the rigs belong to the art pipeline.
  */
+import { anchorsOf } from '@/art/anchors';
 import { partNodes, unionBox, type Box, type PartName, type Rig } from '@/engine';
 
 import type { TouchPart } from '../types';
@@ -58,6 +60,9 @@ export function partSpots(rig: Rig | null, part: TouchPart, at?: [number, number
   const each = (ps: PartName[], grow?: number) => boxesOf(rig, ps).map((b) => spotOf(b, grow));
   switch (part) {
     case 'nose': {
+      // the hand-measured nose (src/art/anchors.ts) first, the guess from the face otherwise
+      const m = anchorsOf(rig.slug).nose;
+      if (m) return [{ x: m[0], y: m[1], r: Math.max(6, noseOf(rig)?.r ?? 6) }];
       const n = noseOf(rig);
       return n ? [n] : [];
     }

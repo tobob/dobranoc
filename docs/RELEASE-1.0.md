@@ -101,6 +101,15 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
 - [x] Walidator (`tools/scenarios/build-index.mjs`, `quizIssues`): ten sam obrazek w koszyku i do rozłożenia, para
       z tym samym obrazkiem, „znajdź taki sam”, odpowiedź stojąca na scenie, część `touch`, której rig nie ma. Błąd dla
       wydania. Poza wydaniem wypisuje 49 ostrzeżeń (głównie warianty `sound`, gdzie odpowiedzią jest zwierzątko ze sceny).
+- [x] Poprawione też zagadki spoza wydania (Bob, 2026-12-10), a walidator zgłasza teraz błąd dla każdego wariantu:
+      w `sound` („Kto tak mówi?”) i w zagadce o sobie samym („Kto ma dom na plecach?”) zwierzątko najpierw odchodzi,
+      jak w „Kto się schował?”, i wraca, gdy dziecko je znajdzie (razem z domkiem); `memory` papugi, pszczółek
+      i świetlika to teraz „Kto co je?”; zebra `cien` i lew: mamy i maluchy; zebra `paski`: „Kto jeszcze ma paski?”
+      (tygrys); sortowanie bez rzeczy z koszyka (leniwiec, miś, gronostaj z koszykiem-tęczą, sikora); domki, które były
+      odpowiedzią, wymienione (małpka: drzewo, borsuk: kamień, dzięcioł: liść, ważka: listek, zając bielak: oszroniona
+      trawa, lew: kamień). Kangur `torba`: zamiast owieczki króliczek (też długie uszy).
+- [x] `touch`: dotknięta część odpowiada (`wiggle`: ogon macha, ucho strzyże, nosek drga i kicha), nosek z
+      `src/art/anchors.ts` (zmierzony ręcznie), zgadywanie tylko bez wpisu.
 
 **Wymienione warianty (wyglądały źle, nie da się ich poprawić bez rysunków albo nowej funkcji silnika):**
 - [x] Bałwanek `hat` → `warm-cold`: otulanie zawsze kładzie rzecz na brzuszek, więc czapka lądowała na brzuchu

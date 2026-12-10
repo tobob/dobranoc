@@ -226,19 +226,19 @@
             ],
             "items": [
               {
-                "slug": "bear",
-                "group": "big"
-              },
-              {
                 "slug": "tree",
                 "group": "big"
               },
               {
-                "slug": "mouse",
+                "slug": "acorn",
                 "group": "small"
               },
               {
-                "slug": "acorn",
+                "slug": "slon",
+                "group": "big"
+              },
+              {
+                "slug": "ladybug",
                 "group": "small"
               }
             ]
@@ -253,8 +253,8 @@
             {
               "id": "bear.big.2",
               "who": "bear",
-              "pl": "Ja duży, myszka mała.",
-              "en": "I'm big, the mouse is small."
+              "pl": "Ja jestem duży, a myszka mała.",
+              "en": "I am big, and the mouse is small."
             }
           ]
         },
@@ -290,7 +290,8 @@
       "worm",
       "mouse",
       "tree",
-      "acorn"
+      "acorn",
+      "slon"
     ],
     "missing": [
       {

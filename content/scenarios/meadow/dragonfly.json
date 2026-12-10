@@ -8,7 +8,7 @@
   "art": {
     "library": "wazka",
     "version": 3,
-    "home": "pond",
+    "home": "leaf",
     "channel": ""
   },
   "voice": "lekki, szeptany; nowa persona 'dragonfly'",
@@ -273,7 +273,8 @@
       "pond",
       "kamien",
       "tree",
-      "kepka-trawy"
+      "kepka-trawy",
+      "leaf"
     ],
     "missing": [
       {

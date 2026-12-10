@@ -8,7 +8,7 @@
   "art": {
     "library": "bear",
     "version": null,
-    "home": "kepka-trawy",
+    "home": "kamien",
     "channel": "",
     "stand_in": "bear (borsuk: zwalista sylwetka, zastępczo do czasu rysunku borsuka)"
   },
@@ -272,7 +272,8 @@
       "kepka-trawy",
       "lody-w-rozku",
       "lamp",
-      "star"
+      "star",
+      "kamien"
     ],
     "missing": [
       {

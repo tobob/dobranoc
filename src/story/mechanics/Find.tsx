@@ -4,7 +4,8 @@
  *           side, anything else as a soft shadow); it comes out when found;
  *   `sound` "who says that?" — played as `find` with the animals' pictures until the sound files exist;
  *   `memory` — played as "find the same one" (the prompt card on top) until a real memory game is built.
- * Tap an option, or drag it onto the animal. Two tries, then the answer glows; nothing is ever lost.
+ * When the answer is the animal on the stage (`hide`, and a `find` / `sound` about itself) it walks off before the
+ * question and comes back when it is found. Tap an option, or drag it onto the animal. Two tries, then the answer glows; nothing is ever lost.
  */
 import { useEffect, useState } from 'react';
 
@@ -12,7 +13,7 @@ import { Card } from '../stage/Card';
 import { HandHint, useHint } from '../stage/HandHint';
 import { grid, trayRows } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
-import { dragFeel, isAnswer, useAnswer, useAutoplay } from './common';
+import { answerIsAnimal, dragFeel, isAnswer, useAnswer, useAutoplay } from './common';
 
 export function Find({ step, api, onDone }: MechanicProps) {
   const opts = (step.options ?? []).slice(0, 4);
@@ -25,7 +26,9 @@ export function Find({ step, api, onDone }: MechanicProps) {
   const ans = useAnswer(api, step);
   // "who is hiding?" is always about the animal on the stage: it walks off to hide while the child guesses, and comes
   // back when it is found; the cover is what the scene names (a stone unless it says a wave, a leaf or a bush)
-  const hidesItself = !!hidden && (hidden.slug === api.animal.pic || hidden.key === api.animal.id || hidden.animal === api.animal.id);
+  // (a riddle whose answer is the animal itself — "who says that?", "who has a house on its back?" — plays the same:
+  // it walks off first, so the answer is never standing there while the child guesses)
+  const hidesItself = answerIsAnimal(step, api.animal);
   const said = step.intro.map((l) => `${l.pl} ${l.en}`).join(' ').toLowerCase();
   const cover = /fal|wave/.test(said) ? 'fala' : /list|leaf/.test(said) ? 'leaf' : /krzak|bush/.test(said) ? 'krzak-z-czerwonymi-owocami' : 'kamien';
   useEffect(() => {

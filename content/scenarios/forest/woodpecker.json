@@ -8,7 +8,7 @@
   "art": {
     "library": "dzieciol-duzy",
     "version": 1,
-    "home": "tree",
+    "home": "lisc-jesienny",
     "channel": ""
   },
   "voice": "żwawy, ale na wieczór cichy; ptak, więc bez uśmiechu (STYLE.md)",
@@ -221,7 +221,8 @@
       "mouse",
       "owl",
       "doghouse",
-      "bed"
+      "bed",
+      "lisc-jesienny"
     ],
     "missing": [
       {

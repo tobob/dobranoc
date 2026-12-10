@@ -24,6 +24,7 @@ import { useLang } from '@/i18n';
 import { Picture } from '../art/Picture';
 import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
+import { hidesFirst } from '../mechanics/common';
 import { factLine } from '../text';
 import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
 import { useSpeech } from '../voice';
@@ -152,8 +153,9 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       if (opening?.length) await apiRef.current.say(opening);
       for (const st of variant.steps) {
         if (!alive.current) return;
-        if (st.mechanic === 'hide' && MECHANIC_VIEWS.hide) {
-          // "who is hiding?": hide first, then ask — never the question while the answer still stands on the stage
+        if (hidesFirst(st, { id: who.id, pic: who.pic }) && MECHANIC_VIEWS[st.mechanic]) {
+          // "who is hiding?" (and any riddle whose answer is the animal itself, "who says that?"): hide first, then ask —
+          // never the question while the answer still stands on the stage
           const found = new Promise<void>((done) => setCurrent({ step: st, n: ++n, done }));
           await wait(1600);
           if (st.intro.length && alive.current) await apiRef.current.say(st.intro);
@@ -164,7 +166,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
           if (st.intro.length) await apiRef.current.say(st.intro);
         }
         if (!alive.current) return;
-        if (st.mechanic !== 'say' && st.mechanic !== 'hide' && MECHANIC_VIEWS[st.mechanic]) {
+        if (st.mechanic !== 'say' && !hidesFirst(st, { id: who.id, pic: who.pic }) && MECHANIC_VIEWS[st.mechanic]) {
           await new Promise<void>((done) => setCurrent({ step: st, n: ++n, done }));
           setCurrent(null);
           await wait(500);
@@ -250,7 +252,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
         )}
         <Group transform={floatT}>
         {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
-        {who.home && current?.step.mechanic !== 'hide' ? (
+        {who.home && !(current && hidesFirst(current.step, who)) ? (
           <Picture pic={who.home} x={L.animal.x + L.animal.size * 0.3} y={L.animal.feet - homeSize * 0.96} size={homeSize} clock={clock} life={0.3} />
         ) : null}
         <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />

@@ -201,7 +201,7 @@ console.log(`normalised: ${playable} playable variants, ${nGuess} interpretation
 
 // ── quizzes that ask nothing (Bob, 2026-12-10, docs/FEEDBACK.md 3): a picture matched to the very same picture (a
 // snowball into the snowball basket), an answer that already stands on the stage (the animal itself, its home picture
-// beside it), a `touch` part the animal's rig does not have. Errors for the release set, warnings for the rest.
+// beside it), a `touch` part the animal's rig does not have. Errors for every variant.
 const RIG_DIR = join(ROOT, 'src/art/rigs');
 const rigCache = new Map();
 /** the parts of a library rig (src/art/rigs/<slug>.ts, generated JSON), null when the picture has no rig */
@@ -244,8 +244,12 @@ export function quizIssues(c) {
       } else if (st.mechanic === 'find' || st.mechanic === 'hide') {
         const answers = (st.options ?? []).filter((o) => (st.answers ?? []).includes(o.key));
         if (st.prompt && st.mechanic === 'find' && answers.some((o) => picId(o) === picId(st.prompt))) bad(`"find the same one" (${st.was ?? 'find'} with a prompt card): the answer is the prompt's own picture`);
+        // the animal itself walks off before such a question (src/story/mechanics/common.ts answerIsAnimal); its home
+        // picture stays beside it, and a riddle with several right answers keeps the animal on the stage
+        const walksOff = !st.prompt && answers.length === 1 && answers.length < (st.options ?? []).length;
         if (st.mechanic === 'find' && answers.length && answers.length < (st.options ?? []).length)
-          for (const o of answers) if (stage.has(picId(o))) bad(`the answer "${picId(o)}" already stands on the stage (the animal or its home picture beside it)`);
+          for (const o of answers)
+            if (picId(o) === c.home || (picId(o) === c.pic && !walksOff)) bad(`the answer "${picId(o)}" already stands on the stage (the animal or its home picture beside it)`);
         const ids = (st.options ?? []).map(picId);
         if (new Set(ids).size < ids.length) bad(`two options show the same picture`);
       } else if (st.mechanic === 'sequence') {
@@ -262,11 +266,14 @@ export function quizIssues(c) {
 }
 const quiz = new Map(canon.map(({ c }) => [c.id, quizIssues(c)]));
 {
+  // every variant, released or not, must pass (all were cleaned up on 2026-12-10); the release ones are also listed
+  // under content/release-1.0.json below. The files stay in the index — the check fails.
   const relSet = existsSync(join(ROOT, 'content/release-1.0.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/release-1.0.json'), 'utf8')).animals ?? {} : {};
   const other = [...quiz].flatMap(([id, xs]) => xs.filter((x) => !(id in relSet && (relSet[id].length === 0 || relSet[id].includes(x.variant)))).map((x) => `${id}.${x.msg}`));
   if (other.length) {
-    console.log(`quizzes outside the release that ask nothing: ${other.length} (warnings)`);
-    if (!args.has('--quiet')) other.forEach((x) => console.log(`    warn:  ${x}`));
+    nErr += other.length;
+    console.log(`✗ quizzes that ask nothing (Bob, 2026-12-10, docs/FEEDBACK.md 3): ${other.length}`);
+    other.forEach((x) => console.log(`    error: ${x}`));
   }
 }
 

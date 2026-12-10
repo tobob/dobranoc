@@ -170,3 +170,12 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
   Oś obrotu ucha (Character/partPivot) wypada teraz wewnątrz głowy, więc ucho od −9° do +16° nie odkleja się.
 - Wysłane `engine/revise.py drawing cat` → kolejka „Do oceny” jako v6 (oczekuje). W aplikacji już v6
   (`sync-art --dry` pokazuje „ahead”).
+
+## ⚠️ Bałwanek `snowman` v5 — rysunek gotowy do animacji (2026-12-10, czeka na OK Boba)
+
+- Bob (2026-12-10, `docs/FEEDBACK.md` 1–2): bałwanek „strasznie niedociągnięty”, szalik na nim wyglądał słabo.
+- v5: osobne rączki-patyki (`pk-arm-l`, `pk-arm-r`, machają), głowa razem z kapeluszem w jednej grupie (`pk-head`,
+  kapelusz kiwa się z głową), oczy (`pk-eye-l`, `pk-eye-r`, z powiekami) i buzia (`pk-mouth`); własny szalik
+  narysowany pod głową, więc szalik zakładany w historyjce leży dokładnie na nim (aplikacja chowa stary pod nowym).
+- W kolejce „Do oceny” (pastelki.club/admin/ocena) jako nowa wersja v5, oczekuje na Boba; publicznie działa v4.
+  W aplikacji już v5 (`tools/art/src/snowman.svg`, `versions.json`: 5), `sync-art --dry` pokazuje „ahead”.

@@ -8,7 +8,7 @@
   "art": {
     "library": "lew",
     "version": 1,
-    "home": "maly-lew",
+    "home": "kamien",
     "channel": null
   },
   "voice": "niski, miękki, leniwy; lwiątko piskliwe, ale cichutkie",
@@ -162,43 +162,29 @@
           ]
         },
         {
-          "mechanic": "sort",
+          "mechanic": "match",
           "params": {
-            "groups": [
-              {
-                "id": "big",
-                "art": "lew"
-              },
-              {
-                "id": "small",
-                "art": "maly-lew"
-              }
-            ],
-            "items": [
-              {
-                "art": "lew",
-                "group": "big"
-              },
-              {
-                "art": "maly-lew",
-                "group": "small"
-              },
-              {
-                "art": "slon",
-                "group": "big"
-              },
-              {
-                "art": "mlody-slon",
-                "group": "small"
-              }
+            "pairs": [
+              [
+                "lew",
+                "maly-lew"
+              ],
+              [
+                "slon",
+                "mlody-slon"
+              ],
+              [
+                "giraffe",
+                "zyrafa-maluch-z-kokardka"
+              ]
             ]
           },
           "lines": [
             {
               "id": "lion.kto-mruczy.4",
               "who": "lion",
-              "pl": "Co duże, co małe?",
-              "en": "What's big, what's small?"
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose baby is whose?"
             }
           ]
         },
@@ -315,7 +301,9 @@
       "cat",
       "sun",
       "cloud",
-      "pillow"
+      "pillow",
+      "kamien",
+      "zyrafa-maluch-z-kokardka"
     ],
     "missing": [
       {

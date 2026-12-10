@@ -65,21 +65,24 @@
             "question": "zebra.paski.3",
             "options": [
               {
-                "art": "zebra"
+                "art": "tygrys"
               },
               {
                 "art": "giraffe"
+              },
+              {
+                "art": "slon"
               }
             ],
-            "answer": "zebra",
+            "answer": "tygrys",
             "hint": "zebra.paski.2"
           },
           "lines": [
             {
               "id": "zebra.paski.3",
               "who": "zebra",
-              "pl": "Które zwierzątko ma paski?",
-              "en": "Which animal has stripes?"
+              "pl": "Kto jeszcze ma paski, tak jak ja?",
+              "en": "Who else has stripes, like me?"
             },
             {
               "id": "zebra.paski.2",
@@ -111,8 +114,8 @@
     {
       "id": "cien",
       "title": {
-        "pl": "Cień zebry",
-        "en": "The zebra's shadow"
+        "pl": "Mamy i maluchy",
+        "en": "Mums and babies"
       },
       "age": "3+",
       "steps": [
@@ -122,8 +125,8 @@
             {
               "id": "zebra.cien.1",
               "who": "owl",
-              "pl": "Słońce zachodzi. Cienie rosną.",
-              "en": "The sun is setting. Shadows grow."
+              "pl": "Słońce zachodzi. Maluchy wracają do mam.",
+              "en": "The sun is setting. The babies go back to their mums."
             }
           ]
         },
@@ -132,28 +135,16 @@
           "params": {
             "pairs": [
               [
-                {
-                  "art": "zebra-2"
-                },
-                {
-                  "shadow": "zebra-2"
-                }
+                "giraffe",
+                "zyrafa-maluch-z-kokardka"
               ],
               [
-                {
-                  "art": "giraffe"
-                },
-                {
-                  "shadow": "giraffe"
-                }
+                "slon",
+                "mlody-slon"
               ],
               [
-                {
-                  "art": "slon"
-                },
-                {
-                  "shadow": "slon"
-                }
+                "lew",
+                "maly-lew"
               ]
             ]
           },
@@ -161,8 +152,8 @@
             {
               "id": "zebra.cien.2",
               "who": "owl",
-              "pl": "Który cień pasuje?",
-              "en": "Which shadow fits?"
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose baby is whose?"
             }
           ]
         },
@@ -266,7 +257,12 @@
       "slon",
       "zrebaczek",
       "horse",
-      "pillow"
+      "pillow",
+      "tygrys",
+      "zyrafa-maluch-z-kokardka",
+      "mlody-slon",
+      "maly-lew",
+      "lew"
     ],
     "missing": [
       {

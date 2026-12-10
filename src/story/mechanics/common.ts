@@ -67,6 +67,23 @@ export function useAnswer(api: StageApi, step: CanonStep) {
 export const isAnswer = (step: CanonStep, o: Pic | undefined) => !!o && (step.answers ?? []).includes(o.key);
 
 /**
+ * Is the answer of this `find` / `hide` / `sound` the animal on the stage itself? Then it walks off before the question
+ * and comes back when it is found (Bob, 2026-12-10: the answer must never stand there while the child guesses — "who
+ * says that?", "who has a house on its back?", "who is hiding?").
+ */
+export function answerIsAnimal(step: CanonStep, animal: { id: string; pic: string }): boolean {
+  if (step.mechanic !== 'find' && step.mechanic !== 'hide') return false;
+  if (step.prompt) return false;
+  const answers = (step.options ?? []).filter((o) => isAnswer(step, o));
+  if (answers.length !== 1 || answers.length === (step.options ?? []).length) return false;
+  const a = answers[0]!;
+  return a.slug === animal.pic || a.key === animal.id || a.animal === animal.id;
+}
+
+/** steps where the animal hides before anything is said (the question comes once it is gone) */
+export const hidesFirst = (step: CanonStep, animal: { id: string; pic: string }) => step.mechanic === 'hide' || answerIsAnimal(step, animal);
+
+/**
  * DEV autoplay pace: the gaps between the scripted "taps" are multiplied by this (`-dobranocPace 2.5` on iOS). 1 is
  * a quick screenshot run; about 2.5 is how long a 3–5-year-old takes to look, think and reach (the timing report).
  */

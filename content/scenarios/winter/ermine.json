@@ -198,14 +198,14 @@
               },
               {
                 "id": "colour",
-                "slug": "strawberry",
+                "slug": "rainbow",
                 "pl": "kolorowe",
                 "en": "coloured"
               }
             ],
             "items": [
               {
-                "slug": "snowflake",
+                "slug": "snowman",
                 "group": "white"
               },
               {
@@ -213,11 +213,11 @@
                 "group": "colour"
               },
               {
-                "slug": "snowman",
+                "slug": "milk",
                 "group": "white"
               },
               {
-                "slug": "strawberry",
+                "slug": "tomato",
                 "group": "colour"
               }
             ]
@@ -310,7 +310,10 @@
       "snowman",
       "carrot",
       "strawberry",
-      "slady-zajaca"
+      "slady-zajaca",
+      "rainbow",
+      "milk",
+      "tomato"
     ],
     "missing": [
       {

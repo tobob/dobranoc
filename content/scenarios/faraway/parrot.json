@@ -208,8 +208,8 @@
     {
       "id": "pamiec",
       "title": {
-        "pl": "Parami",
-        "en": "Pairs"
+        "pl": "Kto co je?",
+        "en": "Who eats what?"
       },
       "age": "4+",
       "steps": [
@@ -219,38 +219,26 @@
             {
               "id": "parrot.pamiec.1",
               "who": "owl",
-              "pl": "Znajdźmy pary papug.",
-              "en": "Let's find the parrot pairs."
+              "pl": "Papugi jedzą ziarenka. A inni?",
+              "en": "Parrots eat seeds. And the others?"
             }
           ]
         },
         {
-          "mechanic": "memory",
+          "mechanic": "match",
           "params": {
             "pairs": [
               [
-                {
-                  "art": "parrot"
-                },
-                {
-                  "art": "parrot"
-                }
+                "parrot",
+                "miseczka-z-ziarenkami"
               ],
               [
-                {
-                  "art": "papuga-ara"
-                },
-                {
-                  "art": "papuga-ara"
-                }
+                "malpka",
+                "banana"
               ],
               [
-                {
-                  "art": "banana"
-                },
-                {
-                  "art": "banana"
-                }
+                "rabbit",
+                "carrot"
               ]
             ]
           },
@@ -258,8 +246,8 @@
             {
               "id": "parrot.pamiec.2",
               "who": "parrot",
-              "pl": "Tu jest jedna… a gdzie druga?",
-              "en": "Here's one… where's the other?"
+              "pl": "Kto co je? Połączmy.",
+              "en": "Who eats what? Let's match them."
             }
           ]
         },
@@ -290,7 +278,9 @@
       "banana",
       "slon",
       "lew",
-      "tree"
+      "tree",
+      "miseczka-z-ziarenkami",
+      "carrot"
     ],
     "missing": [
       {
