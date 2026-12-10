@@ -98,38 +98,38 @@ yawn and sleep (`stage=sleep`), the falling-asleep beat (`stage=beat`), `finishe
 | ID | Land | Animal.variant | Steps (+ ritual) | Status |
 |---|---|---|---|---|
 | E2E-VAR-01 | farm | edyta.blanket | say, choose, tuck, say, stroke, lights:off | ✅ H |
-| E2E-VAR-02 | farm | edyta.wool | say, stroke, say, say, tuck, +lights | ⬜ H |
-| E2E-VAR-03 | farm | cat.ears | hide, say, count, say, stroke, +lights | ⬜ H |
-| E2E-VAR-04 | farm | cat.nap | say, touch:nose, tuck, lights:off, say, stroke, +lights | ⬜ H |
-| E2E-VAR-05 | farm | horse.foal | match, say, count, say, stroke, +lights | ⬜ H |
-| E2E-VAR-06 | farm | horse.doze | say, stroke, count, say, lights:off | ⬜ H |
-| E2E-VAR-07 | forest | hedgehog.leaves | say, touch:nose, count, find, say, stroke, +lights | ⬜ H |
-| E2E-VAR-08 | forest | hedgehog.stroke | stroke, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-09 | forest | squirrel.home | find, say, count, stroke, +lights | ⬜ H |
-| E2E-VAR-10 | forest | squirrel.count | count, say, say, stroke, +lights | ⬜ H |
-| E2E-VAR-11 | meadow | bees.colors | say, find, say, count, say, +lights | ⬜ H |
-| E2E-VAR-12 | meadow | bees.home | say, count, find, say, stroke, +lights | ⬜ H |
-| E2E-VAR-13 | meadow | bob.tail | say, hide, find, say, tuck, +lights | ⬜ H |
-| E2E-VAR-14 | meadow | bob.feathers | say, choose, touch:tail, tuck, lights:on, say, stroke, +lights | ⬜ H |
-| E2E-VAR-15 | meadow | snail.peek | say, hide, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-16 | meadow | snail.stroke | say, stroke, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-17 | meadow | firefly.daynight | say, sort, say, lights:on, stroke, +lights | ⬜ H |
-| E2E-VAR-18 | meadow | firefly.light | say, lights:on, say, say, lights:off | ⬜ H |
-| E2E-VAR-19 | winter | bullfinch.red | say, find, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-20 | winter | bullfinch.scarf | say, touch:beak, tuck, stroke, count, say, lights:on | ⬜ H |
-| E2E-VAR-21 | winter | snowman.warm-cold | say, sort, say, tuck, lights:on | ⬜ H |
-| E2E-VAR-22 | winter | snowman.stars | say, lights:on, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-23 | winter | arcticfox.seasons | say, match, count, say, stroke, +lights | ⬜ H |
-| E2E-VAR-24 | winter | arcticfox.tail | say, touch:tail, count, say, lights:on | ⬜ H |
-| E2E-VAR-25 | sea | whale.mama | say, match, stroke, say, say, count, +lights | ⬜ H |
-| E2E-VAR-26 | sea | whale.bubbles | say, count, say, lights:on, stroke, +lights | ⬜ H |
-| E2E-VAR-27 | sea | octopus.colors | say, choose, count, say, tuck, +lights | ⬜ H |
-| E2E-VAR-28 | sea | seahorse.tail | say, find, count, say, stroke, +lights | ⬜ H |
-| E2E-VAR-29 | sea | seahorse.hide | say, hide, stroke, count, say, +lights | ⬜ H |
-| E2E-VAR-30 | faraway | koala.drzewo | say, find, stroke, count, say, lights:on | ⬜ H |
-| E2E-VAR-31 | faraway | koala.liscie | say, touch:ear, count, say, lights:on, stroke, +lights | ⬜ H |
-| E2E-VAR-32 | faraway | kangaroo.torba | say, hide, count, say, stroke, +lights | ⬜ H |
-| E2E-VAR-33 | faraway | kangaroo.skoki | say, touch:body (n hops), say, say, lights:on, stroke, +lights | ⬜ H |
+| E2E-VAR-02 | farm | edyta.wool | say, stroke, say, say, tuck, +lights | ✅ H |
+| E2E-VAR-03 | farm | cat.ears | hide, say, count, say, stroke, +lights | ✅ H |
+| E2E-VAR-04 | farm | cat.nap | say, touch:nose, tuck, lights:off, say, stroke, +lights | ✅ H |
+| E2E-VAR-05 | farm | horse.foal | match, say, count, say, stroke, +lights | ✅ H |
+| E2E-VAR-06 | farm | horse.doze | say, stroke, count, say, lights:off | ✅ H |
+| E2E-VAR-07 | forest | hedgehog.leaves | say, touch:nose, count, find, say, stroke, +lights | ✅ H |
+| E2E-VAR-08 | forest | hedgehog.stroke | stroke, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-09 | forest | squirrel.home | find, say, count, stroke, +lights | ✅ H |
+| E2E-VAR-10 | forest | squirrel.count | count, say, say, stroke, +lights | ✅ H |
+| E2E-VAR-11 | meadow | bees.colors | say, find, say, count, say, +lights | ✅ H |
+| E2E-VAR-12 | meadow | bees.home | say, count, find, say, stroke, +lights | ✅ H |
+| E2E-VAR-13 | meadow | bob.tail | say, hide, find, say, tuck, +lights | ✅ H |
+| E2E-VAR-14 | meadow | bob.feathers | say, choose, touch:tail, tuck, lights:on, say, stroke, +lights | ✅ H |
+| E2E-VAR-15 | meadow | snail.peek | say, hide, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-16 | meadow | snail.stroke | say, stroke, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-17 | meadow | firefly.daynight | say, sort, say, lights:on, stroke, +lights | ✅ H |
+| E2E-VAR-18 | meadow | firefly.light | say, lights:on, say, say, lights:off | ✅ H |
+| E2E-VAR-19 | winter | bullfinch.red | say, find, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-20 | winter | bullfinch.scarf | say, touch:beak, tuck, stroke, count, say, lights:on | ✅ H |
+| E2E-VAR-21 | winter | snowman.warm-cold | say, sort, say, tuck, lights:on | ✅ H |
+| E2E-VAR-22 | winter | snowman.stars | say, lights:on, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-23 | winter | arcticfox.seasons | say, match, count, say, stroke, +lights | ✅ H |
+| E2E-VAR-24 | winter | arcticfox.tail | say, touch:tail, count, say, lights:on | ✅ H |
+| E2E-VAR-25 | sea | whale.mama | say, match, stroke, say, say, count, +lights | ✅ H |
+| E2E-VAR-26 | sea | whale.bubbles | say, count, say, lights:on, stroke, +lights | ✅ H |
+| E2E-VAR-27 | sea | octopus.colors | say, choose, count, say, tuck, +lights | ✅ H |
+| E2E-VAR-28 | sea | seahorse.tail | say, find, count, say, stroke, +lights | ✅ H |
+| E2E-VAR-29 | sea | seahorse.hide | say, hide, stroke, count, say, +lights | ✅ H |
+| E2E-VAR-30 | faraway | koala.drzewo | say, find, stroke, count, say, lights:on | ✅ H |
+| E2E-VAR-31 | faraway | koala.liscie | say, touch:ear, count, say, lights:on, stroke, +lights | ✅ H |
+| E2E-VAR-32 | faraway | kangaroo.torba | say, hide, count, say, stroke, +lights | ✅ H |
+| E2E-VAR-33 | faraway | kangaroo.skoki | say, touch:body (n hops), say, say, lights:on, stroke, +lights | ✅ H |
 | E2E-VAR-34 | all 33 | the same with `-dobranocLang en` | every line has English text, no empty bubble, no `undefined` | H (lang en) + U (texts present) | ⬜ |
 | E2E-VAR-35 | all 33 | visual pass at pace 2.5, a frame every 2–3 s | props sit on the animal, the hiding animal really leaves, answers never stand on the stage, sea animals underwater | S (agent review against RELEASE-1.0 §2 and FEEDBACK.md) | ⬜ |
 | E2E-VAR-36 | DEV (no release flag) | every playable non-release variant | plays to the end without errors (regression net for the next releases) | H (generated, optional nightly) | ⬜ |
@@ -232,11 +232,11 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 |---|---|---|---|---|---|
 | E2E-MEM-01 | met animals | wake | unmet animals are preferred | U | ✅ |
 | E2E-MEM-02 | a met animal picked again | — | an unseen variant is preferred | U | ✅ |
-| E2E-MEM-03 | evening 1 ended with sheep | next evening | stars (and back) | U + H `evening-alternates` | ✅ U |
+| E2E-MEM-03 | evening 1 ended with sheep | next evening | stars (and back) | U + H `evening-alternates` | ✅ |
 | E2E-MEM-04 | after an evening | grown-ups → „Czego dziś się dowiedzieliśmy” | tonight's animals, their facts, the skills practised | M (gate + assert texts) | ⬜ |
 | E2E-MEM-05 | app killed mid-evening | relaunch the same evening | same date → same offer; already-asleep animals stay in the valley and in tonight's facts | H (two launches) | ⬜ |
 | E2E-MEM-06 | evening runs past midnight | clock 00:30 next day (`-dobranocTime 00:30`) | still yesterday's evening (until 6:00) | U (eveningDate) + H | ⬜ |
-| E2E-DAY-01 | evening done on D | launch on D+1 | new offer (different seed), tonight's facts empty, ending alternated | H `evening-alternates` | ⬜ |
+| E2E-DAY-01 | evening done on D | launch on D+1 | new offer (different seed), tonight's facts empty, ending alternated | H `evening-alternates` | ✅ |
 | E2E-DAY-02 | 7 evenings in a row | — | variety: lands rotate, endings alternate, animals mostly new | H (7 launches) or U | ⬜ |
 | E2E-MEM-07 | corrupted store | write garbage to `dobranoc.memory.v1` | app starts fresh, no crash | H (sqlite write before launch) | ⬜ |
 

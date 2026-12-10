@@ -157,10 +157,11 @@ function keep(line: string) {
     try {
       const old = Storage.getItemSync(E2E_LOG_KEY) ?? '';
       Storage.setItemSync(E2E_LOG_KEY, old + pending.join('\n') + '\n');
+      pending = [];
     } catch {
-      // the probe on screen still works
+      // busy (the runner reads the store from outside now and then): keep the lines and try again
+      keep('flush-retry');
     }
-    pending = [];
   }, 250);
 }
 
