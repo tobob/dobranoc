@@ -23,6 +23,7 @@ import { Card } from '../stage/Card';
 import { HandHint } from '../stage/HandHint';
 import { grid, isAloft, skyArch, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
+import { DEV_AUTO_WRONG_ORDER, report } from '../e2e';
 import { countLine, ENGINE_LINES } from '../text';
 import { rigOf } from '../art/Picture';
 import { useAnswer, useAutoplay } from './common';
@@ -112,6 +113,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
       const next = pts.findIndex((_, k) => !done.current[k]);
       if (i !== next) {
         // not this one yet: the right number glows and the hand points at it (nothing is wrong)
+        report({ litSkip: i });
         setHintAt(next);
         lastTouch.current = Date.now();
         return;
@@ -123,6 +125,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     setDoneList((d) => [...d, i]);
     const c = ++countRef.current;
     setCount(c);
+    report({ lit: `${c}/${n}#${i}` });
     tapHaptic();
     sfx('light', { n: c });
     lits[i]!.set(withTiming(on ? 1 : 0, { duration: 700 }));
@@ -151,7 +154,11 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   const tap = useTapGesture({ maxDuration: 1500, onActivate: (e) => scheduleOnRN(at, e.x, e.y) });
   const gesture = useExclusiveGestures(pan, tap);
 
-  useAutoplay(api, () => pts.map((p, i) => [i ? 1300 : 1600, () => (api.glow(p.x, p.y), toggle(i))] as [number, () => void]));
+  useAutoplay(api, () => [
+    // DEV `-dobranocAutoOrder wrong`: ordered stars, the last one first (it must not light; the next one glows)
+    ...(ordered && DEV_AUTO_WRONG_ORDER && n > 1 ? [[1600, () => (api.glow(pts[n - 1]!.x, pts[n - 1]!.y), toggle(n - 1))] as [number, () => void]] : []),
+    ...pts.map((p, i) => [i ? 1300 : 1600, () => (api.glow(p.x, p.y), toggle(i))] as [number, () => void]),
+  ]);
 
   return (
     <>

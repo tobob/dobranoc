@@ -27,6 +27,7 @@ import { Character, clamp, evenEase, lifeIdle, restPose, rigParts, settle, smoot
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { HandHint, useHint } from '../stage/HandHint';
 import type { Look } from '../stage/StoryAnimal';
+import { report } from '../e2e';
 import { countLine } from '../text';
 import { useAnswer, useAutoplay } from './common';
 
@@ -167,6 +168,8 @@ export function FenceCount({ step, api, onDone }: MechanicProps) {
   const pending = useRef(0);
   const next = useRef(0);
   const ans = useAnswer(api, step);
+  // DEV e2e probe: lambs over the fence
+  useEffect(() => report({ landed: `${landed}/${n}` }), [landed, n]);
   // a hand taps the front lamb at the start and whenever the counting waits (Bob 2026-12-09: a hint for every action)
   const handShow = useHint(landed < n && !api.auto, landed, { idleMs: 7000 });
 

@@ -23,7 +23,7 @@ import { endingPlan } from './endings';
 import { nightOf, startEvening, step, type Evening, type EveningEvent } from './evening';
 import { GpuFallback } from './GpuFallback';
 import { Goodnight, GOODNIGHT } from './Goodnight';
-import { DEV_LAMBS, report } from './e2e';
+import { DEV_LAMBS, DEV_NO_GPU, DEV_SOAK, devNextDay, report } from './e2e';
 import { eveningDate, getMemory, rememberAnimal, setMemory, syncLowPower } from './memory';
 import { regionInfo } from './regions';
 import { SowaScene } from './SowaScene';
@@ -67,6 +67,24 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     if (dev?.auto === 'goodnight') e = { ...e, phase: { k: 'goodnight' } };
     return e;
   });
+  // DEV soak (`-dobranocSoak N`, src/story/e2e.ts): once the goodnight sky has dimmed, tomorrow's evening starts in the
+  // same process, N evenings in all — memory, timers and stalls over a long session
+  const soak = useRef(1);
+  const dimmed = useCallback(() => {
+    if (soak.current >= DEV_SOAK || !devNextDay()) return;
+    soak.current++;
+    let e = startEvening(eveningDate(), getMemory());
+    if (dev?.animals) e = { ...e, total: dev.animals };
+    if (DEV_LAMBS) e = { ...e, lambs: DEV_LAMBS };
+    setEv(e);
+  }, [dev]);
+  useEffect(() => {
+    if (DEV_SOAK > 1) report({ soak: `${soak.current}/${DEV_SOAK}` });
+  }, [ev.date]);
+  // no GPU for Skia (react-native-skia 3 on a device without Vulkan 1.1): every canvas would stay blank and the
+  // child gets the calm plain-view night instead (GpuFallback, with the lullaby); DEV `-dobranocNoGpu 1` forces it
+  const [gpu] = useState(() => !DEV_NO_GPU && gpuOk());
+  useEffect(() => report({ gpu: gpu ? 'ok' : 'fallback' }), [gpu]);
   // tonight's music: one variation per scene, from the evening's seed (and this session), before the first scene
   useEffect(() => music.evening(ev.seed), [ev.seed]);
   const lowPower = useLowPower();
@@ -101,6 +119,12 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     ambient.set(ambient.get() + dt * ambientSpeed(CALM.get()));
   });
   const night = useSharedValue(dev?.night ?? (ev.phase.k === 'goodnight' ? 0.97 : nightOf(ev)));
+  // DEV soak: the next evening starts at dusk again
+  useEffect(() => {
+    if (soak.current > 1) night.set(withTiming(nightOf(ev), { duration: 3000 }));
+    // once per evening
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ev.date]);
 
   // a wish from the valley map: meet this animal next
   const used = useRef<string | null>(null);
@@ -147,10 +171,11 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   const late = calm >= 0.5;
   // sunset: the night bed while Pan Sowa dozes (it may start before the first touch, softly); SowaScene moves on to
   // the dusk music the moment he wakes
+  // (the GPU fallback keeps its lullaby: the evening's phases do not run there)
   useEffect(
     () =>
-      music.scene(ph.k === 'sunset' ? 'sunset' : ph.k === 'story' ? (late ? 'night' : 'story') : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk'),
-    [ph.k, late],
+      gpu ? music.scene(ph.k === 'sunset' ? 'sunset' : ph.k === 'story' ? (late ? 'night' : 'story') : ph.k === 'ending' ? 'night' : ph.k === 'goodnight' ? 'lullaby' : 'dusk') : undefined,
+    [ph.k, late, gpu],
   );
 
   // DEV timing report: when each phase starts, and the whole evening at realistic speed (the bubbles stay as long as
@@ -267,17 +292,15 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
       );
     }
     return (
-      <Goodnight clock={clock} night={night} palette={regionInfo('meadow').palette}>
+      <Goodnight clock={clock} night={night} palette={regionInfo('meadow').palette} onDim={DEV_SOAK > 1 ? dimmed : undefined}>
         {overlay}
       </Goodnight>
     );
     // the overlay is rebuilt with the phase anyway
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ev, clock, ambient, night, finished, endingDone, send, autoStory, dev?.auto]);
+  }, [ev, clock, ambient, night, finished, endingDone, send, autoStory, dev?.auto, dimmed]);
 
   const sceneKey = ph.k === 'story' ? `story-${ph.animal}` : ph.k === 'ending' ? `ending-${ph.which}` : ph.k === 'goodnight' ? 'goodnight' : 'sowa';
-  // no GPU for Skia (react-native-skia 3 on a device without Vulkan 1.1): every canvas would stay blank
-  const [gpu] = useState(gpuOk);
   if (!gpu) return <GpuFallback>{overlay}</GpuFallback>;
   return (
     <View style={styles.root} onTouchStart={wakeAudio}>

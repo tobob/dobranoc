@@ -14,6 +14,10 @@
  *                           the goodnight sky timeline) runs that many times faster (1…20); the animations keep their
  *                           own speed. With `-dobranocPace 0.4` the autoplay's taps come faster too.
  *   -dobranocLambs 5        tonight's flock in the sheep ending (3…9) instead of the time-based count
+ *   -dobranocNoGpu 1        act as if Skia had no GPU (gpuOk false): the evening shows the plain-view fallback
+ *   -dobranocSoak 5         after the goodnight sky has dimmed, the next day's evening starts in the same process,
+ *                           that many evenings in all (the soak test: errors, memory, stalls over a long session)
+ *   -dobranocAutoOrder wrong   the autoplay of ordered stars (the stars ending) touches the last star first
  *
  * The other DEV arguments (autoplay, one story, an ending, the release set…) are listed in src/app/index.tsx.
  */
@@ -52,22 +56,43 @@ export const DEV_LAMBS: number | undefined = (() => {
   return n >= 3 && n <= 9 ? Math.round(n) : undefined;
 })();
 
+/** DEV: pretend Skia has no GPU (the calm plain-view fallback, src/story/GpuFallback.tsx) */
+export const DEV_NO_GPU = on(devArg('dobranocNoGpu'));
+/** DEV soak: this many evenings back to back in one process (EveningScreen starts the next day after the dim) */
+export const DEV_SOAK: number = (() => {
+  const n = Number(devArg('dobranocSoak'));
+  return n >= 2 && n <= 50 ? Math.round(n) : 1;
+})();
+/** DEV: the autoplay of ordered lights touches a wrong one first (mechanics/Lights.tsx) */
+export const DEV_AUTO_WRONG_ORDER = devArg('dobranocAutoOrder') === 'wrong';
+
 // ── a fixed clock: -dobranocDate (and -dobranocTime) ──────────────────────────────────────────────────────────
 // Shifts Date (new Date(), Date.now()) by a constant offset, so time still runs; frame timestamps (Reanimated) and
 // timers are untouched. Done once, when this module loads (src/app/_layout.tsx imports it first).
 export const DEV_DATE = devArg('dobranocDate');
+let clockShift = 0;
+let shiftBy: ((ms: number) => void) | undefined;
+/** DEV soak: move the fixed clock on to the same time tomorrow (only with -dobranocDate); false when not possible */
+export function devNextDay(): boolean {
+  if (!shiftBy) return false;
+  shiftBy(24 * 3600 * 1000);
+  return true;
+}
 if (DEV_DATE && /^\d{4}-\d{2}-\d{2}$/.test(DEV_DATE)) {
   const [hh, mm] = (devArg('dobranocTime') ?? '20:00').split(':').map(Number);
   const [y, mo, d] = DEV_DATE.split('-').map(Number);
   const Real = Date;
   const offset = new Real(y!, mo! - 1, d!, hh ?? 20, mm ?? 0).getTime() - Real.now();
+  shiftBy = (ms) => {
+    clockShift += ms;
+  };
   class Shifted extends Real {
     constructor(...a: unknown[]) {
-      if (a.length === 0) super(Real.now() + offset);
+      if (a.length === 0) super(Real.now() + offset + clockShift);
       else super(...(a as [string | number | Date]));
     }
     static now() {
-      return Real.now() + offset;
+      return Real.now() + offset + clockShift;
     }
   }
   globalThis.Date = Shifted as DateConstructor;
@@ -113,6 +138,35 @@ export interface Probe {
   night?: string;
   /** the evening's date and seed */
   date?: string;
+  /** the app's language (pl | en) and the last line said: `<n>:<line id>`; a line without text in that language,
+   * or with `undefined` / a `{placeholder}` left in it, is reported as `badLine` */
+  lang?: string;
+  said?: string;
+  badLine?: string;
+  /** lights: how many are lit, and a touch on one that is not next yet (ordered stars) */
+  lit?: string;
+  litSkip?: string;
+  /** count: things gathered `<taken>/<n>`; fence: lambs over the fence `<landed>/<n>`; busy: 1 while the gentle
+   * "hmm…" after a wrong answer is being said */
+  count?: string;
+  landed?: string;
+  busy?: string;
+  /** the music scene wanted now (src/audio music.current()) */
+  music?: string;
+  /** gpu: ok | fallback (the plain-view night) */
+  gpu?: string;
+  /** the route on screen (/, /valley, /grown-ups) */
+  screen?: string;
+  /** DEV soak: the evening number in this process */
+  soak?: string;
+  /** JS heap (MB, Hermes), sampled every 10 s */
+  heap?: string;
+  /** frames: `<long frames>/<frames>/<worst dt>ms` every 10 s (UI thread, long = dt > 50 ms); `stall` = one freeze
+   * (`<n>:<ms>ms@ui|js`: a UI frame > 500 ms or the JS thread blocked > 1.5 s), `jsSlow` = JS blocked 0.5–1.5 s
+   * (E2EProbe.tsx) */
+  perf?: string;
+  stall?: string;
+  jsSlow?: string;
   /** console.error calls and uncaught errors since launch, and the last one */
   errors?: string;
   lastError?: string;
@@ -163,6 +217,16 @@ function keep(line: string) {
       keep('flush-retry');
     }
   }, 250);
+}
+
+/** a line is said (voice.ts): reported with a running number, and checked for missing text in the language */
+let saidN = 0;
+export function reportLine(line: { id: string } & Partial<Record<string, string>>, text: string, lang: string) {
+  if (!E2E) return;
+  saidN++;
+  const own = line[lang];
+  const bad = !own || !own.trim() ? 'missing' : /undefined|null|NaN|\{|\}/.test(text) ? 'placeholder' : !text.trim() ? 'empty' : null;
+  report({ said: `${saidN}:${line.id}`, ...(bad ? { badLine: `${line.id}:${bad}` } : {}) });
 }
 
 let hands = 0;

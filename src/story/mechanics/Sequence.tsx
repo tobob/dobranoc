@@ -151,7 +151,7 @@ function Slot({ i, x, y, size, hover, glow, filled }: { i: number; x: number; y:
   const style = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.06 * over.get() }] }));
   const light = useAnimatedStyle(() => ({ opacity: Math.max(over.get() * 0.9, halo.get()) }));
   return (
-    <Animated.View pointerEvents="none" style={[styles.abs, { left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
+    <Animated.View testID={`seq-slot-${i}`} pointerEvents="none" style={[styles.abs, { left: x - size / 2, top: y - size / 2, width: size, height: size }, style]}>
       <Animated.View style={[styles.light, light]} />
       <View style={[styles.slot, filled && styles.filled]} />
       <View style={[styles.badge, { left: size / 2 - 15, top: size - 15 }]}>

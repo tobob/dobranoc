@@ -38,10 +38,32 @@ export interface Memory {
 
 const EMPTY: Memory = { met: {}, settings: { length: 'short' } };
 
+const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+/** whatever was stored, as a valid Memory: a field of the wrong shape is dropped (E2E-MEM-07: `settings: null` crashed) */
+export function saneMemory(x: unknown): Memory {
+  if (!isObj(x)) return EMPTY;
+  const met: Memory['met'] = {};
+  if (isObj(x.met))
+    for (const [k, v] of Object.entries(x.met))
+      if (isObj(v) && Array.isArray(v.variants)) met[k] = { variants: v.variants.filter((s): s is string => typeof s === 'string'), last: typeof v.last === 'string' ? v.last : '' };
+  const st = isObj(x.settings) ? x.settings : {};
+  const settings: Memory['settings'] = { length: st.length === 'long' ? 'long' : 'short' };
+  if (typeof st.tilt === 'boolean') settings.tilt = st.tilt;
+  if (typeof st.lowPower === 'boolean') settings.lowPower = st.lowPower;
+  if (typeof st.lang === 'string') settings.lang = st.lang;
+  const out: Memory = { met, settings };
+  if (typeof x.lastRegion === 'string') out.lastRegion = x.lastRegion;
+  if (x.lastEnding === 'sheep' || x.lastEnding === 'stars') out.lastEnding = x.lastEnding;
+  const t = x.tonight;
+  if (isObj(t) && typeof t.date === 'string' && Array.isArray(t.animals))
+    out.tonight = { date: t.date, animals: t.animals.filter((a): a is TonightAnimal => isObj(a) && typeof a.id === 'string').map((a) => ({ ...a, facts: Array.isArray(a.facts) ? a.facts : [], learning: Array.isArray(a.learning) ? a.learning : [] })) };
+  return out;
+}
+
 function read(): Memory {
   try {
     const raw = Storage.getItemSync(KEY);
-    if (raw) return { ...EMPTY, ...(JSON.parse(raw) as Memory) };
+    if (raw) return saneMemory(JSON.parse(raw));
   } catch {
     // a broken store is not the child's problem: start fresh
   }

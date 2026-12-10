@@ -28,6 +28,7 @@ export function useAnswer(api: StageApi, step: CanonStep) {
     if (busy.current) return;
     busy.current = true;
     hinting.current = true;
+    report({ busy: 1 });
     tapHaptic();
     sfx('hint');
     api.verbs.think();
@@ -35,6 +36,7 @@ export function useAnswer(api: StageApi, step: CanonStep) {
     setTries(n);
     const lines = n >= 2 ? [step.hint ?? ENGINE_LINES.look] : step.wrong?.length ? step.wrong : [ENGINE_LINES.another];
     await api.say(lines);
+    report({ busy: 0 });
     if (hinting.current) {
       hinting.current = false;
       busy.current = false;
@@ -43,6 +45,7 @@ export function useAnswer(api: StageApi, step: CanonStep) {
   const right = useCallback(
     async (opt?: Pic) => {
       hinting.current = false;
+      report({ busy: 0 });
       busy.current = true;
       softHaptic();
       sfx('right');

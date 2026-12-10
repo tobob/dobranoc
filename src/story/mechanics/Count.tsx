@@ -6,7 +6,8 @@
  * to miss. Things that live up in the air (snowflakes, bees, bubbles, stars) float over the animal instead of lying
  * in the tray, without a card round them (layout.ts isAloft / skyArch).
  */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
 import { sfx } from '@/audio';
@@ -14,6 +15,7 @@ import { sfx } from '@/audio';
 import { Card } from '../stage/Card';
 import { grid, isAloft, skyArch, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
+import { report } from '../e2e';
 import { countLine } from '../text';
 import { rigOf } from '../art/Picture';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
@@ -54,6 +56,8 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
   const nextFree = pts.findIndex((_, i) => !taken.includes(i));
   const handShow = useHint(nextFree >= 0 && taken.length < n && !api.auto, taken.length);
   const ans = useAnswer(api, step);
+  // DEV e2e probe: how many are gathered
+  useEffect(() => report({ count: `${taken.length}/${n}` }), [taken.length, n]);
   const { drag, demo } = useDemo(api);
   const feel = dragFeel(api);
 
@@ -113,11 +117,16 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
             zones={tAt ? [goalZone] : undefined}
             hover={tAt ? hover : undefined}
             demo={demo(`i-${i}`)}
+            testID={`count-item-${i}`}
             {...feel}
           />
         </Sway>
       ))}
+      {/* e2e: where the things go (the target card, or the animal); a flow drags `count-item-<i>` here */}
+      <View testID="count-target" pointerEvents="none" style={[styles.spot, { left: goal.x - 6, top: goal.y - 6 }]} />
       {nextFree >= 0 && pts[nextFree] ? <HandHint key={`hand-${nextFree}`} show={handShow} from={pts[nextFree]!} to={goal} delay={2200} /> : null}
     </>
   );
 }
+
+const styles = StyleSheet.create({ spot: { position: 'absolute', width: 12, height: 12 } });

@@ -40,7 +40,8 @@ import { useSpeech } from './voice';
 const G = { say: 1.2, rise: 2.6, riseDur: 11, bloom: 10, dimAt: 56, dimDur: 30 };
 export const GOODNIGHT = { ...(Object.fromEntries(Object.entries(G).map(([k, v]) => [k, fast(v * 1000) / 1000])) as typeof G), dimTo: 0.86 } as const;
 
-export function Goodnight({ clock, night, palette, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; children?: React.ReactNode }) {
+/** `onDim`: the screen has sunk to dark (the evening is over; DEV soak starts the next one from here) */
+export function Goodnight({ clock, night, palette, onDim, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; onDim?: () => void; children?: React.ReactNode }) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -78,7 +79,10 @@ export function Goodnight({ clock, night, palette, children }: { clock: SharedVa
       }, GOODNIGHT.rise * 1000),
       setTimeout(() => sfx('sleep'), GOODNIGHT.dimAt * 1000),
       // DEV e2e probe: the screen has sunk to dark, the evening is over
-      setTimeout(() => report({ night: 'dim' }), (GOODNIGHT.dimAt + GOODNIGHT.dimDur) * 1000),
+      setTimeout(() => {
+        report({ night: 'dim' });
+        onDim?.();
+      }, (GOODNIGHT.dimAt + GOODNIGHT.dimDur) * 1000),
     ];
     dark.set(withDelay(GOODNIGHT.dimAt * 1000, withTiming(GOODNIGHT.dimTo, { duration: GOODNIGHT.dimDur * 1000, easing: Easing.inOut(Easing.quad) })));
     return () => timers.forEach(clearTimeout);

@@ -140,7 +140,11 @@ export const GUIDE = 'owl';
 /** 2–3 animals for Pan Sowa's choice, never one already asleep tonight (and never Pan Sowa himself) */
 export function sowaOptions(ev: Evening, mem: Memory, n = 3, exclude: string[] = []): string[] {
   const asleep = new Set([...ev.done.map((d) => d.animal), ...exclude, GUIDE]);
-  const pool = ANIMALS.filter((a) => !asleep.has(a.id));
+  // the app was closed and reopened tonight: the animals already asleep in memory stay asleep (E2E-MEM-05), as long as
+  // enough others are left to choose from
+  const tonight = mem.tonight?.date === ev.date ? mem.tonight.animals.map((a) => a.id) : [];
+  const awake = ANIMALS.filter((a) => !asleep.has(a.id) && !tonight.includes(a.id));
+  const pool = awake.length >= n ? awake : ANIMALS.filter((a) => !asleep.has(a.id));
   const salt = ev.done.length * 7 + exclude.length + 1;
   const ranked = [...pool].sort((a, b) => appeal(b, ev, mem, salt) - appeal(a, ev, mem, salt));
   const out: CatalogEntry[] = [];

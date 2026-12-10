@@ -12,7 +12,7 @@ import { music } from '@/audio';
 import type { Lang } from '@/i18n';
 
 import { VOICES } from './content';
-import { fast } from './e2e';
+import { fast, reportLine } from './e2e';
 import { tx } from './text';
 import type { CanonLine } from './types';
 
@@ -91,6 +91,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
         if (!text) continue;
         n.current++;
         setSaid({ line, text, n: n.current });
+        reportLine(line, text, lang); // DEV e2e probe (no-op unless -dobranocE2E 1)
         const src = voiceOf(lang, line.id);
         // (DEV `-dobranocFast` shortens it for the e2e suites)
         let ms = fast(readMs(text)) / speed;

@@ -480,6 +480,10 @@ export const music = {
       // never throws
     }
   },
+  /** the scene wanted now (read-only; the DEV e2e probe shows it) */
+  current(): MusicScene {
+    return wanted;
+  },
   /** The evening's wind-down level (0 … 1): the music level eases down to 65 % by the ending. */
   calm(k: number): void {
     calmK = Math.max(0, Math.min(1, k));

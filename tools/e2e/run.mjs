@@ -8,6 +8,7 @@
  *   node tools/e2e/run.mjs                 all suites
  *   node tools/e2e/run.mjs var-edyta        suites whose id starts with (or matches) this
  *   node tools/e2e/run.mjs --list           list the suites
+ *   node tools/e2e/run.mjs --all            also the nightly suites (dev-*: every non-release variant, ~2 h)
  *   options: --udid <udid> (default: env E2E_UDID, else the simulator named "Dobranoc E2E", else the booted one)
  *            --port <n> (Metro, default 8097; started here with `npx expo start --port` when it is not running)
  *
@@ -16,6 +17,7 @@
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, openSync, writeFileSync } from 'node:fs';
+import { cpus, loadavg } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,13 +36,14 @@ const opt = (k, d) => {
 const port = Number(opt('--port', process.env.E2E_PORT ?? 8097));
 let udid = opt('--udid', process.env.E2E_UDID);
 const list = argv.includes('--list');
+const all = argv.includes('--all');
 const filters = argv.filter((a) => !a.startsWith('--'));
 
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...o });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (list) {
-  for (const s of SUITES) console.log(`${s.id.padEnd(28)} ${s.title}`);
+  for (const s of SUITES) console.log(`${s.id.padEnd(28)} ${s.nightly ? '(nightly) ' : ''}${s.title}`);
   process.exit(0);
 }
 
@@ -70,32 +73,78 @@ async function ensureMetro() {
   throw new Error(`Metro did not start on :${port}`);
 }
 
-function readLog() {
+const sqlStr = (v) => `'${String(v).replace(/'/g, "''")}'`;
+function storeDb() {
+  const dir = sh('xcrun', ['simctl', 'get_app_container', udid, BUNDLE, 'data']).trim();
+  return join(dir, 'Documents/SQLite/ExpoSQLiteStorage');
+}
+/** a value in the app's key-value store (expo-sqlite/kv-store), '' when missing */
+function kvRead(key) {
   try {
-    const dir = sh('xcrun', ['simctl', 'get_app_container', udid, BUNDLE, 'data']).trim();
-    const db = join(dir, 'Documents/SQLite/ExpoSQLiteStorage');
+    const db = storeDb();
     if (!existsSync(db)) return '';
-    return sh('sqlite3', ['-readonly', db, `select value from storage where key='${LOG_KEY}'`]);
+    return sh('sqlite3', ['-readonly', db, `select value from storage where key=${sqlStr(key)}`]).replace(/\n$/, '');
   } catch {
     return '';
   }
 }
+/** write a value into the app's store (the app must not be running) */
+function kvWrite(key, value) {
+  const db = storeDb();
+  sh('sqlite3', [db, `insert or replace into storage (key, value) values (${sqlStr(key)}, ${sqlStr(value)})`]);
+}
+const readLog = () => kvRead(LOG_KEY);
 
-function launch(args) {
+/** the app's resident memory (MB) from the host's ps (simulator apps are host processes), or undefined */
+function appRss() {
+  try {
+    const out = sh('ps', ['-axo', 'rss=,comm=']);
+    const l = out.split('\n').find((x) => /Dobranoczwierzatka\.app\/Dobranoczwierzatka$/.test(x.trim()));
+    return l ? Math.round(Number(l.trim().split(/\s+/)[0]) / 1024) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+/** other booted simulators (another agent's screenshots share the render server with ours) */
+function otherSims() {
+  try {
+    const devs = Object.values(JSON.parse(sh('xcrun', ['simctl', 'list', 'devices', 'booted', '-j'])).devices).flat();
+    return devs.filter((d) => d.udid !== udid).map((d) => d.name);
+  } catch {
+    return [];
+  }
+}
+const terminate = () => {
   try {
     sh('xcrun', ['simctl', 'terminate', udid, BUNDLE]);
   } catch {
     // not running
   }
-  const all = { RCT_jsLocation: `localhost:${port}`, dobranocE2E: '1', ...BASE, ...args };
-  const flat = Object.entries(all).flatMap(([k, v]) => [`-${k}`, String(v)]);
+};
+
+function launch(args) {
+  const every = { RCT_jsLocation: `localhost:${port}`, dobranocE2E: '1', ...BASE, ...args };
+  const flat = Object.entries(every).flatMap(([k, v]) => [`-${k}`, String(v)]);
   sh('xcrun', ['simctl', 'launch', udid, BUNDLE, ...flat]);
-  return all;
+  return every;
 }
 
-async function runLaunch(suite, L, k) {
+/** the probe's last value of every field, from its history lines (`<ms> k=v k=v …`; values may hold spaces) */
+function probeOf(lines) {
+  const p = {};
+  for (const l of lines) for (const m of l.replace(/^\d+ /, '').matchAll(/(\w+)=(.*?)(?= \w+=|$)/g)) p[m[1]] = m[2];
+  return p;
+}
+
+/** every launch fails on these probe lines: an error, a line without text in its language, a freeze */
+const ALWAYS_FORBID = ['badLine=', 'stall='];
+
+async function runLaunch(suite, L, k, prev) {
   const run = `${Date.now().toString(36)}${k}`;
+  terminate();
+  if (L.before) L.before({ kvRead, kvWrite });
   const all = launch({ ...L.args, dobranocRun: run });
+  const rss = [];
   const deadline = Date.now() + suite.timeout * 1000;
   let started = false;
   let log = '';
@@ -104,6 +153,8 @@ async function runLaunch(suite, L, k) {
   while (Date.now() < deadline) {
     await sleep(1000);
     log = readLog();
+    const mb = appRss();
+    if (mb) rss.push(mb);
     if (!started) {
       // this launch's history begins with `<ms> launch run=<run> …`
       if (new RegExp(`^\\d+ launch run=${run} `).test(log)) started = true;
@@ -112,18 +163,26 @@ async function runLaunch(suite, L, k) {
     const ls = lines();
     const err = ls.find((l) => /errors=[1-9]/.test(l));
     if (err) return { ok: false, why: `error in the app: ${ls.filter((l) => /lastError=/.test(l)).pop() ?? err}`, log, all };
-    for (const f of L.forbid ?? []) {
+    for (const f of [...ALWAYS_FORBID.filter((x) => !(L.allow ?? []).includes(x)), ...(L.forbid ?? [])]) {
       const bad = ls.find((l) => new RegExp(f).test(l));
-      if (bad) return { ok: false, why: `forbidden ${f}: ${bad}`, log, all };
+      if (bad) {
+        const load = loadavg()[0] / cpus().length;
+        const others = otherSims();
+        const host = f === 'stall=' ? ` (host load ${load.toFixed(1)} per core${others.length ? `; also booted: ${others.join(', ')}` : ''})` : '';
+        return { ok: false, why: `forbidden ${f}: ${bad}${host}`, stall: f === 'stall=', busyHost: load > 1.5 || others.length > 0, log, all };
+      }
     }
     // the expectations in order
     let i = 0;
-    for (const l of ls) if (i < L.expect.length && new RegExp(L.expect[i]).test(l)) i++;
+    // (one line may meet several expectations in a row: `phase=ending done=4/4` after `done=4/4`, `phase=ending`)
+    for (const l of ls) while (i < L.expect.length && new RegExp(L.expect[i]).test(l)) i++;
     at = i;
     if (i >= L.expect.length) {
       const missing = (L.must ?? []).filter((m) => !ls.some((l) => new RegExp(m).test(l)));
       if (missing.length) return { ok: false, why: `never saw ${missing.join(', ')}`, log, all };
-      return { ok: true, log, all };
+      const bad = L.check?.({ lines: ls, prev, kvRead, rss, probe: probeOf(ls) });
+      if (bad) return { ok: false, why: bad, log, all, lines: ls, rss };
+      return { ok: true, log, all, lines: ls, rss };
     }
   }
   return { ok: false, why: started ? `timed out waiting for /${L.expect[at]}/ (launch ${k + 1})` : 'the app never started an e2e history (is the DEV build installed, Metro up?)', log, all };
@@ -131,7 +190,7 @@ async function runLaunch(suite, L, k) {
 
 async function main() {
   mkdirSync(OUT, { recursive: true });
-  const suites = SUITES.filter((s) => !filters.length || filters.some((f) => s.id === f || s.id.startsWith(f) || new RegExp(f).test(s.id)));
+  const suites = SUITES.filter((s) => (filters.length ? filters.some((f) => s.id === f || s.id.startsWith(f) || new RegExp(f).test(s.id)) : all || !s.nightly));
   if (!suites.length) throw new Error(`no suite matches ${filters.join(' ')} (see --list)`);
   const dev = pickDevice();
   if (!dev) throw new Error('no simulator: create one named "Dobranoc E2E" or pass --udid');
@@ -143,7 +202,21 @@ async function main() {
   for (const s of suites) {
     const t0 = Date.now();
     let r = { ok: true };
-    for (let k = 0; k < s.launches.length && r.ok; k++) r = await runLaunch(s, s.launches[k], k);
+    let prev = [];
+    // a freeze while the Mac itself is busy (load > 1.5 per core, or another simulator booted: their screenshots and
+    // rendering share one render server, and a hung `simctl io` there froze our frames for exactly 30 s) says nothing
+    // about the app: wait for the load to drop and run the suite once more
+    for (let attempt = 0; attempt < 2; attempt++) {
+      r = { ok: true };
+      prev = [];
+      for (let k = 0; k < s.launches.length && r.ok; k++) {
+        r = await runLaunch(s, s.launches[k], k, prev);
+        prev.push(r);
+      }
+      if (r.ok || !r.stall || !r.busyHost || attempt) break;
+      console.log(`  ${s.id}: ${r.why}; the host is busy, retrying once`);
+      for (let w = 0; w < 120 && loadavg()[0] / cpus().length > 1.5; w++) await sleep(5000);
+    }
     const secs = Math.round((Date.now() - t0) / 1000);
     const shot = join(OUT, `${s.id}.png`);
     try {
@@ -151,18 +224,15 @@ async function main() {
     } catch {
       // no screenshot
     }
-    writeFileSync(join(OUT, `${s.id}.log`), `${JSON.stringify(r.all)}\n${r.log ?? ''}`);
+    writeFileSync(join(OUT, `${s.id}.log`), prev.map((x) => `${JSON.stringify(x.all)}\n${x.log ?? ''}${x.rss?.length ? `rss MB: ${x.rss.join(' ')}\n` : ''}`).join('\n'));
     console.log(`${r.ok ? 'PASS' : 'FAIL'} ${s.id} (${secs} s)${r.ok ? '' : `: ${r.why}`}`);
     results.push({ id: s.id, ok: r.ok, secs, why: r.why });
   }
-  try {
-    sh('xcrun', ['simctl', 'terminate', udid, BUNDLE]);
-  } catch {
-    // gone
-  }
+  terminate();
   writeFileSync(join(OUT, 'results.json'), JSON.stringify(results, null, 2));
   const failed = results.filter((r) => !r.ok);
-  console.log(`\n${results.length - failed.length}/${results.length} passed${failed.length ? `; failed: ${failed.map((f) => f.id).join(', ')}` : ''}`);
+  const total = results.reduce((a, r) => a + r.secs, 0);
+  console.log(`\n${results.length - failed.length}/${results.length} passed in ${Math.floor(total / 60)} min ${total % 60} s${failed.length ? `; failed: ${failed.map((f) => f.id).join(', ')}` : ''}`);
   process.exit(failed.length ? 1 : 0);
 }
 
