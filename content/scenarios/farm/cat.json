@@ -206,6 +206,34 @@
           ]
         },
         {
+          "mechanic": "touch",
+          "params": {
+            "part": "nose",
+            "hint": "cat.nap.7"
+          },
+          "lines": [
+            {
+              "id": "cat.nap.5",
+              "who": "cat",
+              "pl": "Dotkniesz mojego noska?",
+              "en": "Will you touch my little nose?"
+            },
+            {
+              "id": "cat.nap.6",
+              "who": "cat",
+              "pl": "Hi, hi! Łaskocze. Mruu.",
+              "en": "Hee hee! That tickles. Purr.",
+              "on": "right"
+            },
+            {
+              "id": "cat.nap.7",
+              "who": "owl",
+              "pl": "Nosek jest pod oczkami.",
+              "en": "The nose is under the eyes."
+            }
+          ]
+        },
+        {
           "mechanic": "tuck",
           "params": {
             "item": "blanket",

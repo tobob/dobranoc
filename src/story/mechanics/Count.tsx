@@ -3,7 +3,8 @@
  * `target`, e.g. the hive, or else the animal), or just tap it. Dragged: it lifts and the animal watches it; let go
  * near the goal (or anywhere up out of the tray) and it snaps there, shrinks and is gathered in; let go in the tray
  * and it floats back. The voice counts in the right gender ("jedna, dwie, trzy…" for owieczki). Any order; nothing
- * to miss.
+ * to miss. Things that live up in the air (snowflakes, bees, bubbles, stars) float over the animal instead of lying
+ * in the tray, without a card round them (layout.ts isAloft / skyArch).
  */
 import { useRef, useState } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
@@ -11,10 +12,12 @@ import { useSharedValue } from 'react-native-reanimated';
 import { sfx } from '@/audio';
 
 import { Card } from '../stage/Card';
-import { grid, type Rect } from '../stage/layout';
+import { grid, isAloft, skyArch, type Rect } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine } from '../text';
+import { rigOf } from '../art/Picture';
 import { dragFeel, useAnswer, useAutoplay, useDemo } from './common';
+import { bodyRect } from './touchParts';
 import { FenceCount } from './FenceCount';
 import { HandHint, useHint } from '../stage/HandHint';
 
@@ -38,7 +41,9 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
       ? { x: L.tray.x, y: L.tray.y, w: L.tray.w, h: L.tray.h - tSize - L.gap }
       : { x: L.tray.x, y: L.tray.y, w: L.tray.w - tSize - L.gap, h: L.tray.h }
     : L.tray;
-  const { pts, cell } = grid(n, box, Math.min(L.cell, 128), 12);
+  // snowflakes, bees, bubbles… float in the sky (the water) over the animal, where they really are (Bob, 2026-12-10)
+  const aloft = isAloft(item);
+  const { pts, cell } = aloft ? (({ pts: p, size }) => ({ pts: p, cell: size }))(skyArch(n, L, 112, bodyRect(rigOf(api.animal.pic), L.animal))) : grid(n, box, Math.min(L.cell, 128), 12);
   const goal = tAt ?? { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.35 };
   // where a drop counts: round the goal, or anywhere above the tray (towards the animal)
   const goalZone: Rect = tAt ? { x: tAt.x - tSize * 0.75, y: tAt.y - tSize * 0.75, w: tSize * 1.5, h: tSize * 1.5 } : { x: 0, y: 0, w: L.width, h: L.tray.y - 8 };
@@ -72,7 +77,8 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
   const dropAt = (i: number, x: number, y: number) => {
     const z = goalZone;
     const inside = x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
-    if (inside || y < L.tray.y - 8) {
+    // a thing up in the sky is taken wherever it is let go (it was already "up"); a tray thing once it is lifted out
+    if (inside || aloft || y < L.tray.y - 8) {
       take(i);
       return true;
     }
@@ -97,7 +103,7 @@ function GatherCount({ step, api, onDone }: MechanicProps) {
           clock={api.clock}
           lang={api.lang}
           delay={i * 90}
-          bare={taken.includes(i)}
+          bare={aloft || taken.includes(i)}
           to={taken.includes(i) ? goal : null}
           toScale={0.35}
           vanish

@@ -61,6 +61,34 @@
           ]
         },
         {
+          "mechanic": "touch",
+          "params": {
+            "part": "ear",
+            "hint": "koala.liscie.7"
+          },
+          "lines": [
+            {
+              "id": "koala.liscie.5",
+              "who": "koala",
+              "pl": "Mam puchate uszy. Dotkniesz ucha?",
+              "en": "I have fluffy ears. Will you touch one?"
+            },
+            {
+              "id": "koala.liscie.6",
+              "who": "koala",
+              "pl": "Hi, hi! Miękkie, prawda?",
+              "en": "Hee hee! Soft, aren't they?",
+              "on": "right"
+            },
+            {
+              "id": "koala.liscie.7",
+              "who": "owl",
+              "pl": "Uszy są na górze głowy.",
+              "en": "The ears are on top of the head."
+            }
+          ]
+        },
+        {
           "mechanic": "count",
           "params": {
             "item": "leaf",

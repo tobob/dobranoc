@@ -11,7 +11,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const CONTENT = join(ROOT, 'content/scenarios');
 
 export const REGIONS = ['farm', 'forest', 'meadow', 'winter', 'sea', 'faraway'];
-export const MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'sound', 'stroke', 'lights', 'memory'];
+export const MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'sound', 'stroke', 'lights', 'memory', 'touch'];
 export const LANGS = ['pl', 'en', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'sv', 'tr', 'ja', 'zh', 'uk', 'cs', 'sk', 'ro', 'hu'];
 
 /** colours an option may name instead of a picture (src/story/params.ts COLORS) */
@@ -23,6 +23,14 @@ export const COLOR_WORDS = new Set([
 export const ENGINE_PROPS = new Set(['blanket', 'blanket-chosen', 'kocyk', '@choice', 'star', 'gwiazda', 'window', 'okno', 'firefly', 'swietlik', 'świetlik', 'lantern', 'latarenka']);
 /** hide `peek` values (a part, not a picture) */
 export const PEEKS = new Set(['ears', 'tail', 'shadow', 'head', 'paws', 'legs', 'eyes', 'nose', 'back', 'uszy', 'ogon', 'cień', 'cien']);
+
+/** `touch` parts (src/story/types.ts TOUCH_PARTS) and the words authors may use for them */
+export const TOUCH_PARTS = {
+  nose: 'nose', nos: 'nose', nosek: 'nose', snout: 'nose', ear: 'ear', ears: 'ear', ucho: 'ear', uszko: 'ear', uszy: 'ear',
+  tail: 'tail', ogon: 'tail', ogonek: 'tail', wing: 'wing', wings: 'wing', skrzydlo: 'wing', 'skrzydło': 'wing', skrzydelko: 'wing', 'skrzydełko': 'wing',
+  paw: 'paw', paws: 'paw', 'łapka': 'paw', lapka: 'paw', head: 'head', 'głowa': 'head', glowa: 'head', beak: 'beak', 'dziób': 'beak', dziob: 'beak', dziobek: 'beak',
+  body: 'body', whole: 'body', brzuszek: 'body',
+};
 
 /** Every scenario file: content/scenarios/<dir>/<id>.json (dirs starting with "_" are the engine's samples). */
 export function scenarioFiles() {

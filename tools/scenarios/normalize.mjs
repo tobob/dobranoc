@@ -14,7 +14,7 @@
  *   line.on   "right" | "wrong" | option key: the line plays as the reaction to that pick
  *   tuck.item "blanket-chosen" | "blanket" | "@choice": the colour picked in the previous `choose` (engine blanket)
  */
-import { isLine, isObj } from './lib.mjs';
+import { isLine, isObj, TOUCH_PARTS } from './lib.mjs';
 
 /** brand tokens (src/constants/ui.ts) for colour words */
 const T = {
@@ -36,7 +36,7 @@ const PEEK_SIDE = /(tail|ogon|feet|leg|nog|łap|lap|paw|płetw|fin|trunk|trąb|r
 const ENGINE_LIGHTS = { star: 'star', gwiazda: 'star', gwiazdka: 'star', gwiazdy: 'star', firefly: 'firefly', swietlik: 'firefly', 'świetlik': 'firefly', 'swietliki': 'firefly', window: 'window', okno: 'window', okienko: 'window', lantern: 'lantern', latarenka: 'lantern' };
 const CHOSEN = new Set(['blanket-chosen', 'blanket', 'kocyk', '@choice']);
 const FALLBACK = { sound: 'find', memory: 'find' };
-export const ENGINE_MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'stroke', 'lights', 'sound', 'memory'];
+export const ENGINE_MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'stroke', 'lights', 'sound', 'memory', 'touch'];
 
 const textsOf = (x) => (isObj(x) && typeof x.pl === 'string' ? Object.fromEntries(Object.entries(x).filter(([k, v]) => typeof v === 'string' && /^[a-z]{2}$/.test(k))) : null);
 const lineOf = (l) => ({ ...textsOf(l), id: l.id, who: l.who, ...(l.on != null ? { on: String(l.on) } : {}) });
@@ -244,6 +244,13 @@ export function normalize(sc, ctx) {
     } else if (m === 'stroke') {
       out.strokes = Math.max(1, Math.min(6, Number(p.strokes) || 3));
       if (p.target != null) out.target = option(p.target, `${where} target`) ?? undefined;
+    } else if (m === 'touch') {
+      const part = TOUCH_PARTS[String(p.part ?? '').toLowerCase()];
+      if (!part) guess(`${where}: part "${p.part}" unknown — the head`);
+      out.part = part ?? 'head';
+      out.n = Math.max(1, Math.min(10, Number(p.n) || 1));
+      out.gender = ['m', 'f', 'n'].includes(p.gender) ? p.gender : 'm';
+      if (Array.isArray(p.at) && p.at.length === 2 && p.at.every((v) => typeof v === 'number')) out.at = [p.at[0], p.at[1]];
     } else if (m === 'lights') {
       const it = typeof p.items === 'string' ? p.items : typeof p.item === 'string' ? p.item : 'star';
       out.item = option(it, `${where} item`) ?? { key: 'star', prop: 'star' };

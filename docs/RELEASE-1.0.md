@@ -62,7 +62,7 @@ na dobranoc.”, `sowa.star`), chyba że historyjka już kończy się światełk
 
 **Domki w morzu:** od kiedy morskie zwierzątka pływają pod wodą (agent nieba), obrazek „morze” obok nich wyglądał
 jak ikonka fali. Teraz: wieloryb, foka, krab, wydra i żółw morski mają kamień, ośmiornica, delfin, meduza
-i rozgwiazda muszelkę, konik morski kępkę trawy (morskiej). Rysunku `wodorost` w bibliotece nie ma.
+i rozgwiazda muszelkę, konik morski też kamień (kępka trawy obok była odpowiedzią na „Czego złapie się konik ogonkiem?”). Rysunku `wodorost` w bibliotece nie ma.
 
 ## 2. Dopracowanie wariantów (checklista)
 
@@ -86,6 +86,21 @@ Każdy wariant przegrany w symulatorze (autoplay, klatka co 2–3 s, `-dobranocR
       słońce i księżyc, czyli rzeczy identyczne z koszykami).
 - [x] Wieloryb `bubbles`: wieloryb mówił „Teraz śpię pionowo”, a fakt jest o kaszalotach. Kwestia usunięta, fakt
       mówi Sowa.
+
+**Zagadki bez infantylnych par i nowe interakcje (Bob, 2026-12-10, `docs/FEEDBACK.md` 3–4):**
+- [x] Bałwanek `warm-cold`: koszyki śnieżka i kaloryfer, a do rozłożenia też śnieżka i kaloryfer. Teraz koszyki to płatek
+      śniegu i słoneczko, a rozkładamy sople, lody, kakao i kaloryfer („Zimne do płatka śniegu, ciepłe do słoneczka.”).
+- [x] Gil `red`: odpowiedzią był gil stojący na scenie. Teraz „Gdzie jest gil-mama? Ona nie ma czerwonej piersi.”
+- [x] Bażant Bob `tail`: „Gdzie bażant śpi?” = drzewo, a drzewo stało obok jako domek. Domek to teraz kępka trawy.
+- [x] Konik morski `tail`: odpowiedź (kępka trawy) była domkiem obok; domek to kamień, zamiast chmurki pod wodą muszelka.
+- [x] Kangur `skoki`: liczyliśmy obrazki kangurów jako „skoki”. Teraz dziecko dotyka kangura, on podskakuje, głos liczy.
+- [x] Nowa mechanika `touch` (dotknij samego zwierzątka): nosek kotka (`nap`) i jeżyka (`leaves`), ucho koali (`liscie`),
+      dziobek gila (`scarf`), ogon Boba (`feathers`) i lisa polarnego (`tail`, zamiast drugiego głaskania), skrzydło
+      Pana Sowy w zakończeniu z gwiazdkami.
+- [x] Gwiazdki i świetliki (`lights`), płatki śniegu, pszczółki i bąbelki (`count`) są na niebie obok zwierzątka.
+- [x] Walidator (`tools/scenarios/build-index.mjs`, `quizIssues`): ten sam obrazek w koszyku i do rozłożenia, para
+      z tym samym obrazkiem, „znajdź taki sam”, odpowiedź stojąca na scenie, część `touch`, której rig nie ma. Błąd dla
+      wydania. Poza wydaniem wypisuje 49 ostrzeżeń (głównie warianty `sound`, gdzie odpowiedzią jest zwierzątko ze sceny).
 
 **Wymienione warianty (wyglądały źle, nie da się ich poprawić bez rysunków albo nowej funkcji silnika):**
 - [x] Bałwanek `hat` → `warm-cold`: otulanie zawsze kładzie rzecz na brzuszek, więc czapka lądowała na brzuchu

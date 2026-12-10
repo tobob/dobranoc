@@ -147,7 +147,7 @@
               },
               {
                 "id": "warm",
-                "slug": "kaloryfer",
+                "slug": "sun",
                 "pl": "ciepłe",
                 "en": "warm"
               }
@@ -162,21 +162,28 @@
                 "group": "warm"
               },
               {
-                "slug": "snowflake",
+                "slug": "lody-w-rozku",
                 "group": "cold"
               },
               {
                 "slug": "kaloryfer",
                 "group": "warm"
               }
-            ]
+            ],
+            "hint": "snowman.warm-cold.6"
           },
           "lines": [
             {
-              "id": "snowman.warm-cold.2",
+              "id": "snowman.warm-cold.5",
               "who": "owl",
-              "pl": "Co zimne, co ciepłe?",
-              "en": "What is cold, what is warm?"
+              "pl": "Zimne do płatka śniegu, ciepłe do słoneczka.",
+              "en": "Cold things to the snowflake, warm things to the sun."
+            },
+            {
+              "id": "snowman.warm-cold.6",
+              "who": "owl",
+              "pl": "Lody są zimne, a kakao ciepłe.",
+              "en": "Ice cream is cold, and cocoa is warm."
             }
           ]
         },
@@ -390,7 +397,9 @@
       "kaloryfer",
       "snowflake",
       "raindrop",
-      "star"
+      "star",
+      "sun",
+      "lody-w-rozku"
     ],
     "missing": []
   }

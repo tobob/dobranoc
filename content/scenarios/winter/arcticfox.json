@@ -152,16 +152,30 @@
           ]
         },
         {
-          "mechanic": "stroke",
+          "mechanic": "touch",
           "params": {
-            "strokes": 4
+            "part": "tail",
+            "hint": "arcticfox.tail.6"
           },
           "lines": [
             {
               "id": "arcticfox.tail.2",
+              "who": "arcticfox",
+              "pl": "Gdzie mój puszysty ogon? Dotknij go.",
+              "en": "Where's my fluffy tail? Touch it."
+            },
+            {
+              "id": "arcticfox.tail.5",
+              "who": "arcticfox",
+              "pl": "Tu jest! Przykryję nim nosek.",
+              "en": "Here it is! I'll cover my nose with it.",
+              "on": "right"
+            },
+            {
+              "id": "arcticfox.tail.6",
               "who": "owl",
-              "pl": "Pogłaszczmy puszysty ogon.",
-              "en": "Let's stroke the fluffy tail."
+              "pl": "Ogon jest z tyłu, za liskiem.",
+              "en": "The tail is at the back, behind the fox."
             }
           ]
         },

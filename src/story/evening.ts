@@ -93,6 +93,8 @@ export function nightOf(ev: Evening): number {
 export const EFFORT: Record<string, number> = {
   say: 0,
   stroke: 0.4,
+  // touch the animal's nose, ear, tail… (one touch; counted hops are a little more)
+  touch: 0.5,
   lights: 0.5,
   tuck: 0.5,
   choose: 0.8,

@@ -2,7 +2,8 @@
  * The two calm endings (WORLD.md §2 step 6), alternating from evening to evening, built from the same mechanics:
  *   sheep — the lambs hop over a little fence one by one while Edyta and the child count them (`count` with
  *           `mode: "fence"`, owieczki, 3–9 so that every evening comes out about as long — evening.ts lambsFor); each falls asleep on the far side, then Edyta sleeps;
- *   stars — Pan Sowa asks to touch the stars (`lights`, 5 stars light up one by one) and stays awake to watch.
+ *   stars — Pan Sowa asks to touch the stars (`lights`, 5 stars light up one by one in the sky over him), then to
+ *           touch his wing (`touch`, he waves goodnight) and stays awake to watch.
  * Short on purpose (Bob, 2026-12-09): the ending must not drag, the evening is 8–10 minutes in all.
  * The stars' lullaby notes (CONCEPT §6: one note per star) come with the music files; for now the stars only glow.
  */
@@ -37,7 +38,10 @@ export function endingPlan(which: Ending, long: boolean, lambs?: number): Ending
     awake: true,
     variant: {
       learning: ['counting'],
-      steps: [{ mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 5, mode: 'on', gender: 'f', ordered: true }],
+      steps: [
+        { mechanic: 'lights', intro: [], item: { key: 'star', prop: 'star' }, n: 5, mode: 'on', gender: 'f', ordered: true },
+        { mechanic: 'touch', intro: [ENGINE_LINES.wing], part: 'wing', right: [ENGINE_LINES.wave], hint: ENGINE_LINES.wingWhere },
+      ],
       sleep: [ENGINE_LINES.watch],
     },
   };

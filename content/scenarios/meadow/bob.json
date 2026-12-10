@@ -8,7 +8,7 @@
   "art": {
     "library": "bazant",
     "version": 3,
-    "home": "tree",
+    "home": "kepka-trawy",
     "channel": "bażant Bob z reelBazant i odcinków bob-pszczoly*"
   },
   "voice": "persona 'bob' w personas.json (darkman, uroczysty, dobroduszny); w wersji do snu ściszony",
@@ -329,6 +329,34 @@
           ]
         },
         {
+          "mechanic": "touch",
+          "params": {
+            "part": "tail",
+            "hint": "bob.feathers.11"
+          },
+          "lines": [
+            {
+              "id": "bob.feathers.9",
+              "who": "bob",
+              "pl": "Mój ogon jest najdłuższy na łące. Dotknij go!",
+              "en": "My tail is the longest on the meadow. Touch it!"
+            },
+            {
+              "id": "bob.feathers.10",
+              "who": "bob",
+              "pl": "Ha, ha! Łaskocze!",
+              "en": "Ha ha! That tickles!",
+              "on": "right"
+            },
+            {
+              "id": "bob.feathers.11",
+              "who": "owl",
+              "pl": "Długi ogon jest z tyłu.",
+              "en": "The long tail is at the back."
+            }
+          ]
+        },
+        {
           "mechanic": "tuck",
           "params": {
             "item": "blanket-chosen",
@@ -497,7 +525,8 @@
       "kamien",
       "koc-piknikowy",
       "bee",
-      "beehive"
+      "beehive",
+      "kepka-trawy"
     ],
     "missing": [
       {

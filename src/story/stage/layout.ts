@@ -109,3 +109,68 @@ export function trayRows(L: StageLayout): { top: Rect; bottom: Rect } {
   const h = (t.h - L.gap) / 2;
   return { top: { x: t.x, y: t.y, w: t.w, h }, bottom: { x: t.x, y: t.y + h + L.gap, w: t.w, h } };
 }
+
+/**
+ * Things that live up in the sky or the air (Bob, 2026-12-10: "catch the star in the sky, not on the ground"): stars,
+ * snowflakes, fireflies, bees and butterflies, bubbles (in the sea's water). `lights` and `count` place these in an
+ * arch over the animal (skyArch) instead of the bottom tray.
+ */
+const ALOFT = new Set(['star', 'snowflake', 'gwiazdka-zimowa', 'firefly', 'swietlik', 'bee', 'butterfly', 'banki-mydlane']);
+export const isAloft = (p: { prop?: string; slug?: string; key?: string } | undefined): boolean =>
+  !!p && (ALOFT.has(p.prop ?? '') || ALOFT.has(p.slug ?? '') || ALOFT.has(p.key ?? ''));
+
+/** the speech bubble's height (stage/Bubble.tsx) — the sky starts under it */
+const BUBBLE_H = 96;
+
+/**
+ * n spots in the sky round the animal, between the speech bubble and the horizon: an arch over its head when there is
+ * room above it (wide windows, small animals), else two columns beside it (portrait phones, where the animal fills the
+ * middle) — the higher ones nearer the middle, never on the animal itself. `body` is the animal's drawn box on the
+ * screen (the whole picture box when unknown). `max` is the largest drawn size; it shrinks to fit.
+ * Returns the centres, the size and the band the touch area should cover.
+ */
+export function skyArch(n: number, L: StageLayout, max = 104, body?: Rect): { pts: { x: number; y: number }[]; size: number; band: Rect } {
+  const left = L.insets.left + 12;
+  const right = L.wide ? L.tray.x - 8 : L.width - L.insets.right - 12;
+  const top = L.bubbleTop + BUBBLE_H + 8;
+  const a = L.animal;
+  const b = body ?? { x: a.x - a.size / 2, y: a.feet - a.size, w: a.size, h: a.size };
+  let size = Math.max(64, Math.min(max, (right - left) / (Math.max(1, n) * 1.08)));
+  let pts: { x: number; y: number }[];
+  if (b.y - top >= size * 1.1) {
+    // room over the head: an arch, the middle high, the ends down beside the head
+    const head = b.y + b.h * 0.25;
+    const depth = Math.max(0, Math.min(head - (top + size / 2), a.size * 0.45));
+    const span = Math.min(right - left - size, (n - 1) * size * 1.5);
+    const cx = Math.max(left + size / 2 + span / 2, Math.min(right - size / 2 - span / 2, a.x));
+    pts = Array.from({ length: n }, (_, i) => {
+      const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+      // a little unevenness, so it reads as a sky and not a row of buttons
+      const wobble = n > 2 ? (((i * 37) % 5) - 2) * size * 0.06 : 0;
+      return { x: cx + (t * span) / 2, y: top + size / 2 + depth * t * t + wobble };
+    });
+  } else {
+    // two columns beside the animal, filled left, right, left… from the top; the wider side takes the extra one
+    const lw = Math.max(0, b.x - 4 - left);
+    const rw = Math.max(0, right - (b.x + b.w + 4));
+    const cols = [
+      { x0: left, w: lw },
+      { x0: b.x + b.w + 4, w: rw },
+    ].filter((c) => c.w >= 56);
+    if (!cols.length) cols.push({ x0: left, w: Math.max(64, lw) }, { x0: right - Math.max(64, rw), w: Math.max(64, rw) });
+    if (cols.length === 2 && cols[1]!.w > cols[0]!.w) cols.reverse();
+    const per = cols.map((_, k) => Math.ceil((n - k) / cols.length));
+    const rows = Math.max(...per);
+    const bottom = Math.max(top + size, Math.min(L.horizon + size * 0.2, b.y + b.h * 0.6));
+    size = Math.max(56, Math.min(size, ...cols.map((c) => c.w), (bottom - top) / Math.max(1, rows)));
+    const step = rows > 1 ? Math.min(size * 1.15, (bottom - top - size) / (rows - 1)) : 0;
+    pts = Array.from({ length: n }, (_, i) => {
+      const c = cols[i % cols.length]!;
+      const r = Math.floor(i / cols.length);
+      const stagger = i % cols.length ? step * 0.45 : 0;
+      return { x: c.x0 + c.w / 2 + (((i * 37) % 5) - 2) * 2, y: top + size / 2 + r * step + stagger };
+    });
+  }
+  const lo = Math.max(...pts.map((p) => p.y)) + size * 0.7;
+  return { pts, size, band: { x: left - 12, y: top - 8, w: right - left + 24, h: lo - top + 8 } };
+}

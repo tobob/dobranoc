@@ -8,7 +8,7 @@
   "art": {
     "library": "konik-morski",
     "version": 5,
-    "home": "kepka-trawy"
+    "home": "kamien"
   },
   "voice": "cichy, nieśmiały, drobny (brak persony)",
   "age": "2+",
@@ -65,7 +65,7 @@
             "options": [
               "kepka-trawy",
               "fala",
-              "cloud"
+              "muszelka"
             ],
             "answer": "kepka-trawy",
             "hint": "seahorse.tail.4"
@@ -303,7 +303,9 @@
       "kepka-trawy",
       "fala",
       "cloud",
-      "meduza"
+      "meduza",
+      "kamien",
+      "muszelka"
     ],
     "missing": [
       {

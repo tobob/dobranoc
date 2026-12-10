@@ -146,6 +146,34 @@
           ]
         },
         {
+          "mechanic": "touch",
+          "params": {
+            "part": "nose",
+            "hint": "hedgehog.leaves.8"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.leaves.6",
+              "who": "owl",
+              "pl": "Ogrzejmy jeżykowi nosek. Dotknij go.",
+              "en": "Let's warm the hedgehog's nose. Touch it."
+            },
+            {
+              "id": "hedgehog.leaves.7",
+              "who": "hedgehog",
+              "pl": "Hi, hi! Już cieplutko.",
+              "en": "Hee hee! All warm now.",
+              "on": "right"
+            },
+            {
+              "id": "hedgehog.leaves.8",
+              "who": "owl",
+              "pl": "Nosek jest na czubku buzi.",
+              "en": "The nose is at the tip of the face."
+            }
+          ]
+        },
+        {
           "mechanic": "count",
           "params": {
             "item": "lisc-jesienny",

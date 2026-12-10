@@ -9,7 +9,7 @@
 export const REGIONS = ['farm', 'forest', 'meadow', 'winter', 'sea', 'faraway'] as const;
 export type Region = (typeof REGIONS)[number];
 
-export const MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'sound', 'stroke', 'lights', 'memory'] as const;
+export const MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'sound', 'stroke', 'lights', 'memory', 'touch'] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** pl and en are required; any of the 17 app languages may be added */
@@ -74,6 +74,10 @@ export interface CanonLine extends Texts {
   on?: string;
 }
 
+/** `touch`: which part of the animal the child touches (src/story/mechanics/Touch.tsx finds it in the rig) */
+export const TOUCH_PARTS = ['nose', 'ear', 'tail', 'wing', 'paw', 'head', 'beak', 'body'] as const;
+export type TouchPart = (typeof TOUCH_PARTS)[number];
+
 /** something drawn on a card: a library picture (an animal's own picture for animal ids), a colour or an engine prop */
 export interface Pic {
   key: string;
@@ -124,6 +128,10 @@ export interface CanonStep {
   n?: number;
   gender?: Gender;
   strokes?: number;
+  // touch: the part of the animal on the stage to touch (taps counted when `n` > 1: each tap is a hop, the voice counts)
+  part?: TouchPart;
+  /** touch: the spot in the picture's 100 units when the rig has no such part (a nose) or the guess is off */
+  at?: [number, number];
   // match / sort / sequence
   pairs?: [Pic, Pic][];
   groups?: SortGroup[];

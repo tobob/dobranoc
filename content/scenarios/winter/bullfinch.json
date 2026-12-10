@@ -74,21 +74,28 @@
               "gil",
               "gil-samica"
             ],
-            "answer": "gil",
+            "answer": "gil-samica",
             "hint": "bullfinch.red.3"
           },
           "lines": [
             {
               "id": "bullfinch.red.2",
-              "who": "owl",
-              "pl": "Który gil ma czerwoną pierś?",
-              "en": "Which bullfinch has a red breast?"
+              "who": "bullfinch",
+              "pl": "Gdzie jest gil-mama? Ona nie ma czerwonej piersi.",
+              "en": "Where is the bullfinch mum? She has no red breast."
             },
             {
               "id": "bullfinch.red.3",
               "who": "owl",
-              "pl": "Czerwoną pierś ma samiec.",
-              "en": "The male has the red breast."
+              "pl": "Gil-mama jest szarawa.",
+              "en": "The bullfinch mum is greyish."
+            },
+            {
+              "id": "bullfinch.red.6",
+              "who": "bullfinch",
+              "pl": "Tak! A ja jestem gil-tata.",
+              "en": "Yes! And I'm the bullfinch dad.",
+              "on": "right"
             }
           ]
         },
@@ -212,6 +219,34 @@
               "who": "bullfinch",
               "pl": "Brr… zimny dziobek.",
               "en": "Brr… my beak is cold."
+            }
+          ]
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "beak",
+            "hint": "bullfinch.scarf.8"
+          },
+          "lines": [
+            {
+              "id": "bullfinch.scarf.6",
+              "who": "owl",
+              "pl": "Ogrzejmy gilowi dziobek. Dotknij go.",
+              "en": "Let's warm the bullfinch's beak. Touch it."
+            },
+            {
+              "id": "bullfinch.scarf.7",
+              "who": "bullfinch",
+              "pl": "Ćwir! Już cieplej.",
+              "en": "Tweet! Warmer now.",
+              "on": "right"
+            },
+            {
+              "id": "bullfinch.scarf.8",
+              "who": "owl",
+              "pl": "Dziobek jest z przodu głowy.",
+              "en": "The beak is at the front of the head."
             }
           ]
         },

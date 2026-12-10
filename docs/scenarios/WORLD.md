@@ -71,7 +71,12 @@ mówi „hmm… może inny?” albo podpowiada, a po 2 próbach poprawna odpowie
 | `stroke` | głaszcze palcem, zwierzątko się uspokaja | `strokes` (3–5) | czułość |
 | `lights` | gasi albo zapala światełka (okna, świetliki, gwiazdy) | `items`, `n` | liczenie, noc |
 | `memory` | 2–3 pary kart (tylko długo / 4+) | `pairs[]` | pamięć |
+| `touch` | dotyka części samego zwierzątka na scenie (nosek, uszko, ogon, skrzydło, łapka, dziobek); z `n` > 1 każde dotknięcie to podskok i głos liczy | `part` (`nose`, `ear`, `tail`, `wing`, `paw`, `head`, `beak`, `body`), `n`, `at` [x, y] (gdy rig nie ma takiej części) | części ciała, liczenie |
 | `say` | brak interakcji, zwierzątko mówi (fakt, ziewnięcie, dobranoc) | — | — |
+
+**Rzeczy są tam, gdzie są naprawdę** (Bob, 2026-12-10): gwiazdki, świetliki, płatki śniegu, pszczółki i bąbelki w `lights` i `count` wiszą na niebie (w wodzie) obok zwierzątka, a nie w tacce na dole.
+
+**Zagadka nie może być pusta** (Bob, 2026-12-10): bez obrazka dopasowanego do tego samego obrazka (koszyk `sort` nie jest żadną z rzeczy do rozłożenia, para `match` to relacja: mama–maluch, zwierzę–jedzenie, zwierzę–domek), a odpowiedź `find` nie stoi już na scenie (samo zwierzątko ani jego domek obok). Pilnuje tego walidator (`npm run check`): błąd dla wydania, ostrzeżenie dla reszty.
 
 Nowa mechanika jest dozwolona tylko jako propozycja (`proposed_mechanics` w pliku krainy, z opisem). Scenariusz,
 który z niej korzysta, dostaje `"needs": ["nazwa"]`.

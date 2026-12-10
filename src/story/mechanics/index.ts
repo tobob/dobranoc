@@ -16,6 +16,7 @@ import { Say } from './Say';
 import { Sequence } from './Sequence';
 import { Sort } from './Sort';
 import { Stroke } from './Stroke';
+import { Touch } from './Touch';
 import { Tuck } from './Tuck';
 
 export const MECHANIC_VIEWS: Record<CanonStep['mechanic'], ComponentType<MechanicProps>> = {
@@ -30,4 +31,5 @@ export const MECHANIC_VIEWS: Record<CanonStep['mechanic'], ComponentType<Mechani
   sequence: Sequence,
   stroke: Stroke,
   lights: Lights,
+  touch: Touch,
 };

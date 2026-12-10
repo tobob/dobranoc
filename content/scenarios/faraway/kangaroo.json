@@ -159,18 +159,18 @@
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "kangur",
+            "part": "body",
             "n": 4,
             "gender": "m"
           },
           "lines": [
             {
               "id": "kangaroo.skoki.2",
-              "who": "owl",
-              "pl": "Policzmy skoki.",
-              "en": "Let's count the hops."
+              "who": "kangaroo",
+              "pl": "Dotknij mnie, a podskoczę. Policzmy skoki!",
+              "en": "Touch me and I'll hop. Let's count the hops!"
             }
           ]
         },

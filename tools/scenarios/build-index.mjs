@@ -199,6 +199,77 @@ const nGuess = canon.reduce((n, x) => n + x.guesses.length, 0);
 const playable = canon.reduce((n, x) => n + x.c.variants.filter((v) => v.playable).length, 0);
 console.log(`normalised: ${playable} playable variants, ${nGuess} interpretations (see "guess:" lines)`);
 
+// ── quizzes that ask nothing (Bob, 2026-12-10, docs/FEEDBACK.md 3): a picture matched to the very same picture (a
+// snowball into the snowball basket), an answer that already stands on the stage (the animal itself, its home picture
+// beside it), a `touch` part the animal's rig does not have. Errors for the release set, warnings for the rest.
+const RIG_DIR = join(ROOT, 'src/art/rigs');
+const rigCache = new Map();
+/** the parts of a library rig (src/art/rigs/<slug>.ts, generated JSON), null when the picture has no rig */
+function rigPartsOf(slug) {
+  if (rigCache.has(slug)) return rigCache.get(slug);
+  let out = null;
+  const f = join(RIG_DIR, `${slug}.ts`);
+  if (existsSync(f)) {
+    try {
+      const src = readFileSync(f, 'utf8');
+      const root = JSON.parse(src.slice(src.indexOf('= {') + 2).trim().replace(/;$/, ''));
+      out = new Set();
+      const walk = (n) => {
+        if (n.part) out.add(n.part);
+        (n.items ?? []).forEach((it) => it.items && walk(it));
+      };
+      walk(root.root);
+    } catch {
+      out = null;
+    }
+  }
+  rigCache.set(slug, out);
+  return out;
+}
+const TOUCH_NEEDS = { nose: ['head', 'eyes'], ear: ['earL', 'earR'], tail: ['tail'], wing: ['armL', 'armR'], paw: ['legL', 'legR', 'armL', 'armR'], head: ['head'], beak: ['beakTop', 'beakBottom', 'beak'], body: [] };
+const picId = (o) => (o ? o.slug ?? o.prop ?? o.color ?? o.key : undefined);
+export function quizIssues(c) {
+  const out = [];
+  const stage = new Set([c.pic, c.home].filter(Boolean));
+  for (const v of c.variants) {
+    v.steps.forEach((st, i) => {
+      const at = `${v.id} step ${i + 1} (${st.was ?? st.mechanic})`;
+      const bad = (m) => out.push({ variant: v.id, msg: `${at}: ${m}` });
+      if (st.mechanic === 'sort') {
+        const baskets = new Set((st.groups ?? []).map((g) => picId(g.pic)).filter(Boolean));
+        for (const it of st.items ?? []) if (baskets.has(picId(it))) bad(`"${picId(it)}" is sorted into a basket showing the same picture — use other things of that kind, and a basket picture that is not one of them`);
+      } else if (st.mechanic === 'match') {
+        const tops = new Set((st.pairs ?? []).map((p) => picId(p[0])));
+        for (const [a, b] of st.pairs ?? []) if (picId(a) === picId(b) || tops.has(picId(b))) bad(`"${picId(a)}" ↔ "${picId(b)}": a picture matched to the same picture — match by a relation (mother–baby, animal–food, animal–home)`);
+      } else if (st.mechanic === 'find' || st.mechanic === 'hide') {
+        const answers = (st.options ?? []).filter((o) => (st.answers ?? []).includes(o.key));
+        if (st.prompt && st.mechanic === 'find' && answers.some((o) => picId(o) === picId(st.prompt))) bad(`"find the same one" (${st.was ?? 'find'} with a prompt card): the answer is the prompt's own picture`);
+        if (st.mechanic === 'find' && answers.length && answers.length < (st.options ?? []).length)
+          for (const o of answers) if (stage.has(picId(o))) bad(`the answer "${picId(o)}" already stands on the stage (the animal or its home picture beside it)`);
+        const ids = (st.options ?? []).map(picId);
+        if (new Set(ids).size < ids.length) bad(`two options show the same picture`);
+      } else if (st.mechanic === 'sequence') {
+        const ids = (st.steps ?? []).map(picId);
+        if (new Set(ids).size < ids.length) bad(`two steps show the same picture`);
+      } else if (st.mechanic === 'touch') {
+        const parts = rigPartsOf(c.pic);
+        const need = TOUCH_NEEDS[st.part] ?? [];
+        if (need.length && !st.at && (!parts || !need.some((n) => parts.has(n)))) bad(`touch "${st.part}": the picture "${c.pic}" has no such rig part (${need.join('/')}) — add params.at [x, y] or pick another part`);
+      }
+    });
+  }
+  return out;
+}
+const quiz = new Map(canon.map(({ c }) => [c.id, quizIssues(c)]));
+{
+  const relSet = existsSync(join(ROOT, 'content/release-1.0.json')) ? JSON.parse(readFileSync(join(ROOT, 'content/release-1.0.json'), 'utf8')).animals ?? {} : {};
+  const other = [...quiz].flatMap(([id, xs]) => xs.filter((x) => !(id in relSet && (relSet[id].length === 0 || relSet[id].includes(x.variant)))).map((x) => `${id}.${x.msg}`));
+  if (other.length) {
+    console.log(`quizzes outside the release that ask nothing: ${other.length} (warnings)`);
+    if (!args.has('--quiet')) other.forEach((x) => console.log(`    warn:  ${x}`));
+  }
+}
+
 // ── the release set (content/release-1.0.json, docs/RELEASE-1.0.md): every listed animal and variant must exist, be
 // playable, have real art (no stand_in) and no missing pictures (no soft placeholder clouds in a release)
 const RELEASE_FILE = join(ROOT, 'content/release-1.0.json');
@@ -225,6 +296,7 @@ if (existsSync(RELEASE_FILE)) {
       if (!v) rel.push(`${id}.${vid}: no such variant`);
       else if (!v.playable) rel.push(`${id}.${vid}: not playable`);
       else if (hasMissing(v.steps)) rel.push(`${id}.${vid}: uses a picture that is not in the library (placeholder cloud)`);
+      if (v) for (const q of quiz.get(id) ?? []) if (q.variant === vid) rel.push(`${id}.${q.msg}`);
     }
   }
   if (rel.length) {

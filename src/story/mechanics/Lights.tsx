@@ -2,6 +2,9 @@
  * `lights`: put out (or light up) N lights — windows, fireflies, stars. Tap each, or sweep a finger across them.
  * The voice counts them. The endings use it too: the stars that play the lullaby.
  *
+ * Stars and fireflies hang in the sky over the animal (layout.ts skyArch: where they really are, Bob 2026-12-10) and
+ * light up where they are; windows and lanterns wait in the tray and a lit one floats up beside the animal.
+ *
  * Both ways, if nothing is touched for a few seconds the next light glows and a hand taps it (Bob 2026-12-09: putting
  * the window lights out had no hint). Lighting up (`mode: 'on'`): the waiting lights already shimmer softly (never a grey "disabled" outline) and the next
  * one breathes; a tapped light flares and floats up into the sky beside the animal. If nothing is touched for a few
@@ -18,10 +21,12 @@ import { CREAM, FONT, INK } from '@/constants/ui';
 
 import { Card } from '../stage/Card';
 import { HandHint } from '../stage/HandHint';
-import { grid, type StageLayout } from '../stage/layout';
+import { grid, isAloft, skyArch, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { countLine, ENGINE_LINES } from '../text';
+import { rigOf } from '../art/Picture';
 import { useAnswer, useAutoplay } from './common';
+import { bodyRect } from './touchParts';
 
 const MAX = 8;
 /** how bright a waiting light is before it is lit (a faint shimmer, so it reads as "touch me", not as switched off) */
@@ -56,14 +61,20 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   const ordered = !!step.ordered;
   const item = step.item ?? { key: 'star', prop: 'star' as const };
   const { L } = api;
-  const { pts, cell } = grid(n, L.tray, Math.min(L.cell, 128), 12);
+  // stars and fireflies are where they really are, up in the sky over the animal (Bob, 2026-12-10); windows and
+  // lanterns stay in the tray
+  const aloft = isAloft(item);
+  const arch = useMemo(() => (aloft ? skyArch(n, L, 104, bodyRect(rigOf(api.animal.pic), L.animal)) : null), [aloft, n, L, api.animal.pic]);
+  const tray = useMemo(() => grid(n, L.tray, Math.min(L.cell, 128), 12), [n, L]);
+  const { pts, cell } = arch ? { pts: arch.pts, cell: arch.size } : tray;
+  const area = arch ? arch.band : L.tray;
   const off = on ? WAITING : 1;
   const lits: SharedValue<number>[] = [
     useSharedValue(off), useSharedValue(off), useSharedValue(off), useSharedValue(off),
     useSharedValue(off), useSharedValue(off), useSharedValue(off), useSharedValue(off),
   ];
   const skySize = Math.round(Math.min(cell * 0.62, 84));
-  const sky = useMemo(() => (on ? skySpots(n, L, skySize) : []), [on, n, L, skySize]);
+  const sky = useMemo(() => (on && !aloft ? skySpots(n, L, skySize) : []), [on, aloft, n, L, skySize]);
   const done = useRef<boolean[]>([]);
   const [count, setCount] = useState(0);
   const [doneList, setDoneList] = useState<number[]>([]);
@@ -120,11 +131,11 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   };
   /** x, y inside the touch area (its own coordinates, so nothing depends on where the stage sits on the screen) */
   const at = (x: number, y: number) => {
-    const sx = L.tray.x + x;
-    const sy = L.tray.y + y;
+    const sx = area.x + x;
+    const sy = area.y + y;
     // the nearest light within a generous reach (a toddler's finger lands near, not exactly on, the star)
     let best = -1;
-    let bestD = cell * 0.62;
+    let bestD = Math.max(cell * 0.62, aloft ? 56 : 0);
     pts.forEach((p, i) => {
       const d = Math.hypot(p.x - sx, p.y - sy);
       if (d < bestD) {
@@ -157,8 +168,8 @@ export function Lights({ step, api, onDone }: MechanicProps) {
           lit={lits[i]}
           dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
           glow={(on ? hintAt === i || ans.glow : hintAt === i) && !doneList.includes(i)}
-          to={on && doneList.includes(i) ? sky[i] : null}
-          toScale={on ? skySize / cell : undefined}
+          to={on && !aloft && doneList.includes(i) ? sky[i] : null}
+          toScale={on && !aloft ? skySize / cell : undefined}
         />
       ))}
       {ordered
@@ -172,7 +183,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
         : null}
       {hintAt >= 0 && pts[hintAt] ? <HandHint key={`hand-${hintAt}`} show from={pts[hintAt]!} delay={0} /> : null}
       <GestureDetector gesture={gesture}>
-        <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: L.tray.x, top: L.tray.y, width: L.tray.w, height: L.tray.h }]} />
+        <View accessibilityRole="button" accessibilityLabel={`${count} / ${n}`} style={[styles.area, { left: area.x, top: area.y, width: area.w, height: area.h }]} />
       </GestureDetector>
     </>
   );
