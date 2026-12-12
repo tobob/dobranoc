@@ -6,6 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
 ### Fixed
 
 - An app left open overnight on the dimmed goodnight sky starts tonight's evening at sunset when it comes back the next day (after 6:00), instead of staying on yesterday's dark screen. Within the same evening it still carries on where it was.

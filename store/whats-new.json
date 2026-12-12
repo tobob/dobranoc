@@ -1,9 +1,11 @@
 {
   "_doc": "Store \"What's New\" per store locale (keys = apple.info locales in store.config.json). Edit 'unreleased'; studio build/release moves it to versions[x.y.z] and into store.config.json releaseNotes. Short, friendly, for parents; max 500 characters (Google Play), 4000 (Apple).",
-  "unreleased": {
-    "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",
-    "en-US": "The first version: Mr Owl and 17 sleepy friends from six lands. A calm evening of 6 or 10 minutes, counting sheep with Edyta and a night sky to say goodnight. Free, with no ads, and it works offline.",
-    "en-GB": "The first version: Mr Owl and 17 sleepy friends from six lands. A calm evening of 6 or 10 minutes, counting sheep with Edyta and a night sky to say goodnight. Free, with no ads, and it works offline."
-  },
-  "versions": {}
+  "unreleased": {},
+  "versions": {
+    "1.0.0": {
+      "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",
+      "en-US": "The first version: Mr Owl and 17 sleepy friends from six lands. A calm evening of 6 or 10 minutes, counting sheep with Edyta and a night sky to say goodnight. Free, with no ads, and it works offline.",
+      "en-GB": "The first version: Mr Owl and 17 sleepy friends from six lands. A calm evening of 6 or 10 minutes, counting sheep with Edyta and a night sky to say goodnight. Free, with no ads, and it works offline."
+    }
+  }
 }
