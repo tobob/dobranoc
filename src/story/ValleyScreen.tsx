@@ -106,7 +106,8 @@ export function ValleyScreen() {
           <Text style={styles.backText}>‹</Text>
         </Pressable>
         <Text style={styles.title}>{t('valley.title')}</Text>
-        <View style={styles.back} />
+        {/* keeps the title centred; no background, or it reads as an empty button */}
+        <View style={styles.spacer} />
       </View>
     </View>
   );
@@ -117,6 +118,7 @@ const styles = StyleSheet.create({
   body: { alignItems: 'center' },
   header: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingBottom: 8, backgroundColor: 'rgba(63, 57, 70, 0.72)' },
   back: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255, 248, 236, 0.12)' },
+  spacer: { width: 52, height: 52 },
   backText: { fontSize: 34, lineHeight: 38, color: CREAM[50], fontWeight: '600' },
   title: { fontFamily: FONT, fontSize: 24, fontWeight: '800', color: CREAM[50] },
   land: { position: 'absolute', left: 26, top: 16, fontFamily: FONT, fontSize: 19, fontWeight: '800', color: rgba(CREAM[50], 0.92) },
