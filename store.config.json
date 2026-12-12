@@ -62,7 +62,8 @@
         "promoText": "Spokojny wieczorny rytuał dla dzieci od 2 do 6 lat. Pan Sowa i dziecko usypiają zwierzątka, a potem aplikacja sama zasypia. Bez reklam i bez zbierania danych.",
         "supportUrl": "https://tobob.github.io/dobranoc-site/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/privacy/",
-        "marketingUrl": "https://pastelki.club/pl/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+        "marketingUrl": "https://pastelki.club/pl/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
+        "releaseNotes": "Odświeżone obrazki i drobne ulepszenia."
       },
       "en-US": {
         "title": "Dobranoc – Goodnight Animals",
@@ -84,7 +85,8 @@
         "promoText": "A calm bedtime ritual for children aged 2 to 6. Mr Owl and your child put sleepy animals to bed, then the app falls asleep too. No ads, and no data collected.",
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
-        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
+        "releaseNotes": "Refreshed pictures and small improvements."
       },
       "en-GB": {
         "title": "Dobranoc – Goodnight Animals",
@@ -106,7 +108,8 @@
         "promoText": "A calm bedtime ritual for children aged 2 to 6. Mr Owl and your child put sleepy animals to bed, then the app falls asleep too. No ads, and no data collected.",
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
-        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore"
+        "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
+        "releaseNotes": "Refreshed pictures and small improvements."
       }
     }
   }
