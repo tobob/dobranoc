@@ -43,7 +43,8 @@ export type SfxName =
   | 'yawn' // an animal yawns (non-verbal)
   | 'sleep' // eyes close, a sleepy shimmer
   | 'whoosh' // slow transition, camera pan
-  | 'star' // a single star twinkle in the night sky (with n: the n-th note of the lullaby's opening, 1…8)
+  | 'star' // a single star twinkle in the night sky (with n: the n-th note of the lullaby's opening, 1…8; 9 = the resting note F)
+  | 'star-pad' // a soft F-major bed (~16 s) under the stars' tune (starSong.ts)
   | 'shooting-star' // a rare falling star
   | 'goodnight'; // Mr Owl's "Dobranoc" and the pan to the night sky: the lullaby's first phrase, slow (~20 s)
 
@@ -96,7 +97,8 @@ const SFX: Record<SfxName, SfxDef> = {
   yawn: { file: oneOf('yawn'), vol: 0.85, pitch: 0.04, jitter: 0.1, poly: 1 },
   sleep: { file: () => 'sleep', vol: 0.8, pitch: 0.003, jitter: 0.05, poly: 1 },
   whoosh: { file: oneOf('whoosh', 2), vol: 0.75, pitch: 0.05, jitter: 0.1, poly: 1 },
-  star: { file: (n, r) => (n == null ? `twinkle-${1 + Math.floor(r * 3)}` : `star-${wrap(n, 8)}`), vol: 0.8, pitch: 0, jitter: 0.12, poly: 2 },
+  star: { file: (n, r) => (n == null ? `twinkle-${1 + Math.floor(r * 3)}` : `star-${wrap(n, 9)}`), vol: 0.8, pitch: 0, jitter: 0.12, poly: 2 },
+  'star-pad': { file: () => 'star-pad', vol: 0.5, pitch: 0, jitter: 0, poly: 1 },
   'shooting-star': { file: () => 'shooting-star', vol: 0.75, pitch: 0.003, jitter: 0.05, poly: 1 },
   goodnight: { file: () => 'goodnight', vol: 0.9, pitch: 0, jitter: 0, poly: 1 },
 };

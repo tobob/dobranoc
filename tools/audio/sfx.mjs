@@ -105,6 +105,33 @@ STAR_NOTES.forEach((m, i) => {
   });
 });
 
+/**
+ * star-9: the lullaby's resting note (F4, an octave up like the others). The stars play the tune's opening, then the sky
+ * answers A G F (star-2, star-3, star-9) so a few taps always end like a phrase of a lullaby, not on a hanging note
+ * (Bob 2026-12-15: "playing on the stars does not make a pretty lullaby").
+ */
+SFX['star-9'] = () => ({
+  seconds: 4.5,
+  peakDb: -11,
+  render: (b) => {
+    const m = midi('F4');
+    musicBox(b, 0, m + 12, 1);
+    celesta(b, 0.02, m + 24, 0.18, { pan: 0.3 });
+    glass(b, 0.03, m + 12, 0.1, { pan: -0.2, t60: 2.6 });
+  },
+});
+
+/** star-pad: a soft F-major bed (F A C + the low F) that blooms under the first star and keeps the notes together */
+SFX['star-pad'] = () => ({
+  seconds: 16,
+  peakDb: -22,
+  render: (b) => {
+    const ch = ['F3', 'A3', 'C4', 'G4'].map(midi);
+    pad(b, 0.2, ch, 12, 0.9, { attack: 2.4, release: 3.2, seed: 21 });
+    pad(b, 7, ['D3', 'F3', 'A3', 'C4'].map(midi), 8, 0.55, { attack: 2.6, release: 4, seed: 23 });
+  },
+});
+
 /** twinkle-1…3: a tiny high sparkle in the sky (sfx('star') without n) */
 for (let i = 0; i < 3; i++)
   SFX[`twinkle-${i + 1}`] = () => ({

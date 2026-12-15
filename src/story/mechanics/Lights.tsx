@@ -28,6 +28,7 @@ import { grid, isAloft, skyArch, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { DEV_AUTO_WRONG_ORDER, report } from '../e2e';
 import { countLine, ENGINE_LINES } from '../text';
+import { StarSong } from '../starSong';
 import { rigOf } from '../art/Picture';
 import { useAnswer, useAutoplay } from './common';
 import { Sway } from './Sway';
@@ -66,6 +67,10 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   const ordered = !!step.ordered;
   const item = step.item ?? { key: 'star', prop: 'star' as const };
   const { L } = api;
+  // stars sing the lullaby's tune (starSong.ts); windows, lanterns and fireflies keep their glassy twinkle
+  const starTune = item.prop === 'star' || item.key === 'star';
+  const song = useMemo(() => new StarSong((k, soft) => sfx('star', { n: k, volume: soft ? 0.7 : 1 }), () => sfx('star-pad')), []);
+  useEffect(() => () => song.stop(), [song]);
   // stars and fireflies are where they really are, up in the sky over the animal (Bob, 2026-12-10); windows and
   // lanterns stay in the tray
   const aloft = isAloft(item);
@@ -130,7 +135,11 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     setCount(c);
     report({ lit: `${c}/${n}#${i}` });
     tapHaptic();
-    sfx('light', { n: c });
+    if (starTune) {
+      song.tap();
+      // the last star: the sky answers and the phrase comes home (starSong.ts)
+      if (c >= n) song.answer();
+    } else sfx('light', { n: c });
     lits[i]!.set(withTiming(on ? 1 : 0, { duration: 700 }));
     api.verbs.lookAt(pts[i]!.x, pts[i]!.y);
     const say = api.say([countLine(c, step.gender ?? 'f')]);

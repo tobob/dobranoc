@@ -5,7 +5,8 @@
  *   stars — Mr Owl asks to touch the stars (`lights`, 5 stars light up one by one in the sky over him), then to
  *           touch his wing (`touch`, he waves goodnight) and stays awake to watch.
  * Short on purpose (Bob, 2026-12-09): the ending must not drag, the evening is 8–10 minutes in all.
- * The stars' lullaby notes (CONCEPT §6: one note per star) come with the music files; for now the stars only glow.
+ * The stars sing the lullaby's opening in its own rhythm, however they are touched, and the sky answers A G F
+ * after the last one (src/story/starSong.ts; CONCEPT §6).
  */
 import { ENGINE_LINES } from './text';
 import type { CanonLine, CanonVariant } from './types';

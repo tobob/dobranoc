@@ -70,6 +70,8 @@ export const SFX_FILES: Record<string, number> = {
   'star-6': require('../../assets/audio/sfx/star-6.m4a'),
   'star-7': require('../../assets/audio/sfx/star-7.m4a'),
   'star-8': require('../../assets/audio/sfx/star-8.m4a'),
+  'star-9': require('../../assets/audio/sfx/star-9.m4a'),
+  'star-pad': require('../../assets/audio/sfx/star-pad.m4a'),
   'stroke-1': require('../../assets/audio/sfx/stroke-1.m4a'),
   'stroke-2': require('../../assets/audio/sfx/stroke-2.m4a'),
   'stroke-3': require('../../assets/audio/sfx/stroke-3.m4a'),

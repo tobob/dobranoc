@@ -44,7 +44,9 @@ to ffmpeg's `aac`. A full render takes about 8–10 minutes (the music alone abo
   **−28 LUFS** integrated. The app plays them at 0.5 and ducks them to 0.12 under voices (`src/audio/index.ts`).
 - **Lullaby:** an original tune in 3/4. Its first 8 notes (`C A G A C D C A`) are the stars' notes
   (`sfx('star', { n })`, `sfx('light', { n })`), so the child "builds" the opening (CONCEPT §6). `goodnight` is the
-  same phrase played slowly, for Pan Sowa's "Dobranoc".
+  same phrase played slowly, for Pan Sowa's "Dobranoc". `src/story/starSong.ts` plays the star notes in the tune's
+  rhythm (a quick sweep queues them), with `star-pad` (a soft F-major bed) under the first star and the answer A G F
+  (`star-2`, `star-3`, `star-9` = the resting note F) after the last star (Bob 2026-12-15).
 - **Sound effects:** every attack is at least 3 ms on a raised cosine. The effects are band-limited to 60 Hz–7 kHz
   and normalised to their own peak, never above −8 dBFS. The app adds a small random pitch (playback rate) and
   volume variation, except for notes that must stay in tune.
