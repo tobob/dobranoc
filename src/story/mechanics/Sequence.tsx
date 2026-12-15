@@ -10,7 +10,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withRepeat, withSequence, withSpring, withTiming } from '@/engine/anim';
 
 import { sfx } from '@/audio';
 import { FONT, RADIUS } from '@/constants/ui';

@@ -265,7 +265,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-SET-02 | grown-ups | `setting-music` off | no music, sounds and voices stay; persists after relaunch | M + D (hearing) | ⬜ |
 | E2E-SET-03 | grown-ups | `setting-sounds` off | no sfx; music stays | M + D | ⬜ |
 | E2E-SET-04 | grown-ups | `setting-tilt-off` | sky does not follow the tilt; on: it does (`-dobranocTilt sweep` in sim) | M + S + D (real sensor) | ⬜ |
-| E2E-SET-05 | Reduce Motion on | grown-ups | tilt has no effect (always off) | D / S (sim accessibility setting) | ⬜ |
+| E2E-SET-05 | Reduce Motion on | grown-ups | tilt is off by default (the switch shows “off”); switching it on there turns it on | D / S (sim accessibility setting) | ⬜ |
 | E2E-SET-06 | grown-ups | `setting-lowpower-on/off/auto` | fewer particles/layers when on; auto = off on iOS, on on Android | M + S | ⬜ |
 | E2E-SET-07 | grown-ups | `setting-lang-en`, close | the whole app (hint, bubbles, captions, gate) in English at once; `-auto` back to the phone's | M + H (`-dobranocLang`) | ⬜ |
 | E2E-SET-08 | lang chosen | reset | language back to automatic, other settings stay | M | ⬜ |

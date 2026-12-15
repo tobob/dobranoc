@@ -24,7 +24,7 @@ const en = {
     'grownups.tilt': 'Move with tilt',
     'grownups.on': 'On',
     'grownups.off': 'Off',
-    'grownups.tiltNote': 'The sky and the clouds shift very slightly when the phone tilts. Always off with Reduce Motion.',
+    'grownups.tiltNote': 'The sky and the clouds shift very slightly when the phone tilts. Off by default when the phone has Reduce Motion on; switch it on here if you like.',
     'grownups.power': 'Low-power mode',
     'grownups.auto': 'Automatic',
     'grownups.powerNote': 'Fewer sky layers and fireflies, smoother on older phones. On by default on Android.',

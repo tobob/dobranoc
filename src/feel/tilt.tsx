@@ -10,8 +10,8 @@
  *
  * Gravity from Reanimated's `useAnimatedSensor` (no extra native module), heavily low-passed (≈ 0.6 s) and measured
  * against a slowly re-centring rest pose (≈ 10 s), so any way of holding the phone feels neutral. Off with iOS Reduce
- * Motion, with the grown-ups' switch “Ruch przy przechylaniu” (“Motion when tilting”), and while the app is in the background (the sensor
- * component unmounts).
+ * Motion until the grown-ups switch “Ruch przy przechylaniu” (“Move with tilt”) on themselves (the switch wins), and
+ * while the app is in the background (the sensor component unmounts).
  *
  * DEV: `-dobranocTilt sweep` fakes a slow tilt sweep (the simulator has no accelerometer); `-dobranocTilt 1,0` holds a
  * fixed tilt (`t-1,0`: x, y in −1 … 1) for side-by-side screenshots.
@@ -90,7 +90,9 @@ export function useTilt(): { tilt: SharedValue<Tilt>; on: boolean } {
   const reduced = useReducedMotion();
   const mem = useMemory();
   const active = useAppActive();
-  const on = !reduced && mem.settings.tilt !== false && active;
+  // the grown-ups' switch wins; until they touch it the phone's Reduce Motion decides (Bob 2026-12-15: a phone with
+  // Reduce Motion on had no tilt and the switch said nothing about why)
+  const on = (mem.settings.tilt ?? !reduced) && active;
   useEffect(() => {
     if (!on) tilt.set({ x: 0, y: 0, m: 0 });
   }, [on, tilt]);

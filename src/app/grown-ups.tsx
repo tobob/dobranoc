@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Settings, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { setAudioSettings, useAudioSettings } from '@/audio';
@@ -61,7 +62,8 @@ export default function GrownUps() {
   const skills = learningWords(tonight.flatMap((a) => a.learning), lang);
   const setLength = (length: 'short' | 'long') => setMemory((m) => ({ ...m, settings: { ...m.settings, length } }));
   const setTilt = (tilt: boolean) => setMemory((m) => ({ ...m, settings: { ...m.settings, tilt } }));
-  const tiltOn = mem.settings.tilt !== false;
+  const reducedMotion = useReducedMotion();
+  const tiltOn = mem.settings.tilt ?? !reducedMotion;
   const power = usePowerMode();
   const chosenLang = isSupported(mem.settings.lang) ? mem.settings.lang : undefined;
   const setLang = (l: Lang | undefined) => setMemory((m) => ({ ...m, settings: { ...m.settings, lang: l } }));

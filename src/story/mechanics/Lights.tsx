@@ -13,7 +13,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
-import { useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import { useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';

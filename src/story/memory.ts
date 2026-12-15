@@ -27,7 +27,8 @@ export interface Memory {
   tonight?: { date: string; animals: TonightAnimal[] };
   settings: {
     length: 'short' | 'long';
-    /** the gentle tilt parallax of the sky (src/feel/tilt.tsx); undefined = on */
+    /** the gentle tilt parallax of the sky (src/feel/tilt.tsx); undefined = follows the phone's Reduce Motion (on, unless
+     * it is on); an explicit choice of the grown-ups wins over it */
     tilt?: boolean;
     /** read-only mirror of the low-power mode (src/engine/power.ts owns it; kept in sync by syncLowPower) */
     lowPower?: boolean;

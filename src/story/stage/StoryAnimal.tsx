@@ -10,7 +10,8 @@
  */
 import { Group } from 'react-native-skia';
 import { useMemo, type ReactNode } from 'react';
-import { useAnimatedReaction, useDerivedValue, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import { useAnimatedReaction, useDerivedValue, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 
 import { scheduleOnRN } from 'react-native-worklets';
 

@@ -17,7 +17,8 @@
 import { Canvas, Group, Path, Skia } from 'react-native-skia';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withRepeat, withSequence, withTiming } from '@/engine/anim';
 
 import { RIGS } from '@/art/rigs';
 import { sfx } from '@/audio';

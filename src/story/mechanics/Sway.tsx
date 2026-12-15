@@ -6,7 +6,8 @@
  */
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue } from 'react-native-reanimated';
+import { withDelay, withRepeat, withTiming } from '@/engine/anim';
 
 /** how far (points) and how slowly (ms for a full swing) */
 const AMP = 4;

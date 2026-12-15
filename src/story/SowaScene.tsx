@@ -7,7 +7,8 @@
 import { Canvas } from 'react-native-skia';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withDelay, withRepeat, withSequence, withTiming } from '@/engine/anim';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music } from '@/audio';

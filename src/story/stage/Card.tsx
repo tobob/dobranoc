@@ -12,20 +12,8 @@ import { Canvas, Group } from 'react-native-skia';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
-import Animated, {
-  Easing,
-  FadeIn,
-  FadeOut,
-  useAnimatedReaction,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withRepeat,
-  withSequence,
-  withSpring,
-  withTiming,
-  type SharedValue,
-} from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, FadeOut, useAnimatedReaction, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withDelay, withRepeat, withSequence, withSpring, withTiming } from '@/engine/anim';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';

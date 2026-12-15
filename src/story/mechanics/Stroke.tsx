@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { withRepeat, withSequence, withTiming } from '@/engine/anim';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { sfx } from '@/audio';

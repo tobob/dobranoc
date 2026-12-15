@@ -10,7 +10,8 @@
  */
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 
 import { AppText } from '@/components/app-text';
 import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';

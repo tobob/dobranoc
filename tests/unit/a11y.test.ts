@@ -6,11 +6,14 @@
 import en from '@/i18n/locales/en';
 import pl from '@/i18n/locales/pl';
 
-const fs = require('fs') as { readFileSync(p: string, enc: 'utf8'): string };
+const fs = require('fs') as { readFileSync(p: string, enc: 'utf8'): string; readdirSync(p: string, o: { withFileTypes: true }): { name: string; isDirectory(): boolean }[] };
 const path = require('path') as { join(...a: string[]): string; resolve(...a: string[]): string };
 declare const __dirname: string;
 const ROOT = path.resolve(__dirname, '../..');
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+/** every file under a folder (paths relative to the app root) */
+const walk = (dir: string): string[] =>
+  fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
 
 /** every `<Tag …>` opening tag in a source (brace-aware, so `=>` and `{a > b}` inside props do not end it) */
 function tags(src: string, tag: string): { at: number; text: string; body: string }[] {
@@ -80,7 +83,16 @@ describe('Reduce Motion is honoured (E2E-A11Y-01, code)', () => {
   ])('%s (%s) reads useReducedMotion', (f) => {
     expect(read(f)).toMatch(/const reduced = useReducedMotion\(\);/);
   });
-  it('the tilt is off whenever Reduce Motion is on', () => {
-    expect(read('src/feel/tilt.tsx')).toMatch(/const on = !reduced && /);
+  it('the tilt follows Reduce Motion until the grown-ups choose, and their switch wins', () => {
+    expect(read('src/feel/tilt.tsx')).toMatch(/const on = \(mem\.settings\.tilt \?\? !reduced\) && active/);
+    expect(read('src/app/grown-ups.tsx')).toMatch(/const tiltOn = mem\.settings\.tilt \?\? !reducedMotion/);
+  });
+
+  it('Reduce Motion never collapses the goodnight timeline (every with… helper comes from engine/anim)', () => {
+    // Reanimated's default ReduceMotion.System ends withTiming/withDelay at once → the screen was dark from the start
+    expect(read('src/engine/anim.ts')).toMatch(/ReduceMotion\.Never/);
+    const offenders = walk('src').filter((f) => /\.tsx?$/.test(f) && f !== 'src/engine/anim.ts').filter((f) =>
+      /import[^;]*\bwith(Timing|Delay|Spring|Repeat|Sequence)\b[^;]*from 'react-native-reanimated'/.test(read(f)));
+    expect(offenders).toEqual([]);
   });
 });

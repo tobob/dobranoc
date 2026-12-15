@@ -15,7 +15,8 @@
 import { Canvas, Group, RadialGradient, Rect, vec } from 'react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { withDelay, withTiming } from '@/engine/anim';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music, sfx } from '@/audio';

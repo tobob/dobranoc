@@ -8,7 +8,8 @@
 import { Canvas, Group, Path, Skia } from 'react-native-skia';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { withDelay, withRepeat, withTiming } from '@/engine/anim';
 
 import { CREAM, INK } from '@/constants/ui';
 

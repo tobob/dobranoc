@@ -26,7 +26,7 @@ const pl: Locale = {
     'grownups.tilt': 'Ruch przy przechylaniu',
     'grownups.on': 'Włączony',
     'grownups.off': 'Wyłączony',
-    'grownups.tiltNote': 'Niebo i chmurki lekko się przesuwają, gdy przechylasz telefon. Zawsze wyłączony przy „Ogranicz ruch”.',
+    'grownups.tiltNote': 'Niebo i chmurki lekko się przesuwają, gdy przechylasz telefon. Domyślnie wyłączony, gdy telefon ma włączone „Ogranicz ruch”; możesz go tu włączyć.',
     'grownups.power': 'Oszczędny tryb',
     'grownups.auto': 'Automatycznie',
     'grownups.powerNote': 'Mniej warstw nieba i świetlików, płynniej na starszych telefonach. Automatycznie włączony na Androidzie.',

@@ -8,7 +8,8 @@
  *   - softer, slower music (EveningScreen: `music.calm`, the calmer `night` piece for the later stories).
  * The big magical sky stays the ending's reward (the goodnight sky).
  */
-import { Easing, makeMutable, withTiming } from 'react-native-reanimated';
+import { Easing, makeMutable } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 
 import { isLowPower } from '@/engine/power';
 

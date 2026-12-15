@@ -9,7 +9,8 @@
 import { Canvas, Group } from 'react-native-skia';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { withTiming, type SharedValue } from 'react-native-reanimated';
+import { type SharedValue } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sfx } from '@/audio';

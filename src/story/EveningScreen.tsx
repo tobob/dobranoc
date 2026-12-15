@@ -9,7 +9,8 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import { withTiming } from '@/engine/anim';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music, wakeAudio } from '@/audio';
