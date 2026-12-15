@@ -145,7 +145,7 @@ function rotateAt(deg: number, cx: number, cy: number): Transforms3d {
 }
 
 /**
- * A wing with a shoulder (anchors `wing`, app 2026-12-10, Bob: Pan Sowa's wing must wave clearly and open bigger
+ * A wing with a shoulder (anchors `wing`, app 2026-12-10, Bob: Mr Owl's wing must wave clearly and open bigger
  * when he spreads it): the wing turns at its anchored joint up to `turn` degrees and grows from that joint as it
  * rises, up to 1 + `grow` times its size when fully raised (a folded wing opening out).
  */

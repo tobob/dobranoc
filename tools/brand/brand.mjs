@@ -172,7 +172,7 @@ function comet(hx, hy, ex, ey, r, defs, mono) {
 // `mono()` the same mark in white/black (a mask: white shows) for the tinted and the Android monochrome icons.
 const CANDIDATES = {
   A: {
-    name: 'Księżyc śpioch',
+    name: 'Sleepy Moon',
     sky: (dark, defs) => sky(dark ? [NIGHT, mix(NIGHT, A_.plum.deep, 0.22), mix(INK.deep, A_.plum.deep, 0.3)] : [deepBlue, mix(INK.DEFAULT, A_.plum.deep, 0.32), mix(A_.plum.deep, INK.deep, 0.35)], defs)
       + [twinkle(170, 200, 34), twinkle(860, 250, 26), twinkle(820, 840, 30), dot(250, 820, 9), dot(120, 520, 7), dot(905, 560, 8), dot(700, 120, 7), dot(330, 110, 6)].join(''),
     mark: (dark, defs) => halo(512, 512, 470, 300, defs, dark ? 0.7 : 1) + moon({ cx: 512, cy: 512, r: 300, dim: dark }),
@@ -180,7 +180,7 @@ const CANDIDATES = {
     markR: 330,
   },
   B: {
-    name: 'Kosmiczny księżyc',
+    name: 'Cosmic Moon',
     sky: (dark, defs) => sky(dark ? [NIGHT, mix(NIGHT, A_.plum.deep, 0.25), mix(INK.deep, A_.rose.deep, 0.25)] : [deepBlue, mix(INK.DEFAULT, A_.plum.deep, 0.3), mix(A_.plum.deep, A_.rose.deep, 0.5)], defs)
       + nebula(560, 470, defs, dark ? 0.75 : 1)
       + [twinkle(150, 170, 28), twinkle(880, 640, 24), twinkle(330, 300, 16, A_.rose.soft), twinkle(740, 470, 14, TEAL_SOFT), dot(200, 400, 7), dot(640, 330, 6), dot(860, 860, 8), dot(120, 760, 7), dot(450, 140, 6), dot(930, 430, 5)].join(''),
@@ -189,7 +189,7 @@ const CANDIDATES = {
     markR: 380,
   },
   C: {
-    name: 'Sowa na księżycu',
+    name: 'Owl on the Moon',
     sky: (dark, defs) => sky(dark ? [NIGHT, mix(NIGHT, A_.sky.deep, 0.2), mix(INK.deep, A_.plum.deep, 0.3)] : [deepPlum, mix(INK.DEFAULT, A_.sky.deep, 0.35), mix(A_.plum.deep, INK.deep, 0.3)], defs)
       + [libStar(170, 190, 92), twinkle(860, 170, 28), twinkle(900, 520, 22), dot(130, 470, 8), dot(300, 90, 6), dot(700, 80, 7), dot(110, 680, 7), dot(930, 720, 7)].join(''),
     mark: (dark, defs) => halo(512, 400, 460, 300, defs, dark ? 0.7 : 1) + moon({ cx: 512, cy: 400, r: 300, face: false, dim: dark }) + sleepingOwl(512 - 50 * 5.2, 870 - 96 * 5.2, 5.2) + cloud(512 - 50 * 6.2, 800 - 20 * 6.2, 6.2),
@@ -275,7 +275,7 @@ const sq = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="
 function sheet() {
   const W = 3080, H = 1600;
   const defs = [];
-  const body = [`<rect width="${W}" height="${H}" fill="${CREAM.DEFAULT}"/>`, T(60, 86, 46, 'Dobranoc · kandydaci na ikonę i splash', { w: 700 }), T(60, 130, 24, 'Pastelki: obrys tuszem, płaskie wypełnienia, miękka poświata nocnego nieba. Każdy kandydat: iOS jasna / ciemna / tinted, Android adaptive + monochrome, 60 px i 29 px.', { c: INK.soft })];
+  const body = [`<rect width="${W}" height="${H}" fill="${CREAM.DEFAULT}"/>`, T(60, 86, 46, 'Dobranoc · icon and splash candidates', { w: 700 }), T(60, 130, 24, 'Pastelki: ink outline, flat fills, soft glow of the night sky. Each candidate: iOS light / dark / tinted, Android adaptive + monochrome, 60 px and 29 px.', { c: INK.soft })];
   const keys = Object.keys(CANDIDATES);
   const colW = 600;
   keys.forEach((key, i) => {
@@ -312,9 +312,9 @@ function sheet() {
     body.push(`<g clip-path="url(#${cm})"><rect x="${mx}" y="${y}" width="120" height="120" fill="${A_.plum.tint}"/><rect x="${mx - off}" y="${y - off}" width="${z}" height="${z}" fill="${A_.plum.deep}" mask="url(#${mk})"/></g>`, T(mx + 60, y + 150, 18, 'Android themed', { a: 'middle', c: INK.soft }));
     y += 200;
     // true-size previews on light and dark home screens
-    body.push(T(x0 + 30, y, 22, 'Rzeczywisty rozmiar: 60 px i 29 px', { w: 600 }));
+    body.push(T(x0 + 30, y, 22, 'Actual size: 60 px and 29 px', { w: 600 }));
     y += 20;
-    const strips = [['preview', '#E9E2F2', 'jasny ekran'], ['preview-dark', '#1E1B22', 'ciemny ekran'], ['preview-tinted', '#1E1B22', 'tinted']];
+    const strips = [['preview', '#E9E2F2', 'light screen'], ['preview-dark', '#1E1B22', 'dark screen'], ['preview-tinted', '#1E1B22', 'tinted']];
     strips.forEach(([p, bg, label], j) => {
       const sx = x0 + 30, sy = y + j * 110;
       body.push(`<rect x="${sx}" y="${sy}" width="540" height="96" rx="16" fill="${bg}"/>`);
@@ -327,7 +327,7 @@ function sheet() {
     });
     y += 360;
     // 29 px blown up ×3 (nearest neighbour): what the pixels really carry
-    body.push(T(x0 + 30, y, 22, '29 px w powiększeniu ×3 (jasna / ciemna / tinted)', { w: 600 }));
+    body.push(T(x0 + 30, y, 22, '29 px enlarged ×3 (light / dark / tinted)', { w: 600 }));
     ['preview', 'preview-dark', 'preview-tinted'].forEach((p, j) => body.push(img(path.join(dir, `${p}-29px.png`), x0 + 30 + j * 110, y + 20, 87, 87, 'image-rendering="optimizeSpeed"')));
   });
   // phones: home screen (light) with the three icons at 60 pt, and the splash
@@ -376,10 +376,10 @@ function sheet() {
   }
   // splash: the root colour + candidate A's mark at imageWidth 200 pt, centred
   const splash = [`<rect width="390" height="844" fill="${SPLASH_BG}"/>`, img(path.join(rendered.A, 'splash-icon.png'), 95, 322, 200, 200)];
-  body.push(phone(px0, 180, home.join(''), 'Ekran główny (60 pt)'));
-  body.push(phone(px0 + 360, 180, homeDark.join(''), 'Tryb ciemny'));
+  body.push(phone(px0, 180, home.join(''), 'Home screen (60 pt)'));
+  body.push(phone(px0 + 360, 180, homeDark.join(''), 'Dark mode'));
   body.push(phone(px0 + 720, 180, splash.join(''), 'Splash (A, #3F3946)'));
-  body.push(T(px0, 980, 22, 'Splash: tło #3F3946 = tło widoku aplikacji (INK.deep),', { c: INK.soft }), T(px0, 1012, 22, 'więc po splashu nie ma błysku; iOS wygasza go w 600 ms', { c: INK.soft }), T(px0, 1044, 22, 'prosto w pierwszą scenę (zmierzch na łące).', { c: INK.soft }));
+  body.push(T(px0, 980, 22, 'Splash: background #3F3946 = the app root view background (INK.deep),', { c: INK.soft }), T(px0, 1012, 22, 'so there is no flash after the splash; iOS fades it out in 600 ms', { c: INK.soft }), T(px0, 1044, 22, 'straight into the first scene (dusk in the meadow).', { c: INK.soft }));
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs.join('')}</defs>${body.join('')}</svg>`;
 }
 const sheetSvg = sheet();

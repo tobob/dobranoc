@@ -10,7 +10,7 @@
  *
  * Gravity from Reanimated's `useAnimatedSensor` (no extra native module), heavily low-passed (≈ 0.6 s) and measured
  * against a slowly re-centring rest pose (≈ 10 s), so any way of holding the phone feels neutral. Off with iOS Reduce
- * Motion, with the grown-ups' switch „Ruch przy przechylaniu”, and while the app is in the background (the sensor
+ * Motion, with the grown-ups' switch “Ruch przy przechylaniu” (“Motion when tilting”), and while the app is in the background (the sensor
  * component unmounts).
  *
  * DEV: `-dobranocTilt sweep` fakes a slow tilt sweep (the simulator has no accelerometer); `-dobranocTilt 1,0` holds a

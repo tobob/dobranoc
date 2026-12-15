@@ -18,7 +18,7 @@ export type Texts = { pl: string; en: string } & Partial<Record<string, string>>
 export interface Line extends Texts {
   /** `<animalId>.<variantId>.<n>` (`gn` for goodnight) — unique in the app, also the recording's file name */
   id: string;
-  /** who speaks: an animal id (`owl` = Pan Sowa) */
+  /** who speaks: an animal id (`owl` = Mr Owl) */
   who: string;
 }
 

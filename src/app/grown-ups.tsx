@@ -17,23 +17,23 @@ import { eveningDate, resetMemory, setMemory, syncLowPower, useMemory } from '@/
 import { tx } from '@/story/text';
 
 /**
- * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" (tonight's facts and skills, kept only
+ * Grown-ups' area behind the parental gate: "Czego dziś się dowiedzieliśmy" ("What we learned today"; tonight's facts and skills, kept only
  * on this device), the app's language (automatic or one of SUPPORTED, each by its own name), the evening length (2 or 4
  * animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second
  * language, lock until morning — docs/CONCEPT.md §7) come later.
  *
- * At the end: "Jak to działa" (the evening explained for a parent; the bubbles note shows only while the language has
- * no recorded voices) and "O aplikacji i prywatność" (version, the privacy summary, the policy and code as plain text:
+ * At the end: "Jak to działa" ("How it works"; the evening explained for a parent; the bubbles note shows only while the language has
+ * no recorded voices) and "O aplikacji i prywatność" ("About the app and privacy"; version, the privacy summary, the policy and code as plain text:
  * no links leave the app). They sit last so the settings above keep their places on screen (E2E flows).
  *
  * testIDs (E2E, keep stable): grownups-screen, grownups-close, setting-lang-auto / -<lang>, setting-length-short/long,
  * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset,
  * grownups-how, grownups-about.
  */
-/** how long the second tap of „Zacznij od nowa” waits (ms) */
+/** how long the second tap of “Zacznij od nowa” (“Start over”) waits (ms) */
 const RESET_CONFIRM_MS = 6000;
 /** card titles grow with the phone's text size only so far: at the largest sizes 22 pt bold broke words in two
- * („dowiedzieliśmy”); 1.7× still fits the longest title word on an iPhone SE */
+ * (“dowiedzieliśmy”, “we learned”); 1.7× still fits the longest title word on an iPhone SE */
 const TITLE_MAX_SCALE = 1.7;
 const HOW: Key[] = ['grownups.how1', 'grownups.how2', 'grownups.how3', 'grownups.how4', 'grownups.howVoices', 'grownups.how5', 'grownups.how6'];
 
@@ -44,7 +44,7 @@ export default function GrownUps() {
   // DEV screenshots: `-dobranocScreen grown-ups` skips the gate (never in release)
   const [open, setOpen] = useState(__DEV__ && Platform.OS === 'ios' && Settings.get('dobranocScreen') === 'grown-ups');
   const [resetDone, setResetDone] = useState(false);
-  // „Zacznij od nowa” asks once more; the question goes away by itself after a few seconds
+  // “Zacznij od nowa” (“Start over”) asks once more; the question goes away by itself after a few seconds
   const [resetArmed, setResetArmed] = useState(false);
   useEffect(() => {
     if (!resetArmed) return;

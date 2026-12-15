@@ -1,8 +1,10 @@
 # Pastelki library inventory (snapshot 2026-12-08, 670 drawings)
 
-Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/files/<slug>/<slug>-v<n>.svg. Generated once from the API; do NOT crawl the site, use this file.
+Source: https://pastelki.club/api/library (MIT; Pastelki is the free children's SVG drawing library the app draws from). SVG: https://pastelki.club/files/<slug>/<slug>-v<n>.svg. Generated once from the API; do NOT crawl the site, use this file.
 
-## Zwierzęta (, 93)
+Format of each entry: `slug (Polish name / English name) v<version>`. The Polish names are the library's own data (the slug is what scenarios use) and are kept as they are. Category headings are given in English with the library's Polish category name in parentheses and the number of drawings.
+
+## Animals (Zwierzęta, 93)
 
 - alpaka (alpaka / alpaca) v2
 - bazancica-w-gniezdzie (bażancica w gnieździe / pheasant hen on her nest) v1
@@ -98,7 +100,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zuraw (żuraw / crane bird) v3
 - zyrafa-maluch-z-kokardka (żyrafa maluch z kokardką / baby giraffe with a bow) v5
 
-## Natura i pogoda (, 58)
+## Nature and weather (Natura i pogoda, 58)
 
 - acorn (żołądź / acorn) v3
 - cebulka-tulipana (cebulka tulipana / tulip bulb) v1
@@ -159,7 +161,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zaba-z-parasolka (żaba z parasolką / frog with an umbrella) v1
 - zamarzniety-staw (zamarznięty staw / frozen pond) v1
 
-## Jedzenie (, 51)
+## Food (Jedzenie, 51)
 
 - ananas (ananas / pineapple) v1
 - ananas-w-okularach (ananas w okularach / pineapple with sunglasses) v1
@@ -213,7 +215,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - worek-maki (worek mąki / sack of flour) v1
 - zolta-gruszka-z-lisciem (żółta gruszka z liściem / pear with a leaf) v1
 
-## W domu (, 49)
+## At home (W domu, 49)
 
 - bed (łóżko / bed) v1
 - book (książka / book) v1
@@ -265,7 +267,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - walkie-talkie (walkie-talkie / walkie-talkie) v1
 - zolty-recznik (żółty ręcznik / towel) v1
 
-## Święta i przyjęcia (, 42)
+## Holidays and parties (Święta i przyjęcia, 42)
 
 - adwentowy-lampion (adwentowy lampion / advent lantern) v3
 - aniolek (aniołek / little angel) v1
@@ -310,7 +312,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - witraz-swieca (witraż ze świecą / stained glass candle) v1
 - worek-z-prezentami (Worek z prezentami / Sack of presents) v1
 
-## Ubranka (, 39)
+## Clothes (Ubranka, 39)
 
 - bluza-z-kapturem (bluza z kapturem / hoodie) v1
 - boot (kalosz / rain boot) v1
@@ -352,7 +354,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - sweterek-z-guzikami (sweterek z guzikami / cardigan with buttons) v1
 - sztormiak-zolty-z-kapturem (sztormiak żółty z kapturem / hooded raincoat) v1
 
-## Zabawki (, 36)
+## Toys (Zabawki, 36)
 
 - autko-wyscigowe (autko wyścigowe / toy race car) v1
 - baczek (bączek / spinning top) v1
@@ -391,7 +393,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zolta-kaczka-na-kolkach (żółta kaczka na kółkach / pull-along duck toy) v4
 - zolty-kubeczek-z-kaczuszka (żółty kubeczek z kaczuszką / duck bath toy cup) v1
 
-## Zwierzęce maluchy (, 34)
+## Baby animals (Zwierzęce maluchy, 34)
 
 - chick (kurczątko / chick) v4
 - chomik (chomik / hamster) v1
@@ -428,7 +430,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zrebaczek (źrebaczek / foal) v5
 - zyrafka-w-szaliku (żyrafka w szaliku / giraffe in a scarf) v1
 
-## Owady i robaczki (, 33)
+## Insects and bugs (Owady i robaczki, 33)
 
 - biedronka-na-lisciu (biedronka na liściu / ladybug on leaf) v4
 - bielinek (bielinek / cabbage white butterfly) v2
@@ -464,7 +466,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zuk (żuk / beetle) v2
 - zuk-gnojnik (żuk gnojnik / dung beetle) v1
 
-## Zwierzęce buźki (, 31)
+## Animal faces (Zwierzęce buźki, 31)
 
 - buzka-dinozaura (buźka dinozaura / dinosaur face) v1
 - buzka-jeza (buźka jeża / hedgehog face) v1
@@ -498,7 +500,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zebra (zebra / zebra) v2
 - zyrafa-buzka (żyrafa buźka / giraffe face) v1
 
-## Kosmos (, 30)
+## Space (Kosmos, 30)
 
 - astronauta-mis (astronauta-miś / astronaut teddy bear) v3
 - gwiazda-kosmiczna-z-usmiechem (gwiazda kosmiczna z uśmiechem / smiling star) v1
@@ -531,7 +533,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - ziemia (ziemia / planet Earth) v3
 - ziemia-z-osia (Ziemia z przechyloną osią / Earth with its tilted axis) v1
 
-## Muzyka (, 30)
+## Music (Muzyka, 30)
 
 - akordeon (akordeon / accordion) v1
 - beben-perkusyjny (bęben perkusyjny / drum kit snare) v1
@@ -564,7 +566,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - ukulele (ukulele / ukulele) v1
 - ukulele-dla-misia (ukulele dla misia / teddy bear ukulele) v1
 
-## Sport i ruch (, 30)
+## Sports and movement (Sport i ruch, 30)
 
 - balwan-na-lyzwach (bałwan na łyżwach / snowman ice skating) v1
 - banki-mydlane (bańki mydlane / soap bubbles) v3
@@ -597,7 +599,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zjezdzalnia-wodna-z-kaczuszka (zjeżdżalnia wodna z kaczuszką / duck on a water slide) v1
 - zolty-dzieciecy-rowerek-na-kolkach (żółty dziecięcy rowerek na kółkach / toddler balance trike) v1
 
-## Domki i miejsca (, 28)
+## Homes and places (Domki i miejsca, 28)
 
 - barn (stodoła / barn) v1
 - beehive (ul / beehive) v1
@@ -628,7 +630,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zamek-z-piasku (zamek z piasku / sandcastle) v1
 - zegar-z-kukulka (zegar z kukułką / cuckoo clock) v1
 
-## Pojazdy (, 28)
+## Vehicles (Pojazdy, 28)
 
 - airplane (samolot / airplane) v1
 - autobus (autobus / bus) v3
@@ -659,7 +661,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zolta-koparko-ladowarka (żółta koparko-ładowarka / yellow backhoe loader) v1
 - zolta-lodz-podwodna (żółta łódź podwodna / yellow submarine) v1
 
-## Morskie stworzenia (, 27)
+## Sea creatures (Morskie stworzenia, 27)
 
 - delfinek-skaczacy (delfinek skaczący / jumping dolphin) v1
 - fala (fala / wave) v1
@@ -689,7 +691,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - zlota-rybka-w-misce (złota rybka w misce / goldfish in a bowl) v1
 - zolw-morski (żółw morski / sea turtle) v5
 
-## Dinozaury (, 16)
+## Dinosaurs (Dinozaury, 16)
 
 - ankylozaur (ankylozaur / ankylosaurus) v1
 - dinozaur-z-dluga-szyja (dinozaur z długą szyją / long-neck dinosaur) v4
@@ -708,7 +710,7 @@ Source: https://pastelki.club/api/library (MIT). SVG: https://pastelki.club/file
 - welociraptor-z-piorkami (welociraptor z piórkami / feathered raptor) v1
 - zielony-dinozaurek (zielony dinozaurek / little green dinosaur) v1
 
-## Buzie i emocje (, 15)
+## Faces and emotions (Buzie i emocje, 15)
 
 - buzia-ze-lza-ze-szczescia (buzia ze łzą ze szczęścia / happy tears face) v1
 - emotikon-zdziwiona-gwiazdka (emotikon zdziwiona gwiazdka / surprised star) v1

@@ -7,7 +7,7 @@
  *                           Maestro flow the phase, the story, the step, the right answer…), count console errors,
  *                           hide LogBox toasts (they would cover the cards)
  *   -dobranocDate 2026-12-10  the clock starts at that date (20:00 local, or `-dobranocTime 21:30`) and runs on from
- *                           there: the evening's seed, Pan Sowa's picks and "tonight" in memory become deterministic
+ *                           there: the evening's seed, Mr Owl's picks and "tonight" in memory become deterministic
  *   -dobranocReset 1        forget everything at launch (met animals, last ending, tonight, settings → defaults)
  *   -dobranocLength short|long   the grown-ups' evening length, set at launch (kept, like the real setting)
  *   -dobranocFast 4         every wait in the story (lines without a recording, the pauses, the falling-asleep beat,
@@ -120,7 +120,7 @@ if (on(devArg('dobranocReset'))) setMemory(() => ({ met: {}, settings: { length:
 export interface Probe {
   /** sunset | choose | story | ending | goodnight */
   phase?: string;
-  /** Pan Sowa at sunset: asleep (hint showing) | awake */
+  /** Mr Owl at sunset: asleep (hint showing) | awake */
   sowa?: string;
   /** the cards on offer (animal ids, comma separated) and who offers them (owl or the sleepy animal) */
   options?: string;
@@ -165,7 +165,7 @@ export interface Probe {
   music?: string;
   /** gpu: ok | fallback (the plain-view night) */
   gpu?: string;
-  /** keep: 1 while the screen is kept on (the evening, from waking Pan Sowa to the dimmed goodnight sky), else 0 */
+  /** keep: 1 while the screen is kept on (the evening, from waking Mr Owl to the dimmed goodnight sky), else 0 */
   keep?: string;
   /** the route on screen (/, /valley, /grown-ups) */
   screen?: string;

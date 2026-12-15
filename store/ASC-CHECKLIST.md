@@ -1,97 +1,97 @@
-# Dobranoc, zwierzątka — App Store Connect: lista do wydania 1.0.0
+# Dobranoc, zwierzątka (Goodnight, little animals) — App Store Connect: release 1.0.0 checklist
 
-Stan: 2026-12-10. Aplikacja w ASC: **https://appstoreconnect.apple.com/apps/6845745393** (ascAppId `6845745393`).
-Bundle ID `com.tobob.dobranoc` (zarejestrowany 2026-12-10), zespół `2WC7QCX72J`, konto EAS `tobobu`. Teksty sklepu:
-`store.config.json` (pl, en-US, en-GB). Decyzje: `docs/REVIEW-1.0.md` (1.0.0, dymki zamiast głosów, Kids „5 i mniej”,
-ekran nie gaśnie w trakcie wieczoru, pod ikoną „Dobranoc”). Kontakt do App Review **nigdy** nie trafia do repo.
+Status: 2026-12-10. The app in ASC: **https://appstoreconnect.apple.com/apps/6845745393** (ascAppId `6845745393`).
+Bundle ID `com.tobob.dobranoc` (registered 2026-12-10), team `2WC7QCX72J`, EAS account `tobobu`. Store texts:
+`store.config.json` (pl, en-US, en-GB). Decisions: `docs/REVIEW-1.0.md` (1.0.0, speech bubbles instead of voices, Kids "5 and under" ("5 i mniej"),
+the screen does not turn off during the evening, "Dobranoc" under the icon). The App Review contact **never** goes into the repo.
 
-## 1. Co jest gotowe
+## 1. What is ready
 
-| Co | Gdzie | Stan |
+| What | Where | Status |
 |---|---|---|
-| Polityka prywatności aplikacji (pl/en) | https://tobob.github.io/dobranoc-site/privacy/ · https://tobob.github.io/dobranoc-site/en/privacy/ | ✅ opublikowana 2026-12-10 (w skrzynce „Do sprawdzenia” r56) |
-| Strona wsparcia (support URL) | https://tobob.github.io/dobranoc-site/ · /en/ | ✅ mówi prawdę o 1.0 (dymki, brak linków, 6–10 min) |
-| Teksty sklepu, notatka dla App Review (z sekcją KIDS CATEGORY 1.3, bez kontaktu) | `store.config.json` | ✅ w limitach (tytuły ≤ 30, słowa kluczowe ≤ 100, notatka 3475/4000) |
-| Zrzuty iPhone 6,9" (1320×2868) i iPad 13" (2064×2752), po 6 na język | `store/screenshots/<pl|en-US>/<iphone-6.9|ipad-13>/` | ✅ prawdziwe klatki z aplikacji (autoplay DEV, `-dobranocRelease 1`) na nocnym tle z podpisem 3–5 słów; wgrane do ASC dla pl, en-US i en-GB (en-GB = zestaw en-US, bo językiem głównym jest polski). Wszystkie 36 plików ma w ASC stan COMPLETE. Narzędzie: `tools/store/screenshots.mjs` |
-| Scenariusz App Preview i nagrania dla App Review | `store/app-preview-script.md` | ✅ |
-| App ID w Developer portal | https://developer.apple.com/account/resources/identifiers/list | ✅ `com.tobob.dobranoc` („Dobranoc zwierzatka”, bez capabilities) |
-| Rekord aplikacji w ASC | https://appstoreconnect.apple.com/apps/6845745393 | ✅ iOS, „Dobranoc, zwierzątka”, polski, SKU `dobranoc-ios`, Full Access |
-| App Information: nazwy, podtytuły, polityka (pl, en-US, en-GB), kategorie Education + Entertainment | https://appstoreconnect.apple.com/apps/6845745393/distribution/info | ✅ (iris) |
-| Age Rating: wszystko None/No, Made for Kids 5 and under | App Information → Age Rating | ✅ (iris, jak Kolorowanki); Bob tylko sprawdza |
-| Cena Free, dostępność 174 kraje bez Chin kontynentalnych, nowe kraje automatycznie | https://appstoreconnect.apple.com/apps/6845745393/distribution/pricing | ✅ (iris; decyzja Boba 2026-12-10) |
-| Wersja 1.0.0: opis, słowa kluczowe, tekst promocyjny, support i marketing URL (pl, en-US, en-GB), copyright „2026 tobob”, wydanie automatyczne po akceptacji | https://appstoreconnect.apple.com/apps/6845745393/distribution/ios/version/inflight | ✅ (iris); What's New brak (pierwsza wersja) |
-| Notatka dla App Review (3475/4000, sekcja KIDS CATEGORY), Sign-in required: nie | wersja 1.0.0 → App Review Information | ✅ (iris), **bez kontaktu**: Bob wpisuje |
-| DSA | App Compliance | ✅ ASC pokazuje „non-trader for this app” (dziedziczone z konta); Bob tylko sprawdza |
+| The app's privacy policy (pl/en) | https://tobob.github.io/dobranoc-site/privacy/ · https://tobob.github.io/dobranoc-site/en/privacy/ | ✅ published 2026-12-10 (in the "To check" ("Do sprawdzenia") inbox, r56) |
+| Support page (support URL) | https://tobob.github.io/dobranoc-site/ · /en/ | ✅ tells the truth about 1.0 (speech bubbles, no links, 6–10 min) |
+| Store texts, note for App Review (with the KIDS CATEGORY 1.3 section, no contact) | `store.config.json` | ✅ within limits (titles ≤ 30, keywords ≤ 100, note 3475/4000) |
+| Screenshots: iPhone 6.9" (1320×2868) and iPad 13" (2064×2752), 6 per language | `store/screenshots/<pl|en-US>/<iphone-6.9|ipad-13>/` | ✅ real frames from the app (DEV autoplay, `-dobranocRelease 1`) on a night background with a 3–5 word caption; uploaded to ASC for pl, en-US and en-GB (en-GB = the en-US set, because the primary language is Polish). All 36 files are COMPLETE in ASC. Tool: `tools/store/screenshots.mjs` |
+| App Preview script and recordings for App Review | `store/app-preview-script.md` | ✅ |
+| App ID in the Developer portal | https://developer.apple.com/account/resources/identifiers/list | ✅ `com.tobob.dobranoc` ("Dobranoc zwierzatka", no capabilities) |
+| App record in ASC | https://appstoreconnect.apple.com/apps/6845745393 | ✅ iOS, "Dobranoc, zwierzątka", Polish, SKU `dobranoc-ios`, Full Access |
+| App Information: names, subtitles, policy (pl, en-US, en-GB), categories Education + Entertainment | https://appstoreconnect.apple.com/apps/6845745393/distribution/info | ✅ (iris) |
+| Age Rating: everything None/No, Made for Kids 5 and under | App Information → Age Rating | ✅ (iris, like Kolorowanki); Bob only checks |
+| Price Free, availability 174 countries excluding mainland China, new countries automatically | https://appstoreconnect.apple.com/apps/6845745393/distribution/pricing | ✅ (iris; Bob's decision 2026-12-10) |
+| Version 1.0.0: description, keywords, promotional text, support and marketing URL (pl, en-US, en-GB), copyright "2026 tobob", automatic release after approval | https://appstoreconnect.apple.com/apps/6845745393/distribution/ios/version/inflight | ✅ (iris); no What's New (first version) |
+| Note for App Review (3475/4000, KIDS CATEGORY section), Sign-in required: no | version 1.0.0 → App Review Information | ✅ (iris), **no contact**: Bob enters it |
+| DSA | App Compliance | ✅ ASC shows "non-trader for this app" (inherited from the account); Bob only checks |
 | `ascAppId` | `eas.json` → `submit.production.ios.ascAppId`, `studio/apps.json` → `stores.ios_asc_app_id` | ✅ `6845745393` |
-| Projekt EAS (`extra.eas.projectId`) | `app.json`, `studio/apps.json` | ⏳ `studio link dobranoc` zapisuje do `app.json`, w którym drugi agent ma niezacommitowane zmiany; po jego commicie (konieczne przed buildem) |
+| EAS project (`extra.eas.projectId`) | `app.json`, `studio/apps.json` | ⏳ `studio link dobranoc` writes to `app.json`, where another agent has uncommitted changes; after that agent's commit (required before the build) |
 
-## 2. Wartości w App Store Connect (wpisuje Claude przez iris API; tu do wglądu albo do ręcznego wpisania)
+## 2. Values in App Store Connect (entered by Claude via the iris API; here for reference or for manual entry)
 
-**Nowa aplikacja (My Apps → + → New App):** Platforms iOS · Name **Dobranoc, zwierzątka** · Primary Language
+**New app (My Apps → + → New App):** Platforms iOS · Name **Dobranoc, zwierzątka** · Primary Language
 **Polish** · Bundle ID **com.tobob.dobranoc** · SKU **dobranoc-ios** · User Access: Full Access.
 
 **App Information**
-- Name / Subtitle: pl „Dobranoc, zwierzątka” / „Spokojny rytuał przed snem”; en-US i en-GB „Dobranoc – Goodnight Animals” /
-  „A calm bedtime ritual for kids”.
-- Privacy Policy URL: pl `https://tobob.github.io/dobranoc-site/privacy/`, en-US i en-GB `https://tobob.github.io/dobranoc-site/en/privacy/`.
-- Category: Primary **Education**, Secondary **Entertainment** (kategoria Kids wynika z „Made for Kids” w Age Rating).
-- Age Rating: wszystkie pytania „None” / „No” (w tym nowe: Shared Location, Dating & Relationships, Social Media,
+- Name / Subtitle: pl "Dobranoc, zwierzątka" / "Spokojny rytuał przed snem" (A calm bedtime ritual); en-US and en-GB "Dobranoc – Goodnight Animals" /
+  "A calm bedtime ritual for kids".
+- Privacy Policy URL: pl `https://tobob.github.io/dobranoc-site/privacy/`, en-US and en-GB `https://tobob.github.io/dobranoc-site/en/privacy/`.
+- Category: Primary **Education**, Secondary **Entertainment** (the Kids category follows from "Made for Kids" in Age Rating).
+- Age Rating: all questions "None" / "No" (including the new ones: Shared Location, Dating & Relationships, Social Media,
   Messaging, User-Generated Content, Advertising, Gambling, Loot Boxes, Unrestricted Web Access, Age Assurance, Health
-  & Wellness, Parental Controls), **Made for Kids: Yes, 5 and under** (`kidsAgeBand: FIVE_AND_UNDER`). Wynik: 4+.
+  & Wellness, Parental Controls), **Made for Kids: Yes, 5 and under** (`kidsAgeBand: FIVE_AND_UNDER`). Result: 4+.
 
-**Pricing and Availability:** Price **Free (0,00)**; Availability: wszystkie kraje i regiony **oprócz Chin
-kontynentalnych** (tam potrzebny numer ICP; decyzja Boba 2026-12-10). „Make available in new countries and regions
-automatically”: tak.
+**Pricing and Availability:** Price **Free (0.00)**; Availability: all countries and regions **except mainland
+China** (an ICP number is needed there; Bob's decision 2026-12-10). "Make available in new countries and regions
+automatically": yes.
 
-**Wersja 1.0.0 (iOS App → 1.0 Prepare for Submission)**
-- Version: **1.0.0** (musi się zgadzać z `expo.version` buildu).
-- Description, Keywords, Promotional Text, Support URL, Marketing URL: z `store.config.json` dla pl, en-US, en-GB
-  (marketing: `https://pastelki.club/pl/apps/dobranoc?…` dla pl, `/en/apps/dobranoc?…` dla en).
-- What's New: brak (pierwsza wersja).
+**Version 1.0.0 (iOS App → 1.0 Prepare for Submission)**
+- Version: **1.0.0** (must match the build's `expo.version`).
+- Description, Keywords, Promotional Text, Support URL, Marketing URL: from `store.config.json` for pl, en-US, en-GB
+  (marketing: `https://pastelki.club/pl/apps/dobranoc?…` for pl, `/en/apps/dobranoc?…` for en).
+- What's New: none (first version).
 - Copyright: **2026 tobob**.
-- Version Release: **Automatically release this version** (`AFTER_APPROVAL`, stała zasada Boba).
-- App Review Information → Notes: `store.config.json` → `apple.review.notes` (bez kontaktu). Sign-in required: **nie**.
-- Screenshots: `store/screenshots/pl/…` i `store/screenshots/en-US/…` (iPhone 6,9" i iPad 13"); en-GB dostaje zestaw
-  en-US (wgrany osobno, bo bez tego en-GB pokazałby polskie zrzuty języka głównego).
+- Version Release: **Automatically release this version** (`AFTER_APPROVAL`, Bob's standing rule).
+- App Review Information → Notes: `store.config.json` → `apple.review.notes` (no contact). Sign-in required: **no**.
+- Screenshots: `store/screenshots/pl/…` and `store/screenshots/en-US/…` (iPhone 6.9" and iPad 13"); en-GB gets the en-US
+  set (uploaded separately, because otherwise en-GB would show the Polish screenshots of the primary language).
 
-## 3. Co musi zrobić Bob, po kolei
+## 3. What Bob has to do, in order
 
-1. ~~Zaloguj się do App Store Connect~~ ✅ (2026-12-10). Rekord aplikacji, strony z punktu 2 i zrzuty są w ASC.
-2. **Umowy:** Business → Agreements, Tax, and Banking: brak czerwonych banerów do zaakceptowania (darmowym aplikacjom
-   wystarcza Free Apps Agreement z umowy programu).
-3. **App Privacy** (App Store → App Privacy → Get Started): „Do you or your third-party partners collect data from
-   this app?” → **No, we do not collect data from this app** → Save → **Publish**. Wynik na stronie: „Data Not Collected”.
+1. ~~Log in to App Store Connect~~ ✅ (2026-12-10). The app record, the pages from point 2 and the screenshots are in ASC.
+2. **Agreements:** Business → Agreements, Tax, and Banking: no red banners to accept (for free apps the
+   Free Apps Agreement from the program agreement is enough).
+3. **App Privacy** (App Store → App Privacy → Get Started): "Do you or your third-party partners collect data from
+   this app?" → **No, we do not collect data from this app** → Save → **Publish**. Result on the page: "Data Not Collected".
 4. **Content Rights** (App Information → Content Rights Information): **No, it does not contain, show, or access
-   third-party content.** (obrazki z własnej biblioteki Pastelek, muzyka i dźwięki własne, font systemowy).
-5. **DSA** (App Compliance → Digital Services Act): ASC już pokazuje „This developer has identified itself as a
-   non-trader for this app”; tylko sprawdź. Wiersze „Security Assessment” i „AI Generated or Synthetic Content”
-   (China mainland, „Missing Info”) pomiń: Chin nie ma w dostępności. „Regulated Medical Devices”: nie dotyczy.
-6. **Age Rating** (App Information → Age Rating): sprawdź, że wszystko jest „None/No” i **Made for Kids → 5 and under**
-   (ustawione przez Claude'a jak w Kolorowankach; Apple pokazuje wynik 4+).
-7. **Export compliance:** nic do wpisywania: `ITSAppUsesNonExemptEncryption = false` w Info.plist, więc ASC nie pyta
-   przy buildzie. Gdyby zapytał („Missing Compliance”): **None of the algorithms mentioned above**.
-8. **App Review Information → Contact Information:** imię, nazwisko, telefon, e-mail (tylko w ASC). Notatki są już
-   wpisane przez Claude'a; nie usuwaj sekcji KIDS CATEGORY.
-9. **Build** (gdy praca nad aplikacją jest zacommitowana i `studio check dobranoc` jest zielone; Claude buduje na Twoje „zbuduj”):
+   third-party content.** (pictures from our own Pastelki library, our own music and sounds, the system font).
+5. **DSA** (App Compliance → Digital Services Act): ASC already shows "This developer has identified itself as a
+   non-trader for this app"; just check. Skip the "Security Assessment" and "AI Generated or Synthetic Content" rows
+   (China mainland, "Missing Info"): China is not in the availability. "Regulated Medical Devices": not applicable.
+6. **Age Rating** (App Information → Age Rating): check that everything is "None/No" and **Made for Kids → 5 and under**
+   (set by Claude as in Kolorowanki; Apple shows the result 4+).
+7. **Export compliance:** nothing to enter: `ITSAppUsesNonExemptEncryption = false` in Info.plist, so ASC does not ask
+   at build time. If it does ask ("Missing Compliance"): **None of the algorithms mentioned above**.
+8. **App Review Information → Contact Information:** first name, last name, phone, e-mail (only in ASC). The notes are already
+   entered by Claude; do not remove the KIDS CATEGORY section.
+9. **Build** (when work on the app is committed and `studio check dobranoc` is green; Claude builds on your "zbuduj" ("build")):
    `! cd ~/.openclaw/workspace/studio && bin/studio release dobranoc ios --version 1.0.0`
-   (bez `--version` studio podbiłoby na 1.0.1). Pierwszy build iOS tej aplikacji na EAS może poprosić o logowanie do
-   Apple (certyfikat dystrybucyjny i profil dla nowego bundle ID): wtedy uruchom go sam w terminalu z `!` albo przed
-   buildem `! cd ~/.openclaw/workspace/studio/apps/dobranoc && npx eas-cli@latest credentials -p ios`
-   (Production → Build Credentials → wszystko ustawić/użyć istniejącego certyfikatu zespołu).
-10. **TestFlight na Twoim iPhonie** (build pojawi się ok. 10–30 min po wysłaniu): pierwsze uruchomienie po świeżej
-    instalacji, dźwięk i przełącznik wyciszenia, ekran nie gaśnie przez cały wieczór (blokada ekranu 30 s), telefon
-    przychodzący w trakcie, bramka (zła i dobra odpowiedź), Dolina Snów, nazwa „Dobranoc” pod ikoną.
-11. **Nagranie dla App Review** z tego buildu: `store/app-preview-script.md` → część B. Zmniejszone (≤ 10 MB) wgraj
-    w App Review Information → Attachment (albo daj Claude'owi plik, wgra przez Chrome).
-12. **Claude:** dołącza build do wersji 1.0.0 (iris), sprawdza zrzuty, teksty i „Automatically release”.
-13. **Add for Review → Submit to App Review** (Bob). Po akceptacji wydanie jest automatyczne.
+   (without `--version` studio would bump to 1.0.1). The first iOS build of this app on EAS may ask for an
+   Apple login (distribution certificate and profile for the new bundle ID): then run it yourself in a terminal with `!`, or before
+   the build `! cd ~/.openclaw/workspace/studio/apps/dobranoc && npx eas-cli@latest credentials -p ios`
+   (Production → Build Credentials → set everything up / use the team's existing certificate).
+10. **TestFlight on your iPhone** (the build shows up about 10–30 min after upload): first launch after a fresh
+    install, sound and the mute switch, the screen stays on for the whole evening (auto-lock 30 s), an
+    incoming call in the middle, the gate (wrong and right answer), Dolina Snów (Valley of Dreams), the name "Dobranoc" under the icon.
+11. **A recording for App Review** from this build: `store/app-preview-script.md` → part B. Upload the reduced one (≤ 10 MB)
+    in App Review Information → Attachment (or give Claude the file, who will upload it through Chrome).
+12. **Claude:** attaches the build to version 1.0.0 (iris), checks the screenshots, texts and "Automatically release".
+13. **Add for Review → Submit to App Review** (Bob). After approval the release is automatic.
 
-Opcjonalnie: App Preview (część A scenariusza) w pl i en-US przed punktem 13. Strona „App Accessibility”
-(etykiety dostępności, nowość w ASC) nie jest wymagana do zgłoszenia; można ją wypełnić później.
-Nagłówek strony produktu („Header”, 5244 × 2950) na stronie wersji też jest opcjonalny.
+Optional: App Preview (part A of the script) in pl and en-US before point 13. The "App Accessibility" page
+(accessibility labels, new in ASC) is not required for submission; it can be filled in later.
+The product page header ("Header", 5244 × 2950) on the version page is also optional.
 
-## 4. Po wysłaniu
+## 4. After submission
 
-- Odpowiedzi na pytania Apple (2.1 Information Needed, 1.3 Kids): skill store-release, `studio/docs/STORE_REVIEW_LESSONS.md`.
-- Po akceptacji: `apps.json` → `store.ios`, `STUDIO.md` → Sklepy i Historia (Claude).
-- Android osobno (`docs/REVIEW-1.0.md` → L4).
+- Replies to Apple's questions (2.1 Information Needed, 1.3 Kids): the store-release skill, `studio/docs/STORE_REVIEW_LESSONS.md`.
+- After approval: `apps.json` → `store.ios`, `STUDIO.md` → Stores and History (Claude).
+- Android separately (`docs/REVIEW-1.0.md` → L4).

@@ -1,7 +1,7 @@
 /**
  * When Skia cannot draw at all (react-native-skia 3 on a device without Vulkan 1.1: `Skia.gpu.isAvailable` false),
  * every canvas would stay blank. Instead of a black screen the child gets a calm night made of plain views: a soft
- * dusk-to-night gradient, a moon, a few stars and Pan Sowa's goodnight in words; the lullaby plays. The grown-ups'
+ * dusk-to-night gradient, a moon, a few stars and Mr Owl's goodnight in words; the lullaby plays. The grown-ups'
  * corner stays (children). No interaction, nothing broken-looking.
  */
 import { useEffect } from 'react';

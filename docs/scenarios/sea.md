@@ -1,146 +1,148 @@
-# Kraina `sea` (Morze): scenariusze
+# The `sea` land (Sea): scenarios
 
-Stan: szkic do oceny Boba (2026-12-08). Pliki: `content/scenarios/sea/<animalId>.json` (12 zwierzątek, 36 wariantów, wszystkie kwestie pl + en).
-Kategoria rysunków: `morze`. Walidacja: `python3 -m json.tool` dla każdego pliku, ID kwestii unikalne, każdy slug z `LIBRARY.md` (wyjątek: `wodorost`, patrz „Brakujące rysunki”).
+Note: variant titles are the app's Polish content; English glosses are in parentheses.
 
-## 1. Zwierzątka
+Status: draft for Bob's evaluation (2026-12-08). Files: `content/scenarios/sea/<animalId>.json` (12 animals, 36 variants, all lines pl + en).
+Drawing category: `morze`. Validation: `python3 -m json.tool` for each file, line IDs unique, every slug from `LIBRARY.md` (exception: `wodorost`, see "Missing drawings").
 
-| id | Zwierzątko | Rysunek | Jak naprawdę śpi (fakt) | Przyjaciele (`friends`) |
+## 1. Animals
+
+| id | Animal | Drawing | How it really sleeps (fact) | Friends (`friends`) |
 |---|---|---|---|---|
-| `whale` | Wieloryb | `whale` | kaszaloty śpią pionowo tuż pod powierzchnią | dolphin, sea-turtle, polarbear (zima) |
-| `dolphin` | Delfin | `delfin` | śpi jedną połową mózgu | whale, sea-otter, duck (zagroda: kaczki też czuwają jednym okiem) |
-| `sea-otter` | Wydra morska | `wydra-morska` | owija się wodorostem, żeby nie odpłynąć | harbor-seal, dolphin, beaver (las/łąka: też mieszka przy wodzie) |
-| `octopus` | Ośmiornica | `octopus` | we śnie zmienia kolory | seahorse, jellyfish, parrot (dalekie kraje: kolorowa) |
-| `seahorse` | Konik morski | `konik-morski` | trzyma się ogonkiem trawy morskiej | octopus, sea-otter, koala (też trzyma się w śnie gałęzi) |
-| `crab` | Krab | `krab`, `rak-pustelnik` | chowa się pod kamieniem; chodzi bokiem | starfish, octopus, snail (łąka: też ma domek) |
-| `starfish` | Rozgwiazda | `rozgwiazda` | nie ma mózgu, ma oczka na ramionach | crab, jellyfish, hedgehog (las: kolczasty sąsiad) |
-| `sea-turtle` | Żółw morski | `zolw-morski` | śpi pod wodą, wynurza się po powietrze | whale, seahorse, turtle (łąka: żółw błotny) |
-| `penguin` | Pingwin | `pingwinek-na-lodzie` + 2 | niektóre drzemią po kilka sekund; ogrzewają się razem | walrus, whale, arcticfox (zima) |
-| `harbor-seal` | Foka | `foka`, `foka-maluch` | śpi na brzegu albo w wodzie | walrus, sea-otter, polarbear (zima) |
-| `walrus` | Mors | `mors`, `mors-2`, `mors-maluch` | odpoczywa w gromadzie, blisko siebie | harbor-seal, penguin, reindeer (zima) |
-| `jellyfish` | Meduza | `meduza` | nie ma mózgu, a jednak śpi | starfish, seahorse, firefly (łąka: też świeci) |
+| `whale` | Whale | `whale` | sperm whales sleep vertically just below the surface | dolphin, sea-turtle, polarbear (winter) |
+| `dolphin` | Dolphin | `delfin` | sleeps with one half of its brain | whale, sea-otter, duck (farm: ducks also keep watch with one eye) |
+| `sea-otter` | Sea otter | `wydra-morska` | wraps itself in kelp so it doesn't drift away | harbor-seal, dolphin, beaver (forest/meadow: also lives by the water) |
+| `octopus` | Octopus | `octopus` | changes colors in its sleep | seahorse, jellyfish, parrot (faraway lands: colorful) |
+| `seahorse` | Seahorse | `konik-morski` | holds on to seagrass with its little tail | octopus, sea-otter, koala (also holds on to a branch in its sleep) |
+| `crab` | Crab | `krab`, `rak-pustelnik` | hides under a rock; walks sideways | starfish, octopus, snail (meadow: also has a little house) |
+| `starfish` | Starfish | `rozgwiazda` | has no brain, has little eyes on its arms | crab, jellyfish, hedgehog (forest: a prickly neighbor) |
+| `sea-turtle` | Sea turtle | `zolw-morski` | sleeps underwater, surfaces for air | whale, seahorse, turtle (meadow: European pond turtle) |
+| `penguin` | Penguin | `pingwinek-na-lodzie` + 2 | some nap for a few seconds; they keep warm together | walrus, whale, arcticfox (winter) |
+| `harbor-seal` | Seal | `foka`, `foka-maluch` | sleeps on the shore or in the water | walrus, sea-otter, polarbear (winter) |
+| `walrus` | Walrus | `mors`, `mors-2`, `mors-maluch` | rests in a group, close together | harbor-seal, penguin, reindeer (winter) |
+| `jellyfish` | Jellyfish | `meduza` | has no brain, yet it sleeps | starfish, seahorse, firefly (meadow: also glows) |
 
-Uwaga o ID: foka i mors występują też w tabeli krainy `winter` (WORLD.md §1). Nadałem im ID `harbor-seal` i `walrus`, żeby uniknąć kolizji plików. Koordynator niech zdecyduje, kto je zatrzymuje (pytanie 1).
+Note on IDs: the seal and the walrus also appear in the table of the `winter` land (WORLD.md §1). I gave them the IDs `harbor-seal` and `walrus` to avoid file collisions. The coordinator should decide who keeps them (question 1).
 
-## 2. Warianty (mechanika i czego uczy)
+## 2. Variants (mechanics and what they teach)
 
-Wszystkie warianty mają 2–3 kroki, więc mieszczą się w 1–2 min. Pierwszy krok to zawsze `say` (wprowadzenie), ostatni kończy faktem albo drugą czynnością.
+All variants have 2–3 steps, so they fit within 1–2 min. The first step is always `say` (introduction); the last ends with a fact or a second activity.
 
-| Zwierzątko | Wariant (`id`) | Wiek | Mechaniki | Czego uczy |
+| Animal | Variant (`id`) | Age | Mechanics | What it teaches |
 |---|---|---|---|---|
-| Wieloryb | `song` Piosenka wieloryba | 3+ | say, **sound** (whale-song), say+fakt | dźwięki zwierząt |
-| | `mama` Mama i maluch | 3+ | **match** (wieloryb↔maluch, foka↔foczka), stroke | rodzina, czułość |
-| | `bubbles` Bąbelki na dobranoc | 2+ | **count** (3, f), say+fakt | liczenie |
-| Delfin | `half` Jedna połowa śpi | 2+ | **find** (2 opcje), say+fakt | rozpoznawanie, wiedza |
-| | `jump` Skok i fala | 3+ | **sequence** (fala→skok→delfin), count | kolejność, liczenie |
-| | `whistle` Gwizd delfina | 3+ | **hide** (płetwa), tuck (fala) | spostrzegawczość |
-| Wydra | `kelp` Wodorost na kołderkę | 2+ | tuck (wodorost), say+fakt | dbanie, wiedza |
-| | `paws` Trzymamy się za łapki | 3+ | **hold** (nowa), say+fakt | przyjaźń, czułość |
-| | `shell` Muszelka na brzuszku | 3+ | choose (3), **sort** (woda/brzeg) | nazwy, klasyfikacja |
-| Ośmiornica | `colors` Kolorowe sny | 2+ | choose (różowy/niebieski), say+fakt | kolory |
-| | `arms` Osiem ramion | 4+ | count (8, n), say+fakt | liczenie do 8 |
-| | `hat` Kto ma kapelusz? | 3+ | **find** (3 opcje), tuck | spostrzegawczość |
-| Konik morski | `tail` Ogonek na kotwicy | 3+ | **find** (3 opcje), say+fakt | wiedza, logika |
-| | `dad` Tata konik | 3+ | count (4, m), say+fakt | liczenie, rodzina |
-| | `hide` Kto wyjrzał? | 2+ | **hide** (2 opcje), stroke | spostrzegawczość |
-| Krab | `side` Krok w bok | 2+ | count (3), say+fakt | liczenie, ruch |
-| | `home` Gdzie czyj domek? | 3+ | **match** (rak↔muszelka, krab↔kamień), say+fakt | skojarzenia |
-| | `claws` Dwa szczypce | 2+ | **hide**, tuck | spostrzegawczość |
-| Rozgwiazda | `arms` Pięć ramion | 3+ | count (5, n), say+fakt | liczenie, kształty |
-| | `stars` Gwiazdy w morzu i na niebie | 3+ | **match**, **sort** (niebo/morze) | kształty, klasyfikacja |
-| | `peek` Ramię wyjrzało | 2+ | **hide**, stroke | spostrzegawczość |
-| Żółw morski | `breath` Oddech i bąbelki | 2+ | count (3, f), say+fakt | liczenie |
-| | `mama` Mama i maluszek | 3+ | **match**, stroke | rodzina |
-| | `size` Duże i małe | 3+ | **sort** (duże/małe), **hide** | wielkość, klasyfikacja |
-| Pingwin | `naps` Drzemki po cztery sekundy | 3+ | count (3, f), say+fakt | liczenie |
-| | `huddle` Razem jest cieplej | 3+ | **huddle** (nowa), say+fakt | ciepło/zimno, wspólnota |
-| | `cold` Ciepło i zimno | 3+ | **sort** (ciepło/zimno), **find** | pojęcia, wiedza |
-| Foka | `float` Kołysanie na fali | 2+ | tuck (fala), say+fakt | dbanie |
-| | `pup` Foczka i mama | 3+ | **match** (foka, mors), stroke | rodzina |
-| | `bark` Kto tak szczeka? | 3+ | **sound** (seal-bark), count (kamienie) | dźwięki, liczenie |
-| Mors | `together` Razem na lodzie | 2+ | count (4, m), say+fakt | liczenie, wspólnota |
-| | `tusks` Kły i lód | 3+ | **hide** (kły), say+fakt | spostrzegawczość |
-| | `pup` Maluch i kocyk | 3+ | **match**, tuck | rodzina |
-| Meduza | `glow` Zgaś światełka | 2+ | **lights** (3 gwiazdki), say+fakt | liczenie, noc |
-| | `colors` Kolorowa meduza | 2+ | choose (3 kolory), say+fakt | kolory |
-| | `peek` Kto się kołysze? | 3+ | **hide** (czułki), tuck | spostrzegawczość |
+| Whale | `song` Piosenka wieloryba (The whale's song) | 3+ | say, **sound** (whale-song), say+fact | animal sounds |
+| | `mama` Mama i maluch (Mama and baby) | 3+ | **match** (whale↔calf, seal↔pup), stroke | family, tenderness |
+| | `bubbles` Bąbelki na dobranoc (Bubbles for goodnight) | 2+ | **count** (3, f), say+fact | counting |
+| Dolphin | `half` Jedna połowa śpi (One half sleeps) | 2+ | **find** (2 options), say+fact | recognition, knowledge |
+| | `jump` Skok i fala (A jump and a wave) | 3+ | **sequence** (wave→jump→dolphin), count | order, counting |
+| | `whistle` Gwizd delfina (The dolphin's whistle) | 3+ | **hide** (fin), tuck (wave) | observation |
+| Sea otter | `kelp` Wodorost na kołderkę (Kelp for a blanket) | 2+ | tuck (kelp), say+fact | caring, knowledge |
+| | `paws` Trzymamy się za łapki (We hold paws) | 3+ | **hold** (new), say+fact | friendship, tenderness |
+| | `shell` Muszelka na brzuszku (A little shell on the tummy) | 3+ | choose (3), **sort** (water/shore) | names, classification |
+| Octopus | `colors` Kolorowe sny (Colorful dreams) | 2+ | choose (pink/blue), say+fact | colors |
+| | `arms` Osiem ramion (Eight arms) | 4+ | count (8, n), say+fact | counting to 8 |
+| | `hat` Kto ma kapelusz? (Who has a hat?) | 3+ | **find** (3 options), tuck | observation |
+| Seahorse | `tail` Ogonek na kotwicy (A little tail on an anchor) | 3+ | **find** (3 options), say+fact | knowledge, logic |
+| | `dad` Tata konik (Daddy seahorse) | 3+ | count (4, m), say+fact | counting, family |
+| | `hide` Kto wyjrzał? (Who peeked out?) | 2+ | **hide** (2 options), stroke | observation |
+| Crab | `side` Krok w bok (A step sideways) | 2+ | count (3), say+fact | counting, movement |
+| | `home` Gdzie czyj domek? (Whose home is where?) | 3+ | **match** (hermit crab↔shell, crab↔rock), say+fact | associations |
+| | `claws` Dwa szczypce (Two claws) | 2+ | **hide**, tuck | observation |
+| Starfish | `arms` Pięć ramion (Five arms) | 3+ | count (5, n), say+fact | counting, shapes |
+| | `stars` Gwiazdy w morzu i na niebie (Stars in the sea and in the sky) | 3+ | **match**, **sort** (sky/sea) | shapes, classification |
+| | `peek` Ramię wyjrzało (An arm peeked out) | 2+ | **hide**, stroke | observation |
+| Sea turtle | `breath` Oddech i bąbelki (Breath and bubbles) | 2+ | count (3, f), say+fact | counting |
+| | `mama` Mama i maluszek (Mama and little one) | 3+ | **match**, stroke | family |
+| | `size` Duże i małe (Big and small) | 3+ | **sort** (big/small), **hide** | size, classification |
+| Penguin | `naps` Drzemki po cztery sekundy (Four-second naps) | 3+ | count (3, f), say+fact | counting |
+| | `huddle` Razem jest cieplej (It's warmer together) | 3+ | **huddle** (new), say+fact | warm/cold, community |
+| | `cold` Ciepło i zimno (Warm and cold) | 3+ | **sort** (warm/cold), **find** | concepts, knowledge |
+| Seal | `float` Kołysanie na fali (Rocking on a wave) | 2+ | tuck (wave), say+fact | caring |
+| | `pup` Foczka i mama (The little seal and mama) | 3+ | **match** (seal, walrus), stroke | family |
+| | `bark` Kto tak szczeka? (Who is barking?) | 3+ | **sound** (seal-bark), count (rocks) | sounds, counting |
+| Walrus | `together` Razem na lodzie (Together on the ice) | 2+ | count (4, m), say+fact | counting, community |
+| | `tusks` Kły i lód (Tusks and ice) | 3+ | **hide** (tusks), say+fact | observation |
+| | `pup` Maluch i kocyk (The little one and a blanket) | 3+ | **match**, tuck | family |
+| Jellyfish | `glow` Zgaś światełka (Turn off the little lights) | 2+ | **lights** (3 stars), say+fact | counting, night |
+| | `colors` Kolorowa meduza (A colorful jellyfish) | 2+ | choose (3 colors), say+fact | colors |
+| | `peek` Kto się kołysze? (Who is swaying?) | 3+ | **hide** (tentacles), tuck | observation |
 
-Pogrubione to wariant „główkowania” (każde zwierzątko ma co najmniej jeden). 2+ ma najwyżej 2 opcje, 3+ najwyżej 3.
+Bold marks the "thinking" variant (each animal has at least one). 2+ has at most 2 options, 3+ at most 3.
 
-## 3. Brakujące rysunki
+## 3. Missing drawings
 
-| Rysunek | Dla | Uwaga |
+| Drawing | For | Note |
 |---|---|---|
-| **wodorost / kelp** (rekwizyt) | wydra (tuck) | konieczny; w bibliotece nie ma glonów |
-| druga wydra (dwie trzymające się łapkami) | wydra `paws` | konieczny dla tego wariantu |
-| trawa morska (zielone listki pod wodą) | konik | dziś zastępuje `kepka-trawy` (trawa lądowa) |
-| błazenek w ukwiale | (nie napisany) | patrz pytanie 3 |
-| wieloryb pionowo (pod powierzchnią) | wieloryb (poza snu) | może wystarczy obrót `whale` |
-| żółw morski pod wodą | żółw (poza snu) | |
-| pingwiny w gromadce, kilka pozycji | pingwin `huddle` | |
-| mors w wodzie z kłami na lodzie | mors | |
-| rozgwiazda w piasku | rozgwiazda | |
-| ośmiornica / meduza w kilku kolorach | ośmiornica, meduza | silnik może tintować istniejący rysunek |
-| pisklę pingwina, młode wydry | opcjonalnie | dodatkowe warianty rodzinne |
+| **seaweed / kelp** (prop) | otter (tuck) | required; the library has no algae |
+| a second otter (two holding paws) | otter `paws` | required for this variant |
+| seagrass (green leaves underwater) | seahorse | today replaced by `kepka-trawy` (land grass) |
+| clownfish in an anemone | (not written) | see question 3 |
+| whale vertical (below the surface) | whale (sleep pose) | rotating `whale` may be enough |
+| sea turtle underwater | turtle (sleep pose) | |
+| penguins in a group, several positions | penguin `huddle` | |
+| walrus in the water with tusks on the ice | walrus | |
+| starfish in the sand | starfish | |
+| octopus / jellyfish in several colors | octopus, jellyfish | the engine can tint an existing drawing |
+| penguin chick, young otters | optional | additional family variants |
 
-Nagrania dźwięków (silnik `sound`, id nie istnieją jeszcze w żadnej bazie): `whale-song` (pieśń humbaka), `seal-bark` (foka). Trzeba znaleźć nagrania na wolnej licencji (np. NOAA, public domain) albo zlecić.
+Sound recordings (`sound` engine, the ids do not exist yet in any database): `whale-song` (humpback song), `seal-bark` (seal). Recordings under a free licence (e.g. NOAA, public domain) have to be found, or commissioned.
 
-## 4. Propozycje nowych mechanik (`proposed_mechanics`)
+## 4. Proposed new mechanics (`proposed_mechanics`)
 
-- **`hold`**: dziecko przytrzymuje palcem dwa miejsca na ekranie przez ok. 3 s (dwie wydry, dwie łapki), a rysunki się łączą. Parametry: `items[2]`, `seconds`. Uczy czułości, cierpliwości. Użyta w `sea-otter.paws` (`"needs": ["hold"]`). Można też użyć w koniku (ogonek na trawie).
-- **`huddle`**: dziecko przeciąga 3 pingwiny w kupkę, w środku robi się ciepło (rozjaśnienie). Parametry: `items[]`, `n`. Uczy ciepło/zimno i wspólnoty. Użyta w `penguin.huddle` (`"needs": ["huddle"]`).
+- **`hold`**: the child holds two spots on the screen with a finger for about 3 s (two otters, two paws), and the drawings join. Parameters: `items[2]`, `seconds`. Teaches tenderness, patience. Used in `sea-otter.paws` (`"needs": ["hold"]`). Could also be used for the seahorse (little tail on the grass).
+- **`huddle`**: the child drags 3 penguins into a pile, and it gets warm in the middle (a brightening). Parameters: `items[]`, `n`. Teaches warm/cold and community. Used in `penguin.huddle` (`"needs": ["huddle"]`).
 
-Wszystkie pozostałe warianty używają tylko mechanik z biblioteki.
+All the other variants use only mechanics from the library.
 
-## 5. Fakty „do sprawdzenia”
+## 5. Facts "to verify"
 
-| Fakt | Powód |
+| Fact | Reason |
 |---|---|
-| `sea-otter.fact.paws` (wydry trzymają się za łapki) | znane głównie z akwariów i artykułów popularnych, rzadkie na wolności, brak pracy naukowej. Bezpieczniej: zostawić tylko wodorost |
-| `dolphin.fact.whistle` (własny gwizd) | wiedza ogólna (signature whistles), URL NOAA niezweryfikowany. Fakt nie jest jeszcze użyty w żadnym kroku |
-| `crab.fact.rest` (odpoczynek pod kamieniami) | ogólny, bez konkretnej strony źródłowej. Można go usunąć |
-| `starfish.fact.eyes` (oczka na ramionach) | badanie dotyczy gatunku Linckia laevigata; mówimy „rozgwiazda” |
-| `starfish.fact.five` (pięć ramion) | nie wszystkie mają 5; URL niezweryfikowany (nie udało się otworzyć) |
-| `penguin.fact.naps` (mikro-drzemki) | badanie na pingwinach maskowych (Science 2023), mówimy „niektóre pingwiny”; bez wzmianki o zagrożeniach |
-| `walrus.fact.tusks` (kły na lodzie) | jedna obserwacja (USGS przez Live Science), brak źródła naukowego |
-| `sea-turtle.fact.hours` | źródła różnie podają, od 2 do 7 godzin; w kwestii nie podajemy liczby |
-| `seahorse.fact.dad` | URL Britannica zwrócił 403 przy pobraniu (treść potwierdzona innymi źródłami) |
+| `sea-otter.fact.paws` (otters hold paws) | known mainly from aquariums and popular articles, rare in the wild, no scientific paper. Safer: keep only the kelp |
+| `dolphin.fact.whistle` (own whistle) | general knowledge (signature whistles), NOAA URL not verified. The fact is not yet used in any step |
+| `crab.fact.rest` (resting under rocks) | general, with no specific source page. Can be removed |
+| `starfish.fact.eyes` (little eyes on the arms) | the study concerns the species Linckia laevigata; we say "starfish" |
+| `starfish.fact.five` (five arms) | not all have 5; URL not verified (could not be opened) |
+| `penguin.fact.naps` (micro-naps) | study on chinstrap penguins (Science 2023), we say "some penguins"; no mention of threats |
+| `walrus.fact.tusks` (tusks on the ice) | a single observation (USGS via Live Science), no scientific source |
+| `sea-turtle.fact.hours` | sources differ, from 2 to 7 hours; we give no number in the line |
+| `seahorse.fact.dad` | the Britannica URL returned 403 on fetch (content confirmed by other sources) |
 
-Fakty `pewne`: wieloryb (St Andrews, NOAA), delfin (Smithsonian), wydra i wodorost (NOAA Monterey Bay), ośmiornica (Smithsonian), konik `tail` (IFAW), krab `side` (UT Marine Science), pingwin `huddle` (Australian Antarctic Division), foka (NOAA), mors `together` (Smithsonian Ocean), meduza (Nature news, NOAA).
+`pewne` (certain) facts: whale (St Andrews, NOAA), dolphin (Smithsonian), otter and kelp (NOAA Monterey Bay), octopus (Smithsonian), seahorse `tail` (IFAW), crab `side` (UT Marine Science), penguin `huddle` (Australian Antarctic Division), seal (NOAA), walrus `together` (Smithsonian Ocean), jellyfish (Nature news, NOAA).
 
-## 6. Uwagi do formatu (WORLD.md)
+## 6. Notes on the format (WORLD.md)
 
-Format wystarcza. Kilka rzeczy, które musiałem uzupełnić i które silnik powinien potwierdzić:
-- `find`/`sound`/`hide`: `question` to **id kwestii** z tego kroku (nie osobny tekst, bo każdy tekst ma mieć nagranie). Kwestie wyboru w `choose` to `options[].line` (id kwestii z tego kroku).
-- `hide.peek` to nazwa fragmentu rysunku (np. `płetwa`, `kły`, `czułki`); silnik albo przycina rysunek, albo potrzebny jest osobny asset.
-- `sort.groups`/`items`, `lights.items` (slug) i `lights.n` użyte zgodnie z tabelą mechanik.
-- `choose` z kolorem: `{ "color": "różowy", "line": … }` (kolor bez slugu).
-- Pan Sowa (`owl`) występuje w kwestiach jako przewodnik. Żadne z morskich zwierząt nie ma persony w `personas.json` (głosy do ustalenia).
-- `art.home` dla pingwina i morsa to `iceberg`; dla reszty `sea`.
+The format is sufficient. A few things I had to fill in and the engine should confirm:
+- `find`/`sound`/`hide`: `question` is the **line id** from this step (not separate text, because every text must have a recording). The choice lines in `choose` are `options[].line` (a line id from this step).
+- `hide.peek` is the name of a part of the drawing (e.g. `płetwa` (fin), `kły` (tusks), `czułki` (tentacles)); the engine either crops the drawing, or a separate asset is needed.
+- `sort.groups`/`items`, `lights.items` (slug) and `lights.n` used according to the mechanics table.
+- `choose` with a color: `{ "color": "różowy", "line": … }` (a color without a slug; `różowy` = pink).
+- Pan Sowa (Mr Owl, `owl`) appears in the lines as a guide. None of the sea animals has a persona in `personas.json` (voices to be determined).
+- `art.home` for the penguin and the walrus is `iceberg`; for the rest `sea`.
 
-## 7. Pytania do Boba
+## 7. Questions for Bob
 
-1. **Foka i mors: do której krainy?** Jedno ID wystarczy.
-   - a) zostają w `sea` (tu mają `harbor-seal` i `walrus`), a `winter` pokazuje je w gościnie jako przyjaciół;
-   - b) przechodzą do `winter` (z `sea` zostają tylko linki w `friends`);
-   - c) mają dwie wersje: morską (sen na fali) i zimową (sen na lodzie), obie z innym ID.
-2. **Wydry trzymają się za łapki: używamy tego mimo „do sprawdzenia”?**
-   - a) tak, to najbardziej znany fakt o wydrach, dopowiadamy „czasem”;
-   - b) nie, zostaje tylko wodorost (wariant `paws` zastępuje inny pomysł);
-   - c) tak, ale po potwierdzeniu u biologa morskiego (np. Monterey Bay Aquarium).
-3. **Błazenek w ukwiale** (z listy zadań): brak rysunku, fakty o śnie niepewne. Co zrobić?
-   - a) zlecić rysunek ukwiału i błazenka, dopisać zwierzątko (kolejka biblioteki);
-   - b) pominąć, dodać za to rekina wielorybiego (jest rysunek `rekin-wielorybi`, łagodny olbrzym);
-   - c) dodać za to płaszczkę (`plaszczka`), łagodnie śpi zakopana w piasku (fakt do sprawdzenia).
-4. **Dźwięki dla `sound`** (pieśń humbaka, szczekanie foki): skąd je brać?
-   - a) wolne nagrania z NOAA (public domain), wybór i przycięcie robi studio;
-   - b) synteza własna studia;
-   - c) bez `sound` w morzu, zamiast tego `find` (wariant `song` i `bark` zmieniają mechanikę).
-5. **Nowe mechaniki `hold` i `huddle`:** budujemy w silniku?
-   - a) tak, obie (są czułe i pasują do wieczoru);
-   - b) tylko `hold` (użyteczna też w innych krainach);
-   - c) żadna, warianty `paws` i `huddle` zamieniamy na `tuck` i `count`.
-6. **Lekcje po liczbach:** ośmiornica `arms` liczy do 8 (4+), a rozgwiazda do 5 (3+). Czy limit „1–5, długo do 10” jest dla 4+ właściwy?
-   - a) tak, zostaje 8 tylko w trybie długim;
-   - b) ograniczamy do 5 wszędzie (zmieniam na „pięć ramion” albo „trzy serca”);
-   - c) zostaje, ale tylko dla dzieci 5+.
+1. **Seal and walrus: which land?** One ID is enough.
+   - a) they stay in `sea` (here they have `harbor-seal` and `walrus`), and `winter` shows them as guests, as friends;
+   - b) they move to `winter` (only links in `friends` remain in `sea`);
+   - c) they have two versions: a sea one (sleeping on a wave) and a winter one (sleeping on ice), each with a different ID.
+2. **Otters hold paws: do we use it despite "to verify"?**
+   - a) yes, it is the best-known fact about otters, we add "sometimes";
+   - b) no, only the kelp remains (the `paws` variant is replaced by another idea);
+   - c) yes, but after confirmation by a marine biologist (e.g. Monterey Bay Aquarium).
+3. **Clownfish in an anemone** (from the task list): no drawing, facts about its sleep are uncertain. What do we do?
+   - a) commission a drawing of an anemone and a clownfish, add the animal (library queue);
+   - b) skip it, add a whale shark instead (there is a `rekin-wielorybi` drawing, a gentle giant);
+   - c) add a stingray (`plaszczka`) instead, it sleeps gently buried in the sand (fact to verify).
+4. **Sounds for `sound`** (humpback song, seal bark): where do we get them?
+   - a) free recordings from NOAA (public domain), the studio selects and trims;
+   - b) the studio's own synthesis;
+   - c) no `sound` in the sea, `find` instead (the `song` and `bark` variants change mechanics).
+5. **New mechanics `hold` and `huddle`:** do we build them in the engine?
+   - a) yes, both (they are tender and suit the evening);
+   - b) only `hold` (also useful in other lands);
+   - c) neither, we replace the `paws` and `huddle` variants with `tuck` and `count`.
+6. **Number lessons:** the octopus `arms` counts to 8 (4+), and the starfish to 5 (3+). Is the limit "1–5, long up to 10" right for 4+?
+   - a) yes, 8 stays only in the long mode;
+   - b) limit to 5 everywhere (I change it to "five arms" or "three hearts");
+   - c) it stays, but only for children 5+.

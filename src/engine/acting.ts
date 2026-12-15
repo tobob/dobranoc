@@ -416,7 +416,7 @@ export function travel(s: Pose, local: number, dur: number, dx: number, arrive: 
     } else squash(s, 0.05 * Math.sin((Math.PI * (u - 0.8)) / 0.2) * env);
     if (rig.tail) s.parts.tail += 8 * Math.sin(TAU * x) * env;
   } else {
-    // flying (Pan Sowa): bursts of three slow wing beats from the shoulder, then a short glide with the wings held
+    // flying (Mr Owl): bursts of three slow wing beats from the shoulder, then a short glide with the wings held
     // out; the wing tips follow a beat later, the body bobs against the wings (down as they lift) and the whole
     // trip is a gentle arc down from the sky (arrive) or up into it (leave)
     const lift = arrive ? 1 - p : p;

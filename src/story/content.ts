@@ -29,7 +29,7 @@ export function scenario(id: string): CanonScenario | undefined {
   return s;
 }
 
-/** the picture of whoever speaks a line: an animal id, the owl (Pan Sowa) or a library slug */
+/** the picture of whoever speaks a line: an animal id, the owl (Mr Owl) or a library slug */
 export function picOf(who: string): string {
   if (who === 'owl' || who === 'sowa' || who === 'pan-sowa') return 'owl';
   return BY_ID.get(who)?.pic ?? who;

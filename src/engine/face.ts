@@ -117,7 +117,7 @@ export function glanceAt(seed: number, t: number): { x: number; y: number } {
 
 // ── moods (docs/ANIMATION.md §4 item 5): a small set of faces on the same `pk-eye*` / `pk-mouth` parts ───────────
 
-/** The faces a character can make (line field `face`, Studio animation „Mina”). Index + 1 = the `face` anim's `mood`. */
+/** The faces a character can make (line field `face`, Studio animation “Mina” (“Face”)). Index + 1 = the `face` anim's `mood`. */
 export const MOODS = ['joy', 'wow', 'think', 'sleepy', 'sad', 'dizzy'] as const
 export type Mood = (typeof MOODS)[number]
 
@@ -163,7 +163,7 @@ export const SLEEPY_LIDS = 0.5
  * - think: the eyes look up and aside (`side` = 1 right, −1 left on screen), the glances stop;
  * - sleepy: half-shut lids (a blink still closes them fully);
  * - sad: the eyes look a little down, the closed smile turns gently down (scene.ts); no tears.
- * - dizzy (c80, Bob: „oczy Edyty też powinny pójść w spiralkę”): the eyes shut like a blink, then scene.ts draws a
+ * - dizzy (c80, Bob: “Edyta’s eyes should go into a spiral too”): the eyes shut like a blink, then scene.ts draws a
  *   cartoon spiral in each eye's place, turning slowly (DIZZY_HZ, the two eyes opposite ways).
  */
 export function applyMood(v: FaceParts, side: 1 | -1): void {

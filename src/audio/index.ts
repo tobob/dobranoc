@@ -8,7 +8,7 @@
  *
  * All audio is our own synthesis (tools/audio, MIT), F major pentatonic, so music, chimes and star notes always fit.
  * Rules (CONCEPT §6, Bob): nothing plays before the child's first touch, except the start screen's quiet night bed
- * (`music.scene('sunset')`, Bob 2026-12-10: crickets and wind while Pan Sowa dozes); the music is quiet and ducks to at most 0.12
+ * (`music.scene('sunset')`, Bob 2026-12-10: crickets and wind while Mr Owl dozes); the music is quiet and ducks to at most 0.12
  * under a voice line; everything follows the silent switch (ambient session, no background audio, no microphone);
  * the grown-ups can switch music and sounds off (./settings).
  */
@@ -45,9 +45,9 @@ export type SfxName =
   | 'whoosh' // slow transition, camera pan
   | 'star' // a single star twinkle in the night sky (with n: the n-th note of the lullaby's opening, 1…8)
   | 'shooting-star' // a rare falling star
-  | 'goodnight'; // Pan Sowa's "Dobranoc" and the pan to the night sky: the lullaby's first phrase, slow (~20 s)
+  | 'goodnight'; // Mr Owl's "Dobranoc" and the pan to the night sky: the lullaby's first phrase, slow (~20 s)
 
-/** sunset = the start screen's night bed (crickets, wind, a rare chime) while Pan Sowa dozes */
+/** sunset = the start screen's night bed (crickets, wind, a rare chime) while Mr Owl dozes */
 export type MusicScene = 'sunset' | 'dusk' | 'story' | 'night' | 'lullaby' | 'off';
 
 // ── levels ──────────────────────────────────────────────────────────────────────────────────────────────────────

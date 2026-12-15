@@ -1,11 +1,11 @@
 /**
  * The evening (docs/scenarios/WORLD.md §2) as a small state machine — pure functions, the screen only renders:
  *
- *   sunset ─wake→ choose (Pan Sowa offers 2–3) ─pick→ story (one variant: steps, fact, yawn, sleep, sky one step darker)
- *     └─ storyDone → choose (the sleepy animal recommends friends, Sowa adds one) … 2 (short) / 4 (long) animals
+ *   sunset ─wake→ choose (Mr Owl offers 2–3) ─pick→ story (one variant: steps, fact, yawn, sleep, sky one step darker)
+ *     └─ storyDone → choose (the sleepy animal recommends friends, Mr Owl adds one) … 2 (short) / 4 (long) animals
  *     └─ ending (counting sheep with Edyta, or the stars' lullaby — alternating) → goodnight (the app falls asleep).
  *
- * Picks are seeded by the evening's date, so reopening the app tonight offers the same animals. Pan Sowa prefers
+ * Picks are seeded by the evening's date, so reopening the app tonight offers the same animals. Mr Owl prefers
  * animals the child has not met yet and always brings at least one from a land other than the last one.
  */
 import { rand, seedOf } from '@/engine/seeded';
@@ -131,20 +131,20 @@ const calmestOf = (a: CatalogEntry) => Math.min(...a.variants.map((v) => effortO
 
 const daysSince = (date: string, now: string) => Math.max(0, (Date.parse(now) - Date.parse(date)) / 86400000);
 
-/** how much Pan Sowa wants to offer an animal tonight (higher = sooner) */
+/** how much Mr Owl wants to offer an animal tonight (higher = sooner) */
 function appeal(a: CatalogEntry, ev: Evening, mem: Memory, salt: number): number {
   const met = mem.met[a.id];
   const fresh = !met ? 3 : Math.min(2, daysSince(met.last, ev.date) / 7);
   const newVariants = met ? a.variants.filter((v) => !met.variants.includes(v.id)).length / Math.max(1, a.variants.length) : 1;
-  // later in the evening Pan Sowa leans towards animals that have a calm story
+  // later in the evening Mr Owl leans towards animals that have a calm story
   const calm = -1.2 * windDown(ev) * calmestOf(a);
   return fresh + newVariants + calm + 1.6 * rand(ev.seed, salt, seedOf(a.id) % 997);
 }
 
-/** Pan Sowa guides the evening and keeps watch at the end: never one of the sleepy animals on the cards (Bob, 2026-12-09) */
+/** Mr Owl guides the evening and keeps watch at the end: never one of the sleepy animals on the cards (Bob, 2026-12-09) */
 export const GUIDE = 'owl';
 
-/** 2–3 animals for Pan Sowa's choice, never one already asleep tonight (and never Pan Sowa himself) */
+/** 2–3 animals for Mr Owl's choice, never one already asleep tonight (and never Mr Owl himself) */
 export function sowaOptions(ev: Evening, mem: Memory, n = 3, exclude: string[] = []): string[] {
   const asleep = new Set([...ev.done.map((d) => d.animal), ...exclude, GUIDE]);
   // the app was closed and reopened tonight: the animals already asleep in memory stay asleep (E2E-MEM-05), as long as
@@ -174,7 +174,7 @@ export function sowaOptions(ev: Evening, mem: Memory, n = 3, exclude: string[] =
     .map((x) => x.a.id);
 }
 
-/** the sleepy animal's 2 friends (still awake tonight), plus one from Pan Sowa */
+/** the sleepy animal's 2 friends (still awake tonight), plus one from Mr Owl */
 export function friendOptions(ev: Evening, mem: Memory, from: string): string[] {
   const asleep = new Set(ev.done.map((d) => d.animal));
   const friends = (animal(from)?.friends ?? []).filter((f) => f !== GUIDE && animal(f) && !asleep.has(f));

@@ -24,7 +24,7 @@ describe('release 1.0 catalog (E2E-REL-01)', () => {
     expect(ANIMALS.reduce((s, a) => s + a.variants.length, 0)).toBe(33);
     for (const a of ANIMALS) expect(a.variants.map((v) => v.id).sort()).toEqual([...rel[a.id]!].sort());
   });
-  it('never offers Pan Sowa or a stand-in picture', () => {
+  it('never offers Mr Owl or a stand-in picture', () => {
     expect(ANIMALS.find((a) => a.id === 'owl')).toBeUndefined();
     for (const a of ANIMALS) expect(a.standIn).toBeFalsy();
   });

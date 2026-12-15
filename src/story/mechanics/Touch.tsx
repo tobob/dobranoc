@@ -5,7 +5,7 @@
  *   right part: a sparkle on it, that part answers (verbs.wiggle: tail swish, ear flick, nose twitch…), the line;
  *   anywhere else: nothing is wrong — a soft ring glows on the right part and the hand taps it; after a second miss
  *   on the animal the owl says where it is (the step's hint) once;
- *   `n` > 1 (part `body` usually): every touch is a hop and the voice counts them („Policzmy skoki”).
+ *   `n` > 1 (part `body` usually): every touch is a hop and the voice counts them (“Policzmy skoki” (“Let’s count the hops”)).
  * The hand shows the tap at the start and whenever the child waits, like every other mechanic.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';

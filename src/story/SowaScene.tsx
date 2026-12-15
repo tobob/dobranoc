@@ -1,5 +1,5 @@
 /**
- * Pan Sowa's meadow: at sunset the owl dozes (a soft glow round it says "touch me", a line under it says so in words
+ * Mr Owl's meadow: at sunset the owl dozes (a soft glow round it says "touch me", a line under it says so in words
  * and the little hand shows the tap after a moment; Bob 2026-12-10), with the night bed of crickets and wind playing
  * softly; a tap wakes it — the dusk music comes in — it greets and asks who we help tonight. Then the choice: 2–3 big frosted cards with sleepy animals, breathing slowly.
  * After an animal falls asleep the same screen shows its friends (plus one from the owl).
@@ -49,7 +49,7 @@ function sowaLayout(W: number, H: number, ins: Insets, n: number) {
 interface Props {
   mode: 'sunset' | 'choose';
   options: string[];
-  /** the animal recommending its friends (null = Pan Sowa offers) */
+  /** the animal recommending its friends (null = Mr Owl offers) */
   by: string | null;
   first: boolean;
   clock: SharedValue<number>;
@@ -132,7 +132,7 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
   }, [mode, awake, hint]);
   const hintStyle = useAnimatedStyle(() => ({ opacity: hint.get() }));
 
-  // the words "tap Pan Sowa to wake him up" under the dozing owl, and after a moment of idling the little hand taps
+  // the words "tap Mr Owl to wake him up" under the dozing owl, and after a moment of idling the little hand taps
   // on him; both go the moment he wakes
   const asleep = mode === 'sunset' && !awake;
   const words = useSharedValue(0);
@@ -141,7 +141,7 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
   }, [asleep, words]);
   const wordsStyle = useAnimatedStyle(() => ({ opacity: words.get(), transform: [{ translateY: (1 - words.get()) * 6 }] }));
   const showHand = useHint(asleep, 0, { idleMs: 5000 });
-  // DEV e2e probe: Pan Sowa dozing with the wake hint, or awake
+  // DEV e2e probe: Mr Owl dozing with the wake hint, or awake
   useEffect(() => report({ sowa: mode === 'sunset' ? (asleep ? 'asleep' : 'awake') : null }), [mode, asleep]);
   const wordsBox = S.wide ? { left: S.tray.x, width: S.tray.w, top: S.tray.y + S.tray.h * 0.38 } : { left: 16 + insets.left, right: 16 + insets.right, top: S.owl.feet + 26 };
 

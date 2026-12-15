@@ -1,5 +1,5 @@
 /**
- * Edyta's blanket (from the "Edyta pod kocykiem" prototype): drawn in the library palette (a fill, a lighter stripe
+ * Edyta's blanket (from the "Edyta pod kocykiem" ("Edyta under the blanket") prototype): drawn in the library palette (a fill, a lighter stripe
  * tone, a folded hem) with the app's soft look (docs/CONCEPT.md → Nastrój: a faint outline instead of the library's
  * charcoal 4), in a box 86 × 40 picture units — the units of a 100-unit animal picture, so it fits a sheep exactly
  * when tucked in. Any colour works: stripes and hem are mixes of it with cream (brand tokens only).

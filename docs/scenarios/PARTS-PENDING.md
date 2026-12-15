@@ -1,22 +1,22 @@
-# Części do animacji czekające na Boba (2026-12-08)
+# Parts for animation waiting on Bob (2026-12-08)
 
-> **Stan 2026-12-10 (przegląd przed 1.0):** wszystkie 80 obrazków, których używa zestaw wydania 1.0 (17 zwierzątek,
-> 33 warianty, ich domki, rekwizyty i obrazki silnika), są **zatwierdzone i opublikowane** w bibliotece w tej samej
-> wersji co w `tools/art/src/versions.json` (sprawdzone z `janusz:/srv/pastelki/data/public`, czyli tylko wersje
-> z werdyktem „ok”; pliki identyczne poza końcowym znakiem nowej linii). Dotyczy też niżej opisanych owl v6 (skrzydła),
-> cat v6, snowman v5, lis-polarny-zima v3, lis-polarny-latem v3 i zaspa-z-norka v1. Tabele poniżej to historia.
-> W bibliotece są nowsze wersje dwóch obrazków spoza wydania: `giraffe` v6 i `tygrys` v2 (`npm run sync-art -- --dry`).
+> **Status 2026-12-10 (review before 1.0):** all 80 drawings used by the 1.0 release set (17 animals, 33 variants,
+> their homes, props and engine drawings) are **approved and published** in the library at the same version as in
+> `tools/art/src/versions.json` (checked against `janusz:/srv/pastelki/data/public`, i.e. only versions with an "ok"
+> verdict; the files are identical apart from a trailing newline). This also covers the owl v6 (wings), cat v6,
+> snowman v5, lis-polarny-zima v3, lis-polarny-latem v3 and zaspa-z-norka v1 described below. The tables below are history.
+> The library has newer versions of two drawings outside the release: `giraffe` v6 and `tygrys` v2 (`npm run sync-art -- --dry`).
 
-Uszy (`pk-ear-l`, `pk-ear-r`, w `pk-head`), dzioby (`pk-beak-top` + `pk-beak-bottom`, małe/hakowate: jeden `pk-beak`),
-brakujące skrzydło kogut (`pk-arm-r`). Wygląd bez zmian (raster 512 px, resvg). Każdy rysunek jest w kolejce
-„Do oceny” (pastelki.club/admin/ocena) jako NOWA WERSJA `[revise]`, oczekuje na Boba; stara wersja zostaje na żywo.
+Ears (`pk-ear-l`, `pk-ear-r`, inside `pk-head`), beaks (`pk-beak-top` + `pk-beak-bottom`; small/hooked ones: a single
+`pk-beak`), and the missing rooster wing (`pk-arm-r`). The look is unchanged (512 px raster, resvg). Each drawing is in
+the "To review" queue (pastelki.club/admin/ocena; Pastelki is the drawing library/channel) as a NEW VERSION `[revise]`, awaiting Bob; the old version stays live.
 
-Pliki dla aplikacji są już w `tools/art/src/<slug>.svg`, a `versions.json` wskazuje nowe numery (rigów nie generowałem).
-Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją jako oczekujące, a publicznie działa stara wersja.
+The app's files are already in `tools/art/src/<slug>.svg`, and `versions.json` points at the new numbers (I did not generate the rigs).
+Until Bob approves, these version numbers exist on pastelki.club/files/ as pending, and the old version is the one publicly served.
 
-## Rysunki z aplikacji Dobranoc (70)
+## Drawings from the Dobranoc app (70)
 
-| slug | wersja | nowe części | różnica pikseli 512 px (>24/255) |
+| slug | version | new parts | pixel difference at 512 px (>24/255) |
 |---|---|---|---|
 | bazant | v3 → v4 | pk-beak-bottom, pk-beak-top | 0.0050% (max 63/255) |
 | bear | v4 → v5 | pk-ear-l, pk-ear-r | 0.0000% (max 0/255) |
@@ -89,9 +89,9 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
 | zyrafa-maluch-z-kokardka | v5 → v6 | pk-ear-l, pk-ear-r | 0.0000% (max 0/255) |
 | zyrafka-w-szaliku | v1 → v2 | pk-ear-l, pk-ear-r | 0.0000% (max 0/255) |
 
-## Pozostałe zwierzęta i ptaki z biblioteki (61, nie używane w Dobranoc, tylko w kolejce)
+## Other animals and birds from the library (61, not used in Dobranoc, only in the queue)
 
-| slug | wersja | nowe części | różnica pikseli 512 px (>24/255) |
+| slug | version | new parts | pixel difference at 512 px (>24/255) |
 |---|---|---|---|
 | alpaka | v2 → v3 | pk-ear-l, pk-ear-r | 0.0000% (max 0/255) |
 | bazancica-w-gniezdzie | v1 → v2 | pk-beak | 0.0000% (max 0/255) |
@@ -155,53 +155,55 @@ Dopóki Bob nie zatwierdzi, na pastelki.club/files/ te numery wersji istnieją j
 | zolna | v1 → v2 | pk-beak | 0.0000% (max 0/255) |
 | zuraw | v3 → v4 | pk-beak-bottom, pk-beak-top | 0.0076% (max 80/255) |
 
-## ⚠️ Propozycja ze ZMIANĄ WYGLĄDU (wymaga OK Boba): sowa `owl`, wypełnione skrzydła
+## ⚠️ Proposal with a CHANGE OF LOOK (needs Bob's OK): owl `owl`, filled wings
 
-- Pliki: `docs/scenarios/proposals/owl-wings.svg`, podgląd przed/po: `docs/scenarios/proposals/owl-wings-before-after.png`.
-- Skrzydła jako wypełnione kształty (#875E41, cień brązu ×0,88), obrys 4 #4B4453, przy ramieniu; lotki w
-  zagnieżdżonych `pk-arm-l-tip` / `pk-arm-r-tip`. Zbudowane na wersji z częściami (owl v5).
-- 2026-12-09: Bob zatwierdził części v5; propozycja WYSŁANA jako **owl v6** do kolejki „Do oceny” (oczekuje na jego OK).
-  Jest już w `tools/art/src/owl.svg` (versions.json: 6) i w rigach. `npm run sync-art -- --dry` pokazuje ją jako
-  „ahead of the library”, dopóki Bob jej nie zatwierdzi.
-- Uwaga: `pk-arm-l-tip` jest zagnieżdżone w `pk-arm-l` i oba pasują do `^pk-arm-l` (rig.mjs, scene.ts kanału), więc
-  lotki dostają ruch skrzydła dwa razy (złożony obrót). Sprawdzić w podglądzie, czy to ma wyglądać jak „dogięcie” lotek.
-- Giraffe v5 (części) Bob oznaczył „popraw” (uwagi do samego rysunku); w aplikacji jest v5, zatwierdzona w bibliotece nie.
+- Files: `docs/scenarios/proposals/owl-wings.svg`, before/after preview: `docs/scenarios/proposals/owl-wings-before-after.png`.
+- Wings as filled shapes (#875E41, brown shade ×0.88), outline 4 #4B4453, at the shoulder; the flight feathers in
+  nested `pk-arm-l-tip` / `pk-arm-r-tip`. Built on the version with parts (owl v5).
+- 2026-12-09: Bob approved the v5 parts; the proposal was SENT as **owl v6** to the "To review" queue (awaiting his OK).
+  It is already in `tools/art/src/owl.svg` (versions.json: 6) and in the rigs. `npm run sync-art -- --dry` shows it as
+  "ahead of the library" until Bob approves it.
+- Note: `pk-arm-l-tip` is nested inside `pk-arm-l` and both match `^pk-arm-l` (rig.mjs, the channel's scene.ts), so
+  the flight feathers get the wing motion twice (a compound rotation). Check in the preview whether that should look
+  like a "bend" of the feathers.
+- Bob marked giraffe v5 (parts) "fix it" ("popraw"; remarks about the drawing itself); the app has v5, the library does not have it approved.
 
-## ⚠️ Kot `cat` v6 — poprawione uszy (2026-12-09, czeka na OK Boba)
+## ⚠️ Cat `cat` v6: fixed ears (2026-12-09, awaiting Bob's OK)
 
-- Bob: „uszy kota do poprawy”. W v5 uszy były wycięte z sylwetki głowy (obrys ucha kończył się na krawędzi głowy, pod
-  spodem prosta krawędź głowy z obrysem), więc przy ruchu uszu wychodziły kanty, szpary i kreska u nasady; jasne
-  wnętrze było krzywym trójkątem wchodzącym na czoło.
-- v6: uszy ZA głową (STYLE.md: uszy z tyłu), pełny obrys 4, zaokrąglona nasada schowana w głowie, jasne wnętrze
-  #F9C69C dopasowane do kształtu ucha; głowa z okrągłą górą (jak lis, miś, kot-drzemie); błysk przesunięty do środka.
-  Oś obrotu ucha (Character/partPivot) wypada teraz wewnątrz głowy, więc ucho od −9° do +16° nie odkleja się.
-- Wysłane `engine/revise.py drawing cat` → kolejka „Do oceny” jako v6 (oczekuje). W aplikacji już v6
-  (`sync-art --dry` pokazuje „ahead”).
+- Bob: "the cat's ears need fixing". In v5 the ears were cut out of the head silhouette (the ear outline ended at the
+  head edge, with a straight outlined head edge underneath), so when the ears moved there were edges, gaps and a line
+  at the base; the light inside was a crooked triangle running onto the forehead.
+- v6: ears BEHIND the head (STYLE.md: ears at the back), full outline 4, a rounded base hidden inside the head, the
+  light inner part #F9C69C matched to the ear shape; the head has a round top (like the fox, bear, kot-drzemie); the
+  highlight moved to the center. The ear's pivot axis (Character/partPivot) now falls inside the head, so an ear
+  from −9° to +16° does not come loose.
+- Sent with `engine/revise.py drawing cat` → "To review" queue as v6 (pending). The app already has v6
+  (`sync-art --dry` shows "ahead").
 
-## ⚠️ Bałwanek `snowman` v5 — rysunek gotowy do animacji (2026-12-10, czeka na OK Boba)
+## ⚠️ Snowman `snowman` v5: drawing ready for animation (2026-12-10, awaiting Bob's OK)
 
-- Bob (2026-12-10, `docs/FEEDBACK.md` 1–2): bałwanek „strasznie niedociągnięty”, szalik na nim wyglądał słabo.
-- v5: osobne rączki-patyki (`pk-arm-l`, `pk-arm-r`, machają), głowa razem z kapeluszem w jednej grupie (`pk-head`,
-  kapelusz kiwa się z głową), oczy (`pk-eye-l`, `pk-eye-r`, z powiekami) i buzia (`pk-mouth`); własny szalik
-  narysowany pod głową, więc szalik zakładany w historyjce leży dokładnie na nim (aplikacja chowa stary pod nowym).
-- W kolejce „Do oceny” (pastelki.club/admin/ocena) jako nowa wersja v5, oczekuje na Boba; publicznie działa v4.
-  W aplikacji już v5 (`tools/art/src/snowman.svg`, `versions.json`: 5), `sync-art --dry` pokazuje „ahead”.
+- Bob (2026-12-10, `docs/FEEDBACK.md` 1–2): the snowman is "terribly unfinished", and the scarf on him looked poor.
+- v5: separate stick arms (`pk-arm-l`, `pk-arm-r`, they wave), the head together with the hat in one group (`pk-head`,
+  the hat nods with the head), eyes (`pk-eye-l`, `pk-eye-r`, with eyelids) and a mouth (`pk-mouth`); its own scarf
+  drawn under the head, so the scarf put on in the story lies exactly on it (the app hides the old one under the new one).
+- In the "To review" queue (pastelki.club/admin/ocena) as the new version v5, awaiting Bob; v4 is the one publicly
+  served. The app already has v5 (`tools/art/src/snowman.svg`, `versions.json`: 5), `sync-art --dry` shows "ahead".
 
-## ⚠️ Lis polarny `lis-polarny-zima` v3 i nowa `zaspa-z-norka` v1 (2026-12-10, czekają na OK Boba)
+## ⚠️ Arctic fox `lis-polarny-zima` v3 and the new `zaspa-z-norka` v1 (2026-12-10, awaiting Bob's OK)
 
-- Bob: lis miał długi cienki szpiczasty pysk, nogi jak płaskie słupki, kanciaste ciało. v3 narysowany od nowa:
-  okrągła głowa 3/4 (dwoje oczu, powieki), krótki zaokrąglony pyszczek z ciemnym noskiem, małe zaokrąglone uszy
-  (różowe wnętrze), okrągłe siedzące ciało, krótkie przednie łapki z okrągłymi stopkami (bliższa macha), duży puszysty
-  ogon obok (obraca się u nasady). Kotwice w src/art/anchors.ts (nos, nasada ogona, barki łapek, szyja, koc, kolana).
-- Wysłane `engine/revise.py drawing lis-polarny-zima` → „Do oceny” (oczekuje). W aplikacji już v3.
-- Nowy dom lisa zamiast `osniezony-szczyt` (góra wyglądała na malutką przy lisie): `zaspa-z-norka` — zaspa z ciemnym
-  wejściem do norki, kategoria „Domki i miejsca”; wysłana `POST /api/engine/import` (status review, oczekuje).
-  Rysowana większa niż zwykły dom (`HOME_SCALE` 1.45 w src/art/anchors.ts), rośnie w lewo, za lisem.
-  Scenariusz `arcticfox` trzeba przełączyć na `"home": "zaspa-z-norka"` (właściciel plików scenariuszy).
+- Bob: the fox had a long thin pointed muzzle, legs like flat posts, an angular body. v3 redrawn from scratch:
+  a round 3/4 head (two eyes, eyelids), a short rounded muzzle with a dark nose, small rounded ears (pink inside), a
+  round sitting body, short front paws with round feet (the nearer one waves), a big fluffy tail beside it (rotates at
+  the base). Anchors in src/art/anchors.ts (nose, tail base, paw shoulders, neck, blanket, knees).
+- Sent with `engine/revise.py drawing lis-polarny-zima` → "To review" (pending). The app already has v3.
+- A new home for the fox instead of `osniezony-szczyt` (the mountain looked tiny next to the fox): `zaspa-z-norka`, a
+  snowdrift with a dark burrow entrance, category "Homes and places" ("Domki i miejsca"); sent via `POST /api/engine/import`
+  (status review, pending). Drawn larger than a usual home (`HOME_SCALE` 1.45 in src/art/anchors.ts), it grows to the
+  left, behind the fox. The `arcticfox` scenario has to be switched to `"home": "zaspa-z-norka"` (the owner of the scenario files).
 
-## ⚠️ Lis polarny latem `lis-polarny-latem` v3 (2026-12-10, czeka na OK Boba)
+## ⚠️ Arctic fox in summer `lis-polarny-latem` v3 (2026-12-10, awaiting Bob's OK)
 
-- Bob: „tak jak zimowego, popraw brązowego”. Ten sam rysunek co `lis-polarny-zima` v3 (kształty, poza, części pk-*,
-  wspólne kotwice ARCTIC_FOX w src/art/anchors.ts), tylko letnie futro: szarobrązowy #9A8676 grzbiet i głowa, kremowy
-  #EADFD2 pyszczek, pierś i przednie łapki, ciemniejszy ogon #8A7666.
-- Wysłane `engine/revise.py drawing lis-polarny-latem` → „Do oceny” (oczekuje). W aplikacji już v3.
+- Bob: "like the winter one, fix the brown one". The same drawing as `lis-polarny-zima` v3 (shapes, pose, pk-* parts,
+  shared ARCTIC_FOX anchors in src/art/anchors.ts), only with summer fur: a grey-brown #9A8676 back and head, a cream
+  #EADFD2 muzzle, chest and front paws, a darker tail #8A7666.
+- Sent with `engine/revise.py drawing lis-polarny-latem` → "To review" (pending). The app already has v3.

@@ -1,5 +1,5 @@
 /**
- * A scarf worn round a character's neck (Bob 2026-12-10: „szalik na bałwanku wyglądał słabo: nie może”): the warm
+ * A scarf worn round a character's neck (Bob 2026-12-10: “the scarf on the snowman looked poor: it can’t stay that way”): the warm
  * striped scarf of the library (`cieply-szalik-w-paski`: pink, a cream stripe, cream and yellow bands on the ends,
  * fringe, ink #4B4453 outline) drawn as a band wrapped round the neck with one end hanging down, instead of the flat
  * picture laid on the belly. Placed by the character's neck anchor (src/art/anchors.ts), in its 100-unit box, drawn

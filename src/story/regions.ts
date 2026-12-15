@@ -1,5 +1,5 @@
 /**
- * The six lands of Dolina Snów (docs/scenarios/WORLD.md §1) and their evening light. Every palette is brand tokens
+ * The six lands of Dolina Snów (Valley of Dreams; docs/scenarios/WORLD.md §1) and their evening light. Every palette is brand tokens
  * (src/constants/ui.ts) or mixes of them, drawn by feel/DuskMeadow.
  */
 import { ACCENTS, CREAM, MEADOW } from '@/constants/ui';

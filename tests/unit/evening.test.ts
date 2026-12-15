@@ -72,7 +72,7 @@ describe('step: the whole evening (E2E-EVE-01…06)', () => {
     expect(offered).toHaveLength(EVENING_LENGTH.long);
     expect(ev.done).toHaveLength(4);
   });
-  it('offers 2–3 different animals, never Pan Sowa, never one already asleep tonight', () => {
+  it('offers 2–3 different animals, never Mr Owl, never one already asleep tonight', () => {
     for (let d = 1; d <= 28; d++) {
       const date = `2027-02-${String(d).padStart(2, '0')}`;
       const { ev, offered } = playEvening(date, fresh({ settings: { length: 'long' } }), d % 3);
@@ -139,7 +139,7 @@ describe('endings alternate (E2E-MEM-03)', () => {
   });
 });
 
-describe('memory steers Pan Sowa (E2E-MEM-01, -02)', () => {
+describe('memory steers Mr Owl (E2E-MEM-01, -02)', () => {
   it('prefers animals the child has not met yet', () => {
     const first = playEvening('2026-12-10', fresh()).offered[0]!;
     const met: Memory['met'] = Object.fromEntries(first.map((id) => [id, { variants: animal(id)!.variants.map((v) => v.id), last: '2026-12-10' }]));

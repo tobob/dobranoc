@@ -1,21 +1,21 @@
-# Feedback Boba (Dobranoc)
+# Bob's feedback (Dobranoc)
 
-Stałe uwagi Boba do aplikacji, z datą. Każda zmiana w postaciach, historyjkach i zagadkach ma je spełniać.
+Standing notes from Bob on the app, with dates. Every change to characters, stories and puzzles must satisfy them.
 
-## 2026-12-10: postaci i zagadki
+## 2026-12-10: characters and puzzles
 
-1. **Główna postać dopracowana do maksimum.** Każde zwierzątko (albo bałwanek), które w historyjce jest główną postacią,
-   ma rysunek przygotowany do animacji:
-   - dobre ziewanie (buzia otwiera się płynnie, oczy mrużą);
-   - dobre zamykanie oczu i zasypianie (powieki, spokojny oddech);
-   - ruchome części: łapki, skrzydełka albo rączki, żeby mogło machać; ogon, uszy;
-   - nic nie odlatuje ani nie odstaje od ciała (np. ogon wiewiórki odlatywał).
-   Bałwanek był „strasznie niedociągnięty”: do poprawy w pierwszej kolejności.
-2. **Rekwizyty pasują idealnie.** Kocyk, którym przykrywamy postać, szalik, który jej zakładamy, i inne rzeczy na
-   postaci leżą dokładnie na niej, we właściwym miejscu i rozmiarze. Szalik na bałwanku wyglądał słabo: nie może.
-3. **Zagadki nie są infantylne.** Bez przyporządkowywania obrazka do tego samego obrazka (np. „ciepłe” = kaloryfer,
-   „zimne” = śnieżka, a potem śnieżka do śnieżki i kaloryfer do kaloryfera). Zagadka ma wymagać chwili myślenia
-   dziecka 2–6 lat: inne przedmioty z tej samej kategorii, cecha, kolejność, liczenie.
-4. **Ciekawsze interakcje.** Na przykład:
-   - zwierzątko prosi, żeby dotknąć jego noska, skrzydełka albo ogonka (dotykamy samej postaci);
-   - łapiemy gwiazdkę na niebie, a nie na ziemi (rzeczy są tam, gdzie są naprawdę).
+1. **The main character polished to the maximum.** Every animal (or snowman) that is the main character in a story
+   has a drawing prepared for animation:
+   - a good yawn (the mouth opens smoothly, the eyes squint);
+   - good eye closing and falling asleep (eyelids, calm breathing);
+   - movable parts: paws, little wings or hands, so it can wave; a tail, ears;
+   - nothing flies off or sticks out from the body (e.g. the squirrel’s tail used to fly off).
+   The snowman was “terribly unfinished”: to be fixed first.
+2. **Props fit perfectly.** The blanket we cover a character with, the scarf we put on it, and other things on a
+   character sit exactly on it, in the right place and size. The scarf on the snowman looked bad: that must not happen.
+3. **Puzzles are not infantile.** No matching a picture to the same picture (e.g. “warm” = radiator, “cold” =
+   snowball, and then a snowball to the snowball and a radiator to the radiator). A puzzle should require a moment
+   of thought from a 2–6 year old: other items from the same category, a property, order, counting.
+4. **More interesting interactions.** For example:
+   - the animal asks you to touch its nose, wing or tail (we touch the character itself);
+   - we catch a star in the sky, not on the ground (things are where they really are).

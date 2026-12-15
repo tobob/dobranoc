@@ -1,6 +1,6 @@
 /**
- * The app falls asleep (WORLD.md §2 end; Bob, 2026-12-08). Pan Sowa on the night meadow says „Dobranoc. Kolorowych
- * snów.” and the camera slowly rises into the sky (≈ 11 s, eased in and out): the meadow and the owl slide down out of
+ * The app falls asleep (WORLD.md §2 end; Bob, 2026-12-08). Mr Owl on the night meadow says “Dobranoc. Kolorowych
+ * snów.” (“Sweet dreams.”) and the camera slowly rises into the sky (≈ 11 s, eased in and out): the meadow and the owl slide down out of
  * view, the stars, the sleepy moon and puffy clouds come down to meet us at their own depths, and we float in a calm
  * pastel sky above a cloud bank — a star twinkles now and then, a soft falling star glides by, the moon peeks and
  * closes its eye again. The lullaby plays and the screen sinks slowly to almost dark. No "again?" — the evening ends.
@@ -73,7 +73,7 @@ export function Goodnight({ clock, night, palette, onDim, children }: { clock: S
     night.set(withTiming(1, { duration: 4000 }));
     const timers = [
       setTimeout(() => speech.say([ENGINE_LINES.end, ENGINE_LINES.shh]), GOODNIGHT.say * 1000),
-      // as Pan Sowa says „Dobranoc”, the camera rises slowly into the sky
+      // as Mr Owl says “Dobranoc” (“Goodnight”), the camera rises slowly into the sky
       setTimeout(() => {
         sfx('whoosh');
         sfx('goodnight'); // the lullaby's first phrase, slow, over the rise to the sky

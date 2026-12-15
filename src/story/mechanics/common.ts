@@ -1,6 +1,6 @@
 /**
  * The rules every mechanic shares (WORLD.md §3): nothing can be lost; a "wrong" pick gets a gentle word from the
- * owl or the animal ("hmm… może inny?", the scenario's `wrong` line), the second one the scenario's hint, and from
+ * owl or the animal ("hmm… może inny?" ("Hmm… maybe another one?"), the scenario's `wrong` line), the second one the scenario's hint, and from
  * then on the right answer softly glows. Light haptics only. DEV autoplay runs a little script with taps shown as
  * touch glows.
  */

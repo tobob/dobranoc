@@ -1,7 +1,7 @@
 <h1 align="center">Dobranoc, zwierzątka</h1>
 
 <p align="center">
-  A gentle bedtime wind-down for children aged 2–6. Offline, no ads, no data collected.<br/>
+  A gentle bedtime wind-down for children aged 2–6 ("Goodnight, little animals"). Offline, no ads, no data collected.<br/>
   <a href="https://pastelki.club/?utm_source=github&utm_medium=readme&utm_campaign=dobranoc">Characters and pictures from Pastelki</a>
 </p>
 
@@ -9,7 +9,7 @@
   <img src="docs/screenshots/evening-1-choice.png" width="200" alt="Pan Sowa offers three sleepy animals" />
   <img src="docs/screenshots/mechanic-hide.png" width="200" alt="Who is hiding? Ears peek out over a cloud" />
   <img src="docs/screenshots/mechanic-tuck.png" width="200" alt="Edyta tucked in under the blanket she chose" />
-  <img src="docs/screenshots/valley.png" width="200" alt="Dolina Snów: met animals asleep, new ones in mist" />
+  <img src="docs/screenshots/valley.png" width="200" alt="Dolina Snów (Valley of Dreams): met animals asleep, new ones in mist" />
 </p>
 <p align="center">
   <img src="docs/screenshots/mechanic-choose.png" width="200" alt="Edyta names the blanket colour" />
@@ -39,9 +39,9 @@ The story engine plays the whole evening from data:
 - **Release 1.0 is a small, polished set:** 17 animals with 1–2 variants each ([`content/release-1.0.json`](content/release-1.0.json), the reasons in [`docs/RELEASE-1.0.md`](docs/RELEASE-1.0.md)). Release builds play only those; development builds show every animal and variant. Animals still drawn with a stand-in picture never ship.
 - **66 animals in 6 lands, 220+ variants** written as JSON files (`content/scenarios/<land>/<animal>.json`, format in [`docs/scenarios/WORLD.md`](docs/scenarios/WORLD.md)).
 - **A library of mini-game mechanics,** each one component driven only by its parameters: `say`, `tuck`, `choose`, `find`, `count`, `match`, `sort`, `sequence`, `hide`, `stroke`, `lights` (`sound` and `memory` are played as `find` for now). Every one works by tap and by drag, with targets of at least 2 × 2 cm, at most 4 choices, no losing: after two tries the right answer glows softly. A dragged card lifts with a soft shadow, follows the finger while the animal watches it, lights up the place under the finger, and snaps in with a damped spring or floats gently back. `sequence` is a drag-to-arrange game with numbered slots.
-- **Dolina Snów,** a map of the six lands: every animal the child helped sleeps there, the others wait in a light mist and can be met any time. It is offered only at the start of an evening, never after the ending, and nothing in it says "new!". No points, badges, counters or locks.
+- **Dolina Snów (Valley of Dreams),** a map of the six lands: every animal the child helped sleeps there, the others wait in a light mist and can be met any time. It is offered only at the start of an evening, never after the ending, and nothing in it says "new!". No points, badges, counters or locks.
 - **Low-power mode and a safe fallback:** on Android (or when grown-ups switch it on) the scenes use fewer layers and particles. A device where Skia has no GPU gets a calm night drawn with plain views instead of a blank screen.
-- **For grown-ups** (behind the parental gate): "Czego dziś się dowiedzieliśmy" (tonight's facts and the skills practised), short or long evenings, low-power mode, and a reset. Everything is stored only on the device (`expo-sqlite/kv-store`).
+- **For grown-ups** (behind the parental gate): "Czego dziś się dowiedzieliśmy" ("What we learned tonight"; tonight's facts and the skills practised), short or long evenings, low-power mode, and a reset. Everything is stored only on the device (`expo-sqlite/kv-store`).
 - **Living characters:** 210 library pictures are converted into rigs, so every animal walks (hops, flies) in, breathes, shifts its weight, blinks, looks at what the child holds, bounces happily, tilts its head, thinks, talks, yawns and slowly falls asleep, with real eyelids in its own face colour. Clips: [drag to arrange](docs/media/sequence-drag.mp4), [falling asleep](docs/media/falling-asleep.mp4), [counting sheep over the fence](docs/media/sheep-fence.mp4), [Pan Sowa flying in](docs/media/owl-flight.mp4).
 
 The look is "like being inside a cloud": milky translucent layers, drifting pastel gradients in each land's colours, soft glows and light motes, and an environment that breathes slowly in step with the characters (`src/feel/`).

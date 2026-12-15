@@ -1,21 +1,21 @@
-# Dobranoc, zwierzątka - odpowiedzi do Google Play Console (krok po kroku)
+# Dobranoc, zwierzątka (Goodnight, little animals) - Google Play Console answers (step by step)
 
-Pakiet: `com.tobob.dobranoc` · wersja w app.json: 1.0.0 · spokojny rytuał przed snem dla dzieci 2-6 lat · aplikacja po polsku i angielsku (pl-PL, en-US, en-GB w `listing/`).
-Kolejność jak w Konsoli (Utwórz aplikację → Dashboard „Skonfiguruj aplikację” → Obecność w sklepie). Gdzie brzmienie pytań może się różnić, odpowiadaj według sensu. `<...>` = wpisz własne dane (w plikach nie ma danych osobowych). Wzór: `kolorowanki/store/play/console-answers.md`.
+Package: `com.tobob.dobranoc` · version in app.json: 1.0.0 · a calm bedtime ritual for children aged 2-6 · the app is in Polish and English (pl-PL, en-US, en-GB in `listing/`).
+The order follows the Console (Create app → Dashboard "Set up your app" → Store presence). Where the wording of a question may differ, answer according to its meaning. `<...>` = enter your own details (the files contain no personal data). Model: `kolorowanki/store/play/console-answers.md`.
 
-## 0. Utwórz aplikację
+## 0. Create the app
 
-| Pole | Odpowiedź |
+| Field | Answer |
 |---|---|
-| Nazwa aplikacji | `Dobranoc, zwierzątka` (pl-PL, 20/30 znaków; en-US i en-GB: `Dobranoc – Goodnight Animals`, 28/30, jak w App Store) |
-| Domyślny język | **polski – pl-PL** (Apple: polski jako główny; nazwa jest polska) |
-| Aplikacja czy gra | **Aplikacja** (rytuał przed snem z prostymi czynnościami, bez poziomów, punktów, wyników i przegranej; Apple: Education + Entertainment) |
-| Bezpłatna czy płatna | **Bezpłatna** (zmiana na płatną później niemożliwa) |
-| Deklaracje | zasady programu dla deweloperów + przepisy eksportowe USA: zaznacz |
+| App name | `Dobranoc, zwierzątka` (pl-PL, 20/30 characters; en-US and en-GB: `Dobranoc – Goodnight Animals`, 28/30, as in the App Store) |
+| Default language | **Polish – pl-PL** (Apple: Polish as the primary language; the name is Polish) |
+| App or game | **App** (a bedtime ritual with simple actions, no levels, points, scores or losing; Apple: Education + Entertainment) |
+| Free or paid | **Free** (switching to paid later is not possible) |
+| Declarations | developer program policies + US export laws: tick |
 
-## 1. Dostęp do aplikacji
+## 1. App access
 
-**„Wszystkie funkcje są dostępne bez specjalnego dostępu”** (brak konta/logowania). Dla recenzenta wklej (po angielsku) w instrukcjach/notatkach:
+**"All functionality is available without special access"** (no account/login). For the reviewer, paste (in English) into the instructions/notes:
 
 ```
 No login or account exists. All features are available right away. The app is in Polish or English
@@ -33,100 +33,100 @@ times four?") by tapping one of four numbers. The question is random each time; 
 returns to the evening. The app has no links out of it, no purchases and no sharing.
 ```
 
-## 2. Reklamy
+## 2. Ads
 
-**Nie, moja aplikacja nie zawiera reklam.** W aplikacji nie ma też żadnych linków wychodzących (adres polityki i kodu są w strefie dorosłych jako zwykły tekst, nie link).
+**No, my app does not contain ads.** There are also no outgoing links in the app (the addresses of the policy and the code are in the grown-ups' area as plain text, not a link).
 
-## 3. Ocena treści (IARC)
+## 3. Content rating (IARC)
 
-E-mail do certyfikatu: `<twój e-mail kontaktowy>`.
+Certificate e-mail: `<your contact e-mail>`.
 
-| Pytanie | Odpowiedź |
+| Question | Answer |
 |---|---|
-| Kategoria | **„Referencyjna, informacyjna lub edukacyjna”** (jeśli jest tylko „wszystkie inne typy aplikacji” - wybierz to; wynik ten sam) |
-| Przemoc (też kreskówkowa), krew | **Nie** |
-| Strach / horror / treści niepokojące | **Nie** (noc jest łagodna: śpiące zwierzątka, księżyc, gwiazdy; nic nie straszy) |
-| Seksualność, nagość | **Nie** |
-| Wulgaryzmy, grubiański humor | **Nie** |
-| Substancje kontrolowane (alkohol, tytoń, narkotyki) | **Nie** |
-| Hazard, symulowany hazard, loot boxy | **Nie** |
-| Użytkownicy komunikują się / wymieniają treści | **Nie** (brak czatu, kont, udostępniania) |
-| Treści generowane przez użytkowników widoczne dla innych | **Nie** |
-| Udostępnianie lokalizacji / danych osobowych | **Nie** |
-| Zakupy cyfrowe | **Nie** |
-| Nieograniczony dostęp do internetu / przeglądarka | **Nie** (aplikacja w ogóle nie łączy się z internetem i nie ma linków) |
-| Reklamy / konkursy / produkty z ograniczeniem wieku | **Nie** |
+| Category | **"Reference, news, or educational"** (if there is only "all other app types" - choose that; same result) |
+| Violence (cartoon too), blood | **No** |
+| Fear / horror / disturbing content | **No** (the night is gentle: sleeping animals, the moon, stars; nothing scary) |
+| Sexuality, nudity | **No** |
+| Profanity, crude humour | **No** |
+| Controlled substances (alcohol, tobacco, drugs) | **No** |
+| Gambling, simulated gambling, loot boxes | **No** |
+| Users communicate / exchange content | **No** (no chat, accounts, sharing) |
+| User-generated content visible to others | **No** |
+| Sharing location / personal data | **No** |
+| Digital purchases | **No** |
+| Unrestricted internet access / browser | **No** (the app does not connect to the internet at all and has no links) |
+| Ads / contests / age-restricted products | **No** |
 
-Spodziewany wynik: PEGI 3 / ESRB Everyone / USK 0 (ocenia IARC). Apple: 4+, wszystkie pytania „None” (`store.config.json` → `advisory`).
+Expected result: PEGI 3 / ESRB Everyone / USK 0 (rated by IARC). Apple: 4+, all questions "None" (`store.config.json` → `advisory`).
 
-## 4. Grupa docelowa i treść
+## 4. Target audience and content
 
-| Krok | Odpowiedź |
+| Step | Answer |
 |---|---|
-| Grupy wiekowe | **TYLKO „5 lat i mniej”** (decyzja Boba 2026-12-10 dla Apple: Kids „5 i mniej”, `kidsAgeBand: FIVE_AND_UNDER`) |
-| Czy aplikacja przyciąga dzieci | **Tak** |
-| Reklamy | brak → nie dotyczy certyfikowanych SDK Families |
-| Polityka Families | zaakceptuj / potwierdź zgodność (§4a) |
-| Teacher Approved | opcjonalnie włącz; w opisie nie wspominaj o odznace przed przyznaniem |
+| Age groups | **ONLY "5 and under"** (Bob's decision 2026-12-10 for Apple: Kids "5 and under", `kidsAgeBand: FIVE_AND_UNDER`) |
+| Does the app appeal to children | **Yes** |
+| Ads | none → Families certified SDKs do not apply |
+| Families policy | accept / confirm compliance (§4a) |
+| Teacher Approved | optionally enable; in the description do not mention the badge before it is awarded |
 
-Uwaga: opisy mówią „od 2 do 6 lat” (tak jak w App Store), a grupa w Play to 5 i mniej. Google porównuje deklarację z treścią i listingiem; 6-latek mieści się w treści dla maluchów, a wybór „6-8” wciągnąłby aplikację w wymagania dla starszych dzieci. Jeśli recenzja Play zakwestionuje rozbieżność: dodać grupę „6-8” (te same zasady Families, nic w aplikacji się nie zmienia) albo zmienić w opisach na „od 2 do 5 lat”.
+Note: the descriptions say "from 2 to 6 years" (as in the App Store), while the age group in Play is 5 and under. Google compares the declaration with the content and the listing; a 6-year-old fits in toddler content, and choosing "6-8" would pull the app into the requirements for older children. If Play review challenges the discrepancy: add the "6-8" group (the same Families rules, nothing changes in the app) or change the descriptions to "from 2 to 5 years".
 
-### 4a. Zgodność z Families
-- Brak reklam, brak SDK analitycznych/reklamowych/crash, brak konta, brak zakupów.
-- Brak sieci: aplikacja nie wysyła żadnych zapytań (test `tests/unit/offline-privacy.test.ts`), wszystkie obrazki, muzyka i teksty są wbudowane.
-- Brak uprawnień: `android.blockedPermissions` usuwa m.in. AD_ID, RECORD_AUDIO, CAMERA, lokalizację, READ/WRITE_EXTERNAL_STORAGE, READ_MEDIA_*, VIBRATE, SYSTEM_ALERT_WINDOW, FOREGROUND_SERVICE. Zweryfikuj w scalonym manifeście (App bundle explorer) po pierwszym buildzie.
-- „Ruch przy przechylaniu” czyta czujnik ruchu (grawitacja, Reanimated `useAnimatedSensor`) tylko na bieżąco, gdy aplikacja jest otwarta, nic nie zapisuje; nie wymaga uprawnień; wyłączany w strefie dorosłych.
-- Strefa dorosłych za bramką rodzica (przytrzymaj 3 s + mnożenie słowami). Brak linków wychodzących.
-- Polityka prywatności w Konsoli i skrót w aplikacji (strefa dorosłych → „O aplikacji i prywatność”).
+### 4a. Families compliance
+- No ads, no analytics/advertising/crash SDKs, no account, no purchases.
+- No network: the app sends no requests (test `tests/unit/offline-privacy.test.ts`), all pictures, music and texts are bundled.
+- No permissions: `android.blockedPermissions` removes, among others, AD_ID, RECORD_AUDIO, CAMERA, location, READ/WRITE_EXTERNAL_STORAGE, READ_MEDIA_*, VIBRATE, SYSTEM_ALERT_WINDOW, FOREGROUND_SERVICE. Verify in the merged manifest (App bundle explorer) after the first build.
+- "Tilt motion" ("Ruch przy przechylaniu") reads the motion sensor (gravity, Reanimated `useAnimatedSensor`) only live while the app is open, stores nothing; it needs no permissions; it is switched off in the grown-ups' area.
+- The grown-ups' area is behind a parental gate (hold for 3 s + a multiplication in words). No outgoing links.
+- The privacy policy in the Console and a summary in the app (grown-ups' area → "About and privacy" ("O aplikacji i prywatność")).
 
-## 5. Bezpieczeństwo danych
+## 5. Data safety
 
-| Pytanie | Odpowiedź |
+| Question | Answer |
 |---|---|
-| Czy aplikacja zbiera lub udostępnia wymagane typy danych? | **Nie** |
-| Szyfrowanie / usuwanie danych | nie dotyczy |
-| Znacznik zgodności z Play Families | zaznacz, jeśli oferowany |
-| Polityka prywatności | `https://tobob.github.io/dobranoc-site/en/privacy/` (wersja angielska; polska: `https://tobob.github.io/dobranoc-site/privacy/`). Obie opublikowane (ostatnia aktualizacja 10 grudnia 2026) i takie same jak w aplikacji (`grownups.aboutPolicy`) i w `store.config.json` → `privacyPolicyUrl` |
+| Does the app collect or share the required data types? | **No** |
+| Encryption / data deletion | not applicable |
+| Play Families compliance badge | tick, if offered |
+| Privacy policy | `https://tobob.github.io/dobranoc-site/en/privacy/` (English version; Polish: `https://tobob.github.io/dobranoc-site/privacy/`). Both published (last updated 10 December 2026) and identical to the ones in the app (`grownups.aboutPolicy`) and in `store.config.json` → `privacyPolicyUrl` |
 
-Sprawdzone w kodzie:
-- Brak `fetch`/XHR/WebView i brak `Linking.openURL` w `src/`: nic nie wychodzi z urządzenia.
-- Lokalnie (expo-sqlite kv-store): ustawienia, spotkane zwierzątka, ostatnia kraina i zakończenie, dzisiejsze fakty (`src/story/memory.ts`, `src/audio/settings.ts`, `src/engine/power.ts`). „Zacznij od nowa” kasuje spotkane zwierzątka i fakty; odinstalowanie kasuje wszystko.
-- Dane z czujnika ruchu nie są zapisywane ani wysyłane (nie są „zbierane” w rozumieniu Play).
-- W manifeście zostają uprawnienia z szablonu React Native/Expo: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK (ekran nie gaśnie w trakcie wieczoru, `expo-keep-awake`), MODIFY_AUDIO_SETTINGS (expo-audio). Sprawdzone na buildzie z 2026-12-12 (`dumpsys package`). Aplikacja nie używa sieci; Play nie każe deklarować tych uprawnień, a formularz danych dotyczy tego, co aplikacja faktycznie zbiera.
-- Auto Backup Androida do Dysku Google użytkownika to funkcja systemu, nie zbieranie przez dewelopera.
+Checked in the code:
+- No `fetch`/XHR/WebView and no `Linking.openURL` in `src/`: nothing leaves the device.
+- Stored locally (expo-sqlite kv-store): settings, animals met, the last land and ending, tonight's facts (`src/story/memory.ts`, `src/audio/settings.ts`, `src/engine/power.ts`). "Start over" ("Zacznij od nowa") deletes the animals met and the facts; uninstalling deletes everything.
+- Motion sensor data is neither stored nor sent (it is not "collected" in Play's sense).
+- The manifest keeps the permissions from the React Native/Expo template: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK (the screen stays on during the evening, `expo-keep-awake`), MODIFY_AUDIO_SETTINGS (expo-audio). Checked on the 2026-12-12 build (`dumpsys package`). The app does not use the network; Play does not require declaring these permissions, and the data form concerns what the app actually collects.
+- Android Auto Backup to the user's Google Drive is a system feature, not collection by the developer.
 
-## 6. Identyfikator reklamy
+## 6. Advertising ID
 
-**Nie** - `com.google.android.gms.permission.AD_ID` w `android.blockedPermissions`. Zweryfikuj w scalonym manifeście po pierwszym buildzie.
+**No** - `com.google.android.gms.permission.AD_ID` in `android.blockedPermissions`. Verify in the merged manifest after the first build.
 
-## 7. Pozostałe deklaracje
+## 7. Other declarations
 
-| Deklaracja | Odpowiedź |
+| Declaration | Answer |
 |---|---|
-| Aplikacje rządowe | **Nie** |
-| Funkcje finansowe | **Brak** |
-| Zdrowie | **Brak** (to nie aplikacja zdrowotna ani do snu w sensie medycznym: nie mierzy snu, nie daje porad; to zabawa przed snem) |
-| Aplikacje informacyjne | **Nie** |
-| COVID-19 | **Nie** (jeśli sekcja jest) |
-| Foreground service | brak (zablokowane FOREGROUND_SERVICE; muzyka nie gra w tle) |
-| Uprawnienia do zdjęć i filmów | **nie używa** (READ_MEDIA_IMAGES/VIDEO zablokowane) |
-| Pełnoekranowe intencje / alarmy / dostępność | nie używa |
-| Polityka prywatności | `https://tobob.github.io/dobranoc-site/en/privacy/` |
-| DSA (UE) | zgodnie z kontem (osoba fizyczna) |
+| Government apps | **No** |
+| Financial features | **None** |
+| Health | **None** (this is not a health or sleep app in the medical sense: it does not measure sleep, gives no advice; it is play before bed) |
+| News apps | **No** |
+| COVID-19 | **No** (if the section exists) |
+| Foreground service | none (FOREGROUND_SERVICE blocked; music does not play in the background) |
+| Photo and video permissions | **does not use** (READ_MEDIA_IMAGES/VIDEO blocked) |
+| Full-screen intents / alarms / accessibility | does not use |
+| Privacy policy | `https://tobob.github.io/dobranoc-site/en/privacy/` |
+| DSA (EU) | as per the account (an individual) |
 
-## 8. Kategoria i tagi
+## 8. Category and tags
 
-| Pole | Odpowiedź |
+| Field | Answer |
 |---|---|
-| Aplikacja/gra | Aplikacja |
-| Kategoria | **Edukacja** (rekomendacja, jak Kolorowanki; prawdziwe fakty o śnie zwierząt, odbiorca to maluchy, obok Families/Teacher Approved). Alternatywa: **Rodzicielstwo** (rytuał wieczorny dla rodzica z dzieckiem) - słabiej widoczna dla rodzin szukających aplikacji dla dzieci. Kategorię można zmienić później. |
-| Tagi | do 5 z listy Konsoli: dziecięce/dla maluchów, przed snem/kołysanki (jeśli jest), zwierzęta, edukacja (przedszkole), offline |
-| Dane kontaktowe | E-mail `<publiczny e-mail kontaktowy>` (wymagany), strona `https://tobob.github.io/dobranoc-site/` (en: `.../en/`), telefon opcjonalnie |
+| App/game | App |
+| Category | **Education** (recommendation, like Kolorowanki; true facts about animal sleep, the audience is toddlers, alongside Families/Teacher Approved). Alternative: **Parenting** (an evening ritual for a parent with a child) - less visible to families looking for apps for children. The category can be changed later. |
+| Tags | up to 5 from the Console list: for children/toddlers, bedtime/lullabies (if available), animals, education (preschool), offline |
+| Contact details | E-mail `<public contact e-mail>` (required), website `https://tobob.github.io/dobranoc-site/` (en: `.../en/`), phone optional |
 
-## 9. Główna wersja sklepowa
+## 9. Main store listing
 
-Dla każdego języka (`listing/*.json`): tytuł, krótki opis, pełny opis; „Co nowego” z `release_notes`.
-Kolejność: pl-PL (domyślny), potem en-US, en-GB.
-Grafika: `graphics/icon-512.png`, `graphics/feature-graphic.png` (bez tekstu; obie z `node tools/store/play-graphics.mjs`, z ikony „Sowa na księżycu”), zrzuty telefonu w `screenshots/phone/pl/` (pl-PL) i `screenshots/phone/en/` (en-US i en-GB), po 6 sztuk, 1080×2150 (proporcje 2:1, limit Play; zrobione 2026-12-12 na emulatorze Pixel 9 z lokalnym buildem Release, przycięte bez paska stanu i nawigacji). Na Androidzie „Oszczędny tryb” jest domyślnie włączony (mniej warstw nieba i świetlików), więc zrzuty pokazują to, co zobaczy użytkownik.
-Teksty pochodzą z opisów App Store (`store.config.json`), z jedną zmianą: „Za darmo, bez reklam i bez zakupów” → „Bez reklam i bez zakupów” (Play sam pokazuje „Bezpłatna”, a słowo „darmowy” w metadanych Play bywa traktowane jako obietnica). Opis zostawia zdanie o „darmowej bibliotece” Pastelek (opis biblioteki, nie aplikacji), jak w Kolorowankach.
-Opisy mówią, że na razie postaci mówią w dymkach (bez nagranych głosów) - zmienić, gdy przyjdą głosy (`docs/REVIEW-1.0.md` B1).
+For each language (`listing/*.json`): title, short description, full description; "What's new" from `release_notes`.
+Order: pl-PL (default), then en-US, en-GB.
+Graphics: `graphics/icon-512.png`, `graphics/feature-graphic.png` (no text; both from `node tools/store/play-graphics.mjs`, from the "Owl on the moon" ("Sowa na księżycu") icon), phone screenshots in `screenshots/phone/pl/` (pl-PL) and `screenshots/phone/en/` (en-US and en-GB), 6 each, 1080×2150 (2:1 ratio, Play's limit; taken 2026-12-12 on a Pixel 9 emulator with a local Release build, cropped without the status and navigation bars). On Android "Power-saving mode" ("Oszczędny tryb") is on by default (fewer sky layers and fireflies), so the screenshots show what the user will see.
+The texts come from the App Store descriptions (`store.config.json`), with one change: "Za darmo, bez reklam i bez zakupów" (Free, no ads and no purchases) → "Bez reklam i bez zakupów" (No ads and no purchases) (Play itself shows "Free", and the word "free" in Play metadata is sometimes treated as a promise). The description keeps the sentence about the "free library" ("darmowa biblioteka") of Pastelki (a description of the library, not of the app), as in Kolorowanki.
+The descriptions say that for now the characters speak in speech bubbles (no recorded voices) - change this when the voices arrive (`docs/REVIEW-1.0.md` B1).

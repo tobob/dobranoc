@@ -1,112 +1,114 @@
-# Zagroda (`farm`): scenariusze
+# Farm (`farm`): scenarios
 
-11 zwierzątek, 45 wariantów, 11 plików w `content/scenarios/farm/`. Kwestie pl+en, ID unikalne (sprawdzone skryptem), każdy slug z LIBRARY.md (wyjątek: `blanket-chosen`, patrz niżej).
+Note: quoted app lines, where they appear, are the app's Polish content.
 
-## Zwierzątka
+11 animals, 45 variants, 11 files in `content/scenarios/farm/`. Lines are pl+en, IDs are unique (checked by script), every slug is from LIBRARY.md (exception: `blanket-chosen`, see below).
 
-| id | Zwierzątko | Rysunek | Fakty | Warianty |
+## Animals
+
+| id | Animal | Drawing | Facts | Variants |
 |---|---|---|---|---|
-| `edyta` | Edyta (owca, z kanału) | `sheep` | stado blisko siebie; pamięta twarze | 5 |
-| `cow` | Krowa | `krowa` | głęboki sen leżąc; przeżuwanie | 4 |
-| `pig` | Świnka | `pig` | tulą się; chłodzą się w błocie; gniazdko mamy | 4 |
-| `horse` | Konik | `horse` | drzemie na stojąco; głęboki sen leżąc | 4 |
-| `hen` | Kura | `hen` | 3 tygodnie do wyklucia; grzęda | 4 |
-| `duck` | Kaczka | `duck` | jedno oko otwarte na brzegu stada | 4 |
-| `goat` | Koza | `kozlatko` | poziome źrenice; przeżuwanie | 4 |
-| `dog` | Piesek | `dog` | ok. 10 h snu; drgające łapki | 4 |
-| `cat` | Kotek | `cat` | 12–16 h snu; świt i zmierzch | 4 |
-| `rabbit` | Królik | `rabbit` | nory pod ziemią; zmierzch | 4 |
-| `donkey` | Osiołek | `osiolek` | długie uszy, słyszy daleko; przyjaciel obok | 4 |
+| `edyta` | Edyta (sheep, from the channel) | `sheep` | the flock stays close together; remembers faces | 5 |
+| `cow` | Cow | `krowa` | deep sleep lying down; rumination (chewing cud) | 4 |
+| `pig` | Piglet | `pig` | they cuddle; they cool off in the mud; mother's nest | 4 |
+| `horse` | Pony | `horse` | dozes standing up; deep sleep lying down | 4 |
+| `hen` | Hen | `hen` | 3 weeks to hatch; perch (roost) | 4 |
+| `duck` | Duck | `duck` | one eye open at the edge of the flock | 4 |
+| `goat` | Goat | `kozlatko` | horizontal pupils; rumination (chewing cud) | 4 |
+| `dog` | Puppy | `dog` | about 10 h of sleep; twitching paws | 4 |
+| `cat` | Kitten | `cat` | 12–16 h of sleep; dawn and dusk | 4 |
+| `rabbit` | Rabbit | `rabbit` | underground burrows; dusk | 4 |
+| `donkey` | Donkey | `osiolek` | long ears, hears far; a friend nearby | 4 |
 
-## Tabela wariantów
+## Variants table
 
-| Zwierzątko | Wariant | Mechaniki | Uczy |
+| Animal | Variant | Mechanics | Teaches |
 |---|---|---|---|
-| Edyta | `blanket` (zachowany z prototypu) | choose, tuck | kolory |
-| Edyta | `umbrella` | find | spostrzegawczość, ciepły humor Edyty |
-| Edyta | `fence` | count (5) | liczenie |
-| Edyta | `wool` | stroke | czułość |
-| Edyta | `who-says` | sound | dźwięki |
-| Krowa | `hay` | tuck | opieka, jak śpi krowa |
-| Krowa | `moo` | sound | dźwięki |
-| Krowa | `mamas` | match (mama↔maluch ×3) | rodziny zwierząt |
-| Krowa | `milk` | find | co pije cielątko |
-| Świnka | `piglets` | count (3) | liczenie |
-| Świnka | `cool` | find | jak zwierzę się ochładza |
-| Świnka | `tail` | hide | spostrzegawczość |
-| Świnka | `cuddle` | stroke | czułość |
-| Konik | `doze` | stroke | jak śpią konie |
-| Konik | `apples` | count (3) | liczenie |
-| Konik | `foal` | match | mama↔maluch |
-| Konik | `neigh` | sound | dźwięki |
-| Kura | `hatch` | sequence (jajko→kurczątko w skorupce→kurczątko) | kolejność, rozwój |
-| Kura | `chicks` | count (5) | liczenie |
-| Kura | `crow` | sound | dźwięki |
-| Kura | `comb` | hide | spostrzegawczość |
-| Kaczka | `ducklings` | count (4) | liczenie |
-| Kaczka | `homes` | match zwierzę↔domek | gdzie kto mieszka |
-| Kaczka | `quack` | sound | dźwięki |
-| Kaczka | `grow` | sequence (3 kroki) | wzrost |
-| Koza | `bells` | count (3) | liczenie |
-| Koza | `meh` | sound | dźwięki |
-| Koza | `food` | sort (koza/pies) | klasyfikacja |
-| Koza | `horns` | hide (4 opcje, 4+) | spostrzegawczość |
-| Piesek | `pat` | stroke | czułość |
-| Piesek | `woof` | sound | dźwięki |
-| Piesek | `bone` | find | co lubi pies |
-| Piesek | `pups` | count (3) | liczenie |
-| Kotek | `yarn` | count (3) | liczenie |
-| Kotek | `ears` | hide | spostrzegawczość |
-| Kotek | `nap` | tuck | opieka |
-| Kotek | `meow` | sound | dźwięki |
-| Królik | `carrots` | count (3) | liczenie |
-| Królik | `ears` | hide | spostrzegawczość |
-| Królik | `food` | match zwierzę↔jedzenie | kto co je |
-| Królik | `soft` | stroke | czułość |
-| Osiołek | `ears` | hide | spostrzegawczość |
-| Osiołek | `hay` | count (3) | liczenie |
-| Osiołek | `heehaw` | sound | dźwięki |
-| Osiołek | `blanket` | tuck | opieka |
+| Edyta | `blanket` (kept from the prototype) | choose, tuck | colors |
+| Edyta | `umbrella` | find | observation, Edyta's warm humor |
+| Edyta | `fence` | count (5) | counting |
+| Edyta | `wool` | stroke | tenderness |
+| Edyta | `who-says` | sound | sounds |
+| Cow | `hay` | tuck | caring, how a cow sleeps |
+| Cow | `moo` | sound | sounds |
+| Cow | `mamas` | match (mother↔baby ×3) | animal families |
+| Cow | `milk` | find | what the calf drinks |
+| Pig | `piglets` | count (3) | counting |
+| Pig | `cool` | find | how an animal cools down |
+| Pig | `tail` | hide | observation |
+| Pig | `cuddle` | stroke | tenderness |
+| Pony | `doze` | stroke | how horses sleep |
+| Pony | `apples` | count (3) | counting |
+| Pony | `foal` | match | mother↔baby |
+| Pony | `neigh` | sound | sounds |
+| Hen | `hatch` | sequence (egg→chick in the shell→chick) | order, development |
+| Hen | `chicks` | count (5) | counting |
+| Hen | `crow` | sound | sounds |
+| Hen | `comb` | hide | observation |
+| Duck | `ducklings` | count (4) | counting |
+| Duck | `homes` | match animal↔home | where who lives |
+| Duck | `quack` | sound | sounds |
+| Duck | `grow` | sequence (3 steps) | growth |
+| Goat | `bells` | count (3) | counting |
+| Goat | `meh` | sound | sounds |
+| Goat | `food` | sort (goat/dog) | classification |
+| Goat | `horns` | hide (4 options, 4+) | observation |
+| Puppy | `pat` | stroke | tenderness |
+| Puppy | `woof` | sound | sounds |
+| Puppy | `bone` | find | what a dog likes |
+| Puppy | `pups` | count (3) | counting |
+| Kitten | `yarn` | count (3) | counting |
+| Kitten | `ears` | hide | observation |
+| Kitten | `nap` | tuck | caring |
+| Kitten | `meow` | sound | sounds |
+| Rabbit | `carrots` | count (3) | counting |
+| Rabbit | `ears` | hide | observation |
+| Rabbit | `food` | match animal↔food | who eats what |
+| Rabbit | `soft` | stroke | tenderness |
+| Donkey | `ears` | hide | observation |
+| Donkey | `hay` | count (3) | counting |
+| Donkey | `heehaw` | sound | sounds |
+| Donkey | `blanket` | tuck | caring |
 
-Każde zwierzątko ma co najmniej jeden wariant myślący. Wiek: 2+ (2 opcje), 3+ (3 opcje), 4+ (4 opcje) według WORLD.md.
+Every animal has at least one thinking variant. Age: 2+ (2 options), 3+ (3 options), 4+ (4 options) according to WORLD.md.
 
-## Brakujące rysunki
+## Missing drawings
 
-- koza dorosła (mamy tylko `kozlatko`)
-- płotek (do liczenia owieczek)
-- błoto (świnka, wariant `cool`)
-- grzęda (kura)
-- kocyki w trzech kolorach (prototyp rysuje je w kodzie)
-- pozy snu: owca pod kocykiem, krowa leżąca, świnka z prosiaczkami w słomie, koń stojący z przymkniętymi oczami, koń leżący na boku, kura z kurczątkami pod skrzydłem, kaczka z głową pod skrzydłem, koza leżąca na sianie, pies zwinięty, kot na poduszce (jest `kot-drzemie`, do oceny), królik w norce, osiołek śpiący
-- dźwięki: owca, krowa, koń, kogut, kaczka, koza, pies, kot, osiołek (potrzebny zestaw nagrań albo syntez; to nie rysunki, ale blokują warianty `sound`)
+- adult goat (we only have `kozlatko`, a kid)
+- small fence (for counting sheep)
+- mud (pig, variant `cool`)
+- perch (hen)
+- blankets in three colors (the prototype draws them in code)
+- sleeping poses: sheep under a blanket, lying cow, pig with piglets in straw, standing horse with half-closed eyes, horse lying on its side, hen with chicks under her wing, duck with its head under its wing, goat lying on hay, curled-up dog, cat on a pillow (there is `kot-drzemie`, to be evaluated), rabbit in its burrow, sleeping donkey
+- sounds: sheep, cow, horse, rooster, duck, goat, dog, cat, donkey (a set of recordings or synthesized sounds is needed; these are not drawings, but they block the `sound` variants)
 
-## Propozycje nowych mechanik
+## Proposed new mechanics
 
-- `peek` jako część rysunku w `hide`: używam wartości `tail`, `comb`, `ears`, `horns`. Silnik musi umieć przyciąć rysunek do tych części albo dostać dla nich osobne obrazki.
-- Brak nowych mechanik. Mechanik z biblioteki wystarczy.
+- `peek` as a drawing part in `hide`: I use the values `tail`, `comb`, `ears`, `horns`. The engine must be able to crop the drawing to these parts or get separate images for them.
+- No new mechanics. The mechanics in the library are enough.
 
-## Fakty „do sprawdzenia”
+## Facts "to verify"
 
-- `hen.fact.roost`: kury śpią na grzędzie (źródło Wikipedia Roosting, ale pobrany tekst tego nie potwierdził; szukać źródła rolniczego)
-- `dog.fact.dream`: drgające łapki we śnie (brak potwierdzenia w pobranym tekście)
-- `rabbit.fact.dusk`: króliki aktywne o zmierzchu (brak potwierdzenia w pobranym tekście)
-- `donkey.fact.friends`: osiołki lubią przyjaciela obok (tekst mówi tylko o „companionable partners”)
-- `goat.fact.cud`: sformułowanie „drugi raz”
-- `pig.fact.nest`: słoma kontra gałązki i liście (poprawić na „gałązki i liście”, jeśli Bob woli ściślej)
-- `edyta.fact.flock`: „tak jest cieplej” to wyjaśnienie z prototypu; źródło potwierdza tylko trzymanie się stada
+- `hen.fact.roost`: hens sleep on a perch (source Wikipedia Roosting, but the fetched text did not confirm it; look for a farming source)
+- `dog.fact.dream`: twitching paws in sleep (no confirmation in the fetched text)
+- `rabbit.fact.dusk`: rabbits active at dusk (no confirmation in the fetched text)
+- `donkey.fact.friends`: donkeys like a friend nearby (the text only mentions "companionable partners")
+- `goat.fact.cud`: the wording "a second time"
+- `pig.fact.nest`: straw versus twigs and leaves (correct to "twigs and leaves" if Bob prefers to be more precise)
+- `edyta.fact.flock`: "it's warmer that way" is an explanation from the prototype; the source only confirms staying with the flock
 
-Reszta (cow.lie, horse.stand, horse.lie, duck.eye, pig.huddle, pig.mud, hen.egg, cat.sleep, cat.dusk, dog.sleep, goat.pupil, rabbit.burrow, donkey.ears, edyta.faces) jest sprawdzona w Wikipedii, w jednym przypadku (duck.eye) z odwołaniem do Nature 1999. Do rozważenia podmiana na źródła „twardsze” (uniwersytet, park narodowy), bo kontrakt prosi o encyklopedię lub uczelnię.
+The rest (cow.lie, horse.stand, horse.lie, duck.eye, pig.huddle, pig.mud, hen.egg, cat.sleep, cat.dusk, dog.sleep, goat.pupil, rabbit.burrow, donkey.ears, edyta.faces) is verified in Wikipedia, in one case (duck.eye) with a reference to Nature 1999. Consider swapping in "harder" sources (a university, a national park), because the contract asks for an encyclopedia or a university.
 
-## Uwagi do kontraktu
+## Notes on the contract
 
-- `blanket-chosen` w `tuck.params.item`: wariant `blanket` Edyty musi przekazać wybrany kolor z kroku `choose`. WORLD.md tego nie opisuje; proponuję tę konwencję.
-- `sound.options` i `sound` używają slugów rysunków (np. `krowa`) albo id zwierzęcia (np. `hen`, `kogut`), zależnie od tego, jaki jest rysunek. Do ujednolicenia w silniku.
-- `match`/`sort` w `params` podaję jako listy par `[a,b]`. Format par WORLD.md nie precyzuje.
+- `blanket-chosen` in `tuck.params.item`: Edyta's `blanket` variant must pass on the color chosen in the `choose` step. WORLD.md does not describe this; I propose this convention.
+- `sound.options` and `sound` use drawing slugs (e.g. `krowa`) or an animal id (e.g. `hen`, `kogut`), depending on what the drawing is. To be unified in the engine.
+- I give `match`/`sort` in `params` as lists of `[a,b]` pairs. The WORLD.md does not specify the pair format.
 
-## Pytania do Boba
+## Questions for Bob
 
-1. Ile wariantów ma być w pierwszej wersji? (a) wszystkie 45, (b) po 3 na zwierzątko (33), (c) tylko te, do których są rysunki i dźwięki.
-2. Dźwięki zwierząt: skąd? (a) nagrania z bezpłatnych archiwów na licencji CC0, (b) syntezator w potoku studia, (c) na początku bez wariantów `sound`.
-3. Kotek czy kotka, piesek czy pies? Lekko zmienia to formy (np. „Bawiłam się” u kotka). (a) kotek i piesek (rodzaj męski), (b) kotka i suczka, (c) Bob wybiera za każdym razem.
-4. Edyta ma zapominalskie warianty (np. parasol). Czy wszystkie warianty Edyty mają mieć jej charakter, czy mogą być też zupełnie spokojne (jak `wool`)? (a) tylko zapominalska, (b) mieszane, (c) przeważnie spokojne.
-5. Fakt „Kura śpi na grzędzie” oraz „kozie źrenice” wymagają rysunków. Czy rysować osobne rysunki (grzęda, koza), czy pominąć te fakty na razie? (a) rysować, (b) pominąć.
+1. How many variants in the first version? (a) all 45, (b) 3 per animal (33), (c) only those that have drawings and sounds.
+2. Animal sounds: where from? (a) recordings from free CC0-licensed archives, (b) a synthesizer in the studio pipeline, (c) no `sound` variants at first.
+3. Male or female kitten, male or female puppy ("kotek" or "kotka", "piesek" or "pies")? This slightly changes the grammatical forms in Polish (e.g. "Bawiłam się" ("I played", feminine) for the kitten). (a) kotek and piesek (masculine), (b) kotka and suczka (feminine), (c) Bob chooses each time.
+4. Edyta has forgetful variants (e.g. the umbrella). Should all of Edyta's variants have her character, or can they also be completely calm (like `wool`)? (a) forgetful only, (b) mixed, (c) mostly calm.
+5. The fact "A hen sleeps on a perch" and "goat pupils" need drawings. Should we draw separate drawings (perch, goat), or skip those facts for now? (a) draw, (b) skip.

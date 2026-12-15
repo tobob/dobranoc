@@ -1,5 +1,5 @@
 /**
- * The evening, screen by screen (docs/scenarios/WORLD.md §2): Pan Sowa at sunset → the choice → an animal's story
+ * The evening, screen by screen (docs/scenarios/WORLD.md §2): Mr Owl at sunset → the choice → an animal's story
  * → its friends → … 2 or 4 animals → an ending → the app falls asleep. State: src/story/evening.ts (pure);
  * memory (met animals, tonight's facts): src/story/memory.ts. Every change of screen is a slow fade.
  *
@@ -36,7 +36,7 @@ import type { CanonVariant } from './types';
 import { readMs } from './voice';
 
 /**
- * The goodnight ritual after every animal's story (Bob, 2026-12-09: longer, calmer stories): Pan Sowa and the child
+ * The goodnight ritual after every animal's story (Bob, 2026-12-09: longer, calmer stories): Mr Owl and the child
  * light one star for it before it falls asleep — the same small gesture every time, like a bedtime routine. Skipped
  * when the story already ends by lighting stars or lights. Underwater (the sea's stories) no star shines: a jellyfish
  * glows instead.
@@ -114,7 +114,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
   const [gpu] = useState(() => !DEV_NO_GPU && gpuOk());
   useEffect(() => report({ gpu: gpu ? 'ok' : 'fallback' }), [gpu]);
 
-  // The screen stays on through the evening (Bob, 2026-12-10): from waking Pan Sowa until the goodnight sky has sunk to
+  // The screen stays on through the evening (Bob, 2026-12-10): from waking Mr Owl until the goodnight sky has sunk to
   // dark (the falling-asleep moments and the goodnight sky are long stretches without a touch). Never on the sunset
   // screen, in the grown-ups area (or the valley: another screen on top), in the background or in the GPU fallback.
   const focused = useIsFocused();
@@ -217,7 +217,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     gradeK.set(withTiming(ev.phase.k === 'goodnight' ? 0.45 : 1, { duration: 8000 }));
   }, [ev.phase.k, gradeK]);
   const late = calm >= 0.5;
-  // sunset: the night bed while Pan Sowa dozes (it may start before the first touch, softly); SowaScene moves on to
+  // sunset: the night bed while Mr Owl dozes (it may start before the first touch, softly); SowaScene moves on to
   // the dusk music the moment he wakes
   // (the GPU fallback keeps its lullaby: the evening's phases do not run there)
   useEffect(
@@ -261,7 +261,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
         <View style={styles.dot} />
         <View style={styles.dot} />
       </Pressable>
-      {/* Dolina Snów only at the start of the evening: the new animals never call after the first one (Bob, 2026-12-09) */}
+      {/* Dolina Snów (Valley of Dreams) only at the start of the evening: the new animals never call after the first one (Bob, 2026-12-09) */}
       {(ph.k === 'choose' || ph.k === 'sunset') && ev.done.length === 0 ? (
         <Pressable
           onPress={() => router.push('/valley')}

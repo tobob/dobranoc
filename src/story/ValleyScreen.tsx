@@ -1,5 +1,5 @@
 /**
- * Dolina Snów (docs/scenarios/WORLD.md §2): the six lands, one soft island each, from the farm down to the far
+ * Dolina Snów (Valley of Dreams; docs/scenarios/WORLD.md §2): the six lands, one soft island each, from the farm down to the far
  * journey. Every animal the child has helped sleeps there (closed eyes, breathing); the ones not met yet wait in a
  * light mist — still there to touch: a tap goes back to the evening and that animal comes next. No points, badges,
  * counters, streaks or locks.

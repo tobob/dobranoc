@@ -1,118 +1,120 @@
-# Łąka i staw (`meadow`): podsumowanie
+# Meadow and Pond (`meadow`): summary
 
-11 zwierzątek, 36 wariantów, 143 kwestie (pl + en). Pliki: `content/scenarios/meadow/<id>.json`. Pszczółki mają 5 wariantów, bażant Bob 4, reszta po 3. Każde zwierzątko ma co najmniej jeden wariant z główkowaniem (find, hide, sound, match, sort, sequence, memory).
+Note: variant titles, and quoted lines where they appear, are the app's Polish content; English glosses are in parentheses.
 
-## Zwierzątka
+11 animals, 36 variants, 143 lines (pl + en). Files: `content/scenarios/meadow/<id>.json`. The bees have 5 variants, Bob the pheasant 4, the rest 3 each. Every animal has at least one variant with a thinking puzzle (find, hide, sound, match, sort, sequence, memory).
 
-bees (pszczółki Boba), bob (bażant Bob), frog (żabka), ladybug (biedronka), butterfly (motyl), snail (pani Ślimak), firefly (świetlik), dragonfly (ważka), fish (rybka), turtle (żółw błotny), grasshopper (konik polny).
-Kategoria rysunków: owady i robaczki, zwierzęta, natura. Kret nie powstał (brak rysunku, zob. niżej).
+## Animals
 
-## Tabela wariantów
+bees (Bob's bees), bob (Bob the pheasant), frog (little frog), ladybug, butterfly, snail (Mrs Snail), firefly, dragonfly, fish (little fish), turtle (European pond turtle), grasshopper.
+Drawing categories: insects and bugs, animals, nature. The mole was not created (no drawing, see below).
 
-| Zwierzątko | Wariant | Wiek | Mechaniki | Czego uczy |
+## Variants table
+
+| Animal | Variant | Age | Mechanics | What it teaches |
 |---|---|---|---|---|
-| Pszczółki | `home` Pszczółki wracają do ula | 2+ | count | counting, colors |
-| Pszczółki | `colors` Które kwiatki lubią pszczółki? | 2+ | find | counting, colors |
-| Pszczółki | `dance` Taniec pszczółki | 2+ | choose | counting, colors |
-| Pszczółki | `honey` Skąd się bierze miód? | 3+ | sequence | counting, colors |
-| Pszczółki | `queen` Kołderka dla ula | 4+ | memory, tuck | counting, colors |
-| Bażant Bob | `tail` Kto za mną chodzi? | 2+ | hide | colors, animals |
-| Bażant Bob | `moo` Sprawdzałem, czy uważacie | 2+ | sound, lights | colors, animals |
-| Bażant Bob | `feathers` Ogon w trzech kolorach | 3+ | choose, tuck | colors, animals |
-| Bażant Bob | `jar` Miód w słoikach? | 3+ | find, count | colors, animals |
-| Żabka | `kum` Kto tak kumka? | 2+ | sound | animals, sounds |
-| Żabka | `tadpole` Z kijanki żabka | 3+ | sequence | animals, sounds |
-| Żabka | `dew` Krople dla żabki | 2+ | count, tuck | animals, sounds |
-| Biedronka | `together` Biedronki razem | 2+ | count | counting, animals |
-| Biedronka | `dots` Kto ma kropki? | 2+ | hide | counting, animals |
-| Biedronka | `sort` Kropki albo paski | 4+ | sort, tuck | counting, animals |
-| Motyl | `life` Z gąsienicy motyl | 3+ | sequence | life cycle, colors |
-| Motyl | `colors` Motyle w kolorach | 3+ | choose | life cycle, colors |
-| Motyl | `feet` Nóżki, które smakują | 2+ | match, tuck | life cycle, colors |
-| Pani Ślimak | `peek` Kto wystaje z muszli? | 2+ | hide | animals, slow |
-| Pani Ślimak | `house` Dom na plecach | 3+ | find | animals, slow |
-| Pani Ślimak | `stroke` Pogłaszczę muszelkę | 2+ | stroke | animals, slow |
-| Świetlik | `light` Zapalmy światełka | 2+ | lights | counting, day and night |
-| Świetlik | `daynight` Dzień i noc | 3+ | sort | counting, day and night |
-| Świetlik | `memory` Para świetlików | 4+ | memory, lights | counting, day and night |
-| Ważka | `wings` Cztery skrzydełka | 2+ | count | counting, colors |
-| Ważka | `hover` Ważka wisi w powietrzu | 3+ | find | counting, colors |
-| Ważka | `colour` Błyszcząca ważka | 2+ | choose | counting, colors |
-| Rybka | `count` Policzmy rybki | 2+ | count | counting, animals |
-| Rybka | `eyes` Otwarte oczy | 3+ | find | counting, animals |
-| Rybka | `home` Gdzie kto mieszka | 4+ | sort, tuck | counting, animals |
-| Żółw błotny | `sun` Wygrzewanie na słońcu | 2+ | find | animals, seasons |
-| Żółw błotny | `shell` Co to za skorupa? | 3+ | hide | animals, seasons |
-| Żółw błotny | `winter` Sen w mule | 3+ | tuck, stroke | animals, seasons |
-| Konik polny | `song` Kto tak gra? | 2+ | sound | sounds, counting |
-| Konik polny | `jumps` Skok, skok, skok | 2+ | count | sounds, counting |
-| Konik polny | `match` Co kto lubi | 4+ | match | sounds, counting |
+| Bees | `home` Pszczółki wracają do ula (The bees return to the hive) | 2+ | count | counting, colors |
+| Bees | `colors` Które kwiatki lubią pszczółki? (Which flowers do bees like?) | 2+ | find | counting, colors |
+| Bees | `dance` Taniec pszczółki (The bee's dance) | 2+ | choose | counting, colors |
+| Bees | `honey` Skąd się bierze miód? (Where does honey come from?) | 3+ | sequence | counting, colors |
+| Bees | `queen` Kołderka dla ula (A blanket for the hive) | 4+ | memory, tuck | counting, colors |
+| Bob the pheasant | `tail` Kto za mną chodzi? (Who is following me?) | 2+ | hide | colors, animals |
+| Bob the pheasant | `moo` Sprawdzałem, czy uważacie (I was checking whether you're paying attention) | 2+ | sound, lights | colors, animals |
+| Bob the pheasant | `feathers` Ogon w trzech kolorach (A tail in three colors) | 3+ | choose, tuck | colors, animals |
+| Bob the pheasant | `jar` Miód w słoikach? (Honey in jars?) | 3+ | find, count | colors, animals |
+| Frog | `kum` Kto tak kumka? (Who is croaking?) | 2+ | sound | animals, sounds |
+| Frog | `tadpole` Z kijanki żabka (From a tadpole, a frog) | 3+ | sequence | animals, sounds |
+| Frog | `dew` Krople dla żabki (Drops for the frog) | 2+ | count, tuck | animals, sounds |
+| Ladybug | `together` Biedronki razem (Ladybugs together) | 2+ | count | counting, animals |
+| Ladybug | `dots` Kto ma kropki? (Who has dots?) | 2+ | hide | counting, animals |
+| Ladybug | `sort` Kropki albo paski (Dots or stripes) | 4+ | sort, tuck | counting, animals |
+| Butterfly | `life` Z gąsienicy motyl (From a caterpillar, a butterfly) | 3+ | sequence | life cycle, colors |
+| Butterfly | `colors` Motyle w kolorach (Butterflies in colors) | 3+ | choose | life cycle, colors |
+| Butterfly | `feet` Nóżki, które smakują (Feet that taste) | 2+ | match, tuck | life cycle, colors |
+| Mrs Snail | `peek` Kto wystaje z muszli? (Who is peeking out of the shell?) | 2+ | hide | animals, slow |
+| Mrs Snail | `house` Dom na plecach (A house on the back) | 3+ | find | animals, slow |
+| Mrs Snail | `stroke` Pogłaszczę muszelkę (I'll stroke the little shell) | 2+ | stroke | animals, slow |
+| Firefly | `light` Zapalmy światełka (Let's light the little lights) | 2+ | lights | counting, day and night |
+| Firefly | `daynight` Dzień i noc (Day and night) | 3+ | sort | counting, day and night |
+| Firefly | `memory` Para świetlików (A pair of fireflies) | 4+ | memory, lights | counting, day and night |
+| Dragonfly | `wings` Cztery skrzydełka (Four little wings) | 2+ | count | counting, colors |
+| Dragonfly | `hover` Ważka wisi w powietrzu (The dragonfly hangs in the air) | 3+ | find | counting, colors |
+| Dragonfly | `colour` Błyszcząca ważka (A shiny dragonfly) | 2+ | choose | counting, colors |
+| Fish | `count` Policzmy rybki (Let's count the fish) | 2+ | count | counting, animals |
+| Fish | `eyes` Otwarte oczy (Open eyes) | 3+ | find | counting, animals |
+| Fish | `home` Gdzie kto mieszka (Where who lives) | 4+ | sort, tuck | counting, animals |
+| European pond turtle | `sun` Wygrzewanie na słońcu (Basking in the sun) | 2+ | find | animals, seasons |
+| European pond turtle | `shell` Co to za skorupa? (What shell is this?) | 3+ | hide | animals, seasons |
+| European pond turtle | `winter` Sen w mule (Sleeping in the mud) | 3+ | tuck, stroke | animals, seasons |
+| Grasshopper | `song` Kto tak gra? (Who is playing like that?) | 2+ | sound | sounds, counting |
+| Grasshopper | `jumps` Skok, skok, skok (Jump, jump, jump) | 2+ | count | sounds, counting |
+| Grasshopper | `match` Co kto lubi (Who likes what) | 4+ | match | sounds, counting |
 
-Uczy (szczegółowo): liczenie (pszczółki do ula, biedronki, rybki, skoki, skrzydełka ważki, światełka), kolory (kwiaty pszczół, pióra Boba, motyle, ważka), kolejność (miód, kijanka, gąsienica), dźwięki (żaba, krowa, konik), kategorie (dzień/noc, woda/łąka, kropki/paski), pamięć (4+).
+What it teaches (in detail): counting (bees to the hive, ladybugs, fish, jumps, dragonfly wings, fireflies' lights), colors (the bees' flowers, Bob's feathers, butterflies, the dragonfly), order (honey, tadpole, caterpillar), sounds (frog, cow, grasshopper), categories (day/night, water/meadow, dots/stripes), memory (4+).
 
-## Brakujące rysunki
+## Missing drawings
 
-- ikra żaby i kijanka (wariant `frog/tadpole`)
-- ogon bażanta jako osobna część (`bob/tail`, kanał ma `pk-tail`)
-- bażant śpiący na gałęzi z głową pod skrzydłem
-- ślimak z wyciągniętymi czułkami do `hide`
-- pojedyncze skrzydełko ważki do stukania (`dragonfly/wings`)
-- trzcina lub sitowie jako miejsce snu ważki
-- biedronki skulone w kupce, motyl ze złożonymi skrzydłami na liściu
-- ul z kocykiem i wnętrze ula w nocy (jest `mala-pszczolka-w-ulu`, jedna sztuka)
-- żółw błotny dokładnie (jest ogólny `turtle`), dno stawu z mułem
-- kret (nowe zwierzątko, `mole`): brak rysunku w bibliotece, więc nie powstał plik
-- Dopiski: wersje rysunków `snail`, `turtle` (v4) są w bibliotece, ale studio ma je ocenić pod kątem snu.
+- frog spawn and a tadpole (variant `frog/tadpole`)
+- the pheasant's tail as a separate part (`bob/tail`, the channel has `pk-tail`)
+- a pheasant sleeping on a branch with its head under its wing
+- a snail with extended antennae for `hide`
+- a single dragonfly wing to tap (`dragonfly/wings`)
+- reed or rush as the dragonfly's sleeping place
+- ladybugs huddled in a pile, a butterfly with folded wings on a leaf
+- a hive with a blanket and the inside of the hive at night (there is `mala-pszczolka-w-ulu`, one piece)
+- the European pond turtle specifically (there is a generic `turtle`), the pond bottom with mud
+- mole (a new animal, `mole`): no drawing in the library, so the file was not created
+- Notes: versions of the `snail`, `turtle` (v4) drawings are in the library, but the studio needs to evaluate them for sleep.
 
-## Proponowane nowe mechaniki (`proposed_mechanics`)
+## Proposed new mechanics (`proposed_mechanics`)
 
-- `glow` (animacja): światełko świetlika, miękkie świecenie i wygaszanie. Używa `firefly/light`, `firefly/memory`.
-- `bee_follows_choice`: tryb `choose`, w którym pszczółka leci do wybranego kwiatka (`bees/dance`, `needs: bee_dance_animation`).
-- `count` na części rysunku (stukanie w skrzydełka ważki, `needs: wazka_skrzydla_do_liczenia`).
-- `find` z kilkoma poprawnymi odpowiedziami (`fish/eyes`: kot i kura zamykają oczy, `answer` jest listą). Alternatywa: zmienić pytanie na jedną odpowiedź.
-- `hide` z `peek` jako częścią (ogon, czułki, kropki, skorupa). WORLD.md to przewiduje, ale potrzebne są wycinki rysunków.
+- `glow` (animation): the firefly's little light, soft glowing and fading. Used by `firefly/light`, `firefly/memory`.
+- `bee_follows_choice`: a `choose` mode in which the bee flies to the chosen flower (`bees/dance`, `needs: bee_dance_animation`).
+- `count` on a part of a drawing (tapping the dragonfly's wings, `needs: wazka_skrzydla_do_liczenia`).
+- `find` with several correct answers (`fish/eyes`: the cat and the hen close their eyes, `answer` is a list). Alternative: change the question to a single answer.
+- `hide` with `peek` as a part (tail, antennae, dots, shell). WORLD.md provides for it, but cutouts of the drawings are needed.
 
-## Odchylenia od formatu (do decyzji koordynatora)
+## Deviations from the format (for the coordinator to decide)
 
-- W liniach dodałem opcjonalne pole `"on": "<opcja>"` dla odpowiedzi na wybór konkretnej opcji (`choose`) i na dobrą lub złą odpowiedź (`find`: `"right"` lub `"wrong"`). WORLD.md mówi "options[] (slug/kolor + linia)", ale nie podaje, gdzie leży linia opcji.
-- Opcje w `params.options` to obiekty `{"slug"|"color", ...}` albo gołe id zwierzątek (w `hide`, `sound`, `find`). Warto je ujednolicić w silniku.
-- `count`: dodałem `target` (dokąd stukamy) i `note`.
-- Id zwierząt z innych krain w `friends` są założone: `edyta`, `owl`, `hedgehog`, `rabbit`, `mouse`, `duck`, `beaver`. Koordynator niech je dopasuje do plików pozostałych krain.
-- Dźwięki (`sound`): `cow`, `frog`, `grasshopper` (potrzebne nagrania).
+- In the lines I added an optional field `"on": "<option>"` for answers to the choice of a specific option (`choose`) and to a right or wrong answer (`find`: `"right"` or `"wrong"`). WORLD.md says "options[] (slug/color + line)", but does not say where the option's line goes.
+- The options in `params.options` are objects `{"slug"|"color", ...}` or bare animal ids (in `hide`, `sound`, `find`). Worth unifying in the engine.
+- `count`: I added `target` (what we are tapping toward) and `note`.
+- The animal ids from other lands in `friends` are assumed: `edyta`, `owl`, `hedgehog`, `rabbit`, `mouse`, `duck`, `beaver`. The coordinator should match them to the files of the other lands.
+- Sounds (`sound`): `cow`, `frog`, `grasshopper` (recordings needed).
 
-## Fakty `do sprawdzenia`
+## Facts "to verify"
 
-- `bees.fact.night`: odpoczynek pszczół w ulu w nocy (kwestia z CONCEPT, brak źródła).
-- `bob.fact.tail`: długi ogon samca (źródło do potwierdzenia).
-- `frog.fact.croak`: kumkają głównie samce (można uprościć).
-- `ladybug.fact.spots`: opis wzorków (zależny od gatunku).
-- `butterfly.fact.nectar`: URL; `butterfly.fact.rest`: nocny odpoczynek motyla.
-- `turtle.fact.shell`: wzrost skorupy; `turtle.fact.winter`: źródło zoo, dopasować zdanie do ADW.
-- `grasshopper.fact.jump`, `grasshopper.fact.grass`: URL do podania.
-- `dragonfly.fact.wings`: cztery skrzydła, wyszukiwarka nie powtórzyła wprost, przejrzeć stronę Britannica Kids.
-- `bob.fact.roost`: pewne, ale GWCT zaznacza, że nie zawsze na drzewach, stąd słowo „często”.
-- Źródła z wyszukiwarki nie zostały otwarte stronami (tylko wyniki wyszukiwania): przejrzeć linki przed nagraniem.
+- `bees.fact.night`: bees resting in the hive at night (a line from CONCEPT, no source).
+- `bob.fact.tail`: the male's long tail (source to confirm).
+- `frog.fact.croak`: mainly males croak (can be simplified).
+- `ladybug.fact.spots`: description of the patterns (depends on the species).
+- `butterfly.fact.nectar`: URL; `butterfly.fact.rest`: the butterfly's night rest.
+- `turtle.fact.shell`: growth of the shell; `turtle.fact.winter`: zoo source, match the sentence to ADW.
+- `grasshopper.fact.jump`, `grasshopper.fact.grass`: URL to be provided.
+- `dragonfly.fact.wings`: four wings, the search engine did not repeat it directly, review the Britannica Kids page.
+- `bob.fact.roost`: certain, but GWCT notes that it is not always in trees, hence the word "często" (often).
+- Sources from the search engine were not opened as pages (only search results): review the links before recording.
 
-## Pytania do Bob(a)
+## Questions for Bob
 
-1. Jakim gatunkiem biedronki mówimy?
-   - a) Ogólna biedronka, bez liczby kropek (obecnie).
-   - b) Biedronka siedmiokropka (7 kropek, można liczyć).
-2. Czy żółw ma być żółwiem błotnym (jedyny rodzimy w Polsce), czy ogólnym żółwiem?
-   - a) Żółw błotny, dorysować.
-   - b) Ogólny żółw, bez nazwy gatunku.
-   - c) Oba, żółw lądowy (`zolw-ladowy`) jako osobne zwierzątko.
-3. Pomyłka Boba w wariantach `moo` i `jar` (krowa kwa-kwa, miód w słoikach) zostaje poprawiona w tej samej scenie. Czy w wieczornej aplikacji zostawiamy te pomyłki?
-   - a) Tak, jak w kanale.
-   - b) Tylko jedna na wieczór.
-   - c) Bob nie myli się wcale w aplikacji.
-4. Pani Ślimak i Bob: czy pani Ślimak ma mówić „Panie Bobie” także w aplikacji (kanonicznie z kanału)?
-   - a) Tak, razem w jednym wariancie.
-   - b) Osobno, bez odwołań.
-5. Kret: rysować (kret, nowe zwierzątko łąki) czy pominąć?
-   - a) Narysować i dopisać.
-   - b) Pominąć, 11 wystarcza.
-6. Biedronka, motyl, konik, świetlik, ważka, rybka, żółw, żabka nie mają person w `personas.json`. Jak z głosami?
-   - a) Jeden wspólny cichy głos „łąki”.
-   - b) Każde własny głos (jak jeżyk).
-   - c) Te same głosy co kanał, bez nowych person.
+1. Which ladybug species do we mean?
+   - a) A generic ladybug, with no number of dots (currently).
+   - b) The seven-spot ladybird (7 dots, can be counted).
+2. Should the turtle be the European pond turtle (the only native one in Poland), or a generic turtle?
+   - a) European pond turtle, to be drawn.
+   - b) Generic turtle, no species name.
+   - c) Both, with the tortoise (`zolw-ladowy`) as a separate animal.
+3. Bob's mistake in the `moo` and `jar` variants (a cow saying quack-quack, honey in jars) is corrected in the same scene. Do we keep these mistakes in the evening app?
+   - a) Yes, as in the channel.
+   - b) Only one per evening.
+   - c) Bob makes no mistakes at all in the app.
+4. Mrs Snail and Bob: should Mrs Snail say "Panie Bobie" (Mr Bob, vocative) in the app too (canonical from the channel)?
+   - a) Yes, together in one variant.
+   - b) Separately, without references.
+5. Mole: draw it (the mole, a new meadow animal) or skip it?
+   - a) Draw it and add it.
+   - b) Skip it, 11 is enough.
+6. Ladybug, butterfly, grasshopper, firefly, dragonfly, fish, turtle and frog have no personas in `personas.json`. What about voices?
+   - a) One shared quiet "meadow" voice.
+   - b) Each its own voice (like the hedgehog).
+   - c) The same voices as the channel, no new personas.

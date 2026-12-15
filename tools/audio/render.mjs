@@ -104,7 +104,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;ma
 h2{margin-top:28px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 12px;margin:6px 0}
 .n{min-width:120px;font-weight:700}.d{color:var(--faint);font-size:14px}audio{height:36px;max-width:100%}
 </style></head><body>
-<h1>Dobranoc, zwierzątka: muzyka i dźwięki</h1>
+<h1>Dobranoc, zwierzątka: music and sounds</h1>
 <p>All of it is our own synthesis (tools/audio, MIT). The music loops seamlessly (the loop button is on); the files are at −28 LUFS (the night bed −31), and in the app the music plays at 0.5 and drops to 0.12 under voices. Every evening the app picks one variation per scene and starts it at a different place. Listen at a quiet volume, the way a child hears it at bedtime.</p>
 <h2>Muzyka</h2>
 ${list('music').map((n) => row('music', n)).join('\n')}

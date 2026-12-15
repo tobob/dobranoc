@@ -8,7 +8,7 @@
  * Both ways, if nothing is touched for a few seconds the next light glows and a hand taps it (Bob 2026-12-09: putting
  * the window lights out had no hint). Lighting up (`mode: 'on'`): the waiting lights already shimmer softly (never a grey "disabled" outline) and the next
  * one breathes; a tapped light flares and floats up into the sky beside the animal. If nothing is touched for a few
- * seconds the next light glows with a touch glow on it (a finger shows where), and once the owl says „Popatrz…”.
+ * seconds the next light glows with a touch glow on it (a finger shows where), and once the owl says “Popatrz…” (“Look…”).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

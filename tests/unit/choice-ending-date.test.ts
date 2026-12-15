@@ -14,7 +14,7 @@ const fresh = (over: Partial<Memory> = {}): Memory => ({ met: {}, settings: { le
 const dates = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i * 3)).toISOString().slice(0, 10));
 const regionsInPlay = [...new Set(ANIMALS.map((a) => a.region))];
 
-describe('Pan Sowa brings another land (E2E-CHOICE-06)', () => {
+describe('Mr Owl brings another land (E2E-CHOICE-06)', () => {
   it('the catalog spans more than one land (otherwise the rule cannot hold)', () => {
     expect(regionsInPlay.length).toBeGreaterThan(1);
     for (const r of regionsInPlay) expect(REGIONS as readonly string[]).toContain(r);
@@ -30,7 +30,7 @@ describe('Pan Sowa brings another land (E2E-CHOICE-06)', () => {
       }
     }
   });
-  it('later in the evening Sowa’s own cards bring a land other than the animal just asleep', () => {
+  it('later in the evening Mr Owl’s own cards bring a land other than the animal just asleep', () => {
     for (const date of dates) {
       const mem = fresh({ settings: { length: 'long' } });
       for (const a of ANIMALS.slice(0, 8)) {
@@ -70,7 +70,7 @@ describe('the sheep ending without the time-based count (E2E-END-08)', () => {
     expect(p.variant.steps).toHaveLength(1);
     expect(p.variant.steps[0]).toMatchObject({ mechanic: 'count', mode: 'fence', gender: 'f' });
   });
-  it('the stars ending: 5 ordered stars, then the wing; Pan Sowa stays awake; no flock either way', () => {
+  it('the stars ending: 5 ordered stars, then the wing; Mr Owl stays awake; no flock either way', () => {
     for (const long of [false, true]) {
       const p = endingPlan('stars', long, 7);
       expect(p.who.id).toBe('owl');

@@ -1,7 +1,7 @@
 /**
  * The screen a route shows when something in it throws while rendering (Expo Router `ErrorBoundary`, exported by
  * src/app/_layout.tsx and src/app/index.tsx). A child must never see a red box or a blank screen: they get the same
- * calm night as on a device without a GPU (GpuFallback: a moon, a few stars, „Dobranoc. Kolorowych snów.”, the
+ * calm night as on a device without a GPU (GpuFallback: a moon, a few stars, “Dobranoc. Kolorowych snów.” (“Goodnight. Sweet dreams.”), the
  * lullaby) and one quiet button that renders the route again. Worklet errors on the UI thread never get here; the
  * drawing code guards those itself (StoryAnimal poseError).
  */

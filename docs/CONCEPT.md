@@ -1,120 +1,121 @@
-# Dobranoc, zwierzątka — koncepcja
+# Dobranoc, zwierzątka (Goodnight, little animals) — concept
 
-> **Status: SZKIC do przeglądu przez Boba (2026-12-08).** Nic tu nie jest zatwierdzone. Wszystkie teksty pl/en to
-> propozycje. Plan aplikacji Bob zaakceptował 2026-12-08 (rytuał, przebieg wieczoru, zwierzęta, bez monetyzacji,
-> własny silnik animacji z filmów). Ten dokument rozpisuje go na ekrany, kwestie, rysunki i dźwięk.
-> Prototyp jednej sceny („Edyta pod kocykiem”) jest w `src/scenes/edyta-blanket/`.
+> **Status: DRAFT for Bob's review (2026-12-08).** Nothing here is approved. All pl/en texts are proposals. Bob
+> accepted the app plan on 2026-12-08 (ritual, flow of the evening, animals, no monetization, own animation engine
+> ported from the videos). This document breaks it down into screens, lines, drawings and sound.
+> A prototype of one scene (“Edyta under the blanket”) is in `src/scenes/edyta-blanket/`.
 
-Spis: [1. Pomysł](#1-pomysł) · [1a. Nastrój](#1a-nastrój--feel) · [2. Wieczór ekran po ekranie](#2-wieczór-ekran-po-ekranie) ·
-[3. Kwestie dla dziecka pl/en](#3-kwestie-dla-dziecka-pl--en) · [4. Głosy dla potoku](#4-lista-nagrań-dla-potoku-głosów) ·
-[5. Rysunki i animacje](#5-rysunki-i-animacje) · [6. Muzyka](#6-kołysanka-i-dźwięk) · [7. Ustawienia rodzica](#7-ustawienia-rodzica) ·
-[8. Prywatność i sklepy](#8-prywatność-i-sklepy--lista-kontrolna) · [9. MVP i później](#9-mvp-i-później) ·
-[10. Silnik](#10-silnik-animacji) · [11. Pytania do Boba](#11-pytania-do-boba)
+Contents: [1. The idea](#1-the-idea) · [1a. Mood](#1a-mood--feel) · [2. The evening, screen by screen](#2-the-evening-screen-by-screen) ·
+[3. Lines for the child pl/en](#3-lines-for-the-child-pl--en) · [4. Voices for the pipeline](#4-recording-list-for-the-voice-pipeline) ·
+[5. Drawings and animations](#5-drawings-and-animations) · [6. Music](#6-lullaby-and-sound) · [7. Parent settings](#7-parent-settings) ·
+[8. Privacy and stores](#8-privacy-and-stores--checklist) · [9. MVP and later](#9-mvp-and-later) ·
+[10. Engine](#10-animation-engine) · [11. Questions for Bob](#11-questions-for-bob)
 
 ---
 
-## 1. Pomysł
+## 1. The idea
 
-Spokojny rytuał przed snem dla dzieci 2–6 lat, na 5–10 minut. Pan Sowa budzi się o zachodzie słońca i prosi dziecko,
-żeby pomogło położyć zwierzątka spać. Każde zwierzątko ma jedną prostą czynność i jeden prawdziwy fakt o tym, jak
-śpi. Po każdym świat robi się trochę ciemniejszy. Na koniec liczenie owieczek z Edytą, kołysanka z gwiazd i aplikacja
-sama „zasypia”.
+A calm bedtime ritual for children aged 2–6, lasting 5–10 minutes. Mr Owl (Pan Sowa) wakes up at sunset and asks the
+child to help put the animals to bed. Each animal has one simple activity and one true fact about how it sleeps. After
+each one, the world gets a little darker. At the end there is sheep counting with Edyta, a lullaby played by the stars,
+and the app itself “falls asleep”.
 
-- **To nie jest quiz.** Bez punktów, nagród, serii, „wróć jutro”, liczników czasu. Nie da się nic zrobić źle.
-- **Nauka po cichu:** liczenie (pszczółki, owieczki), kolory (kocyk Edyty), zwierzęta i to, co robią w nocy.
-- **Zawsze spokojne zakończenie** (manifest: bez sztuczek). Wieczór ma koniec, nie ma „jeszcze raz?”.
-- **Za darmo, bez żadnej monetyzacji** (decyzja Boba). Wolno to mówić w tekstach publicznych („za darmo”, „bez reklam i bez
-  zakupów w aplikacji”; Bob 2026-12-09, zastępuje dawny zakaz z BRAND §3).
-- **Offline, bez uprawnień,** bez reklam, analityki, śledzenia i raportowania awarii. Dane dziecka zostają na
-  urządzeniu (zapisujemy tylko ustawienia i datę ostatniego wieczoru, lokalnie).
-- **17 języków,** głosy nagrane wcześniej w potoku głosów studia (bez TTS na urządzeniu).
-- **Ruch i postaci jak na kanale:** własny silnik z filmów (Skia + Reanimated), te same rysunki z biblioteki Pastelek.
+- **This is not a quiz.** No points, rewards, streaks, “come back tomorrow”, or timers. Nothing can be done wrong.
+- **Learning, quietly:** counting (bees, sheep), colors (Edyta’s blanket), animals and what they do at night.
+- **Always a calm ending** (manifesto: no tricks). The evening has an end, with no “again?”.
+- **Free, with no monetization at all** (Bob’s decision). It is allowed to say so in public texts (“free”, “no ads and
+  no in-app purchases”; Bob 2026-12-09, replaces the earlier ban from BRAND §3).
+- **Offline, no permissions,** no ads, analytics, tracking or crash reporting. The child’s data stays on the device
+  (we only store settings and the date of the last evening, locally).
+- **17 languages,** voices pre-recorded in the studio’s voice pipeline (no on-device TTS).
+- **Movement and characters as on the channel:** our own engine ported from the videos (Skia + Reanimated), the same
+  drawings from the Pastelki library.
 
-Odbiorca: dziecko w łóżku, z rodzicem obok, przy przyciemnionym ekranie. Wszystko da się zrobić bez czytania, jednym
-palcem, stuknięciem albo przeciągnięciem (oba działają). Cele dotyku co najmniej 2 × 2 cm.
+Audience: a child in bed, with a parent next to them, with the screen dimmed. Everything can be done without reading,
+with one finger, by tapping or dragging (both work). Touch targets at least 2 × 2 cm.
 
-## 1a. Nastrój / Feel
+## 1a. Mood / Feel
 
-Kierunek od Boba (2026-12-08): **jak dotykanie chmurki, jak bycie w środku chmury** — bardzo spokojnie i przyjemnie
-dla oka. Zasady dla każdej sceny (w kodzie: `src/feel/`):
+Direction from Bob (2026-12-08): **like touching a cloud, like being inside a cloud** — very calm and pleasant to
+the eye. Rules for every scene (in code: `src/feel/`):
 
-- **Półprzezroczystość:** mleczne, matowe warstwy (chmury, mgła nad horyzontem, „szronione” kafelki kocyków, dymek),
-  miękkie rozmycie (Skia `BlurMask` na pojedynczych kształtach). Bez twardych krawędzi i obrysów tam, gdzie się da:
-  wzgórza, chmury, światło i rekwizyty nie mają obrysu ink (kocyk ma tylko delikatny obrys 30 %).
-- **Gradienty wszędzie:** niebo to trzy pastelowe przystanki, które powoli dryfują (kierunek gradientu przesuwa się
-  w cyklu 23 s, środek oddycha w stronę `rose.tint`); radialne poświaty słońca, księżyca i dotyku; miękka winieta
-  w kolorze `ink.deep`. Tylko tokeny marki (i ich mieszanki), niski kontrast, bez czystej czerni i bieli.
-  Zmierzch: `plum.soft` → `rose.soft` → `peach.soft`; noc: `ink.soft` → `plum.soft` → `sky.soft`.
-- **Oddychające otoczenie:** chmury puchną i maleją, poświaty i mgła lekko pulsują, odcień nieba dryfuje — na
-  długich sinusach 4–8 s, **w rytmie oddechu postaci** z silnika: `worldBreath` ma okres 2× oddechu Edyty (≈ 5–7 s),
-  więc co drugi wdech Edyty trafia w szczyt „wdechu” świata. Nic szybkiego ani skaczącego; sprężyny mocno tłumione
-  (kocyk: tłumienie ≈ 0,87, poniżej 1 % przestrzału).
-- **Promienie słońca na początku wieczoru:** kilka miękkich snopów światła (klin z gradientem, rozmyty, mieszanie
-  `screen`), złote przechodzące w pastelowy zmierzch; słońce powoli chowa się za wzgórze i promienie gasną. Potem
-  **światło księżyca** tak samo miękko (chłodne `plum.tint`). W promieniach wolno unoszą się drobinki kurzu
-  (cząsteczki `motes`). **Stan prototypu:** słońce, poświata, chmury, mgła, gwiazdy, księżyc i drobinki działają;
-  snopy promieni są w kodzie, ale na zrzutach prawie ich nie widać (jasny klin na jasnym niebie) — do dostrojenia
-  (może shader zamiast klinów).
-- **Miękka odpowiedź na dotyk:** w miejscu palca rozchodzi się ciepła poświata i otwiera się mała chmurka (1,4 s),
-  bardzo lekka haptyka (iOS `selection` / `impact Soft`, Android `performAndroidHapticsAsync`). Żadnych wybuchów
-  konfetti — iskierki przy otuleniu zostają tylko jako kilka cichych błysków (do decyzji, pytanie 12).
-- **Postaci bez zmian:** Edyta i inne zwierzątka wyglądają i ruszają się dokładnie jak na kanale (obrys ink 4,
-  płaskie wypełnienia — BRAND §9). Miękkość dotyczy otoczenia, światła, rekwizytów i interfejsu. To świadome
-  odejście od BRAND §9 („bez gradientów i rozmyć”) dla tła tej aplikacji — do potwierdzenia przez Boba (pytanie 12).
-- **Wydajność (60 fps na średnim telefonie):** zero `BackdropFilter` na pełnym ekranie; jedno `BlurMask` na kształt
-  (4 chmury, 8 promieni, słońce, wzgórza); ścieżki liczone raz na rozmiar okna; co klatkę zmieniają się tylko
-  gradienty, przezroczystości i transformacje. Jeśli na słabym Androidzie zabraknie klatek: chmury i promienie jako
-  jeden shader (`RuntimeEffect`) zamiast kilku rozmytych kształtów.
-- **Źródła technik:** samouczki Skii (rozmyte karty, poświata, gradienty) —
-  https://shopify.github.io/react-native-skia/docs/tutorials, `enzomanuelmangano/demos`, „Make it Animated”.
-  W prototypie **nie skopiowano kodu** z tych źródeł (wszystko napisane od zera na API Skii); jeśli kiedyś coś
-  przeniesiemy, tylko na licencji MIT/Apache i z podaniem autora w pliku i w README.
+- **Translucency:** milky, matte layers (clouds, mist over the horizon, “frosted” blanket tiles, the speech bubble),
+  soft blur (Skia `BlurMask` on individual shapes). No hard edges or outlines wherever possible: hills, clouds, light
+  and props have no ink outline (the blanket has only a faint 30% outline).
+- **Gradients everywhere:** the sky is three pastel stops that slowly drift (the gradient direction shifts over a
+  23 s cycle, the center breathes toward `rose.tint`); radial glows for the sun, moon and touch; a soft vignette
+  in `ink.deep`. Only brand tokens (and mixes of them), low contrast, no pure black or white.
+  Dusk: `plum.soft` → `rose.soft` → `peach.soft`; night: `ink.soft` → `plum.soft` → `sky.soft`.
+- **Breathing surroundings:** clouds swell and shrink, glows and mist pulse slightly, the sky tint drifts — on
+  long sine waves of 4–8 s, **in time with the characters’ breathing** from the engine: `worldBreath` has a period of
+  2× Edyta’s breath (≈ 5–7 s), so every second inhale of Edyta lands on the peak of the world’s “inhale”. Nothing
+  fast or bouncy; springs are heavily damped (blanket: damping ≈ 0.87, under 1% overshoot).
+- **Sun rays at the start of the evening:** a few soft shafts of light (a wedge with a gradient, blurred, `screen`
+  blending), golden turning into the pastel dusk; the sun slowly hides behind the hill and the rays fade. Then
+  **moonlight** in the same soft way (cool `plum.tint`). Tiny dust motes float slowly in the rays (`motes`
+  particles). **Prototype state:** the sun, glow, clouds, mist, stars, moon and motes work; the ray shafts are in the
+  code but are hardly visible in screenshots (a light wedge on a light sky) — to be tuned (maybe a shader instead of
+  wedges).
+- **Soft response to touch:** a warm glow spreads out where the finger is and a small cloud opens (1.4 s), with very
+  light haptics (iOS `selection` / `impact Soft`, Android `performAndroidHapticsAsync`). No confetti bursts — the
+  sparkles when tucking in remain only as a few quiet twinkles (to be decided, question 12).
+- **Characters unchanged:** Edyta and the other animals look and move exactly as on the channel (ink outline 4,
+  flat fills — BRAND §9). The softness applies to the surroundings, light, props and interface. This is a deliberate
+  departure from BRAND §9 (“no gradients or blur”) for this app’s backgrounds — to be confirmed by Bob (question 12).
+- **Performance (60 fps on a mid-range phone):** zero full-screen `BackdropFilter`; one `BlurMask` per shape
+  (4 clouds, 8 rays, the sun, the hills); paths computed once per window size; only gradients, opacities and
+  transforms change per frame. If a weak Android drops frames: clouds and rays as a single shader (`RuntimeEffect`)
+  instead of several blurred shapes.
+- **Sources of techniques:** Skia tutorials (blurred cards, glow, gradients) —
+  https://shopify.github.io/react-native-skia/docs/tutorials, `enzomanuelmangano/demos`, “Make it Animated”.
+  The prototype **did not copy any code** from these sources (everything written from scratch on the Skia API); if we
+  ever port something, only under MIT/Apache and with the author credited in the file and in the README.
 
-## 2. Wieczór ekran po ekranie
+## 2. The evening, screen by screen
 
-Ekran dopasowuje się do okna (iOS 27 ma okna o zmiennym rozmiarze, iPad, obrót). Nic nie gra samo przed pierwszym
-dotknięciem. Każde przejście to powolne wyciemnienie (ok. 1,2 s), nic nie miga.
+The screen adapts to the window (iOS 27 has resizable windows, iPad, rotation). Nothing plays by itself before the
+first touch. Every transition is a slow fade (about 1.2 s), nothing flashes.
 
-| # | Ekran | Co widać | Co robi dziecko | Co się dzieje |
+| # | Screen | What you see | What the child does | What happens |
 |---|---|---|---|---|
-| 0 | **Zachód słońca** | Łąka z kanału w ciepłym świetle zachodu, słońce nisko, Pan Sowa śpi w dziupli drzewa. Delikatna poświata wokół Sowy (podpowiedź, oddycha powoli). | Stuka w Sowę. | Sowa otwiera oczy, przeciąga skrzydła. Pierwszy dźwięk dopiero teraz (wejście 1,2 s). |
-| 1 | **Pan Sowa prosi o pomoc** | Sowa na gałęzi, słońce zachodzi za wzgórze. | Słucha; stuknięcie w Sowę przechodzi dalej (po 6 s samo). | Sowa: powitanie, „słońce idzie spać”, „pomożesz mi?”. Niebo przechodzi w zmierzch. |
-| 2 | **Mój wieczór** (opcjonalny, włącza rodzic) | Cztery duże obrazki-karty: kąpiel, piżama, mycie zębów, nocnik/toaleta (rodzic wybiera, które). | Stuka kartę, gdy to już zrobione. | Karta odwraca się łagodnie i dostaje znaczek ✓ (nie nagrodę). Sowa nazywa czynność. Przejście dalej, gdy wszystkie odhaczone albo stuknięcie w Sowę („zrobimy później”). Bez ponaglania. |
-| 3 | **Usypianie zwierzątek** (4 krótko / 6 długo) | Zwierzątko na łące albo w swoim domku; po każdym niebo ciemnieje o krok (welon ink rośnie), pojawia się kolejna gwiazda. | Jedna prosta czynność (tabela niżej). | Fakt o śnie zwierzątka, ziewnięcie, „dobranoc”, zwierzątko zasypia (oczy ‿) i zostaje na łące do końca wieczoru. |
-| 4 | **Liczymy owieczki z Edytą** (5 krótko / 10 długo) | Edyta leży pod kocykiem, płotek na wzgórzu, owieczki czekają. | Stuka owieczkę (albo przeciąga ją przez płotek). | Owieczka przeskakuje płotek, głos liczy. Każda następna wolniej i ciszej (tempo animacji ×0,9, głośność −1,5 dB na krok). |
-| 5 | **Gwiazdy grają kołysankę** | Ciemne niebo, 7–8 gwiazd. | Stuka gwiazdy w dowolnej kolejności. | Każda gwiazda gra **kolejną nutę melodii** (nie swoją stałą), więc zawsze powstaje ta sama kołysanka. Po ostatniej gwieździe ekran ciemnieje, kołysanka gra 1–3 min (ustawienie). |
-| 6 | **Aplikacja zasypia** | Śpiący księżyc z kanału, wszystkie zwierzątka śpią, świetliki. | Nic nie musi. | „Dobranoc. Kolorowych snów.” Muzyka cichnie, ekran prawie czarny. Z blokadą do rana: kolejne otwarcie pokazuje śpiący księżyc i ciche „ćśś…”, do godziny porannej albo do bramki rodzica. |
+| 0 | **Sunset** | The meadow from the channel in warm sunset light, the sun low, Mr Owl asleep in the tree hollow. A soft glow around the Owl (a hint, breathes slowly). | Taps the Owl. | The Owl opens his eyes and stretches his wings. The first sound only now (1.2 s fade-in). |
+| 1 | **Mr Owl asks for help** | The Owl on a branch, the sun setting behind the hill. | Listens; a tap on the Owl moves things on (by itself after 6 s). | Owl: greeting, “the sun is going to sleep”, “will you help me?”. The sky turns to dusk. |
+| 2 | **My evening** (optional, enabled by the parent) | Four large picture cards: bath, pyjamas, brushing teeth, potty/toilet (the parent chooses which). | Taps a card when it is already done. | The card gently flips and gets a ✓ mark (not a reward). The Owl names the activity. Moves on when all are ticked or on a tap on the Owl (“we’ll do it later”). No rushing. |
+| 3 | **Putting the animals to sleep** (4 short / 6 long) | An animal on the meadow or at its home; after each one the sky darkens a step (the ink veil grows) and another star appears. | One simple activity (table below). | A fact about the animal’s sleep, a yawn, “goodnight”, the animal falls asleep (eyes ‿) and stays on the meadow until the end of the evening. |
+| 4 | **Counting sheep with Edyta** (5 short / 10 long) | Edyta lies under her blanket, a fence on the hill, sheep waiting. | Taps a sheep (or drags it over the fence). | The sheep jumps the fence, a voice counts. Each next one slower and quieter (animation tempo ×0.9, volume −1.5 dB per step). |
+| 5 | **The stars play a lullaby** | Dark sky, 7–8 stars. | Taps the stars in any order. | Each star plays **the next note of the melody** (not its own fixed one), so the same lullaby always comes out. After the last star the screen darkens and the lullaby plays for 1–3 min (a setting). |
+| 6 | **The app falls asleep** | The sleeping moon from the channel, all the animals asleep, fireflies. | Nothing required. | “Goodnight. Sweet dreams.” The music fades, the screen goes almost black. With the lock until morning: the next opening shows the sleeping moon and a quiet “shh…”, until the morning hour or until the parental gate. |
 
-Kolejność zwierzątek: inna każdego wieczoru (ziarno = data, więc ten sam wieczór po ponownym otwarciu wygląda tak
-samo). Pan Sowa jest zawsze ostatni z grupy zwierzątek, bo zostaje na straży.
+Order of the animals: different every evening (seed = date, so the same evening looks the same after reopening).
+Mr Owl is always last among the animals, because he stays on watch.
 
-### 2a. Zwierzątka (MVP)
+### 2a. The animals (MVP)
 
-| Zwierzątko | Rysunek | Czynność dziecka | Fakt (sprawdzony, prostymi słowami) | Nauka |
+| Animal | Drawing | Child’s activity | Fact (verified, in simple words) | Learning |
 |---|---|---|---|---|
-| **Owca Edyta** — „Edyta pod kocykiem” (**prototyp**) | `sheep` v2 | Wybiera jeden z 3 kocyków (różowy, niebieski, żółty), Edyta nazywa kolor; przeciąga kocyk na Edytę (albo stuka kocyk). Sprężyste dopasowanie i lekka wibracja. | Owce śpią blisko siebie, w stadzie. Tak jest im cieplej i bezpieczniej. | kolory |
-| **Jeżyk** | `hedgehog` v4 → śpiąca kulka `HOG_BALL` z odcinka „Sen zimowy” | Głaszcze go palcem po grzbiecie (kilka pociągnięć); jeżyk zwija się w kulkę w gnieździe z liści. | Jeże śpią całą zimę, aż do wiosny. | pory roku |
-| **Pszczółki Boba** (z odcinków bażanta Boba) | `bee` v4, `beehive` v1 | Prowadzi pszczółki jedną po drugiej do ula (stuknięcie albo przeciągnięcie), głos liczy 1…3 (krótko) / 1…5 (długo). Skrzydełka bzyczą (silnik: `buzz`). | W nocy pszczoły odpoczywają w ulu, przytulone do siebie. | liczenie |
-| **Wiewiórka** | `squirrel` v4, `orzech-laskowy` / `acorn` v3, `tree` | Przeciąga orzeszek do kryjówki pod mchem; wiewiórka wskakuje do gniazda na drzewie i zasypia, owinięta ogonem. | Wiewiórki chowają orzechy na zimę. Śpią w gnieździe z gałązek, okryte puszystym ogonem. | zwierzęta |
-| **Pan Sowa** | `owl` v4 | Stuka Sowę: Sowa mruga, kręci głową, rozkłada skrzydła. Nie zasypia. | Sowy w nocy nie śpią. Śpią w dzień, a nocą czuwają. | dzień/noc |
+| **Edyta the sheep** — “Edyta under the blanket” (**prototype**) | `sheep` v2 | Picks one of 3 blankets (pink, blue, yellow), Edyta names the color; drags the blanket onto Edyta (or taps the blanket). Springy snap-in and a light vibration. | Sheep sleep close together, in a flock. That way they are warmer and safer. | colors |
+| **Hedgehog** | `hedgehog` v4 → sleeping ball `HOG_BALL` from the episode “Winter sleep” (“Sen zimowy”) | Strokes its back with a finger (a few strokes); the hedgehog curls into a ball in a nest of leaves. | Hedgehogs sleep all winter, until spring. | seasons |
+| **Bob’s bees** (from the Bob the pheasant episodes) | `bee` v4, `beehive` v1 | Leads the bees one by one to the hive (tap or drag), a voice counts 1…3 (short) / 1…5 (long). The little wings buzz (engine: `buzz`). | At night bees rest in the hive, snuggled up together. | counting |
+| **Squirrel** | `squirrel` v4, `orzech-laskowy` (hazelnut) / `acorn` v3, `tree` | Drags a nut to a hiding place under the moss; the squirrel hops into the nest in the tree and falls asleep, wrapped in its tail. | Squirrels hide nuts for winter. They sleep in a nest of twigs, covered by a fluffy tail. | animals |
+| **Mr Owl** | `owl` v4 | Taps the Owl: the Owl blinks, turns his head, spreads his wings. He does not fall asleep. | Owls do not sleep at night. They sleep in the day and stay awake at night. | day/night |
 
-Po każdym zwierzątku: ziewnięcie (usta otwierają się okrągło, głowa lekko w tył), opadające powieki (mina `sleepy`),
-zamknięte oczy ‿, „dobranoc” od zwierzątka i od Sowy, krok ciemniej na niebie, jedna nowa gwiazda.
+After every animal: a yawn (the mouth opens round, the head tilts slightly back), drooping eyelids (the `sleepy`
+expression), closed eyes ‿, a “goodnight” from the animal and from the Owl, a step darker in the sky, one new star.
 
-Uwaga do faktów: „Sowy czuwają nad lasem” to bajkowa rama. Prawda, którą mówimy: sowy są aktywne nocą. Nie mówimy
-o polowaniu (myszy), żeby było łagodnie. Fakty do sprawdzenia przez Boba przed nagraniem głosów (manifest: „Mądrze
-i prawdziwie”).
+A note on the facts: “Owls watch over the forest” is a fairy-tale frame. The truth we state: owls are active at
+night. We do not mention hunting (mice), to keep it gentle. The facts are to be checked by Bob before the voices are
+recorded (manifesto: “Wise and true”).
 
-## 3. Kwestie dla dziecka (pl / en)
+## 3. Lines for the child (pl / en)
 
-Zasady: bardzo krótko (Edyta 3–8 słów jak w `personas.json`), ciepło, bez rozkazów („kliknij!”), bez pytań
-z presją, bez form zależnych od płci dziecka (zamiast „zrobiłeś/zrobiłaś” — „jest gotowe”). Wołacz w pl tam, gdzie
-naturalny („Dobranoc, Edyto”). Imię Edyta zostaje Edyta we wszystkich językach (transliteracja w uk/ja/zh wg
-`personas.json`). **Wszystko to SZKIC.**
+Rules: very short (Edyta 3–8 words as in `personas.json`), warm, no commands (“click!”), no questions with
+pressure, no forms that depend on the child’s gender (instead of “you did it” in the masculine/feminine — “it’s
+done”). The vocative in Polish where natural (“Dobranoc, Edyto”). The name Edyta stays Edyta in all languages
+(transliteration in uk/ja/zh per `personas.json`). **All of this is a DRAFT.**
 
-ID = nazwa pliku nagrania (`assets/voice/<lang>/<id>.m4a`) i klucz w i18n.
+ID = recording file name (`assets/voice/<lang>/<id>.m4a`) and the i18n key.
 
-### Pan Sowa (głos `sowa-michael`, domyślny głos Sowy od 2026-11-30)
+### Mr Owl (voice `sowa-michael`, the Owl’s default voice since 2026-11-30)
 
 | ID | pl | en |
 |---|---|---|
@@ -138,7 +139,7 @@ ID = nazwa pliku nagrania (`assets/voice/<lang>/<id>.m4a`) i klucz w i18n.
 | `sowa.end` | Dobranoc. Kolorowych snów. | Goodnight. Sweet dreams. |
 | `sowa.shh` | Ćśś… Wszyscy już śpią. Do rana! | Shh… Everyone's asleep. See you in the morning! |
 
-### Owca Edyta
+### Edyta the sheep
 
 | ID | pl | en |
 |---|---|---|
@@ -154,13 +155,13 @@ ID = nazwa pliku nagrania (`assets/voice/<lang>/<id>.m4a`) i klucz w i18n.
 | `edyta.count` | Policzymy owieczki? | Shall we count the sheep? |
 | `count.f.1` … `count.f.10` | jedna, dwie, trzy, cztery, pięć, sześć, siedem, osiem, dziewięć, dziesięć | one, two, three, four, five, six, seven, eight, nine, ten |
 
-`count.f.*` w pl ma formę żeńską (owieczki, pszczółki). Nagrać spokojnie, z wydechem; aplikacja dodaje pauzy
-i ścisza kolejne liczby.
+`count.f.*` in pl uses the feminine form (owieczki, pszczółki). Record calmly, with an exhale; the app adds pauses
+and lowers the volume of successive numbers.
 
-Prototyp pokazuje w dymku placeholder („Różowy!”, „Dobranoc…”) zamiast głosu — w wydaniu dymka nie ma (dziecko nie
-czyta), zostaje głos.
+The prototype shows a placeholder in the speech bubble (“Różowy!” (Pink!), “Dobranoc…” (Goodnight…)) instead of a
+voice — in the release there is no bubble (the child does not read), only the voice remains.
 
-### Jeżyk, pszczółki, wiewiórka
+### Hedgehog, bees, squirrel
 
 | ID | pl | en |
 |---|---|---|
@@ -176,208 +177,214 @@ czyta), zostaje głos.
 | `squirrel.nest` | Mam ciepłe gniazdko. I puszysty ogon. | I have a warm nest. And a fluffy tail. |
 | `squirrel.goodnight` | Dobranoc! | Goodnight! |
 
-Głosy jeżyka i wiewiórki: do ustalenia z potokiem (pytanie 3). Jeżyk ma już charakter w `personas.json`.
+The hedgehog’s and squirrel’s voices: to be settled with the pipeline (question 3). The hedgehog already has a
+character in `personas.json`.
 
-## 4. Lista nagrań dla potoku głosów
+## 4. Recording list for the voice pipeline
 
-- **Linie:** wszystkie ID z §3 — Sowa 19, Edyta 9 + 10 liczebników, jeżyk 4, pszczółki 3, wiewiórka 4 = **49 nagrań
-  na język**, plus ziewnięcia i „mmm” jako dźwięki bez słów (1 komplet na postać, wspólny dla języków).
-- **Języki (17):** pl en de es fr it pt nl sv tr ja zh uk cs sk ro hu.
-- **Przebieg (jak dla kanału, decyzje Boba 2026-11-25 / 2026-12-01):**
-  1. Bob zatwierdza teksty pl + en z tego dokumentu (dopiero wtedy).
-  2. Tłumaczenia tekstów na 15 języków → automatyczna bramka tłumaczeń (`by: "auto-gate"`), pl i en Bob sprawdza sam.
-  3. Głosy: pl + en najpierw, pozostałe 15 w nocnej kolejce. Postać zawsze tym samym głosem we wszystkich językach.
-  4. Każde nagranie → `.m4a` (AAC, mono, 44,1 kHz), głos −18 LUFS, plus ścieżka ust (`lipsync.py`, jedna cyfra
-     base36 na klatkę), którą silnik już umie czytać (`engine/face.ts` `lipsAt`).
-- **Plik zlecenia:** `docs/voice-lines.json` (do wygenerowania z tej tabeli po akceptacji; format jak
+- **Lines:** all IDs from §3 — Owl 19, Edyta 9 + 10 numerals, hedgehog 4, bees 3, squirrel 4 = **49 recordings
+  per language**, plus yawns and “mmm” as wordless sounds (1 set per character, shared across languages).
+- **Languages (17):** pl en de es fr it pt nl sv tr ja zh uk cs sk ro hu.
+- **Process (as for the channel, Bob’s decisions 2026-11-25 / 2026-12-01):**
+  1. Bob approves the pl + en texts from this document (only then).
+  2. Translating the texts into 15 languages → automatic translation gate (`by: "auto-gate"`); Bob reviews pl and en himself.
+  3. Voices: pl + en first, the other 15 in the overnight queue. A character always has the same voice in all languages.
+  4. Each recording → `.m4a` (AAC, mono, 44.1 kHz), voice at −18 LUFS, plus a lip track (`lipsync.py`, one
+     base36 digit per frame) that the engine can already read (`engine/face.ts` `lipsAt`).
+- **Job file:** `docs/voice-lines.json` (to be generated from this table after approval; format as in
   `kolorowanki/tools/voice`).
-- **Liczebniki:** w de/fr/es/it/pt/ro/cs/sk/uk liczebnik „jeden/jedna” zależy od rodzaju — tłumacz dostaje
-  kontekst „owieczki/pszczółki”.
-- **Drugi język (ustawienie):** zwierzątko mówi „dobranoc” jeszcze raz w drugim języku → potrzebne tylko linie
-  `*.goodnight` i `sowa.end` we wszystkich 17 językach (są już na liście).
+- **Numerals:** in de/fr/es/it/pt/ro/cs/sk/uk the numeral “one” depends on grammatical gender — the translator gets
+  the context “little sheep / little bees”.
+- **Second language (a setting):** the animal says “goodnight” once more in a second language → only the lines
+  `*.goodnight` and `sowa.end` are needed in all 17 languages (they are already on the list).
 
-## 5. Rysunki i animacje
+## 5. Drawings and animations
 
-Rysunki biorą się z biblioteki Pastelek (`/api/library`, MIT) i są zamieniane skryptem `tools/art/rig.mjs` na rig
-dla silnika (te same części `pk-*`, ta sama kolejność rysowania). Nowe rysunki zlecamy w Pastelkach (zasada studia:
-nie rysujemy osobno w aplikacji), a rysunki zrobione na potrzeby sceny trafiają do kolejki biblioteki do oceny Boba.
+Drawings come from the Pastelki library (`/api/library`, MIT) and are converted by the `tools/art/rig.mjs` script
+into a rig for the engine (the same `pk-*` parts, the same drawing order). New drawings are commissioned in Pastelki
+(studio rule: we do not draw separately in the app), and drawings made for a scene’s needs go to the library queue for
+Bob’s review.
 
-### Z biblioteki (już są)
+### From the library (already available)
 
-| Co | Slug (wersja) | Części do animacji | Uwagi |
+| What | Slug (version) | Parts to animate | Notes |
 |---|---|---|---|
-| Edyta | `sheep` v2 | głowa, oczy l/r + błyski, usta (uśmiech), nogi przód/tył | **użyta w prototypie**, identyczna z `_mascots/sheep.svg` kanału |
-| Jeżyk | `hedgehog` v4 | do sprawdzenia | |
-| Pszczółka | `bee` v4 | skrzydła jako `pk-arm-*` (bzyczenie `buzz` jest w silniku) | |
-| Ul | `beehive` v1 | — | |
-| Wiewiórka | `squirrel` v4 | ogon `pk-tail`? do sprawdzenia | |
-| Pan Sowa | `owl` v4 | skrzydła `pk-arm-*`, głowa, oczy | ptak: bez uśmiechu (STYLE.md) |
-| Orzeszek | `orzech-laskowy`, `acorn` v3 | — | |
-| Drzewo, gniazdo | `tree`, `nest`, `domek-na-drzewie` | — | dziupla Sowy / gniazdo wiewiórki |
-| Księżyc, gwiazda | `moon` v3, `star` v1 | — | na scenie używamy też księżyca i gwiazd z kanału (niżej) |
-| Mój wieczór | `pizama`, `toothbrush`, `nocnik` | — | brak wanny — **do zlecenia** |
-| Łóżko, poduszka, miś | `bed`, `pillow`, `teddy` | — | ekran końcowy (opcja) |
-| Owieczki do liczenia | `lamb` (lub mniejsza `sheep`) | nogi | do decyzji: owieczki to stado Edyty czy jagnięta (pytanie 5) |
+| Edyta | `sheep` v2 | head, eyes l/r + highlights, mouth (smile), front/back legs | **used in the prototype**, identical to the channel’s `_mascots/sheep.svg` |
+| Hedgehog | `hedgehog` v4 | to be checked | |
+| Bee | `bee` v4 | wings as `pk-arm-*` (the `buzz` buzzing is in the engine) | |
+| Beehive | `beehive` v1 | — | |
+| Squirrel | `squirrel` v4 | tail `pk-tail`? to be checked | |
+| Mr Owl | `owl` v4 | wings `pk-arm-*`, head, eyes | bird: no smile (STYLE.md) |
+| Nut | `orzech-laskowy` (hazelnut), `acorn` v3 | — | |
+| Tree, nest | `tree`, `nest`, `domek-na-drzewie` (treehouse) | — | the Owl’s hollow / the squirrel’s nest |
+| Moon, star | `moon` v3, `star` v1 | — | the scene also uses the moon and stars from the channel (below) |
+| My evening | `pizama` (pyjamas), `toothbrush`, `nocnik` (potty) | — | no bathtub — **to be commissioned** |
+| Bed, pillow, teddy | `bed`, `pillow`, `teddy` | — | final screen (optional) |
+| Sheep for counting | `lamb` (or a smaller `sheep`) | legs | to be decided: are the sheep Edyta’s flock or lambs (question 5) |
 
-### Z kanału (rysunki w kodzie scen, port do aplikacji)
+### From the channel (drawings in scene code, ported to the app)
 
-| Co | Źródło | Gdzie |
+| What | Source | Where |
 |---|---|---|
-| Łąka z banera (niebo, dwa wzgórza) | BRAND §11, `MEADOW` w `src/constants/ui.ts` | tło każdej sceny (`src/feel/DuskMeadow.tsx`), wzgórza bez obrysu, z gradientem |
-| Śpiący księżyc (półksiężyc z uśmiechem) | `bobSenZimowy.ts` `MOON` | **w prototypie** |
-| Nieruchome gwiazdy | `bobSenZimowy.ts` `STARS` | w prototypie zamienione na miękkie punkty światła (Nastrój) |
-| Jeż zwinięty w kulkę, śpiący | `bobSenZimowy.ts` `HOG_BALL` | scena jeżyka |
-| Kępki trawy w wietrze | rytm podmuchów `gustAt` z odcinków o wietrze | **w prototypie** |
-| Niebo, chmury, promienie, mgła, winieta, poświata dotyku | nowe, `src/feel/` (Nastrój §1a) | **w prototypie** |
+| Meadow from the banner (sky, two hills) | BRAND §11, `MEADOW` in `src/constants/ui.ts` | background of every scene (`src/feel/DuskMeadow.tsx`), hills without outline, with a gradient |
+| Sleeping moon (crescent with a smile) | `bobSenZimowy.ts` `MOON` | **in the prototype** |
+| Still stars | `bobSenZimowy.ts` `STARS` | in the prototype replaced by soft points of light (Mood) |
+| Hedgehog curled in a ball, asleep | `bobSenZimowy.ts` `HOG_BALL` | hedgehog scene |
+| Tufts of grass in the wind | the `gustAt` gust rhythm from the windy episodes | **in the prototype** |
+| Sky, clouds, rays, mist, vignette, touch glow | new, `src/feel/` (Mood §1a) | **in the prototype** |
 
-### Nowe rysunki (do zlecenia w Pastelkach / do kolejki biblioteki)
+### New drawings (to be commissioned in Pastelki / for the library queue)
 
-- **Kocyk** w 3 kolorach (rose, sky, sun), złożony i rozłożony — w prototypie narysowany w kodzie w stylu biblioteki
-  (`src/scenes/edyta-blanket/blanket.tsx`), do przeniesienia do biblioteki.
-- Wanna (Mój wieczór), płotek (liczenie owieczek), gniazdo z liści dla jeżyka, kryjówka pod mchem dla orzeszka,
-  świetlik (jako rysunek, obecnie to cząsteczka).
-- Zachód słońca: słońce nisko nad wzgórzem (jest `sun` w bibliotece?), dziupla w drzewie dla Sowy.
+- **Blanket** in 3 colors (rose, sky, sun), folded and unfolded — in the prototype drawn in code in the library’s
+  style (`src/scenes/edyta-blanket/blanket.tsx`), to be moved into the library.
+- A bathtub (My evening), a fence (counting sheep), a leaf nest for the hedgehog, a hiding place under the moss for the
+  nut, a firefly (as a drawing; currently it is a particle).
+- Sunset: the sun low over the hill (is there a `sun` in the library?), a tree hollow for the Owl.
 
-### Animacje (silnik z filmów)
+### Animations (engine from the videos)
 
-| Animacja | Stan |
+| Animation | State |
 |---|---|
-| Życie w bezruchu: oddech, mrugnięcia (czasem podwójne), spojrzenia w bok, przenoszenie ciężaru, kołysanie głowy i ogona | **przeniesione** (`lifeIdle`, `blinkAt`, `glanceAt`) |
-| Miny: radość ^^, zdziwienie, zamyślenie, senność, smutek, zawroty | **przeniesione** (`applyMood`, łuki radości); w prototypie: radość, senność |
-| Zamknięte oczy we śnie ‿ | **nowe** w aplikacji (`sleepArc`), wzorem rysunków śpiących zwierząt z kanału |
-| Otwarte usta (mowa, ziewnięcie) + język | **przeniesione** (`openMouth`); ziewnięcie w prototypie |
-| Mowa zsynchronizowana z głosem | funkcja `lipsAt` jest, czeka na nagrania |
-| Wzrok podąża za rzeczą | **przeniesione** (`gazeTo`) — Edyta patrzy na kocyki i na przeciągany kocyk |
-| Skrzydła: bzyczenie, trzepot, machanie | **przeniesione** (`wingBeat`, `WINGS`) — nieużyte w prototypie |
-| Wiatr: podmuchy dla trawy | **przeniesione** (`gustAt`, `flutterAt`) |
-| Cząsteczki: iskierki, nutki | **przeniesione**; **nowe**: świetliki |
-| Krzywe ruchu (`ease`, sprężyna) | **przeniesione** |
+| Life at rest: breathing, blinks (sometimes double), glances to the side, weight shifts, head and tail sway | **ported** (`lifeIdle`, `blinkAt`, `glanceAt`) |
+| Expressions: joy ^^, surprise, thoughtfulness, sleepiness, sadness, dizziness | **ported** (`applyMood`, joy arcs); in the prototype: joy, sleepiness |
+| Closed eyes in sleep ‿ | **new** in the app (`sleepArc`), modeled on the channel’s drawings of sleeping animals |
+| Open mouth (speech, yawn) + tongue | **ported** (`openMouth`); yawn in the prototype |
+| Speech synchronized with the voice | the `lipsAt` function exists, waiting for the recordings |
+| Gaze follows an object | **ported** (`gazeTo`) — Edyta looks at the blankets and at the blanket being dragged |
+| Wings: buzzing, fluttering, waving | **ported** (`wingBeat`, `WINGS`) — unused in the prototype |
+| Wind: gusts for the grass | **ported** (`gustAt`, `flutterAt`) |
+| Particles: sparkles, notes | **ported**; **new**: fireflies |
+| Motion curves (`ease`, spring) | **ported** |
 
-## 6. Kołysanka i dźwięk
+## 6. Lullaby and sound
 
-- **Tylko własna muzyka** (Pastelki Muzyka / `frontend/src/video/music`) albo jasno licencjonowana (CC0 / własna
-  licencja z umową). **Żadnych znanych melodii** — także ludowych kołysanek typu „Twinkle Twinkle” / „Ah vous
-  dirai-je”, „Brahms”, „Aaa, kotki dwa” (część jest w domenie publicznej, ale każda aranżacja może być chroniona,
-  a rozpoznawalna melodia nie pasuje do „naszej” kołysanki).
-- MVP: **2 kołysanki** po ok. 3 min (pętla bez szwu 60–90 s), 62–72 BPM, pozytywka/celesta + miękki pad, bez
-  perkusji. Melodia zaczyna się od 8 nut, które grają gwiazdy (ekran 5) — dziecko „buduje” początek kołysanki.
-- Gwiazdy: 8 pojedynczych nut z tej samej barwy co melodia (pliki `star-1…8.m4a`), w skali pentatonicznej.
-- Tło wieczoru: cichy pejzaż (świerszcze, wiatr w trawie) — własne nagranie albo synteza, bez pętli, które słychać.
-- Efekty: ziewnięcie, „mmm”, bzyczenie, szelest liści, miękkie „pyk” przy dopasowaniu kocyka.
-- Głośności (BRAND §13): muzyka ok. −21 dBFS RMS, ≤ 0,12 pod głosem, głos −18 LUFS; wszystko z limiterem; kolejne
-  liczby i ostatnie minuty kołysanki coraz ciszej, wyciszenie 20 s na końcu.
-- `expo-audio` z `microphonePermission: false`; dźwięk respektuje przełącznik wyciszenia. Kołysanka przy
-  zablokowanym ekranie — pytanie 6.
+- **Our own music only** (Pastelki Music / `frontend/src/video/music`) or clearly licensed (CC0 / a custom license
+  with a contract). **No known melodies** — including folk lullabies such as “Twinkle Twinkle” / “Ah vous
+  dirai-je”, “Brahms”, “Aaa, kotki dwa” (“Lullaby, two kittens”) (some are in the public domain, but every
+  arrangement may be protected, and a recognizable melody does not suit “our” lullaby).
+- MVP: **2 lullabies** of about 3 min (a seamless 60–90 s loop), 62–72 BPM, music box/celesta + a soft pad, no
+  percussion. The melody starts with the 8 notes played by the stars (screen 5) — the child “builds” the beginning of
+  the lullaby.
+- Stars: 8 single notes in the same timbre as the melody (files `star-1…8.m4a`), in a pentatonic scale.
+- Evening ambience: a quiet soundscape (crickets, wind in the grass) — our own recording or synthesis, no audible
+  loops.
+- Effects: yawn, “mmm”, buzzing, rustling leaves, a soft “pop” when the blanket fits.
+- Levels (BRAND §13): music about −21 dBFS RMS, ≤ 0.12 under the voice, voice −18 LUFS; everything through a limiter;
+  successive numbers and the last minutes of the lullaby get quieter and quieter, a 20 s fade-out at the end.
+- `expo-audio` with `microphonePermission: false`; sound respects the mute switch. The lullaby with a locked
+  screen — question 6.
 
-## 7. Ustawienia rodzica
+## 7. Parent settings
 
-Za bramką rodzica (ta sama co w Kolorowankach i Pasujkach: przytrzymaj 3 s, potem mnożenie zapisane słowami).
-Wejście: mały przycisk w rogu (w prototypie: trzy kropki w lewym górnym rogu).
+Behind the parental gate (the same as in Kolorowanki and Pasujki: hold for 3 s, then a multiplication written out in
+words). Entry: a small button in the corner (in the prototype: three dots in the top left corner).
 
-| Ustawienie | Wartości | Domyślnie |
+| Setting | Values | Default |
 |---|---|---|
-| Długość wieczoru | krótko (~5 min: 4 zwierzątka, 5 owieczek, kołysanka 1 min) / długo (~10 min: 6 zwierzątek, 10 owieczek, 3 min) | krótko |
-| Mój wieczór | wył. / wł. + wybór kart (kąpiel, piżama, zęby, toaleta) | wył. |
-| Kołysanka | 1 z 2 (MVP), „na zmianę” | na zmianę |
-| Język aplikacji | jak w urządzeniu / jeden z 17 | jak w urządzeniu |
-| Drugi język | wył. / jeden z 17 — „dobranoc” zwierzątek i Sowy jeszcze raz w drugim języku | wył. |
-| Blokada do rana | wył. / wł. + godzina poranna (6:00, 6:30, 7:00, 7:30) | wył. |
-| Wibracje | wł. / wył. | wł. |
-| O aplikacji, prywatność, licencje, kod źródłowy | strony tekstowe (linki zewnętrzne tylko tutaj) | — |
+| Length of the evening | short (~5 min: 4 animals, 5 sheep, 1 min lullaby) / long (~10 min: 6 animals, 10 sheep, 3 min) | short |
+| My evening | off / on + choice of cards (bath, pyjamas, teeth, toilet) | off |
+| Lullaby | 1 of 2 (MVP), “alternating” | alternating |
+| App language | as on the device / one of 17 | as on the device |
+| Second language | off / one of 17 — the animals’ and the Owl’s “goodnight” once more in the second language | off |
+| Lock until morning | off / on + morning hour (6:00, 6:30, 7:00, 7:30) | off |
+| Vibrations | on / off | on |
+| About, privacy, licenses, source code | text pages (external links only here) | — |
 
-Ruch: aplikacja respektuje systemowe „Ogranicz ruch” (słabsze życie postaci, bez cząsteczek). Ustawienia zapisane
-lokalnie (`expo-sqlite/kv-store`, jak w Kolorowankach).
+Motion: the app respects the system “Reduce Motion” (weaker character life, no particles). Settings are stored
+locally (`expo-sqlite/kv-store`, as in Kolorowanki).
 
-## 8. Prywatność i sklepy — lista kontrolna
+## 8. Privacy and stores — checklist
 
-- [ ] Zero zapytań sieciowych (sprawdzić proxy na buildzie release), wszystkie zasoby w paczce.
-- [ ] Brak SDK: reklam, analityki (także expo-observe, PostHog, `PerformanceObserver` do analityki), crash
-      reportingu (Sentry, Bugsnag, Firebase), atrybucji, RevenueCat, IAP.
-- [ ] Brak uprawnień: mikrofon (`expo-audio` `microphonePermission: false`), lokalizacja, aparat, zdjęcia,
-      powiadomienia. Android: `blockedPermissions` w `app.json` (już jest, także `VIBRATE` — haptyka na Androidzie
-      idzie przez `performAndroidHapticsAsync`, które go nie potrzebuje) i `AD_ID`.
-- [ ] iOS Privacy Manifest: `NSPrivacyTracking: false`, brak zbieranych danych, tylko powody API wymagane przez
-      biblioteki (UserDefaults CA92.1 — sprawdzić raport po buildzie).
-- [ ] App Store: kategoria **Kids, przedział 5 lat i mniej** (pytanie 7), App Privacy „Data Not Collected”, polityka
-      prywatności pod URL (strona aplikacji), bramka rodzica przed każdym linkiem i ustawieniami.
-- [ ] Google Play: program **Families**, grupy wiekowe „do 5 lat” (+ ew. 6–8), Data safety „brak zbierania i
-      udostępniania”, IARC, zgodność z polityką Families (brak niezatwierdzonych SDK).
-- [ ] Nowe konto Google Play wymaga weryfikacji i 12 testerów × 14 dni (zob. `docs/GOOGLE_PLAY_TESTERS.md`) — do
-      zaplanowania wcześniej.
-- [ ] Opisy w sklepach wg BRAND §3: spokojnie, konkretnie (wolno „za darmo” / „bez zakupów”, Bob 2026-12-09), ostatnia
-      linijka = link do kodu (publiczne repo MIT). Dane kontaktowe do App Review tylko w App Store Connect, nigdy w
-      `store.config.json`.
-- [ ] Głosy syntezowane — powiedzieć o tym w opisie (BRAND §3), AI pomaga, człowiek zatwierdza.
-- [ ] Dostępność: VoiceOver etykiety na przyciskach (są w prototypie), cele ≥ 2 cm, nic tylko kolorem albo tylko
-      dźwiękiem.
-- [ ] Lista z `studio/docs/RELEASE_CHECKLIST.md` i `STORE_REVIEW_LESSONS.md` przed pierwszym buildem.
+- [ ] Zero network requests (check with a proxy on the release build), all assets in the bundle.
+- [ ] No SDKs for: ads, analytics (including expo-observe, PostHog, `PerformanceObserver` for analytics), crash
+      reporting (Sentry, Bugsnag, Firebase), attribution, RevenueCat, IAP.
+- [ ] No permissions: microphone (`expo-audio` `microphonePermission: false`), location, camera, photos,
+      notifications. Android: `blockedPermissions` in `app.json` (already there, including `VIBRATE` — haptics on
+      Android go through `performAndroidHapticsAsync`, which does not need it) and `AD_ID`.
+- [ ] iOS Privacy Manifest: `NSPrivacyTracking: false`, no collected data, only the API reasons required by the
+      libraries (UserDefaults CA92.1 — check the report after the build).
+- [ ] App Store: category **Kids, age band 5 and under** (question 7), App Privacy “Data Not Collected”, privacy
+      policy at a URL (the app’s site), a parental gate before every link and the settings.
+- [ ] Google Play: the **Families** program, age groups “up to 5” (+ possibly 6–8), Data safety “no collection and
+      sharing”, IARC, compliance with the Families policy (no unapproved SDKs).
+- [ ] A new Google Play account requires verification and 12 testers × 14 days (see `docs/GOOGLE_PLAY_TESTERS.md`) —
+      to be planned early.
+- [ ] Store descriptions per BRAND §3: calm, concrete (“free” / “no purchases” are allowed, Bob 2026-12-09), the last
+      line = a link to the code (public MIT repo). Contact details for App Review only in App Store Connect, never
+      in `store.config.json`.
+- [ ] Synthesized voices — say so in the description (BRAND §3), AI helps, a human approves.
+- [ ] Accessibility: VoiceOver labels on buttons (present in the prototype), targets ≥ 2 cm, nothing conveyed by color
+      alone or sound alone.
+- [ ] The lists from `studio/docs/RELEASE_CHECKLIST.md` and `STORE_REVIEW_LESSONS.md` before the first build.
 
-## 9. MVP i później
+## 9. MVP and later
 
-**MVP (wersja 1.0):** ekrany 0–6, zwierzątka: Edyta, jeżyk, pszczółki, wiewiórka, Pan Sowa (5; „długo” = te same
-z dłuższymi czynnościami, albo czekamy na 6. zwierzątko — pytanie 4), Mój wieczór, 2 kołysanki, ustawienia z §7,
-17 języków (głosy), blokada do rana.
+**MVP (version 1.0):** screens 0–6, animals: Edyta, hedgehog, bees, squirrel, Mr Owl (5; “long” = the same ones
+with longer activities, or we wait for a 6th animal — question 4), My evening, 2 lullabies, the settings from §7,
+17 languages (voices), lock until morning.
 
-**Później:**
-- zwierzątka sezonowe: zimą bałwanek / gile z odcinków zimowych, jesienią jeż szykujący liście, wiosną ptaszki
-  w gnieździe, latem świetliki i żabka; bażant Bob jako gość;
-- więcej kołysanek i pejzaży (deszcz, morze), wybór przez dziecko spośród 2 obrazków;
-- więcej kolorów kocyka (zielony, fioletowy) i wzory (kropki, gwiazdki);
-- „podróż” przez pory roku (scenografia zmienia się z kalendarzem urządzenia, offline);
-- widżet / skrót „Dobranoc” dla rodzica; tryb „tylko kołysanka”;
-- iPad: większe sceny z kilkoma zwierzątkami naraz; wersja na Androida po zweryfikowaniu konta.
+**Later:**
+- seasonal animals: in winter a snowman / bullfinches from the winter episodes, in autumn a hedgehog gathering leaves,
+  in spring birds in a nest, in summer fireflies and a little frog; Bob the pheasant as a guest;
+- more lullabies and soundscapes (rain, sea), chosen by the child from 2 pictures;
+- more blanket colors (green, purple) and patterns (dots, stars);
+- a “journey” through the seasons (the scenery changes with the device’s calendar, offline);
+- a “Goodnight” widget / shortcut for the parent; a “lullaby only” mode;
+- iPad: larger scenes with several animals at once; an Android version after the account is verified.
 
-## 10. Silnik animacji
+## 10. Animation engine
 
-Port silnika z filmów (`pastelki/frontend/src/video`) do `src/engine/` — szczegóły w README i komentarzach plików:
+A port of the engine from the videos (`pastelki/frontend/src/video`) into `src/engine/` — details in the README and in
+the file comments:
 
 - `seeded.ts`, `ease.ts` — 1:1;
 - `face.ts` — 1:1 (+ `sleepArc`);
-- `life.ts` — `Parts`, `Pose`, `blinkAt`, `lifeIdle`, `gustAt`, `flutterAt`, `WINGS` (bez osi czasu: „bezruch” podaje
-  scena);
-- `particles.ts` + `ParticleLayer.tsx` — model emiterów i cząsteczek z kanału (`sparkles`, `notes`) + `fireflies`,
-  `motes`; rysowane jako miękkie krążki (kształty iskierki/nutki z kanału jeszcze nie);
-- `rig.ts` + `Character.tsx` — rysowanie obrazka z biblioteki z częściami `pk-*` w Skii (zamiast DOM-owego SVG
-  z kanału): `partTransform`, `wingBeat`, `eyeShift`, łuki oczu, otwierane usta;
-- `tools/art/rig.mjs` — SVG z biblioteki → rig (TypeScript);
-- `acting.ts` (2026-12-08) — gra postaci według `LAYER_ANIMS` z kanału: przejście `walk` (nogi), `hop` (bez nóg)
-  albo lot (skrzydła) przy wejściu i wyjściu, radosny podskok, ciekawskie przechylenie głowy, „hmm” (myślenie),
-  ziewnięcie z głową w tył, powolne powieki, opadająca głowa i wolny oddech we śnie. Zasady: wyprzedzenie, podążanie
-  i łagodne zgniecenie/rozciągnięcie (najwyżej 7 %), sprężyny mocno tłumione. Obrazek bez części rusza się cały.
-  `life.ts` dostał przesuwanie ciężaru ciała, głowę za spojrzeniem, leniwy ogon, poruszenie skrzydeł i oddech we śnie.
-  Rysunek się nie zmienia: ruszają się tylko transformacje i części `pk-*`.
-- `lids.ts` (2026-12-08, Bob: „mrugnięcie nie może zgniatać oka”) — prawdziwe powieki: płaski kształt w kolorze
-  twarzy/futra (ostatni wypełniony kształt pod środkiem oka), przycięty do kształtu oka (clip Skii), z zaokrągloną
-  dolną krawędzią i linią ink na niej; zamknięte oko to miękki łuk ‿. Mrugnięcie wolne (0,13 s w dół, 0,2 s w górę),
-  senne powieki opadają i drżą, ziewanie zaciska oczy powiekami.
-- Nowe części (dodaje je agent biblioteki, konwerter i silnik już je obsługują): `pk-ear-l`/`pk-ear-r` (uszy drgają,
-  stawiają się przy uwadze, opadają przy senności i podskakują z opóźnieniem), `pk-beak-top`/`pk-beak-bottom` albo
-  `pk-beak` (dziób otwiera się na zawiasie u nasady przy mówieniu i ziewaniu), `pk-arm-l-tip`/`pk-arm-r-tip` (końce
-  skrzydeł w grupie skrzydła, idą za uderzeniem z opóźnieniem). Pan Sowa leci seriami trzech uderzeń skrzydeł
-  i szybuje; ciało buja się przeciwnie do skrzydeł.
+- `life.ts` — `Parts`, `Pose`, `blinkAt`, `lifeIdle`, `gustAt`, `flutterAt`, `WINGS` (no timeline: the scene supplies
+  the “rest”);
+- `particles.ts` + `ParticleLayer.tsx` — the channel’s emitter and particle model (`sparkles`, `notes`) + `fireflies`,
+  `motes`; drawn as soft discs (the channel’s sparkle/note shapes not yet);
+- `rig.ts` + `Character.tsx` — drawing a library image with `pk-*` parts in Skia (instead of the channel’s DOM SVG):
+  `partTransform`, `wingBeat`, `eyeShift`, eye arcs, opening mouths;
+- `tools/art/rig.mjs` — library SVG → rig (TypeScript);
+- `acting.ts` (2026-12-08) — character acting per the channel’s `LAYER_ANIMS`: a `walk` transition (legs), `hop` (no
+  legs) or flight (wings) on entry and exit, a joyful bounce, a curious head tilt, “hmm” (thinking), a yawn with the
+  head tilted back, slow eyelids, a drooping head and slow breathing in sleep. Principles: anticipation, follow-through
+  and gentle squash/stretch (at most 7%), heavily damped springs. An image without parts moves as a whole.
+  `life.ts` gained body weight shifts, the head following the gaze, a lazy tail, a wing flutter and breathing in
+  sleep. The drawing does not change: only transforms and the `pk-*` parts move.
+- `lids.ts` (2026-12-08, Bob: “a blink must not squash the eye”) — real eyelids: a flat shape in the face/fur color
+  (the last filled shape under the center of the eye), clipped to the eye shape (Skia clip), with a rounded
+  lower edge and an ink line on it; a closed eye is a soft arc ‿. The blink is slow (0.13 s down, 0.2 s up),
+  sleepy lids droop and tremble, a yawn squeezes the eyes shut with the lids.
+- New parts (added by the library agent, the converter and engine already support them): `pk-ear-l`/`pk-ear-r` (ears
+  twitch, perk up with attention, droop when sleepy and bounce with a delay), `pk-beak-top`/`pk-beak-bottom` or
+  `pk-beak` (the beak opens on a hinge at the base when speaking and yawning), `pk-arm-l-tip`/`pk-arm-r-tip` (wing
+  tips inside the wing group, following the beat with a delay). Mr Owl flies in bursts of three wing beats
+  and glides; the body sways opposite to the wings.
 
-Nie przeniesione (niepotrzebne w aplikacji albo na później): oś czasu, kamera i przejścia, nakładki tekstowe, montaż,
-eksport wideo; spirale „dizzy” są w `face.ts`, ale bez rysowania.
+Not ported (not needed in the app, or for later): the timeline, camera and transitions, text overlays, editing,
+video export; the “dizzy” spirals are in `face.ts` but not drawn.
 
-## 11. Pytania do Boba
+## 11. Questions for Bob
 
-1. **Teksty pl/en z §3** — ton, długość, czy Sowa mówi „Uuu-hu!” (en „Hoo-hoo!”)? Czy „Siusiu — gotowe” jest OK,
-   czy wolisz „Toaleta — gotowe”?
-2. **Fakty z §2a** do potwierdzenia, zwłaszcza rama „sowy czuwają nad lasem” (bajkowo) i pszczoły „przytulone do
-   siebie”.
-3. **Głosy jeżyka i wiewiórki** — który głos z potoku? Edyta i Sowa jak na kanale?
-4. **Szóste zwierzątko** dla wersji „długo” — propozycje: bażant Bob (gość, „Ja się wcale nie kładę spać! …ziew”),
-   żabka, mysz polna. Czy na start wystarczy 5?
-5. **Owieczki do liczenia** — stado Edyty (`sheep`, mniejsze) czy jagnięta (`lamb`)?
-6. **Kołysanka przy zablokowanym ekranie** — grać dalej w tle (tryb audio w tle, trzeba to uzasadnić w review) czy
-   trzymać ekran włączony i bardzo przyciemniony do końca kołysanki?
-7. **Kategoria Kids** — przedział „5 lat i mniej” (2–6 wypada na granicy), czy „6–8”?
-8. **Blokada do rana** — odblokowanie tylko bramką rodzica czy też automatycznie o godzinie porannej?
-9. **Ikona i nazwa w sklepie** — „Dobranoc, zwierzątka” w pl; nazwa w en („Goodnight, Animals”?) i w innych
-   językach tłumaczona czy wspólna? Ikona: Edyta pod kocykiem z księżycem?
-10. **Strona aplikacji i polityka prywatności** — jak przy Kolorowankach (osobne repo `tobob/dobranoc-site` na GitHub
+1. **The pl/en texts from §3** — tone, length, should the Owl say “Uuu-hu!” (en “Hoo-hoo!”)? Is “Siusiu — gotowe”
+   (“Potty — done”) OK, or do you prefer “Toaleta — gotowe” (“Toilet — done”)?
+2. **The facts from §2a** to be confirmed, especially the “owls watch over the forest” frame (fairy-tale) and bees
+   “snuggled up together”.
+3. **The hedgehog’s and squirrel’s voices** — which voice from the pipeline? Edyta and the Owl as on the channel?
+4. **A sixth animal** for the “long” version — proposals: Bob the pheasant (a guest, “I’m not going to sleep at all!
+   …yawn”), a little frog, a field mouse. Is 5 enough to start?
+5. **Sheep for counting** — Edyta’s flock (`sheep`, smaller) or lambs (`lamb`)?
+6. **The lullaby with a locked screen** — keep playing in the background (background audio mode, which has to be
+   justified in review) or keep the screen on and heavily dimmed until the end of the lullaby?
+7. **The Kids category** — the band “5 and under” (2–6 falls on the border), or “6–8”?
+8. **Lock until morning** — unlock only through the parental gate, or also automatically at the morning hour?
+9. **Icon and store name** — “Dobranoc, zwierzątka” in pl; the name in en (“Goodnight, Animals”?) and in other
+   languages translated or shared? Icon: Edyta under the blanket with the moon?
+10. **The app’s site and privacy policy** — as with Kolorowanki (a separate repo `tobob/dobranoc-site` on GitHub
     Pages)?
-11. **Kocyk w bibliotece** — czy rysunek kocyka z prototypu ma pójść do kolejki biblioteki (z wersjami kolorów)?
-12. **Nastrój a BRAND** — miękkie gradienty, rozmycia i brak obrysów w tle łamią BRAND §9 (ilustracje bez gradientów
-    i rozmyć). Czy to wyjątek tylko dla tej aplikacji (otoczenie i UI), a postaci zostają jak na kanale? I czy
-    zostawić kilka cichych iskierek przy otuleniu kocykiem, czy tylko poświata?
+11. **The blanket in the library** — should the blanket drawing from the prototype go to the library queue (with
+    color versions)?
+12. **Mood vs BRAND** — soft gradients, blur and no outlines in the background break BRAND §9 (illustrations without
+    gradients and blur). Is this an exception only for this app (surroundings and UI), with the characters staying as
+    on the channel? And should we keep a few quiet sparkles when tucking in with the blanket, or only the glow?

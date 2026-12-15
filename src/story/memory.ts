@@ -1,8 +1,8 @@
 /**
  * What the app remembers, on this device only (expo-sqlite/kv-store; no network, no ids, no analytics):
- *   - which animals and variants the child has met (so Pan Sowa offers new ones, and the valley shows them asleep);
+ *   - which animals and variants the child has met (so Mr Owl offers new ones, and the valley shows them asleep);
  *   - the last land and the last ending (variety);
- *   - tonight's animals, facts and skills, for the grown-ups' "Czego dziś się dowiedzieliśmy";
+ *   - tonight's animals, facts and skills, for the grown-ups' "Czego dziś się dowiedzieliśmy" ("What we learned today");
  *   - the grown-ups' settings (evening length, tilt, the app's language).
  * A reset in the grown-ups' area wipes it all and puts the language back on automatic (the other settings stay).
  */

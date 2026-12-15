@@ -241,7 +241,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-DAY-02 | 7 evenings in a row | — | variety: lands rotate, endings alternate, animals mostly new | H (7 launches) or U | ✅ H `days-7` (endings alternate 7/7, 11 different animals in 14, every first offer has another land) |
 | E2E-MEM-07 | corrupted store | write garbage to `dobranoc.memory.v1` | app starts fresh, no crash | H (sqlite write before launch) | ✅ H `mem-corrupt` (garbage, null, array, number, wrong types; fixed: `settings: null` crashed at launch → memory.ts saneMemory 2026-12-10) |
 
-## 10. Dolina Snów (valley) — E2E-VALLEY
+## 10. Dolina Snów (Valley of Dreams) — E2E-VALLEY
 
 | ID | Precondition | Steps | Expected | Auto | Status |
 |---|---|---|---|---|---|

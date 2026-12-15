@@ -16,7 +16,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 ### Fixed
 
 - An app left open overnight on the dimmed goodnight sky starts tonight's evening at sunset when it comes back the next day (after 6:00), instead of staying on yesterday's dark screen. Within the same evening it still carries on where it was.
-- Polish wake hint: "Dotknij Pana Sowy, żeby go obudzić" (was "Pana Sowę").
+- Polish wake hint: "Dotknij Pana Sowy, żeby go obudzić" ("Tap Mr Owl to wake him up"; was the ungrammatical "Pana Sowę").
 - A long session no longer grows in memory: every card, light and stroke area of every story stayed in memory with its stage (a gesture callback held by native code), about 14 MB more after each evening; now the memory stays flat over 8 evenings in a row.
 - Story fixes from the frame review: the seahorse peeks out from behind its stone (the text said grass); the whale's stories light glowing jellyfish under water instead of stars, and the goodnight light of every sea story is a jellyfish; the octopus's colour choice now dyes its cloud duvet pink or blue; the bees fly into their own hive on the stage instead of a second hive in the tray; the arctic fox's three snowflakes land on its tail.
 - The sheep count fits the evening again: the flock is sized from measured times (a lamb takes about 15 s at a child's pace, not 9 s), so a short evening with the sheep lasts about 7 minutes instead of hitting the 9-lamb cap.
@@ -38,7 +38,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Facts: the bees' night-rest line (no source yet) is replaced by the queen fact; Bob's tail fact now has a source and says a mummy pheasant's tail is shorter.
 - Sea animals get homes that fit under water (a stone, a shell, sea grass) instead of a wave picture.
 - Release 1.0 is a small polished set: 17 animals with 1–2 variants each (`content/release-1.0.json`, `docs/RELEASE-1.0.md`). Release builds play only those, and animals still drawn with a stand-in picture never ship.
-- Dolina Snów is offered only at the start of an evening, never after the first animal or the ending.
+- Dolina Snów (Valley of Dreams) is offered only at the start of an evening, never after the first animal or the ending.
 - "Who is hiding?" hides first and asks after, so the answer is never on the stage during the question.
 - Polish: no second copy of the animal as its "home" picture (cat, snail, snowman, kangaroo), the cat gets a blanket instead of a pillow, Bob's blanket takes the colour of the chosen feather, the whale no longer claims the sperm whale's upright sleep, the squirrel's nest is no longer shown next to the question about it, the fireflies sort into sun and moon baskets.
 - Drawing moved to React Native Skia 3 (`react-native-skia` 3.14, Graphite on Metal/Vulkan). Android now needs API 26+ with Vulkan 1.1.

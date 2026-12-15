@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Google Play graphics from the app icon family (tools/brand/brand.mjs, applied candidate C "Sowa na księżycu"):
+ * Google Play graphics from the app icon family (tools/brand/brand.mjs, applied candidate C "Owl on the Moon"):
  *   store/play/graphics/icon-512.png         512×512, opaque (from assets/images/icon.png)
  *   store/play/graphics/feature-graphic.png  1024×500, opaque, no text: the icon's night sky + the sleeping owl
  *                                            on the moon (the splash mark), stars spread over the wide format
