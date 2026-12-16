@@ -10,8 +10,8 @@ import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import { useAppInsets } from '@/components/insets';
 import { withTiming } from '@/engine/anim';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music, wakeAudio } from '@/audio';
 import { ACCENTS, INK } from '@/constants/ui';
@@ -67,7 +67,7 @@ export interface DevStart {
 
 export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) {
   const t = useT();
-  const insets = useSafeAreaInsets();
+  const insets = useAppInsets();
   const [ev, setEv] = useState<Evening>(() => {
     let e = startEvening(eveningDate(), getMemory());
     if (dev?.animals) e = { ...e, total: dev.animals };

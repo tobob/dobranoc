@@ -10,8 +10,8 @@ import { Canvas, Group } from 'react-native-skia';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { type SharedValue } from 'react-native-reanimated';
+import { useAppInsets } from '@/components/insets';
 import { withTiming } from '@/engine/anim';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sfx } from '@/audio';
 import { homeBox } from '@/art/anchors';
@@ -73,7 +73,7 @@ export const SLEEP_BEAT = { base: 25, late: 10, twinkle: 7 } as const;
 export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, sleepBeat, onFinished, children }: Props) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  const insets = useAppInsets();
   const L = useMemo(() => stageLayout(width, height, insets), [width, height, insets]);
   // the animal walks (hops, flies) in from off screen, head first
   const offL = L.animal.x + L.animal.size * 0.7;

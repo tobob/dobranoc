@@ -2,7 +2,7 @@
 /**
  * App Store screenshots (store/screenshots/<locale>/<device>/NN-<id>.jpg), in two steps:
  *
- *   node tools/store/screenshots.mjs capture --device iphone|ipad --lang pl|en [scene…]
+ *   node tools/store/screenshots.mjs capture --device iphone|ipad|duo --lang pl|en [scene…]
  *       boots ONE simulator of ours (iPhone 17 Pro Max 1320×2868 or iPad Pro 13" 2064×2752), launches the DEV app
  *       with launch arguments (no taps: the DEV autoplay plays, src/app/index.tsx), and takes a `simctl io screenshot`
  *       every few seconds into tools/store/.out/<device>-<lang>/<scene>/NNN.png. No `-dobranocE2E`: the probe would
@@ -47,10 +47,15 @@ const [MODE, ...SCENES] = argv;
 const DEVICES = {
   iphone: { name: 'Dobranoc Store iPhone', type: 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max', w: 1320, h: 2868, dir: 'iphone-6.9' },
   ipad: { name: 'Dobranoc Store iPad', type: 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB', w: 2064, h: 2752, dir: 'ipad-13' },
+  // iPhone Duo, folded (the outer display, 1398x2034, one of the sizes App Store Connect takes for APP_IPHONE_DUO).
+  // simctl cannot unfold the simulator (Device Hub can), so the frames are from the outer display; the composer
+  // (studio/tools/store-shots) puts them on the Duo canvases. Needs the iOS 27.2 runtime for iPhone Duo.
+  duo: { name: 'Dobranoc Store Duo', type: 'com.apple.CoreSimulator.SimDeviceType.iPhone-Duo', w: 1398, h: 2034, dir: 'iphone-duo', display: 'primary' },
 };
 const LOCALE = { pl: 'pl', en: 'en-US' };
 const D = DEVICES[DEVICE];
-if (!D) throw new Error(`--device iphone|ipad (got ${DEVICE})`);
+if (!D) throw new Error(`--device iphone|ipad|duo (got ${DEVICE})`);
+const DISP = D.display ? [`--display=${D.display}`] : [];
 
 /** scenes: launch arguments, when to start shooting (s), how many frames, seconds between them */
 const SCENES_ALL = {
@@ -141,7 +146,7 @@ async function capture() {
     const probe = join(OUT, 'warm.png');
     for (let i = 0; i < 40; i++) {
       await sleep(5000);
-      sh('xcrun', ['simctl', 'io', udid, 'screenshot', probe]);
+      sh('xcrun', ['simctl', 'io', udid, 'screenshot', ...DISP, probe]);
       const mean = Number(sh('magick', [probe, '-colorspace', 'Gray', '-format', '%[fx:mean]', 'info:']));
       if (mean > 0.15) break;
     }
@@ -169,7 +174,7 @@ async function capture() {
       for (let i = 0; i < s.n; i++) {
         const at = t0 + (s.from + i * s.every) * 1000;
         if (Date.now() < at) await sleep(at - Date.now());
-        sh('xcrun', ['simctl', 'io', udid, 'screenshot', '--mask=ignored', join(dir, `${String(i + 1).padStart(3, '0')}.png`)]);
+        sh('xcrun', ['simctl', 'io', udid, 'screenshot', ...DISP, '--mask=ignored', join(dir, `${String(i + 1).padStart(3, '0')}.png`)]);
       }
       // a contact sheet to pick from
       const frames = readdirSync(dir).filter((f) => f.endsWith('.png')).sort();

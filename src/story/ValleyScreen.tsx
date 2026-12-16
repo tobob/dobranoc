@@ -9,8 +9,8 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useFrameCallback, useSharedValue, type SharedValue } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAppInsets } from '@/components/insets';
 import { CREAM, FONT, INK, RADIUS } from '@/constants/ui';
 import { mix, rgba } from '@/feel/color';
 import { useLang, useT } from '@/i18n';
@@ -84,7 +84,7 @@ function Land({ region, width, clock, met }: { region: Region; width: number; cl
 export function ValleyScreen() {
   const t = useT();
   const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  const insets = useAppInsets();
   const mem = useMemory();
   const clock = useSharedValue(0);
   const t0 = useSharedValue(-1);

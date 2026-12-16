@@ -55,7 +55,7 @@ export function stageLayout(W: number, H: number, insets: Insets): StageLayout {
     tray = { x: insets.left + 12, y: H - bottomGap - trayH, w: W - insets.left - insets.right - 24, h: trayH };
     const feet = tray.y - 14;
     const size = Math.min(W * 0.66, (feet - bubbleTop - bubbleH - 8) / 0.92, 520);
-    animal = { x: W / 2, feet, size };
+    animal = { x: insets.left + (W - insets.left - insets.right) / 2, feet, size };
   } else {
     const trayW = Math.min(W * 0.48, 3 * cell + 2 * gap + 32);
     tray = { x: W - insets.right - 16 - trayW, y: bubbleTop + bubbleH + 4, w: trayW, h: H - bottomGap - (bubbleTop + bubbleH + 4) };

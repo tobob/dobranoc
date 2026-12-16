@@ -16,8 +16,8 @@ import { Canvas, Group, RadialGradient, Rect, vec } from 'react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { useAppInsets } from '@/components/insets';
 import { withDelay, withTiming } from '@/engine/anim';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music, sfx } from '@/audio';
 import { INK } from '@/constants/ui';
@@ -49,7 +49,7 @@ const fall = () => sfx('shooting-star');
 export function Goodnight({ clock, night, palette, onDim, children }: { clock: SharedValue<number>; night: SharedValue<number>; palette: MeadowPalette; onDim?: () => void; children?: React.ReactNode }) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  const insets = useAppInsets();
   const ctl = useAnimalCtl();
   const verbs = useMemo(() => animalVerbs(ctl, clock), [ctl, clock]);
   const speech = useSpeech(lang, (w, s) => (w === 'owl' ? verbs.talk(s) : undefined));

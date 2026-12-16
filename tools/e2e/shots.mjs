@@ -23,6 +23,8 @@
  *     --lag 30                              seconds to keep recording after the end (simctl's encoder runs behind on a busy Mac)
  *     --keep-video                          keep run.mp4 next to the frames (big: ~0.5 GB a story; needed for `resheet`)
  *     --keep                                leave the simulator booted at the end
+ *     --display primary                     which screen to record on a multi-display simulator (iPhone Duo: primary =
+ *                                           the outer display, folded; simctl cannot unfold it, Device Hub can)
  *
  * Output: tools/e2e/.out/shots/<tag>/<run>/NNN.png (+ probe.log) and tools/e2e/.out/shots/<tag>/<run>.sheet.jpg
  * (ImageMagick `montage`). Only one simulator of ours at a time; it is shut down at the end unless --keep.
@@ -60,6 +62,8 @@ const KEEP = flag('--keep');
 const LANDSCAPE = flag('--landscape');
 const LAG = Number(opt('--lag', 30));
 const KEEP_VIDEO = flag('--keep-video');
+const DISPLAY = opt('--display', undefined);
+const DISP = DISPLAY ? [`--display=${DISPLAY}`] : [];
 const [MODE = 'var', ...FILTERS] = argv;
 const OUT = join(ROOT, 'tools/e2e/.out/shots', TAG ?? ((NAME.replace(/^Dobranoc Shots ?/, '').toLowerCase().replace(/\W+/g, '-') || 'iphone') + (LANDSCAPE ? '-landscape' : '')));
 
@@ -263,7 +267,7 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
   // the screen is recorded as a video and cut into frames afterwards: a screenshot every 2.5 s cannot keep up on a
   // busy Mac (each `simctl io screenshot` takes seconds), a recording keeps the real timing
   const video = join(dir, 'run.mp4');
-  const rec = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video], { stdio: 'ignore' });
+  const rec = spawn('xcrun', ['simctl', 'io', udid, 'recordVideo', ...DISP, '--codec=h264', '--force', video], { stdio: 'ignore' });
   await sleep(500);
   const recAt = Date.now();
   const all = launch({ ...args, dobranocRun: run });
@@ -283,7 +287,7 @@ async function shoot(id, args, { done, timeout = 360, tail = 2 } = {}) {
   // a real screenshot of the end, as the sheet's last tile: the recording can stall on a busy Mac (the last frames
   // repeat), and this shows what the screen really was
   try {
-    sh('xcrun', ['simctl', 'io', udid, 'screenshot', join(dir, 'zz-end.png')]);
+    sh('xcrun', ['simctl', 'io', udid, 'screenshot', ...DISP, join(dir, 'zz-end.png')]);
     sh('magick', [join(dir, 'zz-end.png'), '-resize', LANDSCAPE ? '900x' : 'x900', join(dir, 'zz-end.png')]);
   } catch {
     // no screenshot

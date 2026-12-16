@@ -8,8 +8,8 @@ import { Canvas } from 'react-native-skia';
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { useAppInsets } from '@/components/insets';
 import { withDelay, withRepeat, withSequence, withTiming } from '@/engine/anim';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { music } from '@/audio';
 import { FONT, NIGHT, TOUCH_2CM } from '@/constants/ui';
@@ -37,7 +37,7 @@ function sowaLayout(W: number, H: number, ins: Insets, n: number) {
     const size = Math.min(W * 0.4, H * 0.21);
     const feet = ins.top + 170 + size;
     const tray = { x: 16 + ins.left, y: feet + 28, w: W - 32 - ins.left - ins.right, h: H - ins.bottom - 40 - (feet + 28) };
-    return { wide, owl: { x: W / 2, feet, size }, tray, horizon: feet - size * 0.3, ground: feet - size * 0.08 };
+    return { wide, owl: { x: ins.left + (W - ins.left - ins.right) / 2, feet, size }, tray, horizon: feet - size * 0.3, ground: feet - size * 0.08 };
   }
   const size = Math.min(H * 0.5, W * 0.26);
   const feet = H - ins.bottom - H * 0.12;
@@ -68,7 +68,7 @@ export function SowaScene({ mode, options, by, first, clock, ambient, night, pal
   const lang = useLang();
   const t = useT();
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  const insets = useAppInsets();
   const S = useMemo(() => sowaLayout(width, height, insets, options.length), [width, height, insets, options.length]);
   const cards = grid(options.length, S.tray, Math.max(TOUCH_2CM + 20, Math.min(200, S.tray.h / 2 - 30)), 40);
   const ctl = useAnimalCtl();

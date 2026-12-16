@@ -70,7 +70,7 @@ export default function GrownUps() {
   const hasVoices = Object.keys(VOICES[lang] ?? {}).length > 0;
 
   return (
-    <SafeAreaView style={styles.root} testID="grownups-screen">
+    <SafeAreaView style={styles.root} testID="grownups-screen" cornerAdaptation="vertical">
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('grownups.back')} testID="grownups-close" style={styles.back}>
         <AppText style={styles.backText}>‹ {t('grownups.back')}</AppText>
       </Pressable>

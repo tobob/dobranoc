@@ -6,6 +6,7 @@ import { Canvas } from 'react-native-skia';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, type SharedValue } from 'react-native-reanimated';
 
+import { useAppInsets } from '@/components/insets';
 import { FONT, INK, RADIUS } from '@/constants/ui';
 
 import { Picture } from '../art/Picture';
@@ -15,10 +16,12 @@ import type { Speech } from '../voice';
 const AV = 46;
 
 export function Bubble({ speech, top, clock, maxWidth }: { speech: Speech; top: number; clock: SharedValue<number>; maxWidth: number }) {
+  // centred in the room between the side insets (the iPhone Duo's status-bar rail sits on one side)
+  const ins = useAppInsets();
   const s = speech.said;
   if (!s) return null;
   return (
-    <Animated.View key={s.n} entering={FadeIn.duration(350)} exiting={FadeOut.duration(350)} pointerEvents="none" style={[styles.wrap, { top }]}>
+    <Animated.View key={s.n} entering={FadeIn.duration(350)} exiting={FadeOut.duration(350)} pointerEvents="none" style={[styles.wrap, { top, left: 16 + ins.left, right: 16 + ins.right }]}>
       <View style={[styles.bubble, { maxWidth }]}>
         <View style={styles.avatar}>
           <Canvas style={styles.avatarCanvas}>
