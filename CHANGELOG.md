@@ -9,6 +9,9 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 ### Added
 - Grown-ups' area: a tip that a parent can pick a language other than the phone's, so the child slowly gets to know new words at bedtime (Bob, r43).
 
+### Fixed
+- On the iPhone Duo Mr Owl, the animals and the speech bubbles are centred in the free space next to the side status bar, and the corner buttons stay clear of the rounded corners and of the window controls when the app runs in a resizable window on iPad.
+
 ## [1.0.3] - 2026-12-16
 
 ### Added
