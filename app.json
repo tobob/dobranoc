@@ -19,7 +19,13 @@
         "CFBundleAllowMixedLocalizations": true,
         "CFBundleLocalizations": [
           "pl",
-          "en"
+          "en",
+          "de",
+          "es",
+          "fr",
+          "it",
+          "pt",
+          "nl"
         ]
       },
       "supportsTablet": true,
@@ -109,11 +115,23 @@
           "supportedLocales": {
             "ios": [
               "pl",
-              "en"
+              "en",
+              "de",
+              "es",
+              "fr",
+              "it",
+              "pt",
+              "nl"
             ],
             "android": [
               "pl",
-              "en"
+              "en",
+              "de",
+              "es",
+              "fr",
+              "it",
+              "pt",
+              "nl"
             ]
           }
         }

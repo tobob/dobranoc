@@ -3,7 +3,13 @@
   "region": "farm",
   "name": {
     "pl": "Konik",
-    "en": "Horse"
+    "en": "Horse",
+    "de": "Pferdchen",
+    "fr": "Petit cheval",
+    "it": "Cavallino",
+    "es": "Caballito",
+    "pt": "Cavalinho",
+    "nl": "Paardje"
   },
   "art": {
     "library": "horse",
@@ -28,6 +34,12 @@
       "id": "horse.fact.stand",
       "pl": "Konie potrafią drzemać na stojąco.",
       "en": "Horses can doze standing up.",
+      "de": "Pferde können im Stehen dösen.",
+      "fr": "Les chevaux peuvent somnoler debout.",
+      "it": "I cavalli possono sonnecchiare in piedi.",
+      "es": "Los caballos pueden dormitar de pie.",
+      "pt": "Os cavalos conseguem cochilar em pé.",
+      "nl": "Paarden kunnen staand een dutje doen.",
       "source": "https://en.wikipedia.org/wiki/Horse",
       "check": "pewne (cytat: 'sleep both standing up and lying down')"
     },
@@ -35,6 +47,12 @@
       "id": "horse.fact.lie",
       "pl": "Do głębokiego snu koń musi się położyć.",
       "en": "For deep sleep a horse has to lie down.",
+      "de": "Für den Tiefschlaf muss sich ein Pferd hinlegen.",
+      "fr": "Pour dormir profondément, un cheval doit se coucher.",
+      "it": "Per dormire profondamente il cavallo deve sdraiarsi.",
+      "es": "Para dormir profundamente, el caballo tiene que acostarse.",
+      "pt": "Para dormir bem fundo, o cavalo precisa se deitar.",
+      "nl": "Voor een diepe slaap moet een paard gaan liggen.",
       "source": "https://en.wikipedia.org/wiki/Horse",
       "check": "pewne (cytat: 'must lie down to reach REM sleep')"
     }
@@ -44,7 +62,13 @@
       "id": "doze",
       "title": {
         "pl": "Drzemka na stojąco",
-        "en": "A standing nap"
+        "en": "A standing nap",
+        "de": "Ein Nickerchen im Stehen",
+        "fr": "La sieste debout",
+        "it": "Un pisolino in piedi",
+        "es": "Una siesta de pie",
+        "pt": "Um cochilo em pé",
+        "nl": "Een dutje op vier benen"
       },
       "age": "2+",
       "steps": [
@@ -55,7 +79,13 @@
               "id": "horse.doze.1",
               "who": "horse",
               "pl": "Prr… Zdrzemnę się chwilę.",
-              "en": "Brrr… I'll doze for a bit."
+              "en": "Brrr… I'll doze for a bit.",
+              "de": "Prrr… Ich döse ein bisschen.",
+              "fr": "Prrr… Je vais somnoler un peu.",
+              "it": "Frrr… Faccio un sonnellino.",
+              "es": "Prrr… Voy a dormitar un ratito.",
+              "pt": "Prrr… Vou cochilar um pouquinho.",
+              "nl": "Prrr… Ik doe even een dutje."
             }
           ]
         },
@@ -69,7 +99,13 @@
               "id": "horse.doze.2",
               "who": "horse",
               "pl": "Mmm… miła grzywka.",
-              "en": "Mmm… lovely mane."
+              "en": "Mmm… lovely mane.",
+              "de": "Mmm… schön an der Mähne.",
+              "fr": "Mmm… ma crinière est douce.",
+              "it": "Mmm… che bella criniera.",
+              "es": "Mmm… qué bonita crin.",
+              "pt": "Mmm… que gostoso na crina.",
+              "nl": "Mmm… fijn, die manen."
             }
           ]
         },
@@ -85,7 +121,13 @@
               "id": "horse.doze.3",
               "who": "owl",
               "pl": "Przynieśmy konikowi siana.",
-              "en": "Let's bring the horse some hay."
+              "en": "Let's bring the horse some hay.",
+              "de": "Bringen wir dem Pferdchen Heu.",
+              "fr": "Apportons du foin au petit cheval.",
+              "it": "Portiamo un po' di fieno al cavallino.",
+              "es": "Llevémosle heno al caballito.",
+              "pt": "Vamos levar feno para o cavalinho.",
+              "nl": "Laten we het paardje hooi brengen."
             }
           ]
         },
@@ -107,7 +149,13 @@
               "id": "horse.doze.4",
               "who": "owl",
               "pl": "Zgaśmy światło w stajni.",
-              "en": "Let's put out the lights in the stable."
+              "en": "Let's put out the lights in the stable.",
+              "de": "Machen wir das Licht im Stall aus.",
+              "fr": "Éteignons les lumières de l’écurie.",
+              "it": "Spegniamo le luci nella stalla.",
+              "es": "Apaguemos la luz del establo.",
+              "pt": "Vamos apagar as luzes do estábulo.",
+              "nl": "Laten we het licht in de stal uitdoen."
             }
           ]
         }
@@ -119,7 +167,13 @@
             "id": "horse.doze.gn",
             "who": "horse",
             "pl": "Prr… dobranoc.",
-            "en": "Brrr… goodnight."
+            "en": "Brrr… goodnight.",
+            "de": "Prrr… gute Nacht.",
+            "fr": "Prrr… bonne nuit.",
+            "it": "Frrr… buonanotte.",
+            "es": "Prrr… buenas noches.",
+            "pt": "Prrr… boa noite.",
+            "nl": "Prrr… welterusten."
           }
         ]
       },
@@ -196,7 +250,13 @@
       "id": "foal",
       "title": {
         "pl": "Konik i źrebaczek",
-        "en": "Horse and foal"
+        "en": "Horse and foal",
+        "de": "Pferdchen und Fohlen",
+        "fr": "Le cheval et son poulain",
+        "it": "Cavallino e puledrino",
+        "es": "El caballito y el potrillo",
+        "pt": "Cavalinho e potrinho",
+        "nl": "Paardje en veulentje"
       },
       "age": "2+",
       "steps": [
@@ -219,7 +279,13 @@
               "id": "horse.foal.1",
               "who": "owl",
               "pl": "Każdy konik ma swojego malucha.",
-              "en": "Every horse has a little one."
+              "en": "Every horse has a little one.",
+              "de": "Jedes Pferdchen hat ein Kleines.",
+              "fr": "Chaque cheval a son petit.",
+              "it": "Ogni cavallo ha il suo piccolo.",
+              "es": "Cada caballito tiene su pequeñín.",
+              "pt": "Todo cavalinho tem o seu filhote.",
+              "nl": "Elk paardje heeft een eigen kleintje."
             }
           ]
         },
@@ -230,7 +296,13 @@
               "id": "horse.foal.2",
               "who": "horse",
               "pl": "Źrebaczek jest przy mnie.",
-              "en": "My foal is by my side."
+              "en": "My foal is by my side.",
+              "de": "Mein Fohlen ist bei mir.",
+              "fr": "Mon poulain est près de moi.",
+              "it": "Il mio puledrino è vicino a me.",
+              "es": "Mi potrillo está conmigo.",
+              "pt": "Meu potrinho está pertinho de mim.",
+              "nl": "Mijn veulentje is bij mij."
             }
           ]
         },
@@ -246,7 +318,13 @@
               "id": "horse.foal.3",
               "who": "owl",
               "pl": "Trzy jabłuszka na kolację.",
-              "en": "Three little apples for supper."
+              "en": "Three little apples for supper.",
+              "de": "Drei Äpfelchen zum Abendessen.",
+              "fr": "Trois petites pommes pour le dîner.",
+              "it": "Tre meline per cena.",
+              "es": "Tres manzanitas para la cena.",
+              "pt": "Três maçãzinhas para o jantar.",
+              "nl": "Drie appeltjes als avondeten."
             }
           ]
         },
@@ -265,7 +343,13 @@
               "id": "horse.foal.4",
               "who": "horse",
               "pl": "Pogłaszczesz mnie? Źrebaczek już śpi.",
-              "en": "Will you stroke me? The foal is asleep."
+              "en": "Will you stroke me? The foal is asleep.",
+              "de": "Streichelst du mich? Das Fohlen schläft schon.",
+              "fr": "Tu me caresses ? Le poulain dort déjà.",
+              "it": "Mi accarezzi? Il puledrino dorme già.",
+              "es": "¿Me acaricias? El potrillo ya duerme.",
+              "pt": "Me faz carinho? O potrinho já dormiu.",
+              "nl": "Aai je me? Het veulentje slaapt al."
             }
           ]
         }
@@ -277,7 +361,13 @@
             "id": "horse.foal.gn",
             "who": "horse",
             "pl": "Dobranoc, maleńki.",
-            "en": "Goodnight, little one."
+            "en": "Goodnight, little one.",
+            "de": "Gute Nacht, mein Kleines.",
+            "fr": "Bonne nuit, mon tout-petit.",
+            "it": "Buonanotte, piccolino.",
+            "es": "Buenas noches, pequeñín.",
+            "pt": "Boa noite, meu pequenino.",
+            "nl": "Welterusten, kleintje."
           }
         ]
       },

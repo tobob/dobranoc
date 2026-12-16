@@ -3,7 +3,13 @@
   "region": "farm",
   "name": {
     "pl": "Edyta",
-    "en": "Edyta the sheep"
+    "en": "Edyta the sheep",
+    "de": "Edyta",
+    "fr": "Edyta",
+    "it": "La pecora Edyta",
+    "es": "Edyta",
+    "pt": "Edyta",
+    "nl": "Edyta"
   },
   "art": {
     "library": "sheep",
@@ -29,6 +35,12 @@
       "id": "edyta.fact.flock",
       "pl": "Owce śpią blisko siebie. Tak jest cieplej.",
       "en": "Sheep sleep close together. It's warmer that way.",
+      "de": "Schafe schlafen dicht beieinander. So ist es wärmer.",
+      "fr": "Les moutons dorment serrés. Comme ça, ils ont plus chaud.",
+      "it": "Le pecore dormono vicine. Così stanno più calde.",
+      "es": "Las ovejas duermen muy juntas. Así están más calentitas.",
+      "pt": "As ovelhas dormem juntinhas. Assim fica mais quentinho.",
+      "nl": "Schapen slapen dicht bij elkaar. Zo is het warmer.",
       "source": "https://en.wikipedia.org/wiki/Sheep",
       "check": "pewne (stado trzyma się razem; ciepło to wyjaśnienie z prototypu, do potwierdzenia przez Boba)"
     },
@@ -36,6 +48,12 @@
       "id": "edyta.fact.faces",
       "pl": "Owce pamiętają twarze przyjaciół.",
       "en": "Sheep remember the faces of their friends.",
+      "de": "Schafe merken sich die Gesichter ihrer Freunde.",
+      "fr": "Les moutons se souviennent du visage de leurs amis.",
+      "it": "Le pecore ricordano i visi degli amici.",
+      "es": "Las ovejas recuerdan las caras de sus amigos.",
+      "pt": "As ovelhas lembram o rosto dos amigos.",
+      "nl": "Schapen onthouden de gezichten van hun vrienden.",
       "source": "https://en.wikipedia.org/wiki/Sheep",
       "check": "pewne (badanie Nature 2001: pamiętają ok. 50 owiec przez ponad 2 lata)"
     }
@@ -45,7 +63,13 @@
       "id": "blanket",
       "title": {
         "pl": "Edyta pod kocykiem",
-        "en": "Edyta under a blanket"
+        "en": "Edyta under a blanket",
+        "de": "Edyta unter der Decke",
+        "fr": "Edyta sous la couverture",
+        "it": "Edyta sotto la copertina",
+        "es": "Edyta bajo la mantita",
+        "pt": "Edyta debaixo do cobertor",
+        "nl": "Edyta onder een dekentje"
       },
       "age": "2+",
       "steps": [
@@ -56,7 +80,13 @@
               "id": "edyta.blanket.1",
               "who": "edyta",
               "pl": "Beee… Jestem śpiąca.",
-              "en": "Baaa… I'm sleepy."
+              "en": "Baaa… I'm sleepy.",
+              "de": "Mäh… Ich bin müde.",
+              "fr": "Bêêê… J’ai sommeil.",
+              "it": "Beee… Ho sonno.",
+              "es": "Beee… Tengo sueño.",
+              "pt": "Béé… Estou com sono.",
+              "nl": "Bèèè… Ik heb slaap."
             }
           ]
         },
@@ -86,13 +116,25 @@
               "id": "edyta.blanket.2",
               "who": "edyta",
               "pl": "Jaki kocyk dziś wybierzemy?",
-              "en": "Which blanket shall we pick tonight?"
+              "en": "Which blanket shall we pick tonight?",
+              "de": "Welche Decke nehmen wir heute?",
+              "fr": "On prend quelle couverture ce soir ?",
+              "it": "Quale copertina scegliamo stasera?",
+              "es": "¿Qué mantita elegimos hoy?",
+              "pt": "Qual cobertor vamos escolher hoje?",
+              "nl": "Welk dekentje kiezen we vandaag?"
             },
             {
               "id": "edyta.blanket.3",
               "who": "edyta",
               "pl": "Ooo! Różowy!",
               "en": "Ooh! Pink!",
+              "de": "Ooh! Rosa!",
+              "fr": "Oooh ! Du rose !",
+              "it": "Ooh! Rosa!",
+              "es": "¡Ooh! ¡Rosa!",
+              "pt": "Ooo! Rosa!",
+              "nl": "Ooo! Roze!",
               "on": "pink"
             },
             {
@@ -100,6 +142,12 @@
               "who": "edyta",
               "pl": "Ooo! Niebieski!",
               "en": "Ooh! Blue!",
+              "de": "Ooh! Blau!",
+              "fr": "Oooh ! Du bleu !",
+              "it": "Ooh! Blu!",
+              "es": "¡Ooh! ¡Azul!",
+              "pt": "Ooo! Azul!",
+              "nl": "Ooo! Blauw!",
               "on": "blue"
             },
             {
@@ -107,6 +155,12 @@
               "who": "edyta",
               "pl": "Ooo! Żółty!",
               "en": "Ooh! Yellow!",
+              "de": "Ooh! Gelb!",
+              "fr": "Oooh ! Du jaune !",
+              "it": "Ooh! Gialla!",
+              "es": "¡Ooh! ¡Amarilla!",
+              "pt": "Ooo! Amarelo!",
+              "nl": "Ooo! Geel!",
               "on": "yellow"
             }
           ]
@@ -122,7 +176,13 @@
               "id": "edyta.blanket.6",
               "who": "edyta",
               "pl": "Przykryjesz mnie?",
-              "en": "Will you tuck me in?"
+              "en": "Will you tuck me in?",
+              "de": "Deckst du mich zu?",
+              "fr": "Tu me bordes ?",
+              "it": "Mi rimbocchi le coperte?",
+              "es": "¿Me arropas?",
+              "pt": "Você me cobre?",
+              "nl": "Stop je me in?"
             }
           ]
         },
@@ -141,7 +201,13 @@
               "id": "edyta.blanket.7",
               "who": "edyta",
               "pl": "Pogłaszczesz mnie pod kocykiem?",
-              "en": "Will you stroke me under the blanket?"
+              "en": "Will you stroke me under the blanket?",
+              "de": "Streichelst du mich unter der Decke?",
+              "fr": "Sous ma couverture… une caresse ?",
+              "it": "Mi accarezzi sotto la copertina?",
+              "es": "¿Me acaricias bajo la mantita?",
+              "pt": "Me faz carinho debaixo do cobertor?",
+              "nl": "Aai je me onder het dekentje?"
             }
           ]
         },
@@ -158,7 +224,13 @@
               "id": "edyta.blanket.8",
               "who": "owl",
               "pl": "Zgaśmy światło w zagrodzie.",
-              "en": "Let's put out the lights on the farm."
+              "en": "Let's put out the lights on the farm.",
+              "de": "Machen wir das Licht auf dem Hof aus.",
+              "fr": "Éteignons les lumières de la ferme.",
+              "it": "Spegniamo le luci nella fattoria.",
+              "es": "Apaguemos la luz en la granja.",
+              "pt": "Vamos apagar as luzes da fazendinha.",
+              "nl": "Laten we het licht op de boerderij uitdoen."
             }
           ]
         }
@@ -170,7 +242,13 @@
             "id": "edyta.blanket.gn",
             "who": "edyta",
             "pl": "Dobranoc… beee…",
-            "en": "Goodnight… baaa…"
+            "en": "Goodnight… baaa…",
+            "de": "Gute Nacht… mäh…",
+            "fr": "Bonne nuit… bêêê…",
+            "it": "Buonanotte… beee…",
+            "es": "Buenas noches… beee…",
+            "pt": "Boa noite… béé…",
+            "nl": "Welterusten… bèèè…"
           }
         ]
       },
@@ -324,7 +402,13 @@
       "id": "wool",
       "title": {
         "pl": "Miękka wełenka",
-        "en": "Soft wool"
+        "en": "Soft wool",
+        "de": "Weiche Wolle",
+        "fr": "La laine toute douce",
+        "it": "Lana morbida",
+        "es": "Lana suavecita",
+        "pt": "Lã macia",
+        "nl": "Zachte wol"
       },
       "age": "2+",
       "steps": [
@@ -335,7 +419,13 @@
               "id": "edyta.wool.1",
               "who": "edyta",
               "pl": "Moja wełna jest miękka.",
-              "en": "My wool is soft."
+              "en": "My wool is soft.",
+              "de": "Meine Wolle ist ganz weich.",
+              "fr": "Ma laine est douce.",
+              "it": "La mia lana è morbida.",
+              "es": "Mi lana es muy suave.",
+              "pt": "Minha lã é macia.",
+              "nl": "Mijn wol is zacht."
             }
           ]
         },
@@ -349,7 +439,13 @@
               "id": "edyta.wool.2",
               "who": "edyta",
               "pl": "Mmm… tak miło.",
-              "en": "Mmm… that's nice."
+              "en": "Mmm… that's nice.",
+              "de": "Mmm… so schön.",
+              "fr": "Mmm… ça fait du bien.",
+              "it": "Mmm… che bello.",
+              "es": "Mmm… qué bien.",
+              "pt": "Mmm… que gostoso.",
+              "nl": "Mmm… zo fijn."
             }
           ]
         },
@@ -360,7 +456,13 @@
               "id": "edyta.wool.3",
               "who": "edyta",
               "pl": "Z mojej wełny są ciepłe sweterki.",
-              "en": "My wool makes warm jumpers."
+              "en": "My wool makes warm jumpers.",
+              "de": "Aus meiner Wolle werden warme Pullis.",
+              "fr": "Ma laine fait des pulls bien chauds.",
+              "it": "Con la mia lana si fanno maglioni caldi.",
+              "es": "Mi lana hace suéteres calentitos.",
+              "pt": "Minha lã faz blusas quentinhas.",
+              "nl": "Van mijn wol maak je warme truien."
             }
           ]
         },
@@ -380,7 +482,13 @@
               "id": "edyta.wool.4",
               "who": "edyta",
               "pl": "A teraz kocyk na noc?",
-              "en": "And now a blanket for the night?"
+              "en": "And now a blanket for the night?",
+              "de": "Und jetzt eine Decke für die Nacht?",
+              "fr": "Et une couverture pour la nuit ?",
+              "it": "E ora una copertina per la notte?",
+              "es": "¿Y ahora una mantita para dormir?",
+              "pt": "E agora um cobertor para dormir?",
+              "nl": "En nu een dekentje voor de nacht?"
             }
           ]
         }
@@ -392,7 +500,13 @@
             "id": "edyta.wool.gn",
             "who": "edyta",
             "pl": "Dobranoc, beee…",
-            "en": "Goodnight, baaa…"
+            "en": "Goodnight, baaa…",
+            "de": "Gute Nacht, mäh…",
+            "fr": "Bonne nuit, bêêê…",
+            "it": "Buonanotte, beee…",
+            "es": "Buenas noches, beee…",
+            "pt": "Boa noite, béé…",
+            "nl": "Welterusten, bèèè…"
           }
         ]
       },

@@ -3,7 +3,13 @@
   "region": "winter",
   "name": {
     "pl": "Gil",
-    "en": "Bullfinch"
+    "en": "Bullfinch",
+    "de": "Dompfaff",
+    "fr": "Bouvreuil",
+    "it": "Ciuffolotto",
+    "es": "Camachuelo",
+    "pt": "Dom-fafe",
+    "nl": "Goudvink"
   },
   "art": {
     "library": "gil",
@@ -28,6 +34,12 @@
       "id": "bullfinch.fact.red",
       "pl": "Gil-tatuś ma czerwoną pierś. Gil-mama jest szarawa.",
       "en": "The male bullfinch has a red breast. The female is greyish.",
+      "de": "Der Dompfaff-Papa hat eine rote Brust. Die Dompfaff-Mama ist gräulich.",
+      "fr": "Le papa bouvreuil a la poitrine rouge. La maman bouvreuil est un peu grise.",
+      "it": "Il papà ciuffolotto ha il petto rosso. La mamma è grigiastra.",
+      "es": "El papá camachuelo tiene el pecho rojo. La mamá es grisácea.",
+      "pt": "O papai dom-fafe tem o peito vermelho. A mamãe dom-fafe é acinzentada.",
+      "nl": "Papa goudvink heeft een rode borst. Mama goudvink is grijzig.",
       "source": "https://www.rspb.org.uk/birds-and-wildlife/bullfinch",
       "check": "pewne"
     },
@@ -35,6 +47,12 @@
       "id": "bullfinch.fact.winter",
       "pl": "Zimą gile łatwo zobaczyć, bo drzewa nie mają liści.",
       "en": "In winter bullfinches are easy to spot, because trees have no leaves.",
+      "de": "Im Winter sieht man Dompfaffen gut, weil die Bäume keine Blätter haben.",
+      "fr": "En hiver, on voit bien les bouvreuils, car les arbres n’ont pas de feuilles.",
+      "it": "D'inverno è facile vedere i ciuffolotti, perché gli alberi non hanno foglie.",
+      "es": "En invierno es fácil ver camachuelos, porque los árboles no tienen hojas.",
+      "pt": "No inverno é fácil ver os dom-fafes, porque as árvores não têm folhas.",
+      "nl": "In de winter zie je goudvinken goed, want de bomen hebben geen bladeren.",
       "source": "https://www.national-geographic.pl/przyroda/to-piekny-ale-skryty-ptak-najlatwiej-zaobserwowac-go-zima/",
       "check": "pewne"
     },
@@ -42,6 +60,12 @@
       "id": "bullfinch.fact.buds",
       "pl": "Gile jedzą nasionka i pączki.",
       "en": "Bullfinches eat seeds and buds.",
+      "de": "Dompfaffen fressen Samen und Knospen.",
+      "fr": "Les bouvreuils mangent des graines et des bourgeons.",
+      "it": "I ciuffolotti mangiano semini e gemme.",
+      "es": "Los camachuelos comen semillas y brotes.",
+      "pt": "Os dom-fafes comem sementinhas e botões de plantas.",
+      "nl": "Goudvinken eten zaadjes en knoppen.",
       "source": "https://www.kentwildlifetrust.org.uk/wildlife-explorer/birds/finches-and-buntings/bullfinch",
       "check": "pewne"
     }
@@ -51,7 +75,13 @@
       "id": "red",
       "title": {
         "pl": "Kto ma czerwoną pierś?",
-        "en": "Who has the red breast?"
+        "en": "Who has the red breast?",
+        "de": "Wer hat die rote Brust?",
+        "fr": "Qui a la poitrine rouge ?",
+        "it": "Chi ha il petto rosso?",
+        "es": "¿Quién tiene el pecho rojo?",
+        "pt": "Quem tem o peito vermelho?",
+        "nl": "Wie heeft een rode borst?"
       },
       "age": "2+",
       "steps": [
@@ -62,7 +92,13 @@
               "id": "bullfinch.red.1",
               "who": "bullfinch",
               "pl": "Dobry wieczór! Siedzę na krzaku.",
-              "en": "Good evening! I'm sitting on the bush."
+              "en": "Good evening! I'm sitting on the bush.",
+              "de": "Guten Abend! Ich sitze im Busch.",
+              "fr": "Bonsoir ! Je suis sur le buisson.",
+              "it": "Buonasera! Sono sul cespuglio.",
+              "es": "¡Buenas noches! Estoy en el arbusto.",
+              "pt": "Boa noite! Estou pousado no arbusto.",
+              "nl": "Goedenavond! Ik zit op de struik."
             }
           ]
         },
@@ -82,19 +118,37 @@
               "id": "bullfinch.red.2",
               "who": "bullfinch",
               "pl": "Gdzie jest gil-mama? Ona nie ma czerwonej piersi.",
-              "en": "Where is the bullfinch mum? She has no red breast."
+              "en": "Where is the bullfinch mum? She has no red breast.",
+              "de": "Wo ist die Dompfaff-Mama? Sie hat keine rote Brust.",
+              "fr": "Où est maman bouvreuil ? Elle n’a pas la poitrine rouge.",
+              "it": "Dov'è mamma ciuffolotto? Lei non ha il petto rosso.",
+              "es": "¿Dónde está mamá camachuelo? Ella no tiene el pecho rojo.",
+              "pt": "Onde está a mamãe dom-fafe? Ela não tem o peito vermelho.",
+              "nl": "Waar is mama goudvink? Zij heeft geen rode borst."
             },
             {
               "id": "bullfinch.red.3",
               "who": "owl",
               "pl": "Gil-mama jest szarawa.",
-              "en": "The bullfinch mum is greyish."
+              "en": "The bullfinch mum is greyish.",
+              "de": "Die Dompfaff-Mama ist gräulich.",
+              "fr": "Maman bouvreuil est un peu grise.",
+              "it": "Mamma ciuffolotto è grigiastra.",
+              "es": "Mamá camachuelo es grisácea.",
+              "pt": "A mamãe dom-fafe é acinzentada.",
+              "nl": "Mama goudvink is grijzig."
             },
             {
               "id": "bullfinch.red.6",
               "who": "bullfinch",
               "pl": "Tak! A ja jestem gil-tata.",
               "en": "Yes! And I'm the bullfinch dad.",
+              "de": "Ja! Und ich bin der Dompfaff-Papa.",
+              "fr": "Oui ! Et moi, je suis papa bouvreuil.",
+              "it": "Sì! E io sono papà ciuffolotto.",
+              "es": "¡Sí! Y yo soy papá camachuelo.",
+              "pt": "Sim! E eu sou o papai dom-fafe.",
+              "nl": "Ja! En ik ben papa goudvink.",
               "on": "right"
             }
           ]
@@ -111,7 +165,13 @@
               "id": "bullfinch.red.4",
               "who": "owl",
               "pl": "Trzy gałązki jarzębiny dla gila.",
-              "en": "Three rowan twigs for the bullfinch."
+              "en": "Three rowan twigs for the bullfinch.",
+              "de": "Drei Vogelbeerzweige für den Dompfaffen.",
+              "fr": "Trois brins de sorbier pour le bouvreuil.",
+              "it": "Tre rametti di sorbo per il ciuffolotto.",
+              "es": "Tres ramitas de serbal para el camachuelo.",
+              "pt": "Três galhinhos de sorveira para o dom-fafe.",
+              "nl": "Drie takjes lijsterbes voor de goudvink."
             }
           ]
         },
@@ -131,7 +191,13 @@
               "id": "bullfinch.red.5",
               "who": "bullfinch",
               "pl": "Szalik na zimną noc?",
-              "en": "A scarf for the cold night?"
+              "en": "A scarf for the cold night?",
+              "de": "Ein Schal für die kalte Nacht?",
+              "fr": "Une écharpe pour la nuit froide ?",
+              "it": "Una sciarpa per la notte fredda?",
+              "es": "¿Una bufanda para la noche fría?",
+              "pt": "Um cachecol para a noite fria?",
+              "nl": "Een sjaal voor de koude nacht?"
             }
           ]
         }
@@ -143,7 +209,13 @@
             "id": "bullfinch.red.gn",
             "who": "bullfinch",
             "pl": "Dobranoc… ćwir.",
-            "en": "Goodnight… tweet."
+            "en": "Goodnight… tweet.",
+            "de": "Gute Nacht… piep.",
+            "fr": "Bonne nuit… cui-cui.",
+            "it": "Buonanotte… cip.",
+            "es": "Buenas noches… pío.",
+            "pt": "Boa noite… piu.",
+            "nl": "Welterusten… tjilp."
           }
         ]
       },
@@ -207,7 +279,13 @@
       "id": "scarf",
       "title": {
         "pl": "Szalik dla gila",
-        "en": "A scarf for the bullfinch"
+        "en": "A scarf for the bullfinch",
+        "de": "Ein Schal für den Dompfaffen",
+        "fr": "Une écharpe pour le bouvreuil",
+        "it": "Una sciarpa per il ciuffolotto",
+        "es": "Una bufanda para el camachuelo",
+        "pt": "Um cachecol para o dom-fafe",
+        "nl": "Een sjaal voor de goudvink"
       },
       "age": "2+",
       "steps": [
@@ -218,7 +296,13 @@
               "id": "bullfinch.scarf.1",
               "who": "bullfinch",
               "pl": "Brr… zimny dziobek.",
-              "en": "Brr… my beak is cold."
+              "en": "Brr… my beak is cold.",
+              "de": "Brr… mein Schnabel ist kalt.",
+              "fr": "Brr… j’ai froid au bec.",
+              "it": "Brr… ho il becco freddo.",
+              "es": "Brr… tengo el piquito frío.",
+              "pt": "Brr… que bico gelado.",
+              "nl": "Brr… mijn snaveltje is koud."
             }
           ]
         },
@@ -233,20 +317,38 @@
               "id": "bullfinch.scarf.6",
               "who": "owl",
               "pl": "Ogrzejmy gilowi dziobek. Dotknij go.",
-              "en": "Let's warm the bullfinch's beak. Touch it."
+              "en": "Let's warm the bullfinch's beak. Touch it.",
+              "de": "Wärmen wir dem Dompfaffen den Schnabel. Tipp ihn an.",
+              "fr": "Réchauffons le bec du bouvreuil. Tu le touches ?",
+              "it": "Scaldiamo il becco del ciuffolotto. Toccalo.",
+              "es": "Calentemos el piquito del camachuelo. Tócalo.",
+              "pt": "Vamos esquentar o bico do dom-fafe. É só tocar nele.",
+              "nl": "Laten we het snaveltje opwarmen. Tik er maar op."
             },
             {
               "id": "bullfinch.scarf.7",
               "who": "bullfinch",
               "pl": "Ćwir! Już cieplej.",
               "en": "Tweet! Warmer now.",
+              "de": "Piep! Schon wärmer.",
+              "fr": "Cui-cui ! C’est plus chaud.",
+              "it": "Cip! Ora è più caldo.",
+              "es": "¡Pío! Ya está más calentito.",
+              "pt": "Piu! Já está mais quentinho.",
+              "nl": "Tjilp! Al warmer.",
               "on": "right"
             },
             {
               "id": "bullfinch.scarf.8",
               "who": "owl",
               "pl": "Dziobek jest z przodu głowy.",
-              "en": "The beak is at the front of the head."
+              "en": "The beak is at the front of the head.",
+              "de": "Der Schnabel ist vorn am Kopf.",
+              "fr": "Le bec est à l’avant de la tête.",
+              "it": "Il becco è davanti, sulla testa.",
+              "es": "El piquito está delante, en la cabeza.",
+              "pt": "O bico fica na frente da cabeça.",
+              "nl": "Het snaveltje zit voor aan het kopje."
             }
           ]
         },
@@ -261,7 +363,13 @@
               "id": "bullfinch.scarf.2",
               "who": "owl",
               "pl": "Otulmy gila szalikiem.",
-              "en": "Let's wrap the bullfinch in a scarf."
+              "en": "Let's wrap the bullfinch in a scarf.",
+              "de": "Wickeln wir den Dompfaffen in einen Schal.",
+              "fr": "Mettons une écharpe au bouvreuil.",
+              "it": "Avvolgiamo il ciuffolotto in una sciarpa.",
+              "es": "Abriguemos al camachuelo con una bufanda.",
+              "pt": "Vamos enrolar o dom-fafe no cachecol.",
+              "nl": "Laten we de goudvink een sjaal omdoen."
             }
           ]
         },
@@ -275,7 +383,13 @@
               "id": "bullfinch.scarf.3",
               "who": "bullfinch",
               "pl": "Ciepło… dziękuję.",
-              "en": "Warm… thank you."
+              "en": "Warm… thank you.",
+              "de": "Warm… danke.",
+              "fr": "Bien au chaud… merci.",
+              "it": "Che calduccio… grazie.",
+              "es": "Qué calorcito… gracias.",
+              "pt": "Que quentinho… obrigado.",
+              "nl": "Lekker warm… dank je."
             }
           ]
         },
@@ -291,7 +405,13 @@
               "id": "bullfinch.scarf.4",
               "who": "owl",
               "pl": "Dwie gałązki jarzębiny na kolację.",
-              "en": "Two rowan twigs for supper."
+              "en": "Two rowan twigs for supper.",
+              "de": "Zwei Vogelbeerzweige zum Abendessen.",
+              "fr": "Deux brins de sorbier pour le dîner.",
+              "it": "Due rametti di sorbo per cena.",
+              "es": "Dos ramitas de serbal para la cena.",
+              "pt": "Dois galhinhos de sorveira para o jantar.",
+              "nl": "Twee takjes lijsterbes als avondeten."
             }
           ]
         },
@@ -313,7 +433,13 @@
               "id": "bullfinch.scarf.5",
               "who": "owl",
               "pl": "Zapalmy gwiazdki nad krzakiem.",
-              "en": "Let's light the stars over the bush."
+              "en": "Let's light the stars over the bush.",
+              "de": "Machen wir die Sterne über dem Busch an.",
+              "fr": "Allumons les étoiles au-dessus du buisson.",
+              "it": "Accendiamo le stelline sopra il cespuglio.",
+              "es": "Encendamos las estrellas sobre el arbusto.",
+              "pt": "Vamos acender as estrelas sobre o arbusto.",
+              "nl": "Laten we sterretjes aansteken boven de struik."
             }
           ]
         }
@@ -325,7 +451,13 @@
             "id": "bullfinch.scarf.gn",
             "who": "bullfinch",
             "pl": "Dobranoc, Sowo.",
-            "en": "Goodnight, Owl."
+            "en": "Goodnight, Owl.",
+            "de": "Gute Nacht, Eule.",
+            "fr": "Bonne nuit, Monsieur Hibou.",
+            "it": "Buonanotte, Gufo.",
+            "es": "Buenas noches, señor Búho.",
+            "pt": "Boa noite, Senhor Mocho.",
+            "nl": "Welterusten, Uil."
           }
         ]
       },

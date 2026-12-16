@@ -3,7 +3,13 @@
   "region": "faraway",
   "name": {
     "pl": "Kangur",
-    "en": "Kangaroo"
+    "en": "Kangaroo",
+    "de": "Känguru",
+    "fr": "Kangourou",
+    "it": "Canguro",
+    "es": "Canguro",
+    "pt": "Canguru",
+    "nl": "Kangoeroe"
   },
   "art": {
     "library": "kangur",
@@ -29,6 +35,12 @@
       "id": "kangaroo.fact.joey",
       "pl": "Maleńki kangurek jest na początku wielkości fasolki i mieszka w torbie mamy.",
       "en": "A tiny joey is about the size of a jellybean at first and lives in its mum's pouch.",
+      "de": "Ein winziges Kängurubaby ist am Anfang so groß wie eine Bohne und wohnt in Mamas Beutel.",
+      "fr": "Au début, le petit kangourou est grand comme un haricot et vit dans la poche de sa maman.",
+      "it": "All'inizio il cangurino è piccolo come un fagiolo e vive nel marsupio della mamma.",
+      "es": "Al principio, el cangurito es del tamaño de un frijolito y vive en la bolsa de su mamá.",
+      "pt": "No começo, o filhote de canguru é do tamanho de um feijãozinho e mora na bolsa da mamãe.",
+      "nl": "Een pasgeboren kangoeroetje is eerst zo groot als een boontje en woont in de buidel van mama.",
       "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
       "check": "pewne"
     },
@@ -36,6 +48,12 @@
       "id": "kangaroo.fact.pouch",
       "pl": "Kangurek wychodzi z torby po około ośmiu miesiącach.",
       "en": "A joey leaves the pouch after about eight months.",
+      "de": "Nach etwa acht Monaten kommt das Kängurubaby aus dem Beutel.",
+      "fr": "Le petit kangourou sort de la poche après environ huit mois.",
+      "it": "Il cangurino esce dal marsupio dopo circa otto mesi.",
+      "es": "El cangurito sale de la bolsa después de unos ocho meses.",
+      "pt": "O filhote de canguru sai da bolsa depois de uns oito meses.",
+      "nl": "Een kangoeroetje komt na ongeveer acht maanden uit de buidel.",
       "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
       "check": "pewne: ok. 235 dni (kangur rudy)"
     }
@@ -45,7 +63,13 @@
       "id": "torba",
       "title": {
         "pl": "Kto wygląda z torby?",
-        "en": "Who peeks from the pouch?"
+        "en": "Who peeks from the pouch?",
+        "de": "Wer guckt aus dem Beutel?",
+        "fr": "Qui regarde hors de la poche ?",
+        "it": "Chi spunta dal marsupio?",
+        "es": "¿Quién mira desde la bolsa?",
+        "pt": "Quem está espiando da bolsa?",
+        "nl": "Wie kijkt er uit de buidel?"
       },
       "age": "2+",
       "steps": [
@@ -56,7 +80,13 @@
               "id": "kangaroo.torba.1",
               "who": "owl",
               "pl": "W Australii mama ma torbę.",
-              "en": "In Australia a mum has a pouch."
+              "en": "In Australia a mum has a pouch.",
+              "de": "In Australien hat eine Mama einen Beutel.",
+              "fr": "En Australie, une maman a une poche.",
+              "it": "In Australia la mamma ha un marsupio.",
+              "es": "En Australia, una mamá tiene una bolsa.",
+              "pt": "Na Austrália, há uma mamãe com uma bolsa.",
+              "nl": "In Australië heeft een mama een buidel."
             }
           ]
         },
@@ -80,13 +110,25 @@
               "id": "kangaroo.torba.3",
               "who": "owl",
               "pl": "Kto się schował?",
-              "en": "Who is hiding?"
+              "en": "Who is hiding?",
+              "de": "Wer hat sich versteckt?",
+              "fr": "Qui se cache ?",
+              "it": "Chi si è nascosto?",
+              "es": "¿Quién se esconde?",
+              "pt": "Quem se escondeu?",
+              "nl": "Wie zit er verstopt?"
             },
             {
               "id": "kangaroo.torba.2",
               "who": "owl",
               "pl": "Mieszka w torbie.",
-              "en": "It lives in a pouch."
+              "en": "It lives in a pouch.",
+              "de": "Es wohnt im Beutel.",
+              "fr": "Il habite dans une poche.",
+              "it": "Vive nel marsupio.",
+              "es": "Vive en una bolsa.",
+              "pt": "Ele mora numa bolsa.",
+              "nl": "Het woont in een buidel."
             }
           ]
         },
@@ -102,7 +144,13 @@
               "id": "kangaroo.torba.4",
               "who": "owl",
               "pl": "Kangury jedzą trawę. Trzy kępki.",
-              "en": "Kangaroos eat grass. Three tufts."
+              "en": "Kangaroos eat grass. Three tufts.",
+              "de": "Kängurus fressen Gras. Drei Büschel.",
+              "fr": "Les kangourous mangent de l’herbe. Trois touffes.",
+              "it": "I canguri mangiano l'erba. Tre ciuffi.",
+              "es": "Los canguros comen hierba. Tres matitas.",
+              "pt": "Os cangurus comem capim. Três tufinhos.",
+              "nl": "Kangoeroes eten gras. Drie plukjes."
             }
           ]
         },
@@ -121,7 +169,13 @@
               "id": "kangaroo.torba.5",
               "who": "kangaroo",
               "pl": "Pogłaszczesz kangurka w torbie?",
-              "en": "Will you stroke the joey in the pouch?"
+              "en": "Will you stroke the joey in the pouch?",
+              "de": "Streichelst du das Baby im Beutel?",
+              "fr": "Tu caresses le petit kangourou dans la poche ?",
+              "it": "Accarezzi il cangurino nel marsupio?",
+              "es": "¿Acaricias al cangurito en la bolsa?",
+              "pt": "Faz carinho no filhote dentro da bolsa?",
+              "nl": "Aai je het kangoeroetje in de buidel?"
             }
           ]
         }
@@ -133,7 +187,13 @@
             "id": "kangaroo.torba.gn",
             "who": "kangaroo",
             "pl": "Dobranoc, kangurku.",
-            "en": "Goodnight, little joey."
+            "en": "Goodnight, little joey.",
+            "de": "Gute Nacht, kleines Känguru.",
+            "fr": "Bonne nuit, petit kangourou.",
+            "it": "Buonanotte, cangurino.",
+            "es": "Buenas noches, cangurito.",
+            "pt": "Boa noite, canguruzinho.",
+            "nl": "Welterusten, kangoeroetje."
           }
         ]
       },
@@ -143,7 +203,13 @@
       "id": "skoki",
       "title": {
         "pl": "Skok, skok, skok",
-        "en": "Hop, hop, hop"
+        "en": "Hop, hop, hop",
+        "de": "Hopp, hopp, hopp",
+        "fr": "Hop, hop, hop",
+        "it": "Hop, hop, hop",
+        "es": "Salto, salto, salto",
+        "pt": "Pula, pula, pula",
+        "nl": "Hop, hop, hop"
       },
       "age": "2+",
       "steps": [
@@ -154,7 +220,13 @@
               "id": "kangaroo.skoki.1",
               "who": "kangaroo",
               "pl": "Skaczę z mamą.",
-              "en": "I hop with Mum."
+              "en": "I hop with Mum.",
+              "de": "Ich hüpfe mit Mama.",
+              "fr": "Je saute avec maman.",
+              "it": "Salto con la mamma.",
+              "es": "Salto con mamá.",
+              "pt": "Eu pulo com a mamãe.",
+              "nl": "Ik spring met mama."
             }
           ]
         },
@@ -170,7 +242,13 @@
               "id": "kangaroo.skoki.2",
               "who": "kangaroo",
               "pl": "Dotknij mnie, a podskoczę. Policzmy skoki!",
-              "en": "Touch me and I'll hop. Let's count the hops!"
+              "en": "Touch me and I'll hop. Let's count the hops!",
+              "de": "Tipp mich an, dann hüpfe ich. Zählen wir die Hüpfer!",
+              "fr": "Tu me touches ? Je saute. Comptons les sauts !",
+              "it": "Toccami e faccio un salto. Contiamo i salti!",
+              "es": "Tócame y daré un salto. ¡Contemos los saltos!",
+              "pt": "Toque em mim e eu dou um pulo. Vamos contar os pulos!",
+              "nl": "Tik op mij, dan spring ik. Laten we de sprongen tellen!"
             }
           ]
         },
@@ -181,7 +259,13 @@
               "id": "kangaroo.skoki.3",
               "who": "kangaroo",
               "pl": "Już nie skaczę.",
-              "en": "No more hopping."
+              "en": "No more hopping.",
+              "de": "Jetzt hüpfe ich nicht mehr.",
+              "fr": "Je ne saute plus.",
+              "it": "Ora non salto più.",
+              "es": "Ya no salto.",
+              "pt": "Já parei de pular.",
+              "nl": "Ik spring niet meer."
             }
           ]
         },
@@ -203,7 +287,13 @@
               "id": "kangaroo.skoki.4",
               "who": "owl",
               "pl": "Gwiazdki nad Australią. Zapalmy.",
-              "en": "Stars over Australia. Let's light them."
+              "en": "Stars over Australia. Let's light them.",
+              "de": "Sterne über Australien. Machen wir sie an.",
+              "fr": "Des étoiles sur l’Australie. Allumons-les.",
+              "it": "Stelline sopra l'Australia. Accendiamole.",
+              "es": "Estrellas sobre Australia. Encendámoslas.",
+              "pt": "Estrelas sobre a Austrália. Vamos acender.",
+              "nl": "Sterren boven Australië. Steek ze maar aan."
             }
           ]
         },
@@ -217,7 +307,13 @@
               "id": "kangaroo.skoki.5",
               "who": "kangaroo",
               "pl": "Pogłaszczesz nas? Już nie skaczemy.",
-              "en": "Will you stroke us? No more hopping."
+              "en": "Will you stroke us? No more hopping.",
+              "de": "Streichelst du uns? Wir hüpfen nicht mehr.",
+              "fr": "Tu nous caresses ? On ne saute plus.",
+              "it": "Ci accarezzi? Non saltiamo più.",
+              "es": "¿Nos acaricias? Ya no saltamos.",
+              "pt": "Faz carinho na gente? Já paramos de pular.",
+              "nl": "Aai je ons? We springen niet meer."
             }
           ]
         }
@@ -229,7 +325,13 @@
             "id": "kangaroo.skoki.gn",
             "who": "kangaroo",
             "pl": "Dobranoc… skok.",
-            "en": "Goodnight… hop."
+            "en": "Goodnight… hop.",
+            "de": "Gute Nacht… hopp.",
+            "fr": "Bonne nuit… hop.",
+            "it": "Buonanotte… hop.",
+            "es": "Buenas noches… salto.",
+            "pt": "Boa noite… pulinho.",
+            "nl": "Welterusten… hop."
           }
         ]
       },

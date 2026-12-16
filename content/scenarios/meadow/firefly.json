@@ -3,7 +3,13 @@
   "region": "meadow",
   "name": {
     "pl": "Świetlik",
-    "en": "Firefly"
+    "en": "Firefly",
+    "de": "Glühwürmchen",
+    "fr": "Luciole",
+    "it": "Lucciola",
+    "es": "Luciérnaga",
+    "pt": "Vaga-lume",
+    "nl": "Vuurvliegje"
   },
   "art": {
     "library": "swietlik",
@@ -28,6 +34,12 @@
       "id": "firefly.fact.belly",
       "pl": "Świetlik świeci brzuszkiem.",
       "en": "A firefly glows with its little tummy.",
+      "de": "Das Glühwürmchen leuchtet mit seinem Bäuchlein.",
+      "fr": "La luciole brille avec son petit ventre.",
+      "it": "La lucciola si illumina con il pancino.",
+      "es": "La luciérnaga brilla con su barriguita.",
+      "pt": "O vaga-lume brilha com a barriguinha.",
+      "nl": "Een vuurvliegje geeft licht met zijn buikje.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
       "check": "pewne"
     },
@@ -35,6 +47,12 @@
       "id": "firefly.fact.cold",
       "pl": "Światło świetlika prawie nie grzeje.",
       "en": "A firefly's light hardly gives any heat.",
+      "de": "Das Licht vom Glühwürmchen wärmt fast gar nicht.",
+      "fr": "La lumière de la luciole ne chauffe presque pas.",
+      "it": "La luce della lucciola quasi non scalda.",
+      "es": "La luz de la luciérnaga casi no da calor.",
+      "pt": "A luz do vaga-lume quase não esquenta.",
+      "nl": "Het licht van een vuurvliegje geeft bijna geen warmte.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
       "check": "pewne"
     },
@@ -42,6 +60,12 @@
       "id": "firefly.fact.night",
       "pl": "Świetliki świecą wieczorem i w nocy.",
       "en": "Fireflies glow in the evening and at night.",
+      "de": "Glühwürmchen leuchten am Abend und in der Nacht.",
+      "fr": "Les lucioles brillent le soir et la nuit.",
+      "it": "Le lucciole brillano di sera e di notte.",
+      "es": "Las luciérnagas brillan al atardecer y por la noche.",
+      "pt": "Os vaga-lumes brilham no fim da tarde e à noite.",
+      "nl": "Vuurvliegjes geven licht in de avond en in de nacht.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
       "check": "pewne"
     }
@@ -51,7 +75,13 @@
       "id": "light",
       "title": {
         "pl": "Zapalmy światełka",
-        "en": "Let's light the lights"
+        "en": "Let's light the lights",
+        "de": "Machen wir Lichter an",
+        "fr": "Allumons les petites lumières",
+        "it": "Accendiamo le lucine",
+        "es": "Encendamos las lucecitas",
+        "pt": "Vamos acender as luzinhas",
+        "nl": "Laten we lichtjes aansteken"
       },
       "age": "2+",
       "steps": [
@@ -62,7 +92,13 @@
               "id": "firefly.light.1",
               "who": "firefly",
               "pl": "Robi się ciemno. Czas świecić.",
-              "en": "It's getting dark. Time to glow."
+              "en": "It's getting dark. Time to glow.",
+              "de": "Es wird dunkel. Zeit zu leuchten.",
+              "fr": "La nuit tombe. C’est l’heure de briller.",
+              "it": "Si fa buio. È ora di brillare.",
+              "es": "Se hace de noche. Hora de brillar.",
+              "pt": "Está ficando escuro. Hora de brilhar.",
+              "nl": "Het wordt donker. Tijd om te stralen."
             }
           ]
         },
@@ -79,7 +115,13 @@
               "id": "firefly.light.2",
               "who": "owl",
               "pl": "Zapalmy trzy światełka.",
-              "en": "Let's light three little lights."
+              "en": "Let's light three little lights.",
+              "de": "Machen wir drei Lichtlein an.",
+              "fr": "Allumons trois petites lumières.",
+              "it": "Accendiamo tre lucine.",
+              "es": "Encendamos tres lucecitas.",
+              "pt": "Vamos acender três luzinhas.",
+              "nl": "Laten we drie lichtjes aansteken."
             }
           ]
         },
@@ -106,7 +148,13 @@
               "id": "firefly.light.3",
               "who": "firefly",
               "pl": "A teraz gasimy, jedno po drugim.",
-              "en": "And now we put them out, one by one."
+              "en": "And now we put them out, one by one.",
+              "de": "Und jetzt machen wir sie aus, eins nach dem anderen.",
+              "fr": "Et maintenant, on éteint, une par une.",
+              "it": "E ora spegniamo, una dopo l'altra.",
+              "es": "Y ahora las apagamos, una a una.",
+              "pt": "E agora vamos apagar, uma de cada vez.",
+              "nl": "En nu doen we ze uit, één voor één."
             }
           ]
         }
@@ -118,7 +166,13 @@
             "id": "firefly.light.gn",
             "who": "firefly",
             "pl": "Dobranoc… światełko gaśnie.",
-            "en": "Goodnight… the light is fading."
+            "en": "Goodnight… the light is fading.",
+            "de": "Gute Nacht… das Lichtlein geht aus.",
+            "fr": "Bonne nuit… la petite lumière s’éteint.",
+            "it": "Buonanotte… la lucina si spegne.",
+            "es": "Buenas noches… la lucecita se apaga.",
+            "pt": "Boa noite… a luzinha se apaga.",
+            "nl": "Welterusten… het lichtje dooft."
           }
         ]
       },
@@ -130,7 +184,13 @@
       "id": "daynight",
       "title": {
         "pl": "Dzień i noc",
-        "en": "Day and night"
+        "en": "Day and night",
+        "de": "Tag und Nacht",
+        "fr": "Le jour et la nuit",
+        "it": "Giorno e notte",
+        "es": "Día y noche",
+        "pt": "Dia e noite",
+        "nl": "Dag en nacht"
       },
       "age": "3+",
       "steps": [
@@ -141,7 +201,13 @@
               "id": "firefly.daynight.1",
               "who": "firefly",
               "pl": "Ja lubię noc.",
-              "en": "I like the night."
+              "en": "I like the night.",
+              "de": "Ich mag die Nacht.",
+              "fr": "Moi, j’aime la nuit.",
+              "it": "A me piace la notte.",
+              "es": "A mí me gusta la noche.",
+              "pt": "Eu gosto da noite.",
+              "nl": "Ik hou van de nacht."
             }
           ]
         },
@@ -154,7 +220,13 @@
                 "art": "sun",
                 "label": {
                   "pl": "dzień",
-                  "en": "day"
+                  "en": "day",
+                  "de": "Tag",
+                  "fr": "jour",
+                  "it": "giorno",
+                  "es": "día",
+                  "pt": "dia",
+                  "nl": "dag"
                 }
               },
               {
@@ -162,7 +234,13 @@
                 "art": "moon",
                 "label": {
                   "pl": "noc",
-                  "en": "night"
+                  "en": "night",
+                  "de": "Nacht",
+                  "fr": "nuit",
+                  "it": "notte",
+                  "es": "noche",
+                  "pt": "noite",
+                  "nl": "nacht"
                 }
               }
             ],
@@ -190,7 +268,13 @@
               "id": "firefly.daynight.2",
               "who": "owl",
               "pl": "Co jest dla dnia, a co dla nocy?",
-              "en": "What is for day, and what is for night?"
+              "en": "What is for day, and what is for night?",
+              "de": "Was gehört zum Tag und was zur Nacht?",
+              "fr": "Qu’est-ce qui va avec le jour, et avec la nuit ?",
+              "it": "Cosa va con il giorno e cosa con la notte?",
+              "es": "¿Qué es del día y qué es de la noche?",
+              "pt": "O que é do dia e o que é da noite?",
+              "nl": "Wat hoort bij de dag, en wat bij de nacht?"
             }
           ]
         },
@@ -212,7 +296,13 @@
               "id": "firefly.daynight.3",
               "who": "firefly",
               "pl": "Zapalmy światełka na noc.",
-              "en": "Let's light our little lights for the night."
+              "en": "Let's light our little lights for the night.",
+              "de": "Machen wir unsere Lichtlein für die Nacht an.",
+              "fr": "Allumons nos petites lumières pour la nuit.",
+              "it": "Accendiamo le lucine per la notte.",
+              "es": "Encendamos lucecitas para la noche.",
+              "pt": "Vamos acender as luzinhas para a noite.",
+              "nl": "Laten we lichtjes aansteken voor de nacht."
             }
           ]
         },
@@ -226,7 +316,13 @@
               "id": "firefly.daynight.4",
               "who": "firefly",
               "pl": "Pogłaszczesz świetlika? Mruga.",
-              "en": "Will you stroke the firefly? It's blinking."
+              "en": "Will you stroke the firefly? It's blinking.",
+              "de": "Streichelst du das Glühwürmchen? Es blinkt.",
+              "fr": "Tu caresses la luciole ? Elle clignote.",
+              "it": "Accarezzi la lucciola? Lampeggia.",
+              "es": "¿Acaricias la luciérnaga? Parpadea.",
+              "pt": "Faz carinho no vaga-lume? Ele está piscando.",
+              "nl": "Aai je het vuurvliegje? Het knippert."
             }
           ]
         }
@@ -238,7 +334,13 @@
             "id": "firefly.daynight.gn",
             "who": "firefly",
             "pl": "Dobranoc, księżycu.",
-            "en": "Goodnight, moon."
+            "en": "Goodnight, moon.",
+            "de": "Gute Nacht, Mond.",
+            "fr": "Bonne nuit, la lune.",
+            "it": "Buonanotte, luna.",
+            "es": "Buenas noches, luna.",
+            "pt": "Boa noite, lua.",
+            "nl": "Welterusten, maan."
           }
         ]
       },

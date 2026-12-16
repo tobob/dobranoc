@@ -3,7 +3,13 @@
   "region": "sea",
   "name": {
     "pl": "Konik morski",
-    "en": "Seahorse"
+    "en": "Seahorse",
+    "de": "Seepferdchen",
+    "fr": "Hippocampe",
+    "it": "Cavalluccio marino",
+    "es": "Caballito de mar",
+    "pt": "Cavalo-marinho",
+    "nl": "Zeepaardje"
   },
   "art": {
     "library": "konik-morski",
@@ -27,6 +33,12 @@
       "id": "seahorse.fact.tail",
       "pl": "Konik morski chwyta się ogonkiem trawy morskiej, żeby prąd go nie porwał.",
       "en": "A seahorse holds on to seagrass with its tail, so the current doesn't carry it away.",
+      "de": "Das Seepferdchen hält sich mit dem Schwanz am Seegras fest, damit die Strömung es nicht wegträgt.",
+      "fr": "L’hippocampe s’accroche aux herbes de la mer avec sa queue, pour que le courant ne l’emporte pas.",
+      "it": "Il cavalluccio marino si aggrappa all'erba di mare con la coda, così la corrente non lo porta via.",
+      "es": "El caballito de mar se agarra con la cola a las hierbas marinas para que la corriente no se lo lleve.",
+      "pt": "O cavalo-marinho se segura no capim-marinho com a cauda, para a corrente não o levar.",
+      "nl": "Een zeepaardje houdt zich met zijn staart vast aan zeegras, zodat de stroming hem niet meeneemt.",
       "source": "https://www.ifaw.org/animals/seahorses",
       "check": "pewne (zwykle trawa morska lub koral)"
     },
@@ -34,6 +46,12 @@
       "id": "seahorse.fact.dad",
       "pl": "U koników morskich maluszkami opiekuje się tata.",
       "en": "In seahorses, the dad looks after the babies.",
+      "de": "Bei den Seepferdchen kümmert sich der Papa um die Babys.",
+      "fr": "Chez les hippocampes, c’est le papa qui s’occupe des petits.",
+      "it": "Tra i cavallucci marini è il papà che si prende cura dei piccoli.",
+      "es": "Entre los caballitos de mar, el papá cuida a los bebés.",
+      "pt": "Nos cavalos-marinhos, é o papai que cuida dos filhotinhos.",
+      "nl": "Bij zeepaardjes zorgt de papa voor de kleintjes.",
       "source": "https://www.britannica.com/animal/sea-horse",
       "check": "pewne (samiec nosi jaja w torbie); URL zwraca 403 przy pobraniu, treść potwierdzona innymi źródłami"
     }
@@ -43,7 +61,13 @@
       "id": "tail",
       "title": {
         "pl": "Ogonek na kotwicy",
-        "en": "Tail anchor"
+        "en": "Tail anchor",
+        "de": "Das Schwänzchen als Anker",
+        "fr": "La queue comme une ancre",
+        "it": "La coda come ancora",
+        "es": "La colita es un ancla",
+        "pt": "A cauda é uma âncora",
+        "nl": "Een staartje als anker"
       },
       "age": "3+",
       "steps": [
@@ -54,7 +78,13 @@
               "id": "seahorse.tail.1",
               "who": "seahorse",
               "pl": "Prąd mnie buja.",
-              "en": "The current rocks me."
+              "en": "The current rocks me.",
+              "de": "Die Strömung schaukelt mich.",
+              "fr": "Le courant me berce.",
+              "it": "La corrente mi culla.",
+              "es": "La corriente me mece.",
+              "pt": "A corrente me balança.",
+              "nl": "De stroming wiegt me."
             }
           ]
         },
@@ -75,20 +105,38 @@
               "id": "seahorse.tail.2",
               "who": "owl",
               "pl": "Czego złapie się konik ogonkiem?",
-              "en": "What will the seahorse hold with its tail?"
+              "en": "What will the seahorse hold with its tail?",
+              "de": "Woran hält sich das Seepferdchen mit dem Schwanz fest?",
+              "fr": "À quoi l’hippocampe va-t-il s’accrocher avec sa queue ?",
+              "it": "A cosa si aggrappa il cavalluccio con la coda?",
+              "es": "¿A qué se agarrará el caballito con la colita?",
+              "pt": "Em que o cavalo-marinho vai segurar a cauda?",
+              "nl": "Waar houdt het zeepaardje zich met zijn staart aan vast?"
             },
             {
               "id": "seahorse.tail.3",
               "who": "seahorse",
               "pl": "Tak! Trzymam się mocno.",
               "en": "Yes! Holding tight.",
+              "de": "Ja! Ich halte mich gut fest.",
+              "fr": "Oui ! Je m’accroche bien fort.",
+              "it": "Sì! Mi tengo forte.",
+              "es": "¡Sí! Me agarro fuerte.",
+              "pt": "Sim! Estou bem firme.",
+              "nl": "Ja! Ik hou me goed vast.",
               "on": "right"
             },
             {
               "id": "seahorse.tail.4",
               "who": "owl",
               "pl": "Czegoś miękkiego i zielonego.",
-              "en": "Something soft and green."
+              "en": "Something soft and green.",
+              "de": "An etwas Weichem und Grünem.",
+              "fr": "À quelque chose de doux et de vert.",
+              "it": "A qualcosa di morbido e verde.",
+              "es": "A algo suave y verde.",
+              "pt": "Em algo macio e verde.",
+              "nl": "Aan iets zachts en groens."
             }
           ]
         },
@@ -104,7 +152,13 @@
               "id": "seahorse.tail.5",
               "who": "owl",
               "pl": "Policzmy maluszki taty konika.",
-              "en": "Let's count daddy seahorse's babies."
+              "en": "Let's count daddy seahorse's babies.",
+              "de": "Zählen wir die Babys vom Seepferdchen-Papa.",
+              "fr": "Comptons les petits de papa hippocampe.",
+              "it": "Contiamo i piccoli di papà cavalluccio.",
+              "es": "Contemos los bebés de papá caballito.",
+              "pt": "Vamos contar os filhotinhos do papai cavalo-marinho.",
+              "nl": "Laten we de kleintjes van papa zeepaardje tellen."
             }
           ]
         },
@@ -123,7 +177,13 @@
               "id": "seahorse.tail.6",
               "who": "seahorse",
               "pl": "Pogłaszczesz? Trzymam się mocno.",
-              "en": "Will you stroke me? I'm holding on tight."
+              "en": "Will you stroke me? I'm holding on tight.",
+              "de": "Streichelst du mich? Ich halte mich gut fest.",
+              "fr": "Tu me caresses ? Je m’accroche fort.",
+              "it": "Mi accarezzi? Mi tengo forte.",
+              "es": "¿Me acaricias? Me agarro fuerte.",
+              "pt": "Faz carinho? Estou bem firme.",
+              "nl": "Aai je me? Ik hou me goed vast."
             }
           ]
         }
@@ -135,7 +195,13 @@
             "id": "seahorse.tail.gn",
             "who": "seahorse",
             "pl": "Dobranoc… trzymam się.",
-            "en": "Goodnight… I'm holding on."
+            "en": "Goodnight… I'm holding on.",
+            "de": "Gute Nacht… ich halte mich fest.",
+            "fr": "Bonne nuit… je m’accroche.",
+            "it": "Buonanotte… mi tengo forte.",
+            "es": "Buenas noches… no me suelto.",
+            "pt": "Boa noite… estou firme.",
+            "nl": "Welterusten… ik hou me vast."
           }
         ]
       },
@@ -206,7 +272,13 @@
       "id": "hide",
       "title": {
         "pl": "Kto wyjrzał?",
-        "en": "Who peeked out?"
+        "en": "Who peeked out?",
+        "de": "Wer hat rausgeguckt?",
+        "fr": "Qui a montré son nez ?",
+        "it": "Chi ha fatto capolino?",
+        "es": "¿Quién se asomó?",
+        "pt": "Quem espiou?",
+        "nl": "Wie piepte daar tevoorschijn?"
       },
       "age": "2+",
       "steps": [
@@ -217,7 +289,13 @@
               "id": "seahorse.hide.1",
               "who": "seahorse",
               "pl": "Wyglądam zza kamienia.",
-              "en": "I peek out from behind the stone."
+              "en": "I peek out from behind the stone.",
+              "de": "Ich gucke hinter dem Stein hervor.",
+              "fr": "Je sors la tête de derrière la pierre.",
+              "it": "Spunto da dietro il sasso.",
+              "es": "Me asomo desde detrás de la piedra.",
+              "pt": "Estou espiando atrás da pedra.",
+              "nl": "Ik gluur achter de steen vandaan."
             }
           ]
         },
@@ -236,13 +314,25 @@
               "id": "seahorse.hide.2",
               "who": "owl",
               "pl": "Kto się schował?",
-              "en": "Who is hiding?"
+              "en": "Who is hiding?",
+              "de": "Wer hat sich versteckt?",
+              "fr": "Qui se cache ?",
+              "it": "Chi si è nascosto?",
+              "es": "¿Quién se esconde?",
+              "pt": "Quem se escondeu?",
+              "nl": "Wie zit er verstopt?"
             },
             {
               "id": "seahorse.hide.3",
               "who": "seahorse",
               "pl": "Tak, konik!",
               "en": "Yes, a seahorse!",
+              "de": "Ja, ein Seepferdchen!",
+              "fr": "Oui, un hippocampe !",
+              "it": "Sì, il cavalluccio!",
+              "es": "¡Sí, un caballito de mar!",
+              "pt": "Sim, um cavalo-marinho!",
+              "nl": "Ja, een zeepaardje!",
               "on": "right"
             }
           ]
@@ -257,7 +347,13 @@
               "id": "seahorse.hide.4",
               "who": "seahorse",
               "pl": "Mmm… spokojnie.",
-              "en": "Mmm… so calm."
+              "en": "Mmm… so calm.",
+              "de": "Mmm… so ruhig.",
+              "fr": "Mmm… tout calme.",
+              "it": "Mmm… che pace.",
+              "es": "Mmm… qué calma.",
+              "pt": "Mmm… que calminho.",
+              "nl": "Mmm… zo rustig."
             }
           ]
         },
@@ -273,7 +369,13 @@
               "id": "seahorse.hide.5",
               "who": "owl",
               "pl": "A gdzie maluszki? Policzmy.",
-              "en": "And where are the babies? Let's count."
+              "en": "And where are the babies? Let's count.",
+              "de": "Und wo sind die Babys? Zählen wir.",
+              "fr": "Et les petits, où sont-ils ? Comptons.",
+              "it": "E i piccoli dove sono? Contiamoli.",
+              "es": "¿Y los bebés? Contemos.",
+              "pt": "E os filhotinhos? Vamos contar.",
+              "nl": "En waar zijn de kleintjes? Laten we tellen."
             }
           ]
         },
@@ -290,7 +392,13 @@
             "id": "seahorse.hide.gn",
             "who": "seahorse",
             "pl": "Dobranoc… cichutko.",
-            "en": "Goodnight… quietly."
+            "en": "Goodnight… quietly.",
+            "de": "Gute Nacht… ganz leise.",
+            "fr": "Bonne nuit… tout bas.",
+            "it": "Buonanotte… piano piano.",
+            "es": "Buenas noches… muy bajito.",
+            "pt": "Boa noite… bem baixinho.",
+            "nl": "Welterusten… heel stilletjes."
           }
         ]
       },

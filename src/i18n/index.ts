@@ -1,14 +1,20 @@
 /**
  * UI strings for the 17 Pastelki languages (same setup as Kolorowanki). The app speaks one of SUPPORTED: the grown-ups'
  * choice (memory settings.lang, src/app/grown-ups.tsx), otherwise the first supported device language
- * (expo-localization), otherwise English. Prototype: only pl and en exist (DRAFTS for Bob); the other 15 come after
- * the texts are approved and translated (docs/CONCEPT.md → languages).
+ * (expo-localization), otherwise English. pl and en are the originals, de es fr it pt nl are translated from them; the
+ * other nine come later (docs/CONCEPT.md → languages).
  */
 import { useLocales, type Locale as DeviceLocale } from 'expo-localization';
 import { Platform, Settings } from 'react-native';
 
+import de from './locales/de';
 import en from './locales/en';
+import es from './locales/es';
+import fr from './locales/fr';
+import it from './locales/it';
+import nl from './locales/nl';
 import pl from './locales/pl';
+import pt from './locales/pt';
 import { useMemory } from '@/story/memory';
 
 import type { Key, Locale } from './types';
@@ -18,15 +24,15 @@ export type { Key, Locale };
 export const LANGS = ['pl', 'en', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'sv', 'tr', 'ja', 'zh', 'uk', 'cs', 'sk', 'ro', 'hu'] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** TODO(17 languages): add the other 15 after Bob approves pl+en (auto-gate flow as for the channel). */
-export const LOCALES: Partial<Record<Lang, Locale>> = { pl, en };
+/** TODO(17 languages): sv tr ja zh uk cs sk ro hu are still missing (de es fr it pt nl: the languages of Pasujki). */
+export const LOCALES: Partial<Record<Lang, Locale>> = { pl, en, de, es, fr, it, pt, nl };
 
 /**
  * The languages every story text carries: scenario lines, facts, names, the engine's lines, learning words, counting
  * words (Texts in src/story/types.ts requires them; tools/scenarios/build-index.mjs validates them). Add a language
  * here only when all of that exists in it — then, with its locale in LOCALES, it shows up in SUPPORTED by itself.
  */
-export const STORY_LANGS: readonly Lang[] = ['pl', 'en'];
+export const STORY_LANGS: readonly Lang[] = ['pl', 'en', 'de', 'es', 'fr', 'it', 'pt', 'nl'];
 
 /** the languages the app speaks end to end (UI + story): what the grown-ups can pick, what the device can get */
 export const SUPPORTED: readonly Lang[] = LANGS.filter((l) => LOCALES[l] && STORY_LANGS.includes(l));

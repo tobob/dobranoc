@@ -7,6 +7,8 @@ import { mix } from '@/feel/color';
 
 import type { Region, Texts } from './types';
 
+import { REGION_NAMES } from './engine-i18n';
+
 export interface Palette {
   /** dusk sky, top → horizon */
   sky: [string, string, string];
@@ -44,5 +46,7 @@ export const REGION_INFO: Record<Region, { name: Texts; palette: Palette }> = {
     palette: { land: 'faraway', sky: [ACCENTS.rose.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: ACCENTS.sun.soft, hillFront: ACCENTS.peach.tint, tint: ACCENTS.peach.tint },
   },
 };
+
+for (const [region, names] of Object.entries(REGION_NAMES)) Object.assign(REGION_INFO[region as Region].name, names);
 
 export const regionInfo = (r: string) => REGION_INFO[(r in REGION_INFO ? r : 'farm') as Region];

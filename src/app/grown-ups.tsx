@@ -23,8 +23,8 @@ import { tx } from '@/story/text';
  * animals), the low-power mode, the gentle tilt parallax of the sky and a reset. More settings (lullaby, second
  * language, lock until morning — docs/CONCEPT.md §7) come later.
  *
- * At the end: "Jak to działa" ("How it works"; the evening explained for a parent; the bubbles note shows only while the language has
- * no recorded voices) and "O aplikacji i prywatność" ("About the app and privacy"; version, the privacy summary, the policy and code as plain text:
+ * At the end: "Jak to działa" ("How it works"; the evening explained for a parent; the bubbles note shows only while Mr Owl has
+ * no recorded voice in the language) and "O aplikacji i prywatność" ("About the app and privacy"; version, the privacy summary, the policy and code as plain text:
  * no links leave the app). They sit last so the settings above keep their places on screen (E2E flows).
  *
  * testIDs (E2E, keep stable): grownups-screen, grownups-close, setting-lang-auto / -<lang>, setting-length-short/long,
@@ -68,6 +68,8 @@ export default function GrownUps() {
   const chosenLang = isSupported(mem.settings.lang) ? mem.settings.lang : undefined;
   const setLang = (l: Lang | undefined) => setMemory((m) => ({ ...m, settings: { ...m.settings, lang: l } }));
   const hasVoices = Object.keys(VOICES[lang] ?? {}).length > 0;
+  // Mr Owl carries the evening: until he is recorded, the note about speech bubbles stays (only Edyta speaks for now)
+  const owlVoiced = !!VOICES[lang]?.['sowa.hello'];
 
   return (
     <SafeAreaView style={styles.root} testID="grownups-screen">
@@ -223,7 +225,7 @@ export default function GrownUps() {
             {/* For a parent who opens this for the first time: what the evening is and where things are (DRAFT, Bob) */}
             <View style={styles.card} testID="grownups-how">
               <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE} accessibilityRole="header">{t('grownups.how')}</AppText>
-              {HOW.map((k) => (k === 'grownups.howVoices' && hasVoices ? null : <AppText key={k} style={styles.text}>{t(k)}</AppText>))}
+              {HOW.map((k) => (k === 'grownups.howVoices' && owlVoiced ? null : <AppText key={k} style={styles.text}>{t(k)}</AppText>))}
             </View>
 
             <View style={styles.card} testID="grownups-about">

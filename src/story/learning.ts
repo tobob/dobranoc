@@ -1,6 +1,8 @@
 /** The scenario `learning` tags in words for the grown-ups (tags differ a little between regions: synonyms merged). */
 import type { Lang } from '@/i18n';
 
+import { LEARNING } from './engine-i18n';
+
 const SAME: Record<string, string> = {
   size: 'sizes', sequences: 'sequence', 'day and night': 'day-night', night: 'day-night', 'mother-baby': 'family', 'mothers and babies': 'family',
   observation: 'observing', spotting: 'observing', listening: 'sounds', slow: 'slow-fast', matching: 'memory', 'warm-cold': 'temperature', warmth: 'temperature',
@@ -25,7 +27,7 @@ export function learningWords(tags: string[], lang: Lang): string[] {
     if (seen.has(k)) continue;
     seen.add(k);
     const w = WORDS[k];
-    out.push(w ? (lang === 'pl' ? w[0] : w[1]) : k.replace(/-/g, ' '));
+    out.push(w ? (lang === 'pl' ? w[0] : (LEARNING[k]?.[lang] ?? w[1])) : k.replace(/-/g, ' '));
   }
   return out;
 }

@@ -3,7 +3,13 @@
   "region": "meadow",
   "name": {
     "pl": "Bażant Bob",
-    "en": "Bob the pheasant"
+    "en": "Bob the pheasant",
+    "de": "Bob der Fasan",
+    "fr": "Bob le faisan",
+    "it": "Bob il fagiano",
+    "es": "Bob el faisán",
+    "pt": "Faisão Bob",
+    "nl": "Fazant Bob"
   },
   "art": {
     "library": "bazant",
@@ -29,6 +35,12 @@
       "id": "bob.fact.roost",
       "pl": "Bażanty często śpią wysoko, na drzewach i w krzakach.",
       "en": "Pheasants often sleep up high, in trees and bushes.",
+      "de": "Fasane schlafen oft hoch oben, in Bäumen und Büschen.",
+      "fr": "Les faisans dorment souvent en hauteur, dans les arbres et les buissons.",
+      "it": "I fagiani dormono spesso in alto, sugli alberi e nei cespugli.",
+      "es": "Los faisanes suelen dormir en alto, en árboles y arbustos.",
+      "pt": "Os faisões costumam dormir no alto, em árvores e arbustos.",
+      "nl": "Fazanten slapen vaak hoog, in bomen en struiken.",
       "source": "https://www.allaboutbirds.org/guide/Ring-necked_Pheasant/lifehistory",
       "check": "pewne (All About Birds: nocują na drzewach lub w gęstych krzewach; GWCT: nie muszą wysoko, więc słowo 'często', nie 'zawsze')"
     },
@@ -36,6 +48,12 @@
       "id": "bob.fact.tail",
       "pl": "Bażant-tata ma bardzo długi ogon. Bażantka ma krótszy.",
       "en": "A daddy pheasant has a very long tail. A mummy pheasant's is shorter.",
+      "de": "Der Fasan-Papa hat einen sehr langen Schwanz. Die Fasan-Mama hat einen kürzeren.",
+      "fr": "Le papa faisan a une très longue queue. La maman faisane en a une plus courte.",
+      "it": "Il papà fagiano ha la coda molto lunga. La mamma fagiana ce l'ha più corta.",
+      "es": "El papá faisán tiene una cola muy larga. La mamá la tiene más corta.",
+      "pt": "O papai faisão tem uma cauda muito comprida. A mamãe faisã tem a cauda mais curta.",
+      "nl": "Papa fazant heeft een heel lange staart. Mama fazant een kortere.",
       "source": "https://en.wikipedia.org/wiki/Common_pheasant",
       "check": "pewne (Wikipedia, Common pheasant: ogon samca ok. 50 cm, samicy ok. 20 cm)"
     },
@@ -43,6 +61,12 @@
       "id": "bob.fact.nectar",
       "pl": "Miód robią pszczoły z nektaru kwiatów. Nie rośnie w słoikach.",
       "en": "Bees make honey from the nectar of flowers. It doesn't grow in jars.",
+      "de": "Honig machen die Bienen aus Blumennektar. Er wächst nicht in Gläsern.",
+      "fr": "Les abeilles font le miel avec le nectar des fleurs. Il ne pousse pas dans des pots.",
+      "it": "Le api fanno il miele con il nettare dei fiori. Non cresce nei barattoli.",
+      "es": "Las abejas hacen la miel con el néctar de las flores. No crece en frascos.",
+      "pt": "As abelhas fazem mel com o néctar das flores. Ele não cresce em potes.",
+      "nl": "Bijen maken honing van nectar uit bloemen. Honing groeit niet in potjes.",
       "source": "https://www.britannica.com/animal/honeybee",
       "check": "pewne"
     },
@@ -50,6 +74,12 @@
       "id": "bob.fact.cow",
       "pl": "Krowa mówi muu.",
       "en": "A cow says moo.",
+      "de": "Die Kuh macht muh.",
+      "fr": "La vache fait meuh.",
+      "it": "La mucca fa muu.",
+      "es": "La vaca dice muu.",
+      "pt": "A vaca faz muu.",
+      "nl": "Een koe zegt boe.",
       "source": "https://www.britannica.com/animal/cow",
       "check": "pewne (oczywiste; źródło formalne)"
     }
@@ -59,7 +89,13 @@
       "id": "tail",
       "title": {
         "pl": "Kto za mną chodzi?",
-        "en": "Who is following me?"
+        "en": "Who is following me?",
+        "de": "Wer läuft mir nach?",
+        "fr": "Qui me suit ?",
+        "it": "Chi mi segue?",
+        "es": "¿Quién me sigue?",
+        "pt": "Quem está me seguindo?",
+        "nl": "Wie loopt er achter me aan?"
       },
       "age": "2+",
       "steps": [
@@ -70,7 +106,13 @@
               "id": "bob.tail.1",
               "who": "bob",
               "pl": "Uwaga, uwaga! Ktoś za mną chodzi.",
-              "en": "Attention, everyone! Someone is following me."
+              "en": "Attention, everyone! Someone is following me.",
+              "de": "Achtung, Achtung! Jemand läuft mir nach.",
+              "fr": "Attention, attention ! Quelqu’un me suit.",
+              "it": "Attenzione, attenzione! Qualcuno mi segue.",
+              "es": "¡Atención, atención! Alguien me sigue.",
+              "pt": "Atenção, atenção! Alguém está me seguindo.",
+              "nl": "Let op, let op! Iemand loopt achter me aan."
             }
           ]
         },
@@ -91,20 +133,38 @@
               "id": "bob.tail.2",
               "who": "owl",
               "pl": "Czyj to ogon?",
-              "en": "Whose tail is that?"
+              "en": "Whose tail is that?",
+              "de": "Wessen Schwanz ist das?",
+              "fr": "À qui est cette queue ?",
+              "it": "Di chi è questa coda?",
+              "es": "¿De quién es esa cola?",
+              "pt": "De quem é essa cauda?",
+              "nl": "Van wie is die staart?"
             },
             {
               "id": "bob.tail.3",
               "who": "bob",
               "pl": "Ha! To mój ogon! Piękny.",
               "en": "Ha! It's my tail! Lovely.",
+              "de": "Ha! Das ist mein Schwanz! So schön.",
+              "fr": "Ha ! C’est ma queue ! Magnifique.",
+              "it": "Ah! È la mia coda! Bellissima.",
+              "es": "¡Ja! ¡Es mi cola! ¡Preciosa!",
+              "pt": "Ha! É a minha cauda! Linda.",
+              "nl": "Ha! Dat is mijn staart! Prachtig.",
               "on": "bazant"
             },
             {
               "id": "bob.tail.4",
               "who": "owl",
               "pl": "Ogon ma wszystkie kolory Boba.",
-              "en": "The tail has all of Bob's colours."
+              "en": "The tail has all of Bob's colours.",
+              "de": "Der Schwanz hat alle Farben von Bob.",
+              "fr": "La queue a toutes les couleurs de Bob.",
+              "it": "La coda ha tutti i colori di Bob.",
+              "es": "La cola tiene todos los colores de Bob.",
+              "pt": "A cauda tem todas as cores do Bob.",
+              "nl": "De staart heeft alle kleuren van Bob."
             }
           ]
         },
@@ -123,13 +183,25 @@
               "id": "bob.tail.5",
               "who": "owl",
               "pl": "Gdzie bażant śpi w nocy?",
-              "en": "Where does a pheasant sleep at night?"
+              "en": "Where does a pheasant sleep at night?",
+              "de": "Wo schläft der Fasan in der Nacht?",
+              "fr": "Où dort le faisan, la nuit ?",
+              "it": "Dove dorme il fagiano di notte?",
+              "es": "¿Dónde duerme el faisán por la noche?",
+              "pt": "Onde o faisão dorme à noite?",
+              "nl": "Waar slaapt een fazant 's nachts?"
             },
             {
               "id": "bob.tail.6",
               "who": "bob",
               "pl": "Na drzewie! Tam jest bezpiecznie.",
               "en": "In a tree! It's safe up there.",
+              "de": "Auf einem Baum! Dort ist es sicher.",
+              "fr": "Dans un arbre ! Là-haut, on est à l’abri.",
+              "it": "Su un albero! Lassù si è al sicuro.",
+              "es": "¡En un árbol! Es un lugar seguro.",
+              "pt": "Na árvore! Lá em cima é seguro.",
+              "nl": "In een boom! Daar is het veilig.",
               "on": "right"
             }
           ]
@@ -150,7 +222,13 @@
               "id": "bob.tail.7",
               "who": "bob",
               "pl": "Kocyk dla Boba? Uważam… już nie.",
-              "en": "A blanket for Bob? I'm watching… not any more."
+              "en": "A blanket for Bob? I'm watching… not any more.",
+              "de": "Eine Decke für Bob? Ich passe auf… jetzt nicht mehr.",
+              "fr": "Une couverture pour Bob ? Je guette… plus maintenant.",
+              "it": "Una copertina per Bob? Faccio la guardia… ora non più.",
+              "es": "¿Una mantita para Bob? Vigilo… ya no.",
+              "pt": "Um cobertor para o Bob? Estou de olho… já não.",
+              "nl": "Een dekentje voor Bob? Ik let op… nu niet meer."
             }
           ]
         }
@@ -162,7 +240,13 @@
             "id": "bob.tail.gn",
             "who": "bob",
             "pl": "Dobranoc. Ja, bażant Bob, już śpię.",
-            "en": "Goodnight. I, Bob the pheasant, am sleeping now."
+            "en": "Goodnight. I, Bob the pheasant, am sleeping now.",
+            "de": "Gute Nacht. Ich, Bob der Fasan, schlafe schon.",
+            "fr": "Bonne nuit. Moi, Bob le faisan, je dors.",
+            "it": "Buonanotte. Io, Bob il fagiano, ora dormo.",
+            "es": "Buenas noches. Yo, Bob el faisán, ya duermo.",
+            "pt": "Boa noite. Eu, o faisão Bob, já vou dormir.",
+            "nl": "Welterusten. Ik, fazant Bob, slaap al."
           }
         ]
       },
@@ -262,7 +346,13 @@
       "id": "feathers",
       "title": {
         "pl": "Ogon w trzech kolorach",
-        "en": "A tail in three colours"
+        "en": "A tail in three colours",
+        "de": "Ein Schwanz in drei Farben",
+        "fr": "Une queue de trois couleurs",
+        "it": "Una coda di tre colori",
+        "es": "Una cola de tres colores",
+        "pt": "Uma cauda de três cores",
+        "nl": "Een staart in drie kleuren"
       },
       "age": "3+",
       "steps": [
@@ -273,7 +363,13 @@
               "id": "bob.feathers.1",
               "who": "bob",
               "pl": "Mam najpiękniejsze pióra na łące.",
-              "en": "I have the loveliest feathers in the meadow."
+              "en": "I have the loveliest feathers in the meadow.",
+              "de": "Ich habe die schönsten Federn auf der Wiese.",
+              "fr": "J’ai les plus belles plumes du pré.",
+              "it": "Ho le piume più belle del prato.",
+              "es": "Tengo las plumas más bonitas del prado.",
+              "pt": "Tenho as penas mais lindas do campo.",
+              "nl": "Ik heb de mooiste veren van de wei."
             }
           ]
         },
@@ -303,13 +399,25 @@
               "id": "bob.feathers.2",
               "who": "owl",
               "pl": "Które piórko wybierzemy?",
-              "en": "Which feather shall we pick?"
+              "en": "Which feather shall we pick?",
+              "de": "Welche Feder nehmen wir?",
+              "fr": "Quelle plume choisit-on ?",
+              "it": "Quale piuma scegliamo?",
+              "es": "¿Qué plumita elegimos?",
+              "pt": "Qual peninha vamos escolher?",
+              "nl": "Welk veertje kiezen we?"
             },
             {
               "id": "bob.feathers.3",
               "who": "bob",
               "pl": "Pomarańczowe! Jak słońce.",
               "en": "Orange! Like the sun.",
+              "de": "Orange! Wie die Sonne.",
+              "fr": "Orange ! Comme le soleil.",
+              "it": "Arancione! Come il sole.",
+              "es": "¡Naranja! Como el sol.",
+              "pt": "Laranja! Como o sol.",
+              "nl": "Oranje! Net als de zon.",
               "on": "orange"
             },
             {
@@ -317,6 +425,12 @@
               "who": "bob",
               "pl": "Turkusowe! Jak staw.",
               "en": "Turquoise! Like the pond.",
+              "de": "Türkis! Wie der Teich.",
+              "fr": "Turquoise ! Comme l’étang.",
+              "it": "Turchese! Come lo stagno.",
+              "es": "¡Turquesa! Como el estanque.",
+              "pt": "Turquesa! Como o lago.",
+              "nl": "Turkoois! Net als de vijver.",
               "on": "turquoise"
             },
             {
@@ -324,6 +438,12 @@
               "who": "bob",
               "pl": "Złote! Jak miód.",
               "en": "Golden! Like honey.",
+              "de": "Gold! Wie Honig.",
+              "fr": "Dorée ! Comme le miel.",
+              "it": "Dorata! Come il miele.",
+              "es": "¡Dorada! Como la miel.",
+              "pt": "Dourada! Como o mel.",
+              "nl": "Goud! Net als honing.",
               "on": "gold"
             }
           ]
@@ -339,20 +459,38 @@
               "id": "bob.feathers.9",
               "who": "bob",
               "pl": "Mój ogon jest najdłuższy na łące. Dotknij go!",
-              "en": "My tail is the longest on the meadow. Touch it!"
+              "en": "My tail is the longest on the meadow. Touch it!",
+              "de": "Mein Schwanz ist der längste auf der Wiese. Tipp ihn an!",
+              "fr": "Ma queue est la plus longue du pré. Tu la touches ?",
+              "it": "La mia coda è la più lunga del prato. Toccala!",
+              "es": "Mi cola es la más larga del prado. ¡Tócala!",
+              "pt": "Minha cauda é a mais comprida do campo. Toque nela!",
+              "nl": "Mijn staart is de langste van de wei. Tik er maar op!"
             },
             {
               "id": "bob.feathers.10",
               "who": "bob",
               "pl": "Ha, ha! Łaskocze!",
               "en": "Ha ha! That tickles!",
+              "de": "Ha, ha! Das kitzelt!",
+              "fr": "Ha, ha ! Ça chatouille !",
+              "it": "Ah, ah! Che solletico!",
+              "es": "¡Ja, ja! ¡Cosquillas!",
+              "pt": "Ha, ha! Faz cócegas!",
+              "nl": "Haha! Dat kietelt!",
               "on": "right"
             },
             {
               "id": "bob.feathers.11",
               "who": "owl",
               "pl": "Długi ogon jest z tyłu.",
-              "en": "The long tail is at the back."
+              "en": "The long tail is at the back.",
+              "de": "Der lange Schwanz ist hinten.",
+              "fr": "La longue queue est à l’arrière.",
+              "it": "La coda lunga è dietro.",
+              "es": "La cola larga está detrás.",
+              "pt": "A cauda comprida fica atrás.",
+              "nl": "De lange staart zit achteraan."
             }
           ]
         },
@@ -367,7 +505,13 @@
               "id": "bob.feathers.6",
               "who": "bob",
               "pl": "Kocyk w kolorze piórka. Przykryjesz mnie?",
-              "en": "A blanket the colour of the feather. Will you tuck me in?"
+              "en": "A blanket the colour of the feather. Will you tuck me in?",
+              "de": "Eine Decke in der Farbe der Feder. Deckst du mich zu?",
+              "fr": "Une couverture couleur de la plume. Tu me bordes ?",
+              "it": "Una copertina del colore della piuma. Mi copri?",
+              "es": "Una mantita del color de la pluma. ¿Me arropas?",
+              "pt": "Um cobertor da cor da peninha. Você me cobre?",
+              "nl": "Een dekentje in de kleur van het veertje. Stop je me in?"
             }
           ]
         },
@@ -384,7 +528,13 @@
               "id": "bob.feathers.7",
               "who": "owl",
               "pl": "Zapalmy trzy gwiazdki nad łąką.",
-              "en": "Let's light three stars over the meadow."
+              "en": "Let's light three stars over the meadow.",
+              "de": "Machen wir drei Sterne über der Wiese an.",
+              "fr": "Allumons trois étoiles au-dessus du pré.",
+              "it": "Accendiamo tre stelline sopra il prato.",
+              "es": "Encendamos tres estrellitas sobre el prado.",
+              "pt": "Vamos acender três estrelas sobre o campo.",
+              "nl": "Laten we drie sterretjes aansteken boven de wei."
             }
           ]
         },
@@ -403,7 +553,13 @@
               "id": "bob.feathers.8",
               "who": "bob",
               "pl": "Pogłaszczesz moje piórka?",
-              "en": "Will you stroke my feathers?"
+              "en": "Will you stroke my feathers?",
+              "de": "Streichelst du meine Federn?",
+              "fr": "Tu caresses mes plumes ?",
+              "it": "Accarezzi le mie piume?",
+              "es": "¿Acaricias mis plumas?",
+              "pt": "Faz carinho nas minhas penas?",
+              "nl": "Aai je mijn veren?"
             }
           ]
         }
@@ -415,7 +571,13 @@
             "id": "bob.feathers.gn",
             "who": "bob",
             "pl": "Dobranoc, łąko.",
-            "en": "Goodnight, meadow."
+            "en": "Goodnight, meadow.",
+            "de": "Gute Nacht, Wiese.",
+            "fr": "Bonne nuit, petit pré.",
+            "it": "Buonanotte, prato.",
+            "es": "Buenas noches, prado.",
+            "pt": "Boa noite, campo.",
+            "nl": "Welterusten, wei."
           }
         ]
       },

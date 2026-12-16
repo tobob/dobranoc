@@ -9,6 +9,7 @@
  * after the last one (src/story/starSong.ts; CONCEPT §6).
  */
 import { ENGINE_LINES } from './text';
+import { LINES } from './engine-i18n';
 import type { CanonLine, CanonVariant } from './types';
 import type { Ending } from './evening';
 
@@ -30,7 +31,7 @@ export function endingPlan(which: Ending, long: boolean, lambs?: number): Ending
         learning: ['counting'],
         // the lambs hop one by one over a little fence beside Edyta and fall asleep on the far side (mechanics/FenceCount)
         steps: [{ mechanic: 'count', mode: 'fence', intro: [], item: { key: 'lamb', slug: 'lamb' }, n: lambs ?? (long ? 5 : 4), gender: 'f' }],
-        sleep: [{ id: 'edyta.goodnight', who: 'edyta', pl: 'Dobranoc…', en: 'Goodnight…' }],
+        sleep: [{ ...LINES['edyta.goodnight'], id: 'edyta.goodnight', who: 'edyta', pl: 'Dobranoc…', en: 'Goodnight…' }],
       },
     };
   return {

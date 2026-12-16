@@ -3,7 +3,13 @@
   "region": "forest",
   "name": {
     "pl": "Wiewiórka",
-    "en": "Squirrel"
+    "en": "Squirrel",
+    "de": "Eichhörnchen",
+    "fr": "Écureuil",
+    "it": "Scoiattolo",
+    "es": "Ardilla",
+    "pt": "Esquilo",
+    "nl": "Eekhoorn"
   },
   "art": {
     "library": "squirrel",
@@ -28,6 +34,12 @@
       "id": "squirrel.fact.nuts",
       "pl": "Wiewiórki chowają orzechy na zimę.",
       "en": "Squirrels hide nuts for winter.",
+      "de": "Eichhörnchen verstecken Nüsse für den Winter.",
+      "fr": "Les écureuils cachent des noisettes pour l’hiver.",
+      "it": "Gli scoiattoli nascondono le nocciole per l'inverno.",
+      "es": "Las ardillas esconden nueces para el invierno.",
+      "pt": "Os esquilos escondem nozes para o inverno.",
+      "nl": "Eekhoorns verstoppen noten voor de winter.",
       "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
       "check": "pewne"
     },
@@ -35,6 +47,12 @@
       "id": "squirrel.fact.drey",
       "pl": "Wiewiórka śpi w gnieździe z gałązek, które nazywa się gajno.",
       "en": "A squirrel sleeps in a nest of twigs called a drey.",
+      "de": "Ein Eichhörnchen schläft in einem Nest aus Zweigen, das Kobel heißt.",
+      "fr": "L’écureuil dort dans un nid de brindilles appelé une hotte.",
+      "it": "Lo scoiattolo dorme in un nido fatto di rametti.",
+      "es": "La ardilla duerme en un nido de ramitas que se llama «drey».",
+      "pt": "O esquilo dorme em um ninho feito de galhinhos.",
+      "nl": "Een eekhoorn slaapt in een nest van takjes. Dat heet een kobel.",
       "source": "https://www.woodlandtrust.org.uk/blog/2026/04/red-squirrel-facts/",
       "check": "pewne"
     },
@@ -42,6 +60,12 @@
       "id": "squirrel.fact.oak",
       "pl": "Z zapomnianego żołędzia może wyrosnąć dąb.",
       "en": "A forgotten acorn can grow into an oak.",
+      "de": "Aus einer vergessenen Eichel kann eine Eiche wachsen.",
+      "fr": "Un gland oublié peut devenir un chêne.",
+      "it": "Da una ghianda dimenticata può nascere una quercia.",
+      "es": "De una bellota olvidada puede crecer un roble.",
+      "pt": "De uma bolota esquecida pode nascer um carvalho.",
+      "nl": "Uit een vergeten eikel kan een eik groeien.",
       "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
       "check": "pewne"
     }
@@ -104,7 +128,13 @@
       "id": "count",
       "title": {
         "pl": "Orzeszki do spiżarni",
-        "en": "Nuts for the pantry"
+        "en": "Nuts for the pantry",
+        "de": "Nüsse für den Vorrat",
+        "fr": "Des noisettes pour les réserves",
+        "it": "Nocciole per la dispensa",
+        "es": "Nueces para la despensa",
+        "pt": "Nozes para a despensa",
+        "nl": "Nootjes voor de voorraad"
       },
       "age": "2+",
       "steps": [
@@ -120,7 +150,13 @@
               "id": "squirrel.count.1",
               "who": "squirrel",
               "pl": "Schowajmy pięć orzeszków.",
-              "en": "Let's hide five nuts."
+              "en": "Let's hide five nuts.",
+              "de": "Verstecken wir fünf Nüsse.",
+              "fr": "Cachons cinq noisettes.",
+              "it": "Nascondiamo cinque nocciole.",
+              "es": "Guardemos cinco nueces.",
+              "pt": "Vamos guardar cinco nozes.",
+              "nl": "Laten we vijf nootjes verstoppen."
             }
           ]
         },
@@ -131,7 +167,13 @@
               "id": "squirrel.count.2",
               "who": "squirrel",
               "pl": "Pięć. Wszystkie schowane.",
-              "en": "Five. All hidden."
+              "en": "Five. All hidden.",
+              "de": "Fünf. Alle versteckt.",
+              "fr": "Cinq. Toutes cachées.",
+              "it": "Cinque. Tutte nascoste.",
+              "es": "Cinco. Todas guardadas.",
+              "pt": "Cinco. Todas guardadas.",
+              "nl": "Vijf. Allemaal verstopt."
             }
           ]
         },
@@ -150,7 +192,13 @@
               "id": "squirrel.count.3",
               "who": "squirrel",
               "pl": "Ogon jak kołderka. Pogłaszczesz?",
-              "en": "My tail is like a duvet. Will you stroke it?"
+              "en": "My tail is like a duvet. Will you stroke it?",
+              "de": "Mein Schwanz ist wie eine Bettdecke. Streichelst du ihn?",
+              "fr": "Ma queue est comme une couette. Tu la caresses ?",
+              "it": "La coda è come un piumino. La accarezzi?",
+              "es": "Mi cola es un edredón. ¿La acaricias?",
+              "pt": "Minha cauda é um cobertorzinho. Faz carinho?",
+              "nl": "Mijn staart is net een dekbedje. Aai je hem?"
             }
           ]
         }
@@ -163,7 +211,13 @@
             "id": "squirrel.count.gn",
             "who": "squirrel",
             "pl": "Pięć orzeszków. Dobranoc.",
-            "en": "Five nuts. Goodnight."
+            "en": "Five nuts. Goodnight.",
+            "de": "Fünf Nüsse. Gute Nacht.",
+            "fr": "Cinq noisettes. Bonne nuit.",
+            "it": "Cinque nocciole. Buonanotte.",
+            "es": "Cinco nueces. Buenas noches.",
+            "pt": "Cinco nozes. Boa noite.",
+            "nl": "Vijf nootjes. Welterusten."
           }
         ]
       }
@@ -172,7 +226,13 @@
       "id": "home",
       "title": {
         "pl": "Gdzie śpię?",
-        "en": "Where do I sleep?"
+        "en": "Where do I sleep?",
+        "de": "Wo schlafe ich?",
+        "fr": "Où est-ce que je dors ?",
+        "it": "Dove dormo?",
+        "es": "¿Dónde duermo?",
+        "pt": "Onde eu durmo?",
+        "nl": "Waar slaap ik?"
       },
       "age": "3+",
       "steps": [
@@ -199,13 +259,25 @@
               "id": "squirrel.home.1",
               "who": "squirrel",
               "pl": "Gdzie śpi wiewiórka?",
-              "en": "Where does a squirrel sleep?"
+              "en": "Where does a squirrel sleep?",
+              "de": "Wo schläft das Eichhörnchen?",
+              "fr": "Où dort l’écureuil ?",
+              "it": "Dove dorme lo scoiattolo?",
+              "es": "¿Dónde duerme la ardilla?",
+              "pt": "Onde o esquilo dorme?",
+              "nl": "Waar slaapt een eekhoorn?"
             },
             {
               "id": "squirrel.home.2",
               "who": "squirrel",
               "pl": "Wysoko, z gałązek.",
-              "en": "High up, made of twigs."
+              "en": "High up, made of twigs.",
+              "de": "Hoch oben, in einem Nest aus Zweigen.",
+              "fr": "Tout là-haut, dans des brindilles.",
+              "it": "In alto, tra i rametti.",
+              "es": "Muy arriba, en un nido de ramitas.",
+              "pt": "Lá no alto, entre galhinhos.",
+              "nl": "Hoog, in een nest van takjes."
             }
           ]
         },
@@ -226,7 +298,13 @@
               "id": "squirrel.home.3",
               "who": "owl",
               "pl": "Trzy orzeszki na zimę.",
-              "en": "Three nuts for the winter."
+              "en": "Three nuts for the winter.",
+              "de": "Drei Nüsse für den Winter.",
+              "fr": "Trois noisettes pour l’hiver.",
+              "it": "Tre nocciole per l'inverno.",
+              "es": "Tres nueces para el invierno.",
+              "pt": "Três nozes para o inverno.",
+              "nl": "Drie nootjes voor de winter."
             }
           ]
         },
@@ -240,7 +318,13 @@
               "id": "squirrel.home.4",
               "who": "squirrel",
               "pl": "Pogłaszczesz mój puszysty ogon?",
-              "en": "Will you stroke my fluffy tail?"
+              "en": "Will you stroke my fluffy tail?",
+              "de": "Streichelst du meinen buschigen Schwanz?",
+              "fr": "Tu caresses ma queue touffue ?",
+              "it": "Accarezzi la mia coda soffice?",
+              "es": "¿Acaricias mi cola esponjosa?",
+              "pt": "Faz carinho na minha cauda fofinha?",
+              "nl": "Aai je mijn pluizige staart?"
             }
           ]
         }
@@ -253,7 +337,13 @@
             "id": "squirrel.home.gn",
             "who": "squirrel",
             "pl": "Już w gniazdku. Dobranoc.",
-            "en": "Home in my nest. Goodnight."
+            "en": "Home in my nest. Goodnight.",
+            "de": "Schon im Nest. Gute Nacht.",
+            "fr": "Me voilà dans mon nid. Bonne nuit.",
+            "it": "Eccomi nel nido. Buonanotte.",
+            "es": "Ya en mi nido. Buenas noches.",
+            "pt": "Já estou no ninho. Boa noite.",
+            "nl": "Lekker in mijn nestje. Welterusten."
           }
         ]
       }

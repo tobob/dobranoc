@@ -3,7 +3,13 @@
   "region": "sea",
   "name": {
     "pl": "Ośmiornica",
-    "en": "Octopus"
+    "en": "Octopus",
+    "de": "Krake",
+    "fr": "Pieuvre",
+    "it": "Polpo",
+    "es": "Pulpo",
+    "pt": "Polvo",
+    "nl": "Octopus"
   },
   "art": {
     "library": "octopus",
@@ -31,6 +37,12 @@
       "id": "octopus.fact.colors",
       "pl": "Ośmiornica we śnie zmienia kolory.",
       "en": "An octopus changes colour while it sleeps.",
+      "de": "Eine Krake wechselt im Schlaf die Farbe.",
+      "fr": "La pieuvre change de couleur en dormant.",
+      "it": "Il polpo cambia colore mentre dorme.",
+      "es": "El pulpo cambia de color mientras duerme.",
+      "pt": "O polvo muda de cor enquanto dorme.",
+      "nl": "Een octopus verandert van kleur in zijn slaap.",
       "source": "https://www.smithsonianmag.com/smart-news/octopuses-have-two-stages-sleep-similar-mammals-180977353/",
       "check": "pewne (nie mówimy, że jej się coś śni)"
     },
@@ -38,6 +50,12 @@
       "id": "octopus.fact.hearts",
       "pl": "Ośmiornica ma osiem ramion i trzy serca.",
       "en": "An octopus has eight arms and three hearts.",
+      "de": "Eine Krake hat acht Arme und drei Herzen.",
+      "fr": "La pieuvre a huit bras et trois cœurs.",
+      "it": "Il polpo ha otto braccia e tre cuori.",
+      "es": "El pulpo tiene ocho brazos y tres corazones.",
+      "pt": "O polvo tem oito braços e três corações.",
+      "nl": "Een octopus heeft acht armen en drie harten.",
       "source": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
       "check": "pewne"
     }
@@ -47,7 +65,13 @@
       "id": "colors",
       "title": {
         "pl": "Kolorowe sny",
-        "en": "Colourful dreams"
+        "en": "Colourful dreams",
+        "de": "Bunte Träume",
+        "fr": "Des rêves en couleurs",
+        "it": "Sogni colorati",
+        "es": "Sueños de colores",
+        "pt": "Sonhos coloridos",
+        "nl": "Kleurige dromen"
       },
       "age": "2+",
       "steps": [
@@ -58,7 +82,13 @@
               "id": "octopus.colors.1",
               "who": "octopus",
               "pl": "Uf… jestem śpiąca.",
-              "en": "Phew… I'm sleepy."
+              "en": "Phew… I'm sleepy.",
+              "de": "Uff… ich bin müde.",
+              "fr": "Ouf… j’ai sommeil.",
+              "it": "Uff… ho sonno.",
+              "es": "Uf… tengo sueño.",
+              "pt": "Uf… estou com sono.",
+              "nl": "Oef… ik heb slaap."
             }
           ]
         },
@@ -81,13 +111,25 @@
               "id": "octopus.colors.2",
               "who": "owl",
               "pl": "Jaki kolor dziś nocą?",
-              "en": "Which colour tonight?"
+              "en": "Which colour tonight?",
+              "de": "Welche Farbe heute Nacht?",
+              "fr": "Quelle couleur pour cette nuit ?",
+              "it": "Che colore per stanotte?",
+              "es": "¿Qué color esta noche?",
+              "pt": "Qual cor para esta noite?",
+              "nl": "Welke kleur vannacht?"
             },
             {
               "id": "octopus.colors.3",
               "who": "octopus",
               "pl": "Różowy! Ooo.",
               "en": "Pink! Ooh.",
+              "de": "Rosa! Ooh.",
+              "fr": "Du rose ! Oooh.",
+              "it": "Rosa! Ooh.",
+              "es": "¡Rosa! Ooh.",
+              "pt": "Rosa! Ooo.",
+              "nl": "Roze! Ooo.",
               "on": "pink"
             },
             {
@@ -95,6 +137,12 @@
               "who": "octopus",
               "pl": "Niebieski! Ooo.",
               "en": "Blue! Ooh.",
+              "de": "Blau! Ooh.",
+              "fr": "Du bleu ! Oooh.",
+              "it": "Blu! Ooh.",
+              "es": "¡Azul! Ooh.",
+              "pt": "Azul! Ooo.",
+              "nl": "Blauw! Ooo.",
               "on": "blue"
             }
           ]
@@ -111,7 +159,13 @@
               "id": "octopus.colors.5",
               "who": "owl",
               "pl": "Trzy muszelki do domku ośmiornicy.",
-              "en": "Three shells for the octopus's home."
+              "en": "Three shells for the octopus's home.",
+              "de": "Drei Muscheln für das Zuhause der Krake.",
+              "fr": "Trois coquillages pour la maison de la pieuvre.",
+              "it": "Tre conchiglie per la casetta del polpo.",
+              "es": "Tres caracolas para la casita del pulpo.",
+              "pt": "Três conchinhas para a casinha do polvo.",
+              "nl": "Drie schelpen voor het huisje van de octopus."
             }
           ]
         },
@@ -131,7 +185,13 @@
               "id": "octopus.colors.6",
               "who": "octopus",
               "pl": "Chmurka w moim kolorze, jak kołderka?",
-              "en": "A cloud in my colour, like a duvet?"
+              "en": "A cloud in my colour, like a duvet?",
+              "de": "Eine Wolke in meiner Farbe als Bettdecke?",
+              "fr": "Un nuage de ma couleur, comme une couette ?",
+              "it": "Una nuvoletta del mio colore, come piumino?",
+              "es": "¿Una nube de mi color, como edredón?",
+              "pt": "Uma nuvem da minha cor, como cobertor?",
+              "nl": "Een wolkje in mijn kleur, als dekbedje?"
             }
           ]
         }
@@ -143,7 +203,13 @@
             "id": "octopus.colors.gn",
             "who": "octopus",
             "pl": "Dobranoc… blub.",
-            "en": "Goodnight… blub."
+            "en": "Goodnight… blub.",
+            "de": "Gute Nacht… blubb.",
+            "fr": "Bonne nuit… blop.",
+            "it": "Buonanotte… blub.",
+            "es": "Buenas noches… glu.",
+            "pt": "Boa noite… glub.",
+            "nl": "Welterusten… blub."
           }
         ]
       },

@@ -3,7 +3,13 @@
   "region": "forest",
   "name": {
     "pl": "Jeżyk",
-    "en": "Little hedgehog"
+    "en": "Little hedgehog",
+    "de": "Igelchen",
+    "fr": "Petit hérisson",
+    "it": "Riccio",
+    "es": "Ericito",
+    "pt": "Ouricinho",
+    "nl": "Egeltje"
   },
   "art": {
     "library": "hedgehog",
@@ -29,6 +35,12 @@
       "id": "hedgehog.fact.winter",
       "pl": "Jeże śpią całą zimę, aż do wiosny.",
       "en": "Hedgehogs sleep all winter, until spring.",
+      "de": "Igel schlafen den ganzen Winter, bis zum Frühling.",
+      "fr": "Les hérissons dorment tout l’hiver, jusqu’au printemps.",
+      "it": "I ricci dormono tutto l'inverno, fino a primavera.",
+      "es": "Los erizos duermen todo el invierno, hasta la primavera.",
+      "pt": "Os ouriços dormem o inverno todo, até a primavera.",
+      "nl": "Egels slapen de hele winter, tot de lente.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
       "check": "pewne"
     },
@@ -36,6 +48,12 @@
       "id": "hedgehog.fact.food",
       "pl": "Jeże jedzą dżdżownice, chrząszcze i gąsienice.",
       "en": "Hedgehogs eat worms, beetles and caterpillars.",
+      "de": "Igel fressen Regenwürmer, Käfer und Raupen.",
+      "fr": "Les hérissons mangent des vers, des scarabées et des chenilles.",
+      "it": "I ricci mangiano lombrichi, coleotteri e bruchi.",
+      "es": "Los erizos comen lombrices, escarabajos y orugas.",
+      "pt": "Os ouriços comem minhocas, besouros e lagartas.",
+      "nl": "Egels eten wormen, kevers en rupsen.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
       "check": "pewne"
     },
@@ -43,6 +61,12 @@
       "id": "hedgehog.fact.nest",
       "pl": "Na zimę jeż robi gniazdo z suchych liści.",
       "en": "For winter a hedgehog builds a nest of dry leaves.",
+      "de": "Für den Winter baut ein Igel ein Nest aus trockenen Blättern.",
+      "fr": "Pour l’hiver, le hérisson fait un nid de feuilles sèches.",
+      "it": "Per l'inverno il riccio fa un nido di foglie secche.",
+      "es": "Para el invierno, el erizo hace un nido de hojas secas.",
+      "pt": "Para o inverno, o ouriço faz um ninho de folhas secas.",
+      "nl": "Voor de winter maakt een egel een nest van droge bladeren.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
       "check": "pewne"
     }
@@ -52,7 +76,13 @@
       "id": "stroke",
       "title": {
         "pl": "Pogłaszczesz mnie?",
-        "en": "Will you stroke me?"
+        "en": "Will you stroke me?",
+        "de": "Streichelst du mich?",
+        "fr": "Tu me caresses ?",
+        "it": "Mi accarezzi?",
+        "es": "¿Me acaricias?",
+        "pt": "Me faz um carinho?",
+        "nl": "Aai je me?"
       },
       "age": "2+",
       "steps": [
@@ -66,13 +96,25 @@
               "id": "hedgehog.stroke.1",
               "who": "hedgehog",
               "pl": "Pogłaszczesz mnie?",
-              "en": "Will you stroke my back?"
+              "en": "Will you stroke my back?",
+              "de": "Streichelst du mich?",
+              "fr": "Tu me caresses ?",
+              "it": "Mi accarezzi?",
+              "es": "¿Me acaricias?",
+              "pt": "Me faz um carinho?",
+              "nl": "Aai je me?"
             },
             {
               "id": "hedgehog.stroke.2",
               "who": "hedgehog",
               "pl": "Mmm… jak miło.",
-              "en": "Mmm… that's nice."
+              "en": "Mmm… that's nice.",
+              "de": "Mmm… wie schön.",
+              "fr": "Mmm… ça fait du bien.",
+              "it": "Mmm… che bello.",
+              "es": "Mmm… qué bien.",
+              "pt": "Mmm… que gostoso.",
+              "nl": "Mmm… wat fijn."
             }
           ]
         },
@@ -88,7 +130,13 @@
               "id": "hedgehog.stroke.3",
               "who": "owl",
               "pl": "Przynieśmy jeżykowi trzy listki.",
-              "en": "Let's bring the hedgehog three leaves."
+              "en": "Let's bring the hedgehog three leaves.",
+              "de": "Bringen wir dem Igelchen drei Blätter.",
+              "fr": "Apportons trois feuilles au hérisson.",
+              "it": "Portiamo al riccio tre foglioline.",
+              "es": "Llevémosle tres hojitas al ericito.",
+              "pt": "Vamos levar três folhinhas para o ouricinho.",
+              "nl": "Laten we het egeltje drie blaadjes brengen."
             }
           ]
         },
@@ -108,7 +156,13 @@
               "id": "hedgehog.stroke.4",
               "who": "hedgehog",
               "pl": "Listek jak kołderka?",
-              "en": "A leaf like a duvet?"
+              "en": "A leaf like a duvet?",
+              "de": "Ein Blatt als Bettdecke?",
+              "fr": "Une feuille comme couette ?",
+              "it": "Una fogliolina come piumino?",
+              "es": "¿Una hojita como edredón?",
+              "pt": "Uma folhinha como cobertor?",
+              "nl": "Een blaadje als dekbedje?"
             }
           ]
         }
@@ -121,7 +175,13 @@
             "id": "hedgehog.stroke.gn",
             "who": "hedgehog",
             "pl": "Dobranoc… do wiosny!",
-            "en": "Goodnight… see you in spring!"
+            "en": "Goodnight… see you in spring!",
+            "de": "Gute Nacht… bis zum Frühling!",
+            "fr": "Bonne nuit… rendez-vous au printemps !",
+            "it": "Buonanotte… a primavera!",
+            "es": "Buenas noches… ¡hasta la primavera!",
+            "pt": "Boa noite… até a primavera!",
+            "nl": "Welterusten… tot de lente!"
           }
         ]
       }
@@ -130,7 +190,13 @@
       "id": "leaves",
       "title": {
         "pl": "Kołderka z liści",
-        "en": "A blanket of leaves"
+        "en": "A blanket of leaves",
+        "de": "Eine Decke aus Blättern",
+        "fr": "Une couette de feuilles",
+        "it": "Una copertina di foglie",
+        "es": "Un edredón de hojas",
+        "pt": "Cobertorzinho de folhas",
+        "nl": "Een dekbedje van blaadjes"
       },
       "age": "2+",
       "steps": [
@@ -141,7 +207,13 @@
               "id": "hedgehog.leaves.1",
               "who": "hedgehog",
               "pl": "Brrr… zimno mi w nosek.",
-              "en": "Brrr… my nose is cold."
+              "en": "Brrr… my nose is cold.",
+              "de": "Brrr… mein Näschen ist kalt.",
+              "fr": "Brrr… j’ai froid au nez.",
+              "it": "Brrr… ho il nasino freddo.",
+              "es": "Brrr… Tengo la naricita fría.",
+              "pt": "Brrr… meu nariz está frio.",
+              "nl": "Brrr… mijn neusje is koud."
             }
           ]
         },
@@ -156,20 +228,38 @@
               "id": "hedgehog.leaves.6",
               "who": "owl",
               "pl": "Ogrzejmy jeżykowi nosek. Dotknij go.",
-              "en": "Let's warm the hedgehog's nose. Touch it."
+              "en": "Let's warm the hedgehog's nose. Touch it.",
+              "de": "Wärmen wir dem Igelchen das Näschen. Tipp es an.",
+              "fr": "Réchauffons le nez du hérisson. Tu le touches ?",
+              "it": "Scaldiamo il nasino del riccio. Toccalo.",
+              "es": "Calentemos la naricita del ericito. Tócala.",
+              "pt": "Vamos esquentar o nariz do ouricinho. É só tocar nele.",
+              "nl": "Laten we het neusje opwarmen. Tik er maar op."
             },
             {
               "id": "hedgehog.leaves.7",
               "who": "hedgehog",
               "pl": "Hi, hi! Już cieplutko.",
               "en": "Hee hee! All warm now.",
+              "de": "Hi, hi! Schon ganz warm.",
+              "fr": "Hi, hi ! Il est tout chaud.",
+              "it": "Ih, ih! Ora è calduccio.",
+              "es": "¡Ji, ji! Ya está calentita.",
+              "pt": "Hi, hi! Já está quentinho.",
+              "nl": "Hihi! Lekker warm nu.",
               "on": "right"
             },
             {
               "id": "hedgehog.leaves.8",
               "who": "owl",
               "pl": "Nosek jest na czubku buzi.",
-              "en": "The nose is at the tip of the face."
+              "en": "The nose is at the tip of the face.",
+              "de": "Die Nase ist ganz vorn im Gesicht.",
+              "fr": "Le nez est au bout du museau.",
+              "it": "Il nasino è sulla punta del muso.",
+              "es": "La naricita está en la punta de la carita.",
+              "pt": "O nariz fica na pontinha do rosto.",
+              "nl": "Het neusje zit op het puntje van het snuitje."
             }
           ]
         },
@@ -185,7 +275,13 @@
               "id": "hedgehog.leaves.2",
               "who": "owl",
               "pl": "Przyniesiemy jeżykowi trzy listki.",
-              "en": "We'll bring the hedgehog three leaves."
+              "en": "We'll bring the hedgehog three leaves.",
+              "de": "Wir bringen dem Igelchen drei Blätter.",
+              "fr": "On va apporter trois feuilles au hérisson.",
+              "it": "Porteremo al riccio tre foglioline.",
+              "es": "Le llevaremos tres hojitas al ericito.",
+              "pt": "Vamos levar três folhinhas para o ouricinho.",
+              "nl": "We brengen het egeltje drie blaadjes."
             }
           ]
         },
@@ -204,13 +300,25 @@
               "id": "hedgehog.leaves.3",
               "who": "hedgehog",
               "pl": "Co jeżyk zje na kolację?",
-              "en": "What will the hedgehog have for supper?"
+              "en": "What will the hedgehog have for supper?",
+              "de": "Was frisst das Igelchen zum Abendessen?",
+              "fr": "Que va manger le hérisson ce soir ?",
+              "it": "Cosa mangia il riccio per cena?",
+              "es": "¿Qué cenará el ericito?",
+              "pt": "O que o ouricinho vai jantar?",
+              "nl": "Wat eet het egeltje vanavond?"
             },
             {
               "id": "hedgehog.leaves.4",
               "who": "hedgehog",
               "pl": "Robaczka! Mniam.",
               "en": "A worm! Yum.",
+              "de": "Ein Würmchen! Mjam.",
+              "fr": "Un ver ! Miam.",
+              "it": "Un vermetto! Gnam.",
+              "es": "¡Un gusanito! ¡Ñam!",
+              "pt": "Uma minhoca! Nham.",
+              "nl": "Een wormpje! Njam.",
               "on": "right"
             }
           ]
@@ -230,7 +338,13 @@
               "id": "hedgehog.leaves.5",
               "who": "hedgehog",
               "pl": "Pogłaszczesz kolce? Delikatnie.",
-              "en": "Will you stroke my spines? Gently."
+              "en": "Will you stroke my spines? Gently.",
+              "de": "Streichelst du meine Stacheln? Ganz sanft.",
+              "fr": "Tu caresses mes piquants ? Tout doucement.",
+              "it": "Accarezzi gli aculei? Piano piano.",
+              "es": "¿Acaricias mis púas? Con cuidado.",
+              "pt": "Faz carinho nos espinhos? Bem de leve.",
+              "nl": "Aai je mijn stekels? Heel zachtjes."
             }
           ]
         }
@@ -243,7 +357,13 @@
             "id": "hedgehog.leaves.gn",
             "who": "hedgehog",
             "pl": "Ciepło… dobranoc.",
-            "en": "Warm… goodnight."
+            "en": "Warm… goodnight.",
+            "de": "Warm… gute Nacht.",
+            "fr": "Bien au chaud… bonne nuit.",
+            "it": "Che calduccio… buonanotte.",
+            "es": "Qué calorcito… buenas noches.",
+            "pt": "Quentinho… boa noite.",
+            "nl": "Lekker warm… welterusten."
           }
         ]
       }

@@ -3,7 +3,13 @@
   "region": "winter",
   "name": {
     "pl": "Lis polarny",
-    "en": "Arctic fox"
+    "en": "Arctic fox",
+    "de": "Polarfuchs",
+    "fr": "Renard polaire",
+    "it": "Volpe artica",
+    "es": "Zorro ártico",
+    "pt": "Raposa-do-ártico",
+    "nl": "Poolvos"
   },
   "art": {
     "library": "lis-polarny-zima",
@@ -29,6 +35,12 @@
       "id": "arcticfox.fact.coat",
       "pl": "Lis polarny zimą ma białe futro, a latem brązowe.",
       "en": "The Arctic fox has a white coat in winter and a brown one in summer.",
+      "de": "Der Polarfuchs hat im Winter weißes Fell und im Sommer braunes.",
+      "fr": "Le renard polaire a une fourrure blanche en hiver et brune en été.",
+      "it": "La volpe artica ha il pelo bianco d'inverno e marrone d'estate.",
+      "es": "El zorro ártico tiene el pelaje blanco en invierno y marrón en verano.",
+      "pt": "A raposa-do-ártico tem o pelo branco no inverno e marrom no verão.",
+      "nl": "Een poolvos heeft in de winter een witte vacht en in de zomer een bruine.",
       "source": "https://en.wikipedia.org/wiki/Arctic_fox",
       "check": "pewne"
     },
@@ -36,6 +48,12 @@
       "id": "arcticfox.fact.tail",
       "pl": "Lis polarny zwija się w kłębek i przykrywa się ogonem.",
       "en": "The Arctic fox curls up and covers itself with its tail.",
+      "de": "Der Polarfuchs rollt sich zusammen und deckt sich mit dem Schwanz zu.",
+      "fr": "Le renard polaire se roule en boule et se couvre avec sa queue.",
+      "it": "La volpe artica si raggomitola e si copre con la coda.",
+      "es": "El zorro ártico se hace una bolita y se tapa con su cola.",
+      "pt": "A raposa-do-ártico se enrola como uma bolinha e se cobre com a cauda.",
+      "nl": "Een poolvos rolt zich op en dekt zich toe met zijn staart.",
       "source": "https://en.wikipedia.org/wiki/Arctic_fox",
       "check": "pewne"
     }
@@ -45,7 +63,13 @@
       "id": "seasons",
       "title": {
         "pl": "Zima i lato",
-        "en": "Winter and summer"
+        "en": "Winter and summer",
+        "de": "Winter und Sommer",
+        "fr": "L’hiver et l’été",
+        "it": "Inverno ed estate",
+        "es": "Invierno y verano",
+        "pt": "Inverno e verão",
+        "nl": "Winter en zomer"
       },
       "age": "3+",
       "steps": [
@@ -56,7 +80,13 @@
               "id": "arcticfox.seasons.1",
               "who": "arcticfox",
               "pl": "Zimą jestem biały.",
-              "en": "In winter I'm white."
+              "en": "In winter I'm white.",
+              "de": "Im Winter bin ich weiß.",
+              "fr": "En hiver, je suis tout blanc.",
+              "it": "D'inverno sono bianca.",
+              "es": "En invierno soy blanco.",
+              "pt": "No inverno, eu fico branca.",
+              "nl": "In de winter ben ik wit."
             }
           ]
         },
@@ -79,7 +109,13 @@
               "id": "arcticfox.seasons.2",
               "who": "owl",
               "pl": "Który lis do zimy, który do lata?",
-              "en": "Which fox goes with winter, which with summer?"
+              "en": "Which fox goes with winter, which with summer?",
+              "de": "Welcher Fuchs gehört zum Winter, welcher zum Sommer?",
+              "fr": "Quel renard va avec l’hiver, et avec l’été ?",
+              "it": "Quale volpe va con l'inverno e quale con l'estate?",
+              "es": "¿Qué zorro va con el invierno y cuál con el verano?",
+              "pt": "Qual raposa é do inverno e qual é do verão?",
+              "nl": "Welke vos hoort bij de winter, welke bij de zomer?"
             }
           ]
         },
@@ -95,7 +131,13 @@
               "id": "arcticfox.seasons.3",
               "who": "owl",
               "pl": "Pada śnieg. Policzmy płatki.",
-              "en": "It's snowing. Let's count the flakes."
+              "en": "It's snowing. Let's count the flakes.",
+              "de": "Es schneit. Zählen wir die Flocken.",
+              "fr": "Il neige. Comptons les flocons.",
+              "it": "Nevica. Contiamo i fiocchi.",
+              "es": "Está nevando. Contemos los copos.",
+              "pt": "Está nevando. Vamos contar os flocos.",
+              "nl": "Het sneeuwt. Laten we de vlokken tellen."
             }
           ]
         },
@@ -114,7 +156,13 @@
               "id": "arcticfox.seasons.4",
               "who": "arcticfox",
               "pl": "Pogłaszczesz mój puszysty ogon?",
-              "en": "Will you stroke my fluffy tail?"
+              "en": "Will you stroke my fluffy tail?",
+              "de": "Streichelst du meinen buschigen Schwanz?",
+              "fr": "Tu caresses ma queue touffue ?",
+              "it": "Accarezzi la mia coda soffice?",
+              "es": "¿Acaricias mi cola esponjosa?",
+              "pt": "Faz carinho na minha cauda fofinha?",
+              "nl": "Aai je mijn pluizige staart?"
             }
           ]
         }
@@ -126,7 +174,13 @@
             "id": "arcticfox.seasons.gn",
             "who": "arcticfox",
             "pl": "Dobranoc, śnieżku.",
-            "en": "Goodnight, snow."
+            "en": "Goodnight, snow.",
+            "de": "Gute Nacht, lieber Schnee.",
+            "fr": "Bonne nuit, petite neige.",
+            "it": "Buonanotte, neve.",
+            "es": "Buenas noches, nievecita.",
+            "pt": "Boa noite, nevezinha.",
+            "nl": "Welterusten, sneeuw."
           }
         ]
       },
@@ -136,7 +190,13 @@
       "id": "tail",
       "title": {
         "pl": "Ogon jak kocyk",
-        "en": "Tail like a blanket"
+        "en": "Tail like a blanket",
+        "de": "Ein Schwanz wie eine Decke",
+        "fr": "La queue comme une couverture",
+        "it": "La coda come copertina",
+        "es": "La cola como mantita",
+        "pt": "Cauda de cobertor",
+        "nl": "Een staart als dekentje"
       },
       "age": "2+",
       "steps": [
@@ -147,7 +207,13 @@
               "id": "arcticfox.tail.1",
               "who": "arcticfox",
               "pl": "Brr… zimno w nosek.",
-              "en": "Brr… my nose is cold."
+              "en": "Brr… my nose is cold.",
+              "de": "Brr… mein Näschen ist kalt.",
+              "fr": "Brr… j’ai froid au nez.",
+              "it": "Brr… che freddo al nasino.",
+              "es": "Brr… qué frío en la naricita.",
+              "pt": "Brr… que frio no nariz.",
+              "nl": "Brr… mijn neus is koud."
             }
           ]
         },
@@ -162,20 +228,38 @@
               "id": "arcticfox.tail.2",
               "who": "arcticfox",
               "pl": "Gdzie mój puszysty ogon? Dotknij go.",
-              "en": "Where's my fluffy tail? Touch it."
+              "en": "Where's my fluffy tail? Touch it.",
+              "de": "Wo ist mein buschiger Schwanz? Tipp ihn an.",
+              "fr": "Où est ma queue touffue ? Tu la touches ?",
+              "it": "Dov'è la mia coda soffice? Toccala.",
+              "es": "¿Dónde está mi cola esponjosa? Tócala.",
+              "pt": "Cadê minha cauda fofinha? Toque nela.",
+              "nl": "Waar is mijn pluizige staart? Tik er maar op."
             },
             {
               "id": "arcticfox.tail.5",
               "who": "arcticfox",
               "pl": "Tu jest! Przykryję nim nosek.",
               "en": "Here it is! I'll cover my nose with it.",
+              "de": "Da ist er! Ich decke mein Näschen damit zu.",
+              "fr": "La voilà ! Je vais cacher mon nez dessous.",
+              "it": "Eccola! Ci copro il nasino.",
+              "es": "¡Aquí está! Me tapo la naricita.",
+              "pt": "Aqui está! Vou cobrir o nariz com ela.",
+              "nl": "Hier is hij! Ik leg hem over mijn neus.",
               "on": "right"
             },
             {
               "id": "arcticfox.tail.6",
               "who": "owl",
               "pl": "Ogon jest z tyłu, za liskiem.",
-              "en": "The tail is at the back, behind the fox."
+              "en": "The tail is at the back, behind the fox.",
+              "de": "Der Schwanz ist hinten, hinter dem Füchslein.",
+              "fr": "La queue est à l’arrière, derrière le renard.",
+              "it": "La coda è dietro la volpe.",
+              "es": "La cola está detrás del zorrito.",
+              "pt": "A cauda fica atrás da raposinha.",
+              "nl": "De staart zit achteraan, achter het vosje."
             }
           ]
         },
@@ -192,7 +276,13 @@
               "id": "arcticfox.tail.3",
               "who": "owl",
               "pl": "Pada śnieg. Trzy płatki na ogonie.",
-              "en": "It's snowing. Three flakes on the tail."
+              "en": "It's snowing. Three flakes on the tail.",
+              "de": "Es schneit. Drei Flocken auf dem Schwanz.",
+              "fr": "Il neige. Trois flocons sur la queue.",
+              "it": "Nevica. Tre fiocchi sulla coda.",
+              "es": "Está nevando. Tres copos en la cola.",
+              "pt": "Está nevando. Três flocos na cauda.",
+              "nl": "Het sneeuwt. Drie vlokken op de staart."
             }
           ]
         },
@@ -214,7 +304,13 @@
               "id": "arcticfox.tail.4",
               "who": "owl",
               "pl": "Zapalmy gwiazdki nad śniegiem.",
-              "en": "Let's light the stars over the snow."
+              "en": "Let's light the stars over the snow.",
+              "de": "Machen wir die Sterne über dem Schnee an.",
+              "fr": "Allumons les étoiles au-dessus de la neige.",
+              "it": "Accendiamo le stelline sopra la neve.",
+              "es": "Encendamos las estrellas sobre la nieve.",
+              "pt": "Vamos acender as estrelas sobre a neve.",
+              "nl": "Laten we sterretjes aansteken boven de sneeuw."
             }
           ]
         }
@@ -226,7 +322,13 @@
             "id": "arcticfox.tail.gn",
             "who": "arcticfox",
             "pl": "Dobranoc… ciepło.",
-            "en": "Goodnight… warm."
+            "en": "Goodnight… warm.",
+            "de": "Gute Nacht… schön warm.",
+            "fr": "Bonne nuit… bien au chaud.",
+            "it": "Buonanotte… che calduccio.",
+            "es": "Buenas noches… qué calorcito.",
+            "pt": "Boa noite… que quentinho.",
+            "nl": "Welterusten… lekker warm."
           }
         ]
       },

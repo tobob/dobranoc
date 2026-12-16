@@ -3,7 +3,13 @@
   "region": "farm",
   "name": {
     "pl": "Kotek",
-    "en": "Cat"
+    "en": "Cat",
+    "de": "Kätzchen",
+    "fr": "Petit chat",
+    "it": "Gattino",
+    "es": "Gatito",
+    "pt": "Gatinho",
+    "nl": "Poesje"
   },
   "art": {
     "library": "cat",
@@ -28,6 +34,12 @@
       "id": "cat.fact.sleep",
       "pl": "Koty śpią dwanaście do szesnastu godzin na dobę.",
       "en": "Cats sleep twelve to sixteen hours a day.",
+      "de": "Katzen schlafen zwölf bis sechzehn Stunden am Tag.",
+      "fr": "Les chats dorment de douze à seize heures par jour.",
+      "it": "I gatti dormono dalle dodici alle sedici ore al giorno.",
+      "es": "Los gatos duermen de doce a dieciséis horas al día.",
+      "pt": "Os gatos dormem de doze a dezesseis horas por dia.",
+      "nl": "Katten slapen twaalf tot zestien uur per dag.",
       "source": "https://en.wikipedia.org/wiki/Cat",
       "check": "pewne"
     },
@@ -35,6 +47,12 @@
       "id": "cat.fact.dusk",
       "pl": "Koty są najbardziej ruchliwe o świcie i o zmierzchu.",
       "en": "Cats are most active at dawn and dusk.",
+      "de": "Katzen sind in der Morgen- und Abenddämmerung am muntersten.",
+      "fr": "Les chats bougent surtout à l’aube et au crépuscule.",
+      "it": "I gatti sono più attivi all'alba e al tramonto.",
+      "es": "Los gatos están más activos al amanecer y al atardecer.",
+      "pt": "Os gatos ficam mais ativos ao amanhecer e ao entardecer.",
+      "nl": "Katten zijn het drukst in de ochtend- en avondschemering.",
       "source": "https://en.wikipedia.org/wiki/Cat",
       "check": "pewne (crepuscular)"
     }
@@ -100,7 +118,13 @@
       "id": "ears",
       "title": {
         "pl": "Czyje to uszka?",
-        "en": "Whose ears?"
+        "en": "Whose ears?",
+        "de": "Wessen Ohren sind das?",
+        "fr": "À qui sont ces oreilles ?",
+        "it": "Di chi sono queste orecchie?",
+        "es": "¿De quién son las orejitas?",
+        "pt": "De quem são essas orelhinhas?",
+        "nl": "Van wie zijn die oortjes?"
       },
       "age": "3+",
       "steps": [
@@ -121,7 +145,13 @@
               "id": "cat.ears.1",
               "who": "owl",
               "pl": "Kto się schował? Widać dwa spiczaste uszka.",
-              "en": "Who's hiding? Two pointy ears."
+              "en": "Who's hiding? Two pointy ears.",
+              "de": "Wer hat sich versteckt? Zwei spitze Ohren.",
+              "fr": "Qui se cache ? On voit deux oreilles pointues.",
+              "it": "Chi si è nascosto? Spuntano due orecchie a punta.",
+              "es": "¿Quién se esconde? Se ven dos orejitas puntiagudas.",
+              "pt": "Quem se escondeu? Aparecem duas orelhinhas pontudas.",
+              "nl": "Wie zit er verstopt? Kijk, twee puntige oortjes."
             }
           ]
         },
@@ -132,7 +162,13 @@
               "id": "cat.ears.2",
               "who": "cat",
               "pl": "Miau! To ja.",
-              "en": "Meow! That's me."
+              "en": "Meow! That's me.",
+              "de": "Miau! Ich bin’s.",
+              "fr": "Miaou ! C’est moi.",
+              "it": "Miao! Sono io.",
+              "es": "¡Miau! Soy yo.",
+              "pt": "Miau! Sou eu.",
+              "nl": "Miauw! Ik ben het."
             }
           ]
         },
@@ -149,7 +185,13 @@
               "id": "cat.ears.3",
               "who": "owl",
               "pl": "Schowajmy trzy kłębki do koszyka.",
-              "en": "Let's put three balls of yarn in the basket."
+              "en": "Let's put three balls of yarn in the basket.",
+              "de": "Legen wir drei Wollknäuel in den Korb.",
+              "fr": "Rangeons trois pelotes dans le panier.",
+              "it": "Mettiamo tre gomitoli nel cestino.",
+              "es": "Guardemos tres ovillos en la cesta.",
+              "pt": "Vamos guardar três novelos na cesta.",
+              "nl": "Laten we drie bolletjes wol in de mand leggen."
             }
           ]
         },
@@ -168,7 +210,13 @@
               "id": "cat.ears.4",
               "who": "cat",
               "pl": "Mrrr… pogłaszczesz kotka?",
-              "en": "Purr… will you stroke the kitty?"
+              "en": "Purr… will you stroke the kitty?",
+              "de": "Schnurr… streichelst du das Kätzchen?",
+              "fr": "Ronron… tu caresses le petit chat ?",
+              "it": "Ron ron… accarezzi il gattino?",
+              "es": "Rrrr… ¿Acaricias al gatito?",
+              "pt": "Rom, rom… faz carinho no gatinho?",
+              "nl": "Prrr… aai je het poesje?"
             }
           ]
         }
@@ -180,7 +228,13 @@
             "id": "cat.ears.gn",
             "who": "cat",
             "pl": "Miau… dobranoc.",
-            "en": "Meow… goodnight."
+            "en": "Meow… goodnight.",
+            "de": "Miau… gute Nacht.",
+            "fr": "Miaou… bonne nuit.",
+            "it": "Miao… buonanotte.",
+            "es": "Miau… buenas noches.",
+            "pt": "Miau… boa noite.",
+            "nl": "Miauw… welterusten."
           }
         ]
       },
@@ -190,7 +244,13 @@
       "id": "nap",
       "title": {
         "pl": "Kocyk dla kotka",
-        "en": "A blanket for the cat"
+        "en": "A blanket for the cat",
+        "de": "Eine Decke fürs Kätzchen",
+        "fr": "Une couverture pour le petit chat",
+        "it": "Una copertina per il gattino",
+        "es": "Una mantita para el gatito",
+        "pt": "Um cobertor para o gatinho",
+        "nl": "Een dekentje voor het poesje"
       },
       "age": "2+",
       "steps": [
@@ -201,7 +261,13 @@
               "id": "cat.nap.1",
               "who": "cat",
               "pl": "Miau… Chcę się zdrzemnąć.",
-              "en": "Meow… I'd like a nap."
+              "en": "Meow… I'd like a nap.",
+              "de": "Miau… Ich möchte ein Nickerchen machen.",
+              "fr": "Miaou… Je ferais bien un petit somme.",
+              "it": "Miao… Vorrei fare un pisolino.",
+              "es": "Miau… Quiero una siestecita.",
+              "pt": "Miau… Quero tirar um cochilo.",
+              "nl": "Miauw… Ik wil een dutje doen."
             }
           ]
         },
@@ -216,20 +282,38 @@
               "id": "cat.nap.5",
               "who": "cat",
               "pl": "Dotkniesz mojego noska?",
-              "en": "Will you touch my little nose?"
+              "en": "Will you touch my little nose?",
+              "de": "Tippst du mein Näschen an?",
+              "fr": "Tu touches mon petit nez ?",
+              "it": "Mi tocchi il nasino?",
+              "es": "¿Me tocas la naricita?",
+              "pt": "Você toca no meu narizinho?",
+              "nl": "Tik je op mijn neusje?"
             },
             {
               "id": "cat.nap.6",
               "who": "cat",
               "pl": "Hi, hi! Łaskocze. Mruu.",
               "en": "Hee hee! That tickles. Purr.",
+              "de": "Hi, hi! Das kitzelt. Schnurr.",
+              "fr": "Hi, hi ! Ça chatouille. Ronron.",
+              "it": "Ih, ih! Che solletico. Ron ron.",
+              "es": "¡Ji, ji! Cosquillas. Rrrr.",
+              "pt": "Hi, hi! Faz cócegas. Rom, rom.",
+              "nl": "Hihi! Dat kietelt. Prrr.",
               "on": "right"
             },
             {
               "id": "cat.nap.7",
               "who": "owl",
               "pl": "Nosek jest pod oczkami.",
-              "en": "The nose is under the eyes."
+              "en": "The nose is under the eyes.",
+              "de": "Die Nase ist unter den Augen.",
+              "fr": "Le nez est sous les yeux.",
+              "it": "Il nasino è sotto gli occhietti.",
+              "es": "La naricita está debajo de los ojitos.",
+              "pt": "O nariz fica embaixo dos olhos.",
+              "nl": "Het neusje zit onder de oogjes."
             }
           ]
         },
@@ -244,7 +328,13 @@
               "id": "cat.nap.2",
               "who": "cat",
               "pl": "Kocyk… mruu.",
-              "en": "A blanket… purr."
+              "en": "A blanket… purr.",
+              "de": "Eine Decke… schnurr.",
+              "fr": "Une couverture… ronron.",
+              "it": "Una copertina… ron ron.",
+              "es": "Una mantita… rrrr.",
+              "pt": "Um cobertor… rom, rom.",
+              "nl": "Een dekentje… prrr."
             }
           ]
         },
@@ -261,7 +351,13 @@
               "id": "cat.nap.3",
               "who": "owl",
               "pl": "Zgaśmy światło w domu.",
-              "en": "Let's put out the lights in the house."
+              "en": "Let's put out the lights in the house.",
+              "de": "Machen wir das Licht im Haus aus.",
+              "fr": "Éteignons les lumières de la maison.",
+              "it": "Spegniamo le luci in casa.",
+              "es": "Apaguemos la luz de la casa.",
+              "pt": "Vamos apagar as luzes da casa.",
+              "nl": "Laten we het licht in huis uitdoen."
             }
           ]
         },
@@ -280,7 +376,13 @@
               "id": "cat.nap.4",
               "who": "cat",
               "pl": "Mruczę, kiedy jest mi dobrze.",
-              "en": "I purr when I feel cosy."
+              "en": "I purr when I feel cosy.",
+              "de": "Ich schnurre, wenn ich mich wohlfühle.",
+              "fr": "Je ronronne quand je suis bien.",
+              "it": "Faccio le fusa quando sto bene.",
+              "es": "Ronroneo cuando estoy a gusto.",
+              "pt": "Eu ronrono quando estou bem quentinho.",
+              "nl": "Ik spin als ik me fijn voel."
             }
           ]
         }
@@ -292,7 +394,13 @@
             "id": "cat.nap.gn",
             "who": "cat",
             "pl": "Mruu… dobranoc.",
-            "en": "Purr… goodnight."
+            "en": "Purr… goodnight.",
+            "de": "Schnurr… gute Nacht.",
+            "fr": "Ronron… bonne nuit.",
+            "it": "Ron ron… buonanotte.",
+            "es": "Rrrr… buenas noches.",
+            "pt": "Rom, rom… boa noite.",
+            "nl": "Prrr… welterusten."
           }
         ]
       },

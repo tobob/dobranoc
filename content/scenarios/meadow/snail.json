@@ -3,7 +3,13 @@
   "region": "meadow",
   "name": {
     "pl": "Pani Ślimak",
-    "en": "Mrs Snail"
+    "en": "Mrs Snail",
+    "de": "Frau Schnecke",
+    "fr": "Madame Escargot",
+    "it": "La signora Lumaca",
+    "es": "Señora Caracol",
+    "pt": "Dona Caracol",
+    "nl": "Mevrouw Slak"
   },
   "art": {
     "library": "snail",
@@ -28,6 +34,12 @@
       "id": "snail.fact.shell",
       "pl": "Muszla rośnie razem ze ślimakiem.",
       "en": "The shell grows along with the snail.",
+      "de": "Das Schneckenhaus wächst mit der Schnecke mit.",
+      "fr": "La coquille grandit avec l’escargot.",
+      "it": "Il guscio cresce insieme alla lumaca.",
+      "es": "El caparazón crece junto con el caracol.",
+      "pt": "A concha cresce junto com o caracol.",
+      "nl": "Het huisje groeit met de slak mee.",
       "source": "https://www.britannica.com/animal/gastropod/The-shell",
       "check": "pewne"
     },
@@ -35,6 +47,12 @@
       "id": "snail.fact.hide",
       "pl": "Gdy zimno albo sucho, ślimak chowa się w muszli.",
       "en": "When it's cold or dry, the snail hides in its shell.",
+      "de": "Wenn es kalt oder trocken ist, versteckt sich die Schnecke in ihrem Haus.",
+      "fr": "Quand il fait froid ou sec, l’escargot se cache dans sa coquille.",
+      "it": "Quando fa freddo o è secco, la lumaca si nasconde nel guscio.",
+      "es": "Cuando hace frío o está seco, el caracol se esconde en su caparazón.",
+      "pt": "Quando está frio ou seco, o caracol se esconde na concha.",
+      "nl": "Als het koud of droog is, kruipt een slak in zijn huisje.",
       "source": "https://mdc.mo.gov/discover-nature/field-guide/land-snails-slugs",
       "check": "pewne"
     },
@@ -42,6 +60,12 @@
       "id": "snail.fact.eyes",
       "pl": "Ślimak ma oczka na końcach czułków.",
       "en": "A snail has little eyes at the tips of its tentacles.",
+      "de": "Die Schnecke hat Augen an den Spitzen ihrer Fühler.",
+      "fr": "L’escargot a les yeux au bout de ses cornes.",
+      "it": "La lumaca ha gli occhietti in cima alle antenne.",
+      "es": "El caracol tiene los ojitos en la punta de las antenas.",
+      "pt": "O caracol tem os olhinhos na ponta das anteninhas.",
+      "nl": "Een slak heeft oogjes aan het eind van zijn voelsprieten.",
       "source": "https://en.wikipedia.org/wiki/Land_snail",
       "check": "pewne (u ślimaków lądowych; u wodnych oczy bywają u podstawy czułków, mówimy o ślimaku z łąki)"
     }
@@ -51,7 +75,13 @@
       "id": "peek",
       "title": {
         "pl": "Kto wystaje z muszli?",
-        "en": "Who is peeking out?"
+        "en": "Who is peeking out?",
+        "de": "Wer schaut aus dem Häuschen?",
+        "fr": "Qui sort de la coquille ?",
+        "it": "Chi spunta dal guscio?",
+        "es": "¿Quién asoma del caparazón?",
+        "pt": "Quem está saindo da concha?",
+        "nl": "Wie piept er uit het huisje?"
       },
       "age": "2+",
       "steps": [
@@ -62,7 +92,13 @@
               "id": "snail.peek.1",
               "who": "snail",
               "pl": "Powoli… powoli… dzień dobry.",
-              "en": "Slowly… slowly… hello."
+              "en": "Slowly… slowly… hello.",
+              "de": "Langsam… langsam… guten Tag.",
+              "fr": "Lentement… lentement… bonjour.",
+              "it": "Piano… piano… buongiorno.",
+              "es": "Despacito… despacito… hola.",
+              "pt": "Devagar… devagar… olá.",
+              "nl": "Langzaam… langzaam… goedendag."
             }
           ]
         },
@@ -82,20 +118,38 @@
               "id": "snail.peek.2",
               "who": "owl",
               "pl": "Czyje to czułki?",
-              "en": "Whose feelers are those?"
+              "en": "Whose feelers are those?",
+              "de": "Wessen Fühler sind das?",
+              "fr": "À qui sont ces petites cornes ?",
+              "it": "Di chi sono queste antenne?",
+              "es": "¿De quién son esas antenitas?",
+              "pt": "De quem são essas anteninhas?",
+              "nl": "Van wie zijn die voelsprieten?"
             },
             {
               "id": "snail.peek.3",
               "who": "snail",
               "pl": "To ja. Wyszłam z muszli.",
               "en": "It's me. I came out of my shell.",
+              "de": "Ich bin’s. Ich bin aus dem Häuschen gekommen.",
+              "fr": "C’est moi. Je suis sortie de ma coquille.",
+              "it": "Sono io. Sono uscita dal guscio.",
+              "es": "Soy yo. Salí de mi caparazón.",
+              "pt": "Sou eu. Saí da concha.",
+              "nl": "Ik ben het. Ik ben uit mijn huisje gekomen.",
               "on": "snail"
             },
             {
               "id": "snail.peek.4",
               "who": "owl",
               "pl": "Ma domek na plecach.",
-              "en": "It has a house on its back."
+              "en": "It has a house on its back.",
+              "de": "Sie trägt ein Häuschen auf dem Rücken.",
+              "fr": "Sa maison est sur son dos.",
+              "it": "Ha una casetta sulla schiena.",
+              "es": "Lleva su casita en la espalda.",
+              "pt": "Ela tem uma casinha nas costas.",
+              "nl": "Ze heeft een huisje op haar rug."
             }
           ]
         },
@@ -111,7 +165,13 @@
               "id": "snail.peek.5",
               "who": "owl",
               "pl": "Ślimak lubi wilgoć. Trzy kropelki rosy.",
-              "en": "Snails like it damp. Three dewdrops."
+              "en": "Snails like it damp. Three dewdrops.",
+              "de": "Die Schnecke mag es feucht. Drei Tautropfen.",
+              "fr": "L’escargot aime l’humidité. Trois gouttes de rosée.",
+              "it": "Alla lumaca piace l'umido. Tre gocce di rugiada.",
+              "es": "Al caracol le gusta la humedad. Tres gotitas de rocío.",
+              "pt": "Os caracóis gostam de umidade. Três gotinhas de orvalho.",
+              "nl": "Een slak houdt van nat. Drie druppels dauw."
             }
           ]
         },
@@ -131,7 +191,13 @@
               "id": "snail.peek.6",
               "who": "snail",
               "pl": "Listek na noc?",
-              "en": "A leaf for the night?"
+              "en": "A leaf for the night?",
+              "de": "Ein Blatt für die Nacht?",
+              "fr": "Une feuille pour la nuit ?",
+              "it": "Una fogliolina per la notte?",
+              "es": "¿Una hojita para la noche?",
+              "pt": "Uma folhinha para a noite?",
+              "nl": "Een blaadje voor de nacht?"
             }
           ]
         }
@@ -143,7 +209,13 @@
             "id": "snail.peek.gn",
             "who": "snail",
             "pl": "Dobranoc… powoli.",
-            "en": "Goodnight… slowly."
+            "en": "Goodnight… slowly.",
+            "de": "Gute Nacht… ganz langsam.",
+            "fr": "Bonne nuit… tout lentement.",
+            "it": "Buonanotte… piano piano.",
+            "es": "Buenas noches… despacito.",
+            "pt": "Boa noite… devagarinho.",
+            "nl": "Welterusten… heel langzaam."
           }
         ]
       },
@@ -227,7 +299,13 @@
       "id": "stroke",
       "title": {
         "pl": "Pogłaszczę muszelkę",
-        "en": "Stroking the shell"
+        "en": "Stroking the shell",
+        "de": "Das Schneckenhaus streicheln",
+        "fr": "Je caresse la coquille",
+        "it": "Una carezza al guscio",
+        "es": "Acaricio el caparazón",
+        "pt": "Carinho na conchinha",
+        "nl": "Het huisje aaien"
       },
       "age": "2+",
       "steps": [
@@ -238,7 +316,13 @@
               "id": "snail.stroke.1",
               "who": "snail",
               "pl": "Pogłaszczesz moją muszelkę?",
-              "en": "Will you stroke my shell?"
+              "en": "Will you stroke my shell?",
+              "de": "Streichelst du mein Häuschen?",
+              "fr": "Tu caresses ma coquille ?",
+              "it": "Accarezzi il mio guscio?",
+              "es": "¿Acaricias mi caparazón?",
+              "pt": "Faz carinho na minha conchinha?",
+              "nl": "Aai je mijn huisje?"
             }
           ]
         },
@@ -253,7 +337,13 @@
               "id": "snail.stroke.2",
               "who": "snail",
               "pl": "Mmm… jak spokojnie.",
-              "en": "Mmm… so calm."
+              "en": "Mmm… so calm.",
+              "de": "Mmm… so ruhig.",
+              "fr": "Mmm… comme c’est calme.",
+              "it": "Mmm… che pace.",
+              "es": "Mmm… qué calma.",
+              "pt": "Mmm… que calminho.",
+              "nl": "Mmm… wat rustig."
             }
           ]
         },
@@ -269,7 +359,13 @@
               "id": "snail.stroke.3",
               "who": "owl",
               "pl": "Trzy kropelki rosy dla ślimaka.",
-              "en": "Three dewdrops for the snail."
+              "en": "Three dewdrops for the snail.",
+              "de": "Drei Tautropfen für die Schnecke.",
+              "fr": "Trois gouttes de rosée pour l’escargot.",
+              "it": "Tre gocce di rugiada per la lumaca.",
+              "es": "Tres gotitas de rocío para el caracol.",
+              "pt": "Três gotinhas de orvalho para o caracol.",
+              "nl": "Drie druppels dauw voor de slak."
             }
           ]
         },
@@ -289,7 +385,13 @@
               "id": "snail.stroke.4",
               "who": "snail",
               "pl": "Listek jak kołderka. Dziękuję.",
-              "en": "A leaf like a duvet. Thank you."
+              "en": "A leaf like a duvet. Thank you.",
+              "de": "Ein Blatt als Bettdecke. Danke.",
+              "fr": "Une feuille comme couette. Merci.",
+              "it": "Una fogliolina come piumino. Grazie.",
+              "es": "Una hojita como edredón. Gracias.",
+              "pt": "Uma folhinha como cobertor. Obrigada.",
+              "nl": "Een blaadje als dekbedje. Dank je."
             }
           ]
         }
@@ -301,7 +403,13 @@
             "id": "snail.stroke.gn",
             "who": "snail",
             "pl": "Dobranoc… w muszli.",
-            "en": "Goodnight… in my shell."
+            "en": "Goodnight… in my shell.",
+            "de": "Gute Nacht… im Häuschen.",
+            "fr": "Bonne nuit… dans ma coquille.",
+            "it": "Buonanotte… nel guscio.",
+            "es": "Buenas noches… en mi caparazón.",
+            "pt": "Boa noite… na concha.",
+            "nl": "Welterusten… in mijn huisje."
           }
         ]
       },

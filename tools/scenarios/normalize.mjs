@@ -14,6 +14,7 @@
  *   line.on   "right" | "wrong" | option key: the line plays as the reaction to that pick
  *   tuck.item "blanket-chosen" | "blanket" | "@choice": the colour picked in the previous `choose` (engine blanket)
  */
+import { readFileSync } from 'node:fs';
 import { isLine, isObj, TOUCH_PARTS } from './lib.mjs';
 
 /** brand tokens (src/constants/ui.ts) for colour words */
@@ -29,6 +30,9 @@ export const COLORS = {
 };
 const COLOR_PL = { pink: 'różowy', rose: 'różowy', blue: 'niebieski', yellow: 'żółty', gold: 'złoty', green: 'zielony', red: 'czerwony', purple: 'fioletowy', violet: 'fioletowy', orange: 'pomarańczowy', white: 'biały', brown: 'brązowy', grey: 'szary', gray: 'szary', black: 'czarny', turquoise: 'turkusowy' };
 const COLOR_EN = Object.fromEntries(Object.entries(COLOR_PL).reverse().map(([en, pl]) => [pl, en]));
+/** the other languages of the colour names (keys: the English colour word) */
+const COLOR_I18N = JSON.parse(readFileSync(new URL('./colors-i18n.json', import.meta.url), 'utf8'));
+const colorLabel = (name, pl, en) => ({ ...COLOR_I18N[name], pl, en });
 
 const PEEK_TOP = /(ear|uszy|uszk|horn|rog|róg|rożk|różk|comb|grzebie|head|głow|glow|szyj|neck|antler|poroż|czuł|czul|dziób|dziob|beak|crest|czub|czapecz|wąs|whisker|kły|tusk)/i;
 const PEEK_SIDE = /(tail|ogon|feet|leg|nog|łap|lap|paw|płetw|fin|trunk|trąb|ramię|tentacle|mack|pancerz|shell|skorup|pióro|pior|wing|skrzyd)/i;
@@ -54,7 +58,7 @@ export function normalize(sc, ctx) {
   function pic(name, where) {
     if (typeof name !== 'string' || !name) return null;
     const lower = name.toLowerCase();
-    if (COLORS[lower]) return { key: name, color: COLORS[lower], label: { pl: COLOR_PL[lower] ?? lower, en: COLOR_EN[lower] ?? lower } };
+    if (COLORS[lower]) return { key: name, color: COLORS[lower], label: colorLabel(COLOR_PL[lower] ? lower : (COLOR_EN[lower] ?? lower), COLOR_PL[lower] ?? lower, COLOR_EN[lower] ?? lower) };
     if (/^#[0-9a-f]{6}$/i.test(name)) return { key: name, color: name };
     const a = ctx.animals.get(name);
     if (a) return { key: name, slug: a.pic, animal: name };
@@ -76,7 +80,7 @@ export function normalize(sc, ctx) {
       const colour = c?.color ?? null;
       if (!colour) guess(`${where}: colour "${o.color}" unknown — ink`);
       base = base ? { ...base, color: colour ?? T.ink } : { key: o.name ?? o.color, color: colour ?? T.ink, label: c?.label };
-      if (typeof o.name === 'string') base.label = { pl: o.name, en: COLOR_EN[o.name] ?? o.name };
+      if (typeof o.name === 'string') base.label = colorLabel(COLOR_EN[o.name] ?? o.name, o.name, COLOR_EN[o.name] ?? o.name);
     }
     if (!base) {
       guess(`${where}: option ${JSON.stringify(o).slice(0, 60)} has no picture or colour — skipped`);

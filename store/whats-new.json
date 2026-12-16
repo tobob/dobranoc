@@ -1,6 +1,10 @@
 {
   "_doc": "Store \"What's New\" per store locale (keys = apple.info locales in store.config.json). Edit 'unreleased'; studio build/release moves it to versions[x.y.z] and into store.config.json releaseNotes. Short, friendly, for parents; max 500 characters (Google Play), 4000 (Apple).",
-  "unreleased": {},
+  "unreleased": {
+    "pl": "Owieczka Edyta mówi teraz na głos, a bajki są także po niemiecku, hiszpańsku, francusku, włosku, portugalsku i niderlandzku. Ładniejsza kołysanka na gwiazdkach. Niebo na dobranoc działa też przy włączonym „Ogranicz ruch”.",
+    "en-US": "Edyta the sheep now speaks aloud, and the stories are also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on.",
+    "en-GB": "Edyta the sheep now speaks aloud, and the stories are also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on."
+  },
   "versions": {
     "1.0.0": {
       "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",

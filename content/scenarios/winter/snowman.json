@@ -3,7 +3,13 @@
   "region": "winter",
   "name": {
     "pl": "Bałwanek",
-    "en": "Snowman"
+    "en": "Snowman",
+    "de": "Schneemann",
+    "fr": "Bonhomme de neige",
+    "it": "Pupazzo di neve",
+    "es": "Muñeco de nieve",
+    "pt": "Boneco de neve",
+    "nl": "Sneeuwpop"
   },
   "art": {
     "library": "snowman",
@@ -29,6 +35,12 @@
       "id": "snowman.fact.flake",
       "pl": "Płatek śniegu ma sześć ramion.",
       "en": "A snowflake has six arms.",
+      "de": "Eine Schneeflocke hat sechs Arme.",
+      "fr": "Un flocon de neige a six branches.",
+      "it": "Un fiocco di neve ha sei braccia.",
+      "es": "Un copo de nieve tiene seis brazos.",
+      "pt": "Um floco de neve tem seis braços.",
+      "nl": "Een sneeuwvlok heeft zes armen.",
       "source": "https://www.snowcrystals.com/",
       "check": "pewne"
     },
@@ -36,6 +48,12 @@
       "id": "snowman.fact.water",
       "pl": "Śnieg to zamarznięta woda. Gdy się ogrzeje, znów jest wodą.",
       "en": "Snow is frozen water. When it warms up, it is water again.",
+      "de": "Schnee ist gefrorenes Wasser. Wird er warm, ist er wieder Wasser.",
+      "fr": "La neige, c’est de l’eau gelée. Quand elle se réchauffe, elle redevient de l’eau.",
+      "it": "La neve è acqua ghiacciata. Quando si scalda, torna acqua.",
+      "es": "La nieve es agua congelada. Cuando se calienta, vuelve a ser agua.",
+      "pt": "A neve é água congelada. Quando esquenta, volta a ser água.",
+      "nl": "Sneeuw is bevroren water. Als het warm wordt, is het weer water.",
       "source": "https://en.wikipedia.org/wiki/Snow",
       "check": "pewne"
     },
@@ -43,6 +61,12 @@
       "id": "snowman.fact.shortest",
       "pl": "Najkrótszy dzień w roku jest 21 grudnia. Potem dni znów robią się dłuższe.",
       "en": "The shortest day of the year is 21 December. After that the days grow longer again.",
+      "de": "Der kürzeste Tag im Jahr ist der 21. Dezember. Danach werden die Tage wieder länger.",
+      "fr": "Le jour le plus court de l’année est le 21 décembre. Ensuite, les jours rallongent.",
+      "it": "Il giorno più corto dell'anno è il 21 dicembre. Poi le giornate tornano ad allungarsi.",
+      "es": "El día más corto del año es el 21 de diciembre. Después, los días vuelven a alargarse.",
+      "pt": "No hemisfério norte, o dia mais curto do ano é 21 de dezembro. Depois, os dias voltam a ficar mais longos.",
+      "nl": "De kortste dag van het jaar is 21 december. Daarna worden de dagen weer langer.",
       "source": "https://www.rmg.co.uk/stories/time/when-winter-solstice-shortest-day",
       "check": "pewne"
     }
@@ -120,7 +144,13 @@
       "id": "warm-cold",
       "title": {
         "pl": "Ciepłe i zimne",
-        "en": "Warm and cold"
+        "en": "Warm and cold",
+        "de": "Warm und kalt",
+        "fr": "Chaud et froid",
+        "it": "Caldo e freddo",
+        "es": "Caliente y frío",
+        "pt": "Quente e frio",
+        "nl": "Warm en koud"
       },
       "age": "3+",
       "steps": [
@@ -131,7 +161,13 @@
               "id": "snowman.warm-cold.1",
               "who": "snowman",
               "pl": "Lubię zimne rzeczy.",
-              "en": "I like cold things."
+              "en": "I like cold things.",
+              "de": "Ich mag kalte Sachen.",
+              "fr": "J’aime les choses froides.",
+              "it": "Mi piacciono le cose fredde.",
+              "es": "Me gustan las cosas frías.",
+              "pt": "Eu gosto de coisas frias.",
+              "nl": "Ik hou van koude dingen."
             }
           ]
         },
@@ -143,13 +179,25 @@
                 "id": "cold",
                 "slug": "snowflake",
                 "pl": "zimne",
-                "en": "cold"
+                "en": "cold",
+                "de": "kalt",
+                "fr": "froid",
+                "it": "freddo",
+                "es": "frío",
+                "pt": "frias",
+                "nl": "koud"
               },
               {
                 "id": "warm",
                 "slug": "sun",
                 "pl": "ciepłe",
-                "en": "warm"
+                "en": "warm",
+                "de": "warm",
+                "fr": "chaud",
+                "it": "caldo",
+                "es": "caliente",
+                "pt": "quentes",
+                "nl": "warm"
               }
             ],
             "items": [
@@ -177,13 +225,25 @@
               "id": "snowman.warm-cold.5",
               "who": "owl",
               "pl": "Zimne do płatka śniegu, ciepłe do słoneczka.",
-              "en": "Cold things to the snowflake, warm things to the sun."
+              "en": "Cold things to the snowflake, warm things to the sun.",
+              "de": "Kaltes zur Schneeflocke, Warmes zur Sonne.",
+              "fr": "Le froid avec le flocon, le chaud avec le soleil.",
+              "it": "Le cose fredde col fiocco di neve, quelle calde col sole.",
+              "es": "Lo frío, con el copo de nieve; lo caliente, con el solecito.",
+              "pt": "As coisas frias vão para o floco de neve, as quentes para o solzinho.",
+              "nl": "Koude dingen bij de sneeuwvlok, warme bij het zonnetje."
             },
             {
               "id": "snowman.warm-cold.6",
               "who": "owl",
               "pl": "Lody są zimne, a kakao ciepłe.",
-              "en": "Ice cream is cold, and cocoa is warm."
+              "en": "Ice cream is cold, and cocoa is warm.",
+              "de": "Eis ist kalt und Kakao ist warm.",
+              "fr": "La glace est froide, et le cacao est chaud.",
+              "it": "Il gelato è freddo e il cacao è caldo.",
+              "es": "El helado está frío y el cacao, caliente.",
+              "pt": "O sorvete é frio, e o chocolate quente é quente.",
+              "nl": "IJs is koud, en chocolademelk is warm."
             }
           ]
         },
@@ -203,7 +263,13 @@
               "id": "snowman.warm-cold.3",
               "who": "owl",
               "pl": "Szalik dla bałwanka?",
-              "en": "A scarf for the snowman?"
+              "en": "A scarf for the snowman?",
+              "de": "Ein Schal für den Schneemann?",
+              "fr": "Une écharpe pour le bonhomme de neige ?",
+              "it": "Una sciarpa per il pupazzo di neve?",
+              "es": "¿Una bufanda para el muñeco de nieve?",
+              "pt": "Um cachecol para o boneco de neve?",
+              "nl": "Een sjaal voor de sneeuwpop?"
             }
           ]
         },
@@ -220,7 +286,13 @@
               "id": "snowman.warm-cold.4",
               "who": "snowman",
               "pl": "Zapalisz mi gwiazdki?",
-              "en": "Will you light the stars for me?"
+              "en": "Will you light the stars for me?",
+              "de": "Machst du mir die Sterne an?",
+              "fr": "Tu m’allumes les étoiles ?",
+              "it": "Mi accendi le stelline?",
+              "es": "¿Me enciendes las estrellitas?",
+              "pt": "Você acende as estrelas para mim?",
+              "nl": "Steek je sterretjes voor me aan?"
             }
           ]
         }
@@ -232,7 +304,13 @@
             "id": "snowman.warm-cold.gn",
             "who": "snowman",
             "pl": "Dobranoc, śnieżku.",
-            "en": "Goodnight, little snow."
+            "en": "Goodnight, little snow.",
+            "de": "Gute Nacht, lieber Schnee.",
+            "fr": "Bonne nuit, petite neige.",
+            "it": "Buonanotte, neve.",
+            "es": "Buenas noches, nievecita.",
+            "pt": "Boa noite, nevezinha.",
+            "nl": "Welterusten, sneeuw."
           }
         ]
       },
@@ -304,7 +382,13 @@
       "id": "stars",
       "title": {
         "pl": "Gwiazdki dla bałwanka",
-        "en": "Stars for the snowman"
+        "en": "Stars for the snowman",
+        "de": "Sterne für den Schneemann",
+        "fr": "Des étoiles pour le bonhomme de neige",
+        "it": "Stelline per il pupazzo di neve",
+        "es": "Estrellitas para el muñeco de nieve",
+        "pt": "Estrelinhas para o boneco de neve",
+        "nl": "Sterretjes voor de sneeuwpop"
       },
       "age": "2+",
       "steps": [
@@ -315,7 +399,13 @@
               "id": "snowman.stars.1",
               "who": "snowman",
               "pl": "Dziś jest bardzo krótki dzień.",
-              "en": "Today is a very short day."
+              "en": "Today is a very short day.",
+              "de": "Heute ist ein ganz kurzer Tag.",
+              "fr": "Aujourd’hui, le jour est très court.",
+              "it": "Oggi è un giorno molto corto.",
+              "es": "Hoy el día es muy cortito.",
+              "pt": "Hoje o dia é bem curtinho.",
+              "nl": "Vandaag is een heel korte dag."
             }
           ]
         },
@@ -331,7 +421,13 @@
               "id": "snowman.stars.2",
               "who": "owl",
               "pl": "Zapalmy pięć gwiazdek.",
-              "en": "Let's light five stars."
+              "en": "Let's light five stars.",
+              "de": "Machen wir fünf Sterne an.",
+              "fr": "Allumons cinq étoiles.",
+              "it": "Accendiamo cinque stelline.",
+              "es": "Encendamos cinco estrellitas.",
+              "pt": "Vamos acender cinco estrelas.",
+              "nl": "Laten we vijf sterretjes aansteken."
             }
           ]
         },
@@ -347,7 +443,13 @@
               "id": "snowman.stars.3",
               "who": "owl",
               "pl": "Policzmy płatki śniegu.",
-              "en": "Let's count the snowflakes."
+              "en": "Let's count the snowflakes.",
+              "de": "Zählen wir die Schneeflocken.",
+              "fr": "Comptons les flocons de neige.",
+              "it": "Contiamo i fiocchi di neve.",
+              "es": "Contemos los copos de nieve.",
+              "pt": "Vamos contar os flocos de neve.",
+              "nl": "Laten we sneeuwvlokken tellen."
             }
           ]
         },
@@ -367,7 +469,13 @@
               "id": "snowman.stars.4",
               "who": "snowman",
               "pl": "Szalik na noc? Dziękuję.",
-              "en": "A scarf for the night? Thank you."
+              "en": "A scarf for the night? Thank you.",
+              "de": "Ein Schal für die Nacht? Danke.",
+              "fr": "Une écharpe pour la nuit ? Merci.",
+              "it": "Una sciarpa per la notte? Grazie.",
+              "es": "¿Una bufanda para la noche? Gracias.",
+              "pt": "Um cachecol para a noite? Obrigado.",
+              "nl": "Een sjaal voor de nacht? Dank je."
             }
           ]
         }
@@ -379,7 +487,13 @@
             "id": "snowman.stars.gn",
             "who": "snowman",
             "pl": "Dobranoc, gwiazdki.",
-            "en": "Goodnight, little stars."
+            "en": "Goodnight, little stars.",
+            "de": "Gute Nacht, Sternchen.",
+            "fr": "Bonne nuit, petites étoiles.",
+            "it": "Buonanotte, stelline.",
+            "es": "Buenas noches, estrellitas.",
+            "pt": "Boa noite, estrelinhas.",
+            "nl": "Welterusten, sterretjes."
           }
         ]
       },

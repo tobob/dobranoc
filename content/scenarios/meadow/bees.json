@@ -3,7 +3,13 @@
   "region": "meadow",
   "name": {
     "pl": "Pszczółki",
-    "en": "The little bees"
+    "en": "The little bees",
+    "de": "Die Bienchen",
+    "fr": "Les petites abeilles",
+    "it": "Le apine",
+    "es": "Las abejitas",
+    "pt": "Abelhinhas",
+    "nl": "De bijtjes"
   },
   "art": {
     "library": "bee",
@@ -29,6 +35,12 @@
       "id": "bees.fact.night",
       "pl": "W nocy pszczoły odpoczywają w ulu.",
       "en": "At night bees rest in their hive.",
+      "de": "In der Nacht ruhen die Bienen im Bienenstock.",
+      "fr": "La nuit, les abeilles se reposent dans la ruche.",
+      "it": "Di notte le api riposano nell'alveare.",
+      "es": "Por la noche, las abejas descansan en su colmena.",
+      "pt": "À noite, as abelhas descansam na colmeia.",
+      "nl": "'s Nachts rusten bijen uit in de bijenkorf.",
       "source": "https://www.britannica.com/animal/honeybee",
       "check": "do sprawdzenia: kwestia z CONCEPT §3; źródło o odpoczynku nocnym w ulu do potwierdzenia przed nagraniem"
     },
@@ -36,6 +48,12 @@
       "id": "bees.fact.colors",
       "pl": "Pszczoły widzą żółty, niebieski i fioletowy. Czerwony wygląda dla nich ciemno.",
       "en": "Bees see yellow, blue and purple well. Red looks dark to them.",
+      "de": "Bienen sehen Gelb, Blau und Lila. Rot sieht für sie dunkel aus.",
+      "fr": "Les abeilles voient le jaune, le bleu et le violet. Le rouge leur paraît sombre.",
+      "it": "Le api vedono il giallo, il blu e il viola. Il rosso per loro sembra scuro.",
+      "es": "Las abejas ven bien el amarillo, el azul y el morado. El rojo les parece oscuro.",
+      "pt": "As abelhas veem o amarelo, o azul e o roxo. O vermelho parece escuro para elas.",
+      "nl": "Bijen zien geel, blauw en paars. Rood lijkt voor hen donker.",
       "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
       "check": "pewne (jak w odcinku bob-pszczoly-kolory)"
     },
@@ -43,6 +61,12 @@
       "id": "bees.fact.dance",
       "pl": "Pszczoły tańczą, żeby pokazać, gdzie są kwiaty.",
       "en": "Bees dance to show where the flowers are.",
+      "de": "Bienen tanzen, um zu zeigen, wo die Blumen sind.",
+      "fr": "Les abeilles dansent pour montrer où sont les fleurs.",
+      "it": "Le api danzano per mostrare dove sono i fiori.",
+      "es": "Las abejas bailan para mostrar dónde están las flores.",
+      "pt": "As abelhas dançam para mostrar onde estão as flores.",
+      "nl": "Bijen dansen om te laten zien waar de bloemen zijn.",
       "source": "https://www.nobelprize.org/prizes/medicine/1973/frisch/facts/",
       "check": "pewne (taniec pszczół, Karl von Frisch, Nobel 1973)"
     },
@@ -50,6 +74,12 @@
       "id": "bees.fact.honey",
       "pl": "Pszczoły robią miód z nektaru kwiatów.",
       "en": "Bees make honey from the nectar of flowers.",
+      "de": "Bienen machen Honig aus dem Nektar der Blumen.",
+      "fr": "Les abeilles font du miel avec le nectar des fleurs.",
+      "it": "Le api fanno il miele con il nettare dei fiori.",
+      "es": "Las abejas hacen miel con el néctar de las flores.",
+      "pt": "As abelhas fazem mel com o néctar das flores.",
+      "nl": "Bijen maken honing van nectar uit bloemen.",
       "source": "https://www.britannica.com/animal/honeybee",
       "check": "pewne"
     },
@@ -57,6 +87,12 @@
       "id": "bees.fact.queen",
       "pl": "W ulu mieszka jedna mama wszystkich pszczółek, królowa.",
       "en": "One queen is the mother of all the bees in a hive.",
+      "de": "Im Bienenstock wohnt eine Mama für alle Bienchen: die Königin.",
+      "fr": "Dans la ruche vit une seule maman pour toutes les abeilles : la reine.",
+      "it": "Nell'alveare vive la mamma di tutte le apine: la regina.",
+      "es": "En la colmena vive una mamá de todas las abejitas: la reina.",
+      "pt": "Na colmeia mora a mamãe de todas as abelhinhas: a rainha.",
+      "nl": "In de bijenkorf woont één mama van alle bijtjes: de koningin.",
       "source": "https://www.britannica.com/animal/honeybee",
       "check": "pewne"
     }
@@ -66,7 +102,13 @@
       "id": "home",
       "title": {
         "pl": "Pszczółki wracają do ula",
-        "en": "The bees go home"
+        "en": "The bees go home",
+        "de": "Die Bienchen fliegen nach Hause",
+        "fr": "Les abeilles rentrent à la ruche",
+        "it": "Le apine tornano all'alveare",
+        "es": "Las abejitas vuelven a la colmena",
+        "pt": "As abelhinhas voltam para a colmeia",
+        "nl": "De bijtjes gaan naar de korf"
       },
       "age": "2+",
       "steps": [
@@ -77,7 +119,13 @@
               "id": "bees.home.1",
               "who": "bees",
               "pl": "Bzz… Pszczółki wracają do ula.",
-              "en": "Bzz… The bees are going home."
+              "en": "Bzz… The bees are going home.",
+              "de": "Summ… Die Bienchen fliegen nach Hause.",
+              "fr": "Bzz… Les abeilles rentrent à la ruche.",
+              "it": "Bzz… Le apine tornano all'alveare.",
+              "es": "Bzz… Las abejitas vuelven a la colmena.",
+              "pt": "Bzz… As abelhinhas voltam para a colmeia.",
+              "nl": "Bzz… De bijtjes gaan naar de korf."
             }
           ]
         },
@@ -94,7 +142,13 @@
               "id": "bees.home.2",
               "who": "owl",
               "pl": "Pomóżmy im wlecieć do ula.",
-              "en": "Let's help them fly into the hive."
+              "en": "Let's help them fly into the hive.",
+              "de": "Helfen wir ihnen in den Bienenstock.",
+              "fr": "Aidons-les à entrer dans la ruche.",
+              "it": "Aiutiamole a volare nell'alveare.",
+              "es": "Ayudemos a las abejitas a entrar en la colmena.",
+              "pt": "Vamos ajudar as abelhinhas a entrar na colmeia.",
+              "nl": "Laten we ze de korf in helpen."
             }
           ]
         },
@@ -112,13 +166,25 @@
               "id": "bees.home.3",
               "who": "owl",
               "pl": "Który kwiatek pszczółki widzą najlepiej?",
-              "en": "Which flower can the bees see best?"
+              "en": "Which flower can the bees see best?",
+              "de": "Welche Blume sehen die Bienchen am besten?",
+              "fr": "Quelle fleur les abeilles voient-elles le mieux ?",
+              "it": "Quale fiore vedono meglio le apine?",
+              "es": "¿Qué flor ven mejor las abejitas?",
+              "pt": "Qual florzinha as abelhinhas veem melhor?",
+              "nl": "Welke bloem zien de bijtjes het best?"
             },
             {
               "id": "bees.home.4",
               "who": "bees",
               "pl": "Żółty! Bzz.",
               "en": "The yellow one! Bzz.",
+              "de": "Die gelbe! Summ.",
+              "fr": "La jaune ! Bzz.",
+              "it": "Quello giallo! Bzz.",
+              "es": "¡La amarilla! Bzz.",
+              "pt": "A amarela! Bzz.",
+              "nl": "De gele! Bzz.",
               "on": "right"
             }
           ]
@@ -138,7 +204,13 @@
               "id": "bees.home.5",
               "who": "bees",
               "pl": "Pogłaszczesz pszczółkę? Delikatnie.",
-              "en": "Will you stroke a bee? Gently."
+              "en": "Will you stroke a bee? Gently.",
+              "de": "Streichelst du ein Bienchen? Ganz sanft.",
+              "fr": "Tu caresses une abeille ? Tout doucement.",
+              "it": "Accarezzi un'apina? Piano piano.",
+              "es": "¿Acaricias una abejita? Con cuidado.",
+              "pt": "Faz carinho na abelhinha? Bem de leve.",
+              "nl": "Aai je een bijtje? Heel zachtjes."
             }
           ]
         }
@@ -150,7 +222,13 @@
             "id": "bees.home.gn",
             "who": "bees",
             "pl": "Bzz… dobranoc.",
-            "en": "Bzz… goodnight."
+            "en": "Bzz… goodnight.",
+            "de": "Summ… gute Nacht.",
+            "fr": "Bzz… bonne nuit.",
+            "it": "Bzz… buonanotte.",
+            "es": "Bzz… buenas noches.",
+            "pt": "Bzz… boa noite.",
+            "nl": "Bzz… welterusten."
           }
         ]
       },
@@ -160,7 +238,13 @@
       "id": "colors",
       "title": {
         "pl": "Które kwiatki lubią pszczółki?",
-        "en": "Which flowers do the bees like?"
+        "en": "Which flowers do the bees like?",
+        "de": "Welche Blumen mögen die Bienchen?",
+        "fr": "Quelles fleurs les abeilles aiment-elles ?",
+        "it": "Quali fiori piacciono alle apine?",
+        "es": "¿Qué flores les gustan a las abejitas?",
+        "pt": "De quais flores as abelhinhas gostam?",
+        "nl": "Welke bloemen vinden de bijtjes fijn?"
       },
       "age": "2+",
       "steps": [
@@ -171,7 +255,13 @@
               "id": "bees.colors.1",
               "who": "bees",
               "pl": "Bzz… szukamy kwiatków.",
-              "en": "Bzz… we're looking for flowers."
+              "en": "Bzz… we're looking for flowers.",
+              "de": "Summ… wir suchen Blumen.",
+              "fr": "Bzz… on cherche des fleurs.",
+              "it": "Bzz… cerchiamo i fiori.",
+              "es": "Bzz… buscamos flores.",
+              "pt": "Bzz… estamos procurando florzinhas.",
+              "nl": "Bzz… we zoeken bloemetjes."
             }
           ]
         },
@@ -197,13 +287,25 @@
               "id": "bees.colors.2",
               "who": "owl",
               "pl": "Który kwiatek zobaczą pszczółki najlepiej?",
-              "en": "Which flower will the bees see best?"
+              "en": "Which flower will the bees see best?",
+              "de": "Welche Blume sehen die Bienchen am besten?",
+              "fr": "Quelle fleur les abeilles verront-elles le mieux ?",
+              "it": "Quale fiore vedranno meglio le apine?",
+              "es": "¿Qué flor verán mejor las abejitas?",
+              "pt": "Qual florzinha as abelhinhas vão ver melhor?",
+              "nl": "Welke bloem zien de bijtjes het best?"
             },
             {
               "id": "bees.colors.3",
               "who": "bees",
               "pl": "Bzz! Żółty jest jak słońce.",
               "en": "Bzz! Yellow is like the sun.",
+              "de": "Summ! Gelb ist wie die Sonne.",
+              "fr": "Bzz ! Jaune comme le soleil.",
+              "it": "Bzz! Il giallo è come il sole.",
+              "es": "¡Bzz! La amarilla es como el sol.",
+              "pt": "Bzz! A amarela é como o sol.",
+              "nl": "Bzz! Geel is net de zon.",
               "on": "right"
             },
             {
@@ -211,13 +313,25 @@
               "who": "bees",
               "pl": "Hmm… ten jest dla nas ciemny.",
               "en": "Hmm… that one looks dark to us.",
+              "de": "Hmm… die ist für uns dunkel.",
+              "fr": "Hmm… celle-là est sombre pour nous.",
+              "it": "Mmm… quello per noi è scuro.",
+              "es": "Mmm… esa nos parece oscura.",
+              "pt": "Hmm… essa é escura para nós.",
+              "nl": "Hmm… die is donker voor ons.",
               "on": "wrong"
             },
             {
               "id": "bees.colors.5",
               "who": "owl",
               "pl": "Pszczółki lubią żółty, niebieski i fioletowy.",
-              "en": "Bees like yellow, blue and purple."
+              "en": "Bees like yellow, blue and purple.",
+              "de": "Bienchen mögen Gelb, Blau und Lila.",
+              "fr": "Les abeilles aiment le jaune, le bleu et le violet.",
+              "it": "Alle apine piacciono il giallo, il blu e il viola.",
+              "es": "A las abejitas les gustan el amarillo, el azul y el morado.",
+              "pt": "As abelhinhas gostam de amarelo, azul e roxo.",
+              "nl": "Bijtjes houden van geel, blauw en paars."
             }
           ]
         },
@@ -239,7 +353,13 @@
               "id": "bees.colors.6",
               "who": "owl",
               "pl": "Pomóżmy pszczółkom wrócić do ula.",
-              "en": "Let's help the bees back to the hive."
+              "en": "Let's help the bees back to the hive.",
+              "de": "Helfen wir den Bienchen zurück in den Bienenstock.",
+              "fr": "Aidons les abeilles à rentrer à la ruche.",
+              "it": "Aiutiamo le apine a tornare all'alveare.",
+              "es": "Ayudemos a las abejitas a volver a la colmena.",
+              "pt": "Vamos ajudar as abelhinhas a voltar para a colmeia.",
+              "nl": "Laten we de bijtjes terug naar de korf helpen."
             }
           ]
         },
@@ -250,7 +370,13 @@
               "id": "bees.colors.7",
               "who": "bees",
               "pl": "Bzz… w ulu jest ciepło i cicho.",
-              "en": "Bzz… the hive is warm and quiet."
+              "en": "Bzz… the hive is warm and quiet.",
+              "de": "Summ… im Bienenstock ist es warm und still.",
+              "fr": "Bzz… dans la ruche, il fait chaud et calme.",
+              "it": "Bzz… nell'alveare c'è caldo e silenzio.",
+              "es": "Bzz… En la colmena hay calorcito y calma.",
+              "pt": "Bzz… na colmeia é quentinho e silencioso.",
+              "nl": "Bzz… in de korf is het warm en stil."
             }
           ]
         }
@@ -262,7 +388,13 @@
             "id": "bees.colors.gn",
             "who": "bees",
             "pl": "Bzz… dobranoc.",
-            "en": "Bzz… goodnight."
+            "en": "Bzz… goodnight.",
+            "de": "Summ… gute Nacht.",
+            "fr": "Bzz… bonne nuit.",
+            "it": "Bzz… buonanotte.",
+            "es": "Bzz… buenas noches.",
+            "pt": "Bzz… boa noite.",
+            "nl": "Bzz… welterusten."
           }
         ]
       },

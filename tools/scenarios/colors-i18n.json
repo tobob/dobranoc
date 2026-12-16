@@ -1,0 +1,130 @@
+{
+  "pink": {
+    "de": "rosa",
+    "fr": "rose",
+    "it": "rosa",
+    "es": "rosa",
+    "pt": "rosa",
+    "nl": "roze"
+  },
+  "rose": {
+    "de": "rosa",
+    "fr": "rose",
+    "it": "rosa",
+    "es": "rosa",
+    "pt": "rosa",
+    "nl": "roze"
+  },
+  "blue": {
+    "de": "blau",
+    "fr": "bleu",
+    "it": "blu",
+    "es": "azul",
+    "pt": "azul",
+    "nl": "blauw"
+  },
+  "yellow": {
+    "de": "gelb",
+    "fr": "jaune",
+    "it": "giallo",
+    "es": "amarillo",
+    "pt": "amarelo",
+    "nl": "geel"
+  },
+  "gold": {
+    "de": "golden",
+    "fr": "doré",
+    "it": "oro",
+    "es": "dorado",
+    "pt": "dourado",
+    "nl": "goud"
+  },
+  "green": {
+    "de": "grün",
+    "fr": "vert",
+    "it": "verde",
+    "es": "verde",
+    "pt": "verde",
+    "nl": "groen"
+  },
+  "red": {
+    "de": "rot",
+    "fr": "rouge",
+    "it": "rosso",
+    "es": "rojo",
+    "pt": "vermelho",
+    "nl": "rood"
+  },
+  "purple": {
+    "de": "lila",
+    "fr": "violet",
+    "it": "viola",
+    "es": "morado",
+    "pt": "roxo",
+    "nl": "paars"
+  },
+  "violet": {
+    "de": "violett",
+    "fr": "violet",
+    "it": "viola",
+    "es": "morado",
+    "pt": "roxo",
+    "nl": "paars"
+  },
+  "orange": {
+    "de": "orange",
+    "fr": "orange",
+    "it": "arancione",
+    "es": "naranja",
+    "pt": "laranja",
+    "nl": "oranje"
+  },
+  "white": {
+    "de": "weiß",
+    "fr": "blanc",
+    "it": "bianco",
+    "es": "blanco",
+    "pt": "branco",
+    "nl": "wit"
+  },
+  "brown": {
+    "de": "braun",
+    "fr": "marron",
+    "it": "marrone",
+    "es": "marrón",
+    "pt": "marrom",
+    "nl": "bruin"
+  },
+  "grey": {
+    "de": "grau",
+    "fr": "gris",
+    "it": "grigio",
+    "es": "gris",
+    "pt": "cinza",
+    "nl": "grijs"
+  },
+  "gray": {
+    "de": "grau",
+    "fr": "gris",
+    "it": "grigio",
+    "es": "gris",
+    "pt": "cinza",
+    "nl": "grijs"
+  },
+  "black": {
+    "de": "schwarz",
+    "fr": "noir",
+    "it": "nero",
+    "es": "negro",
+    "pt": "preto",
+    "nl": "zwart"
+  },
+  "turquoise": {
+    "de": "türkis",
+    "fr": "turquoise",
+    "it": "turchese",
+    "es": "turquesa",
+    "pt": "turquesa",
+    "nl": "turkoois"
+  }
+}

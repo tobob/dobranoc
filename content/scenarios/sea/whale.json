@@ -3,7 +3,13 @@
   "region": "sea",
   "name": {
     "pl": "Wieloryb",
-    "en": "Whale"
+    "en": "Whale",
+    "de": "Wal",
+    "fr": "Baleine",
+    "it": "Balena",
+    "es": "Ballena",
+    "pt": "Baleia",
+    "nl": "Walvis"
   },
   "art": {
     "library": "whale",
@@ -32,6 +38,12 @@
       "id": "whale.fact.upright",
       "pl": "Kaszaloty śpią pionowo, tuż pod powierzchnią wody.",
       "en": "Sperm whales sleep upright, just under the water's surface.",
+      "de": "Pottwale schlafen senkrecht, knapp unter der Wasseroberfläche.",
+      "fr": "Les cachalots dorment à la verticale, juste sous la surface de l’eau.",
+      "it": "I capodogli dormono in verticale, appena sotto la superficie dell'acqua.",
+      "es": "Los cachalotes duermen en vertical, justo bajo la superficie del agua.",
+      "pt": "Os cachalotes dormem em pé, logo abaixo da superfície da água.",
+      "nl": "Potvissen slapen rechtop, net onder het wateroppervlak.",
       "source": "https://news.st-andrews.ac.uk/archive/sperm-whales-blow-bubbles-to-achieve-restful-vertical-sleep/",
       "check": "pewne (badanie Miller i in., Current Biology 2008; dotyczy kaszalotów)"
     },
@@ -39,6 +51,12 @@
       "id": "whale.fact.song",
       "pl": "Humbaki śpiewają długie piosenki.",
       "en": "Humpback whales sing long songs.",
+      "de": "Buckelwale singen lange Lieder.",
+      "fr": "Les baleines à bosse chantent de longues chansons.",
+      "it": "Le megattere cantano lunghe canzoni.",
+      "es": "Las ballenas jorobadas cantan canciones largas.",
+      "pt": "As baleias-jubarte cantam canções compridas.",
+      "nl": "Bultruggen zingen lange liedjes.",
       "source": "https://sanctuaries.noaa.gov/news/sep22/mysteries-of-humpback-whale-song.html",
       "check": "pewne (śpiewają samce; nie mówimy po co)"
     }
@@ -126,7 +144,13 @@
       "id": "mama",
       "title": {
         "pl": "Mama i maluch",
-        "en": "Mama and baby"
+        "en": "Mama and baby",
+        "de": "Mama und Baby",
+        "fr": "La maman et son petit",
+        "it": "Mamma e piccolo",
+        "es": "Mamá y bebé",
+        "pt": "Mamãe e filhote",
+        "nl": "Mama en kleintje"
       },
       "age": "3+",
       "steps": [
@@ -137,7 +161,13 @@
               "id": "whale.mama.1",
               "who": "whale",
               "pl": "Gdzie jest moja mama?",
-              "en": "Where is my mama?"
+              "en": "Where is my mama?",
+              "de": "Wo ist meine Mama?",
+              "fr": "Où est ma maman ?",
+              "it": "Dov'è la mia mamma?",
+              "es": "¿Dónde está mi mamá?",
+              "pt": "Onde está a minha mamãe?",
+              "nl": "Waar is mijn mama?"
             }
           ]
         },
@@ -160,13 +190,25 @@
               "id": "whale.mama.2",
               "who": "owl",
               "pl": "Połączmy mamy z maluchami.",
-              "en": "Let's match mamas and babies."
+              "en": "Let's match mamas and babies.",
+              "de": "Bringen wir Mamas und Babys zusammen.",
+              "fr": "Réunissons les mamans et les petits.",
+              "it": "Uniamo le mamme ai loro piccoli.",
+              "es": "Juntemos a las mamás con sus bebés.",
+              "pt": "Vamos juntar as mamães e os filhotes.",
+              "nl": "Laten we de mama's en de kleintjes bij elkaar zoeken."
             },
             {
               "id": "whale.mama.3",
               "who": "whale",
               "pl": "Są! Wszyscy razem.",
-              "en": "There! All together."
+              "en": "There! All together.",
+              "de": "Da! Alle zusammen.",
+              "fr": "Les voilà ! Tous ensemble.",
+              "it": "Eccoli! Tutti insieme.",
+              "es": "¡Aquí están! Todos juntos.",
+              "pt": "Pronto! Todos juntos.",
+              "nl": "Daar! Allemaal samen."
             }
           ]
         },
@@ -180,7 +222,13 @@
               "id": "whale.mama.4",
               "who": "whale",
               "pl": "Mmm… jak miło.",
-              "en": "Mmm… that's nice."
+              "en": "Mmm… that's nice.",
+              "de": "Mmm… wie schön.",
+              "fr": "Mmm… ça fait du bien.",
+              "it": "Mmm… che bello.",
+              "es": "Mmm… qué bien.",
+              "pt": "Mmm… que gostoso.",
+              "nl": "Mmm… wat fijn."
             }
           ]
         },
@@ -191,7 +239,13 @@
               "id": "whale.mama.5",
               "who": "whale",
               "pl": "Mama śpiewa mi piosenkę.",
-              "en": "Mum sings me a song."
+              "en": "Mum sings me a song.",
+              "de": "Mama singt mir ein Lied.",
+              "fr": "Maman me chante une chanson.",
+              "it": "La mamma mi canta una canzone.",
+              "es": "Mamá me canta una canción.",
+              "pt": "A mamãe canta uma canção para mim.",
+              "nl": "Mama zingt een liedje voor me."
             }
           ]
         },
@@ -212,7 +266,13 @@
               "id": "whale.mama.6",
               "who": "owl",
               "pl": "Trzy bąbelki na dobranoc.",
-              "en": "Three bubbles for goodnight."
+              "en": "Three bubbles for goodnight.",
+              "de": "Drei Blubberblasen zur guten Nacht.",
+              "fr": "Trois bulles pour dire bonne nuit.",
+              "it": "Tre bolle per la buonanotte.",
+              "es": "Tres burbujas de buenas noches.",
+              "pt": "Três bolhas de boa noite.",
+              "nl": "Drie bubbels voor het slapen."
             }
           ]
         }
@@ -224,7 +284,13 @@
             "id": "whale.mama.gn",
             "who": "whale",
             "pl": "Dobranoc, mamo.",
-            "en": "Goodnight, Mama."
+            "en": "Goodnight, Mama.",
+            "de": "Gute Nacht, Mama.",
+            "fr": "Bonne nuit, maman.",
+            "it": "Buonanotte, mamma.",
+            "es": "Buenas noches, mamá.",
+            "pt": "Boa noite, mamãe.",
+            "nl": "Welterusten, mama."
           }
         ]
       },
@@ -234,7 +300,13 @@
       "id": "bubbles",
       "title": {
         "pl": "Bąbelki na dobranoc",
-        "en": "Goodnight bubbles"
+        "en": "Goodnight bubbles",
+        "de": "Blubberblasen zur guten Nacht",
+        "fr": "Des bulles pour la nuit",
+        "it": "Bolle della buonanotte",
+        "es": "Burbujas de buenas noches",
+        "pt": "Bolhas de boa noite",
+        "nl": "Bubbels voor het slapen"
       },
       "age": "2+",
       "steps": [
@@ -245,7 +317,13 @@
               "id": "whale.bubbles.1",
               "who": "whale",
               "pl": "Puszczę bąbelki.",
-              "en": "I'll blow some bubbles."
+              "en": "I'll blow some bubbles.",
+              "de": "Ich puste Blubberblasen.",
+              "fr": "Je vais faire des bulles.",
+              "it": "Faccio le bolle.",
+              "es": "Voy a hacer burbujas.",
+              "pt": "Vou soltar umas bolhas.",
+              "nl": "Ik ga bubbels blazen."
             }
           ]
         },
@@ -261,7 +339,13 @@
               "id": "whale.bubbles.2",
               "who": "owl",
               "pl": "Policzmy bąbelki.",
-              "en": "Let's count the bubbles."
+              "en": "Let's count the bubbles.",
+              "de": "Zählen wir die Blubberblasen.",
+              "fr": "Comptons les bulles.",
+              "it": "Contiamo le bolle.",
+              "es": "Contemos las burbujas.",
+              "pt": "Vamos contar as bolhas.",
+              "nl": "Laten we de bubbels tellen."
             }
           ]
         },
@@ -283,7 +367,13 @@
               "id": "whale.bubbles.3",
               "who": "owl",
               "pl": "Niech meduzy zaświecą.",
-              "en": "Let's make the jellyfish glow."
+              "en": "Let's make the jellyfish glow.",
+              "de": "Lassen wir die Quallen leuchten.",
+              "fr": "Faisons briller les méduses.",
+              "it": "Facciamo brillare le meduse.",
+              "es": "Que brillen las medusas.",
+              "pt": "Vamos fazer as águas-vivas brilharem.",
+              "nl": "Laat de kwallen maar gloeien."
             }
           ]
         },
@@ -297,7 +387,13 @@
               "id": "whale.bubbles.4",
               "who": "whale",
               "pl": "Pogłaszczesz wieloryba?",
-              "en": "Will you stroke the whale?"
+              "en": "Will you stroke the whale?",
+              "de": "Streichelst du den Wal?",
+              "fr": "Tu caresses la baleine ?",
+              "it": "Accarezzi la balena?",
+              "es": "¿Acaricias a la ballena?",
+              "pt": "Faz carinho na baleia?",
+              "nl": "Aai je de walvis?"
             }
           ]
         }
@@ -309,7 +405,13 @@
             "id": "whale.bubbles.gn",
             "who": "whale",
             "pl": "Dobranoc… bul, bul.",
-            "en": "Goodnight… blub, blub."
+            "en": "Goodnight… blub, blub.",
+            "de": "Gute Nacht… blubb, blubb.",
+            "fr": "Bonne nuit… glou, glou.",
+            "it": "Buonanotte… blub, blub.",
+            "es": "Buenas noches… glu, glu.",
+            "pt": "Boa noite… glub, glub.",
+            "nl": "Welterusten… blub, blub."
           }
         ]
       },
