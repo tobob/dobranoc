@@ -45,3 +45,4 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-16 10:08 — wersja 1.0.1 → 1.0.2 (każdy upload do sklepu = nowa wersja): Edyta the sheep now speaks aloud, and the stories are also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on.
 - 2026-12-16 10:09 — build ios (production) wysłany na EAS
 - 2026-12-16 10:39 — wersja 1.0.2 → 1.0.3 (każdy upload do sklepu = nowa wersja): The stories are now also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on.
+- 2026-12-16 10:40 — build ios (production) wysłany na EAS
