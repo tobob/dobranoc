@@ -34,7 +34,7 @@ const pl: Locale = {
     'grownups.language': 'Język / Language',
     'grownups.langAuto': 'Automatycznie (język telefonu)',
     'grownups.langNote': 'Zmienia od razu teksty i słowa Pana Sowy. Kolejne języki dojdą, gdy bajki zostaną sprawdzone.',
-    'grownups.langLearn': 'Chcesz, żeby dziecko pomału poznawało inny język? Wybierz go tutaj zamiast języka telefonu. Co wieczór te same spokojne zdania, czytane razem na głos, pomagają osłuchać się z nowymi słówkami.',
+    'grownups.langLearn': 'Chcesz, żeby dziecko pomału poznawało inny język? Wybierz go tutaj zamiast języka telefonu. Te same spokojne zdania co wieczór, czytane przez Ciebie na głos, pomagają dziecku osłuchać się z nowymi słówkami.',
     'grownups.reset': 'Zacznij od nowa',
     'grownups.resetNote': 'Zapomina spotkane zwierzątka i dzisiejsze fakty na tym urządzeniu.',
     'grownups.resetDone': 'Gotowe. Dolina jest znów świeża.',

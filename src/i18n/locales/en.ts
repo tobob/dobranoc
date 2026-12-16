@@ -32,7 +32,7 @@ const en = {
     'grownups.language': 'Language',
     'grownups.langAuto': 'Automatic (phone language)',
     'grownups.langNote': 'Changes the texts and Mr Owl’s words right away. More languages will come once the stories are checked.',
-    'grownups.langLearn': 'Would you like your child to get to know another language, little by little? Pick it here instead of the phone\'s language. The same calm sentences every evening, read aloud together, help new words become familiar.',
+    'grownups.langLearn': 'Would you like your child to get to know another language, little by little? Pick it here instead of the phone\'s language. The same calm sentences every evening, read aloud by you, help new words become familiar.',
     'grownups.reset': 'Start over',
     'grownups.resetNote': 'Forgets the animals met and tonight’s facts on this device.',
     'grownups.resetDone': 'Done. The valley is fresh again.',
