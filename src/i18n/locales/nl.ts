@@ -33,6 +33,7 @@ const nl: Locale = {
     "grownups.language": "Taal / Language",
     "grownups.langAuto": "Automatisch (taal van de telefoon)",
     "grownups.langNote": "Past meteen de teksten en de woorden van Meneer Uil aan. Er komen meer talen zodra de verhaaltjes zijn gecontroleerd.",
+    "grownups.langLearn": "Wil je dat je kind stap voor stap een andere taal leert kennen? Kies die hier in plaats van de taal van de telefoon. Elke avond dezelfde rustige zinnen, samen voorgelezen, maken nieuwe woorden vertrouwd.",
     "grownups.reset": "Opnieuw beginnen",
     "grownups.resetNote": "Wist op dit apparaat de ontmoete dieren en de weetjes van vanavond.",
     "grownups.resetDone": "Klaar. De vallei is weer als nieuw.",

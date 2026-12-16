@@ -33,6 +33,7 @@ const de: Locale = {
     "grownups.language": "Sprache / Language",
     "grownups.langAuto": "Automatisch (Handysprache)",
     "grownups.langNote": "Ändert sofort die Texte und die Worte von Herrn Eule. Weitere Sprachen folgen, sobald die Geschichten geprüft sind.",
+    "grownups.langLearn": "Soll dein Kind nach und nach eine andere Sprache kennenlernen? Wähle sie hier statt der Handysprache. Jeden Abend dieselben ruhigen Sätze, gemeinsam vorgelesen, machen neue Wörter vertraut.",
     "grownups.reset": "Neu anfangen",
     "grownups.resetNote": "Löscht die getroffenen Tiere und die heutigen Fakten auf diesem Gerät.",
     "grownups.resetDone": "Fertig. Das Tal ist wieder wie neu.",

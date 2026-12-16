@@ -33,6 +33,7 @@ const fr: Locale = {
     "grownups.language": "Langue / Language",
     "grownups.langAuto": "Automatique (langue du téléphone)",
     "grownups.langNote": "Change tout de suite les textes et les paroles de Monsieur Hibou. D’autres langues arriveront quand les histoires auront été vérifiées.",
+    "grownups.langLearn": "Vous aimeriez que votre enfant découvre peu à peu une autre langue ? Choisissez-la ici à la place de celle du téléphone. Les mêmes phrases calmes chaque soir, lues ensemble à voix haute, rendent les nouveaux mots familiers.",
     "grownups.reset": "Recommencer à zéro",
     "grownups.resetNote": "Oublie les animaux rencontrés et les informations de ce soir sur cet appareil.",
     "grownups.resetDone": "C’est fait. La vallée est toute neuve.",

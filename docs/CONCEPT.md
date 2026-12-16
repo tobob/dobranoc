@@ -284,7 +284,7 @@ words). Entry: a small button in the corner (in the prototype: three dots in the
 | Length of the evening | short (~5 min: 4 animals, 5 sheep, 1 min lullaby) / long (~10 min: 6 animals, 10 sheep, 3 min) | short |
 | My evening | off / on + choice of cards (bath, pyjamas, teeth, toilet) | off |
 | Lullaby | 1 of 2 (MVP), “alternating” | alternating |
-| App language | as on the device / one of 17 | as on the device |
+| App language | as on the device / one of 17, with a tip for parents: pick another language so the child slowly gets used to new words (Bob, r43, 2026-12-16) | as on the device; a device language the app lacks → English |
 | Second language | off / one of 17 — the animals’ and the Owl’s “goodnight” once more in the second language | off |
 | Lock until morning | off / on + morning hour (6:00, 6:30, 7:00, 7:30) | off |
 | Vibrations | on / off | on |

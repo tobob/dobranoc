@@ -96,6 +96,7 @@ export default function GrownUps() {
 
             <View style={styles.card}>
               <AppText style={styles.title} maxFontSizeMultiplier={TITLE_MAX_SCALE} accessibilityRole="header">{t('grownups.language')}</AppText>
+              <AppText style={styles.note} testID="setting-lang-learn">{t('grownups.langLearn')}</AppText>
               <View style={styles.list} accessibilityRole="radiogroup">
                 {([undefined, ...SUPPORTED] as (Lang | undefined)[]).map((l) => {
                   const on = chosenLang === l;
