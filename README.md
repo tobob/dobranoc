@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6845745393"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a><br/>
+  <a href="https://apps.apple.com/app/apple-store/id6845745393?pt=124114369&amp;ct=github-readme&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a><br/>
   <a href="https://pastelki.club/en/apps/dobranoc?utm_source=github&utm_medium=readme&utm_campaign=dobranoc">pastelki.club/en/apps/dobranoc</a>
 </p>
 
