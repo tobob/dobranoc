@@ -114,5 +114,63 @@
       "scene": "sky",
       "frame": "016.png"
     }
+  ],
+  "duo-pl": [
+    {
+      "scene": "wake",
+      "frame": "005.png"
+    },
+    {
+      "scene": "choose",
+      "frame": "003.png",
+      "caption": "Dziecko samo wybiera zwierzątko"
+    },
+    {
+      "scene": "edyta",
+      "frame": "011.png",
+      "caption": "Kocyk i prawdziwy fakt o śnie"
+    },
+    {
+      "scene": "hedgehog",
+      "frame": "013.png",
+      "caption": "Proste zabawy jednym palcem"
+    },
+    {
+      "scene": "sheep",
+      "frame": "014.png"
+    },
+    {
+      "scene": "sky",
+      "frame": "006.png"
+    }
+  ],
+  "duo-en": [
+    {
+      "scene": "wake",
+      "frame": "002.png"
+    },
+    {
+      "scene": "choose",
+      "frame": "wake/005.png",
+      "caption": "Your child picks the animal"
+    },
+    {
+      "scene": "edyta",
+      "frame": "012.png",
+      "caption": "A blanket and a true sleep fact"
+    },
+    {
+      "scene": "hedgehog",
+      "frame": "014.png",
+      "caption": "Simple games for one finger"
+    },
+    {
+      "scene": "sheep",
+      "frame": "014.png"
+    },
+    {
+      "scene": "sky",
+      "frame": "006.png"
+    }
   ]
 }
