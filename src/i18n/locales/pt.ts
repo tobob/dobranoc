@@ -61,7 +61,7 @@ const pt: Locale = {
     "grownups.how2": "A criança toca no Senhor Mocho, que está dormindo. Ele sugere dois ou três bichinhos com sono, e a criança escolhe um. Cada um tem uma brincadeira simples (tocar ou arrastar) e um fato verdadeiro sobre como dorme. Depois, o bichinho boceja e adormece, e o céu fica um pouco mais escuro.",
     "grownups.how3": "Não há como errar. Depois de duas tentativas, a resposta certa brilha suavemente e uma mãozinha mostra onde tocar.",
     "grownups.how4": "No final, vocês contam ovelhinhas com a Edyta ou acendem as estrelas. O app adormece sob o céu da noite e não pergunta “de novo?”. Amanhã à noite, o Senhor Mocho traz outros bichinhos.",
-    "grownups.howVoices": "Por enquanto, a ovelhinha Edyta fala em voz alta, e o Senhor Mocho e os outros bichinhos falam em balões de texto. Leia as falas deles para a criança. A voz da Edyta é sintética (gerada por computador).",
+    "grownups.howVoices": "Por enquanto, o Senhor Mocho e os bichinhos falam em balões de texto. Leia as falas em voz alta para a criança.",
     "grownups.how5": "A lua no canto superior direito (só no começo da noite) abre o Vale dos Sonhos, onde dormem os bichinhos que a criança já ajudou. Ao tocar em um bichinho ali, ele é convidado para esta noite.",
     "grownups.how6": "Os três pontinhos no canto superior esquerdo trazem até aqui, passando pelo bloqueio para adultos.",
     "grownups.about": "Sobre o app e privacidade",

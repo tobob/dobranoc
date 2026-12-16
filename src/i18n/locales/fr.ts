@@ -61,7 +61,7 @@ const fr: Locale = {
     "grownups.how2": "Votre enfant touche Monsieur Hibou endormi. Il propose deux ou trois animaux qui ont sommeil, et l’enfant en choisit un. Chacun a un jeu tout simple (toucher ou faire glisser) et une information vraie sur sa façon de dormir. Puis il bâille et s’endort, et le ciel s’assombrit un peu.",
     "grownups.how3": "Impossible de se tromper. Après deux essais, la bonne réponse brille doucement et une petite main montre où toucher.",
     "grownups.how4": "À la fin, vous comptez les moutons avec Edyta ou vous allumez les étoiles. L’application s’endort sous le ciel de nuit et ne demande jamais « encore ? ». Demain soir, Monsieur Hibou amènera d’autres animaux.",
-    "grownups.howVoices": "Pour le moment, la brebis Edyta parle à voix haute ; Monsieur Hibou et les autres animaux parlent dans des bulles. Lisez leurs mots à votre enfant. La voix d’Edyta est synthétique (générée par ordinateur).",
+    "grownups.howVoices": "Pour l’instant, Monsieur Hibou et les animaux parlent dans des bulles. Lisez leurs paroles à voix haute à votre enfant.",
     "grownups.how5": "La lune en haut à droite (seulement au début de la soirée) ouvre la vallée des rêves, où dorment les animaux que votre enfant a déjà aidés. Toucher un animal l’invite pour ce soir.",
     "grownups.how6": "Les trois points en haut à gauche mènent ici, derrière la porte réservée aux adultes.",
     "grownups.about": "À propos et confidentialité",

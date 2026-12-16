@@ -13,3 +13,9 @@ Licence: **MIT**, the same as the rest of this repository (see [`LICENSE`](../..
 | `sfx/` | every sound in `SfxName` (`src/audio/index.ts`), with variants | `tools/audio/sfx.mjs` |
 
 Third-party audio: none. If any is ever added, list it here with its source and licence (CC0 or MIT only).
+
+## Voice (`assets/voice/<lang>/`)
+
+Edyta the sheep's lines are synthetic speech: Chatterbox Multilingual by Resemble AI (MIT; the audio carries Resemble
+AI's inaudible Perth watermark marking it as AI-made), cloning a synthetic reference voice, with a sheep effect made
+with the WORLD vocoder (BSD) via pyworld (MIT). Same voice and pipeline as in Kolorowanki (`tools/voice/` there).

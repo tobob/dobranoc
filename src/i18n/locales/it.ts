@@ -61,7 +61,7 @@ const it: Locale = {
     "grownups.how2": "Il bambino tocca il signor Gufo che dorme. Il Gufo propone due o tre animaletti assonnati e il bambino ne sceglie uno. Ognuno ha un gioco semplice (un tocco o un trascinamento) e una curiosità vera su come dorme. Poi sbadiglia e si addormenta, e il cielo si fa un po' più scuro.",
     "grownups.how3": "Non si può sbagliare. Dopo due tentativi la risposta giusta si illumina piano e una manina mostra dove toccare.",
     "grownups.how4": "Alla fine si contano le pecorelle con Edyta o si accendono le stelline. L'app si addormenta sotto il cielo notturno e non chiede mai “ancora?”. Domani sera il signor Gufo porterà altri animaletti.",
-    "grownups.howVoices": "Per ora la pecorella Edyta parla a voce, mentre il signor Gufo e gli altri animali parlano nei fumetti. Leggi le loro parole al tuo bambino. La voce di Edyta è sintetica (generata al computer).",
+    "grownups.howVoices": "Per ora il signor Gufo e gli animaletti parlano con i fumetti. Leggi le loro parole ad alta voce al bambino.",
     "grownups.how5": "La luna in alto a destra (solo all'inizio della serata) apre la Valle dei Sogni, dove dormono gli animaletti che il bambino ha già aiutato. Toccando un animaletto lo si invita per stasera.",
     "grownups.how6": "I tre puntini in alto a sinistra portano qui, oltre il cancelletto per i grandi.",
     "grownups.about": "Informazioni e privacy",

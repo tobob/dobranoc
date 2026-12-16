@@ -61,7 +61,7 @@ const nl: Locale = {
     "grownups.how2": "Je kind tikt op de slapende Meneer Uil. De uil stelt twee of drie slaperige dieren voor en je kind kiest er een. Elk dier heeft één eenvoudig spelletje (tikken of slepen) en één echt weetje over hoe het slaapt. Dan gaapt het en valt het in slaap, en de lucht wordt een beetje donkerder.",
     "grownups.how3": "Je kunt niets fout doen. Na twee pogingen licht het goede antwoord zachtjes op en laat een handje zien waar je kunt tikken.",
     "grownups.how4": "Aan het eind tellen jullie schaapjes met Edyta of steken jullie de sterren aan. De app valt in slaap onder de nachtelijke hemel en vraagt nooit “nog een keer?”. Morgenavond brengt Meneer Uil andere dieren mee.",
-    "grownups.howVoices": "Voorlopig praat schaapje Edyta hardop; Meneer Uil en de andere dieren praten in tekstballonnen. Lees hun woorden voor aan je kind. Edyta’s stem is synthetisch (door de computer gemaakt).",
+    "grownups.howVoices": "Voorlopig praten Meneer Uil en de dieren in tekstballonnen. Lees hun woorden hardop voor aan je kind.",
     "grownups.how5": "De maan rechtsboven (alleen aan het begin van een avond) opent de Dromenvallei. Daar slapen de dieren die je kind al heeft geholpen. Tik op een dier om het voor vanavond uit te nodigen.",
     "grownups.how6": "De drie puntjes linksboven brengen je hierheen, achter het slot voor volwassenen.",
     "grownups.about": "Over de app en privacy",

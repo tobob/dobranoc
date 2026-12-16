@@ -61,7 +61,7 @@ const de: Locale = {
     "grownups.how2": "Dein Kind tippt auf den schlafenden Herrn Eule. Er schlägt zwei oder drei müde Tiere vor, und dein Kind sucht sich eines aus. Jedes hat ein einfaches Spiel (Tippen oder Ziehen) und eine wahre Tatsache darüber, wie es schläft. Dann gähnt es und schläft ein, und der Himmel wird ein bisschen dunkler.",
     "grownups.how3": "Man kann nichts falsch machen. Nach zwei Versuchen leuchtet die richtige Antwort sanft, und eine kleine Hand zeigt, wo man tippen kann.",
     "grownups.how4": "Am Ende zählt ihr mit Edyta Schäfchen oder macht die Sterne an. Die App schläft unter dem Nachthimmel ein und fragt nie „Noch einmal?“. Morgen Abend bringt Herr Eule andere Tiere mit.",
-    "grownups.howVoices": "Vorerst spricht das Schaf Edyta mit Stimme, Herr Eule und die anderen Tiere sprechen in Sprechblasen. Lies ihre Worte deinem Kind vor. Edytas Stimme ist synthetisch (am Computer erzeugt).",
+    "grownups.howVoices": "Vorerst sprechen Herr Eule und die Tiere in Sprechblasen. Lies deinem Kind ihre Worte vor.",
     "grownups.how5": "Der Mond oben rechts (nur am Anfang eines Abends) öffnet das Tal der Träume. Dort schlafen die Tiere, denen dein Kind schon geholfen hat. Ein Tipp auf ein Tier lädt es für heute ein.",
     "grownups.how6": "Die drei Punkte oben links führen hierher, hinter die Sperre für Erwachsene.",
     "grownups.about": "Über die App und Datenschutz",

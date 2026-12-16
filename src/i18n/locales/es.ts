@@ -61,7 +61,7 @@ const es: Locale = {
     "grownups.how2": "Tu peque toca al señor Búho, que está dormido. El búho propone dos o tres animalitos con sueño y tu peque elige uno. Cada uno tiene un juego sencillo (tocar o arrastrar) y un dato real sobre cómo duerme. Después bosteza y se duerme, y el cielo se oscurece un poquito.",
     "grownups.how3": "Nada puede salir mal. Tras dos intentos, la respuesta correcta brilla suavemente y una manita muestra qué tocar.",
     "grownups.how4": "Al final, cuentan ovejitas con Edyta o encienden las estrellas. La app se duerme bajo el cielo nocturno y nunca pregunta «¿otra vez?». Mañana por la noche, el señor Búho traerá otros animalitos.",
-    "grownups.howVoices": "Por ahora la ovejita Edyta habla en voz alta, y el señor Búho y los demás animales hablan en globos de texto. Lee sus palabras a tu peque. La voz de Edyta es sintética (generada por ordenador).",
+    "grownups.howVoices": "Por ahora, el señor Búho y los animalitos hablan en globos de texto. Lee sus palabras en voz alta a tu peque.",
     "grownups.how5": "La luna de la esquina superior derecha (solo al comienzo de la noche) abre el Valle de los Sueños, donde duermen los animalitos a los que tu peque ya ha ayudado. Al tocar un animalito, se le invita a venir hoy.",
     "grownups.how6": "Los tres puntos de la esquina superior izquierda traen aquí, tras la puerta para adultos.",
     "grownups.about": "Sobre la app y privacidad",
