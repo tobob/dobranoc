@@ -6,6 +6,11 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6845745393"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a><br/>
+  <a href="https://pastelki.club/en/apps/dobranoc?utm_source=github&utm_medium=readme&utm_campaign=dobranoc">pastelki.club/en/apps/dobranoc</a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/evening-1-choice.png" width="200" alt="Pan Sowa offers three sleepy animals" />
   <img src="docs/screenshots/mechanic-hide.png" width="200" alt="Who is hiding? Ears peek out over a cloud" />
   <img src="docs/screenshots/mechanic-tuck.png" width="200" alt="Edyta tucked in under the blanket she chose" />
