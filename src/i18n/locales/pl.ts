@@ -63,7 +63,7 @@ const pl: Locale = {
     'grownups.how2': 'Dziecko stuka śpiącego Pana Sowę. Sowa proponuje dwa albo trzy śpiące zwierzątka, a dziecko wybiera jedno. Każde ma jedną prostą zabawę (stuknięcie albo przeciągnięcie) i jeden prawdziwy fakt o tym, jak śpi. Potem ziewa i zasypia, a niebo robi się trochę ciemniejsze.',
     'grownups.how3': 'Nie da się nic zrobić źle. Po dwóch próbach właściwa odpowiedź delikatnie się świeci, a rączka pokazuje, czego dotknąć.',
     'grownups.how4': 'Na koniec liczycie owieczki z Edytą albo zapalacie gwiazdki. Aplikacja zasypia pod nocnym niebem i nie pyta „jeszcze raz?”. Jutro wieczorem Pan Sowa przyprowadzi inne zwierzątka.',
-    'grownups.howVoices': "Na razie głosem mówi owieczka Edyta, a Pan Sowa i pozostałe zwierzątka w dymkach z tekstem. Przeczytaj dziecku ich słowa na głos. Głos Edyty jest syntetyczny (wygenerowany komputerowo).",
+    'grownups.howVoices': 'Na razie Pan Sowa i zwierzątka mówią w dymkach z tekstem. Przeczytaj dziecku ich słowa na głos.',
     'grownups.how5': 'Księżyc w prawym górnym rogu (tylko na początku wieczoru) otwiera Dolinę Snów, w której śpią zwierzątka, którym dziecko już pomogło. Stuknięcie w zwierzątko zaprasza je na dziś.',
     'grownups.how6': 'Trzy kropki w lewym górnym rogu prowadzą tutaj, za bramkę dla dorosłych.',
     'grownups.about': 'O aplikacji i prywatność',

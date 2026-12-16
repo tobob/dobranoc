@@ -61,7 +61,7 @@ const en = {
     'grownups.how2': 'Your child taps sleeping Mr Owl. He offers two or three sleepy animals and your child picks one. Each has one simple game (a tap or a drag) and one true fact about how it sleeps. Then it yawns and falls asleep, and the sky gets a little darker.',
     'grownups.how3': 'Nothing can go wrong. After two tries the right answer glows softly and a little hand shows what to touch.',
     'grownups.how4': 'At the end you count sheep with Edyta or light the stars. The app falls asleep under the night sky and never asks “again?”. Tomorrow evening Mr Owl brings other animals.',
-    'grownups.howVoices': "For now Edyta the sheep speaks aloud, while Mr Owl and the other animals speak in speech bubbles. Read their words to your child. Edyta’s voice is synthetic (computer-generated).",
+    'grownups.howVoices': 'For now Mr Owl and the animals speak in speech bubbles. Read their words aloud to your child.',
     'grownups.how5': 'The moon in the top right corner (only at the start of an evening) opens the Valley of Dreams, where the animals your child has helped are asleep. Tapping an animal there invites it tonight.',
     'grownups.how6': 'The three dots in the top left corner lead here, behind the grown-ups’ gate.',
     'grownups.about': 'About and privacy',

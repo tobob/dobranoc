@@ -6,11 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
-## [1.0.2] - 2026-12-16
-
 ### Added
 - German, Spanish, French, Italian, Portuguese and Dutch: the interface and the stories of the release set (machine translation, not yet reviewed by native speakers).
-- Edyta the sheep speaks aloud in Polish, English, German, Spanish, French, Italian, Portuguese and Dutch (a synthetic voice, the same as in Kolorowanki). The other characters still use speech bubbles.
 - Playing on the stars now makes a lullaby: the tune keeps its own rhythm, over a soft bed, and ends on an answering phrase.
 
 ### Fixed
