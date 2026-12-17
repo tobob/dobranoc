@@ -32,30 +32,17 @@
   ],
   "facts": [
     {
-      "id": "bees.fact.night",
-      "pl": "W nocy pszczoły odpoczywają w ulu.",
-      "en": "At night bees rest in their hive.",
-      "de": "In der Nacht ruhen die Bienen im Bienenstock.",
-      "fr": "La nuit, les abeilles se reposent dans la ruche.",
-      "it": "Di notte le api riposano nell'alveare.",
-      "es": "Por la noche, las abejas descansan en su colmena.",
-      "pt": "À noite, as abelhas descansam na colmeia.",
-      "nl": "'s Nachts rusten bijen uit in de bijenkorf.",
-      "source": "https://www.britannica.com/animal/honeybee",
-      "check": "do sprawdzenia: kwestia z CONCEPT §3; źródło o odpoczynku nocnym w ulu do potwierdzenia przed nagraniem"
-    },
-    {
       "id": "bees.fact.colors",
-      "pl": "Pszczoły widzą żółty, niebieski i fioletowy. Czerwony wygląda dla nich ciemno.",
-      "en": "Bees see yellow, blue and purple well. Red looks dark to them.",
-      "de": "Bienen sehen Gelb, Blau und Lila. Rot sieht für sie dunkel aus.",
-      "fr": "Les abeilles voient le jaune, le bleu et le violet. Le rouge leur paraît sombre.",
-      "it": "Le api vedono il giallo, il blu e il viola. Il rosso per loro sembra scuro.",
-      "es": "Las abejas ven bien el amarillo, el azul y el morado. El rojo les parece oscuro.",
-      "pt": "As abelhas veem o amarelo, o azul e o roxo. O vermelho parece escuro para elas.",
-      "nl": "Bijen zien geel, blauw en paars. Rood lijkt voor hen donker.",
-      "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
-      "check": "pewne (jak w odcinku bob-pszczoly-kolory)"
+      "pl": "Pszczoły widzą żółty, niebieski i fioletowy. Czerwonego nie widzą.",
+      "en": "Bees see yellow, blue and purple. They can't see red.",
+      "de": "Bienen sehen Gelb, Blau und Violett. Rot sehen sie nicht.",
+      "fr": "Les abeilles voient le jaune, le bleu et le violet. Elles ne voient pas le rouge.",
+      "it": "Le api vedono il giallo, il blu e il viola. Non vedono il rosso.",
+      "es": "Las abejas ven el amarillo, el azul y el morado. No ven el rojo.",
+      "pt": "As abelhas veem amarelo, azul e roxo. Não veem o vermelho.",
+      "nl": "Bijen zien geel, blauw en paars. Rood zien ze niet.",
+      "source": "https://genent.cals.ncsu.edu/color-vision",
+      "check": "pewne (sprawdzone 2026-12-17: \"Insects cannot see red. … absorption maxima at 360 nm (ultraviolet), 440 nm (blue-violet), and 588 nm (yellow)\")"
     },
     {
       "id": "bees.fact.dance",
@@ -68,7 +55,7 @@
       "pt": "As abelhas dançam para mostrar onde estão as flores.",
       "nl": "Bijen dansen om te laten zien waar de bloemen zijn.",
       "source": "https://www.nobelprize.org/prizes/medicine/1973/frisch/facts/",
-      "check": "pewne (taniec pszczół, Karl von Frisch, Nobel 1973)"
+      "check": "pewne (sprawdzone 2026-12-17: \"perform a kind of dance that shows other bees in the vicinity where to find the nectar\")"
     },
     {
       "id": "bees.fact.honey",
@@ -80,21 +67,21 @@
       "es": "Las abejas hacen miel con el néctar de las flores.",
       "pt": "As abelhas fazem mel com o néctar das flores.",
       "nl": "Bijen maken honing van nectar uit bloemen.",
-      "source": "https://www.britannica.com/animal/honeybee",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Honey",
+      "check": "pewne (sprawdzone 2026-12-17: \"Bees produce honey by gathering and then refining the sugary secretions of plants (primarily floral nectar)\")"
     },
     {
       "id": "bees.fact.queen",
-      "pl": "W ulu mieszka jedna mama wszystkich pszczółek, królowa.",
-      "en": "One queen is the mother of all the bees in a hive.",
-      "de": "Im Bienenstock wohnt eine Mama für alle Bienchen: die Königin.",
-      "fr": "Dans la ruche vit une seule maman pour toutes les abeilles : la reine.",
-      "it": "Nell'alveare vive la mamma di tutte le apine: la regina.",
-      "es": "En la colmena vive una mamá de todas las abejitas: la reina.",
-      "pt": "Na colmeia mora a mamãe de todas as abelhinhas: a rainha.",
-      "nl": "In de bijenkorf woont één mama van alle bijtjes: de koningin.",
-      "source": "https://www.britannica.com/animal/honeybee",
-      "check": "pewne"
+      "pl": "W ulu mieszka jedna królowa. Jest mamą pszczółek.",
+      "en": "One queen lives in the hive. She is the bees' mother.",
+      "de": "Im Bienenstock lebt eine Königin. Sie ist die Mama der Bienen.",
+      "fr": "Dans la ruche vit une reine. C'est la maman des abeilles.",
+      "it": "Nell'alveare vive una regina. È la mamma delle api.",
+      "es": "En la colmena vive una reina. Es la mamá de las abejas.",
+      "pt": "Na colmeia vive uma rainha. Ela é a mãe das abelhas.",
+      "nl": "In de bijenkorf woont één koningin. Zij is de mama van de bijen.",
+      "source": "https://en.wikipedia.org/wiki/Queen_bee",
+      "check": "pewne (sprawdzone 2026-12-17: \"the queen is usually the mother of most, if not all, of the bees in the beehive\"); https://en.wikipedia.org/wiki/Honey_bee: \"a colony generally contains one queen bee\""
     }
   ],
   "variants": [
@@ -414,8 +401,8 @@
             {
               "id": "bees.dance.1",
               "who": "bees",
-              "pl": "Wróciłam z kwiatków. Zatańczę!",
-              "en": "I'm back from the flowers. I'll dance!"
+              "pl": "Bzz… wróciłam z kwiatków.",
+              "en": "Bzz… I'm back from the flowers."
             }
           ]
         },
@@ -429,28 +416,27 @@
               {
                 "slug": "stokrotka"
               }
-            ],
-            "mode": "bee_follows_choice"
+            ]
           },
           "lines": [
             {
               "id": "bees.dance.2",
               "who": "bees",
-              "pl": "Tam są kwiatki! Lecimy!",
-              "en": "The flowers are over there! Let's go!"
+              "pl": "Który kwiatek pokażę siostrom?",
+              "en": "Which flower shall I show my sisters?"
             },
             {
               "id": "bees.dance.3",
               "who": "bees",
-              "pl": "Zobaczcie, dokąd tańczę.",
-              "en": "Watch where I dance.",
+              "pl": "Słonecznik! Tańcem pokażę, gdzie jest.",
+              "en": "The sunflower! My dance will show where it is.",
               "on": "slonecznik"
             },
             {
               "id": "bees.dance.4",
               "who": "bees",
-              "pl": "Zobaczcie, dokąd tańczę.",
-              "en": "Watch where I dance.",
+              "pl": "Stokrotka! Tańcem pokażę, gdzie jest.",
+              "en": "The daisy! My dance will show where it is.",
               "on": "stokrotka"
             }
           ]
@@ -467,14 +453,12 @@
           {
             "id": "bees.dance.gn",
             "who": "bees",
-            "pl": "Bzz… dobranoc, tancerko.",
-            "en": "Bzz… goodnight, little dancer."
+            "pl": "Bzz… zmęczona tańcem. Dobranoc.",
+            "en": "Bzz… tired from dancing. Goodnight."
           }
         ]
       },
-      "needs": [
-        "bee_dance_animation"
-      ]
+      "needs": []
     },
     {
       "id": "honey",
@@ -540,8 +524,8 @@
     {
       "id": "queen",
       "title": {
-        "pl": "Kołderka dla ula",
-        "en": "A blanket for the hive"
+        "pl": "Kocyk dla pszczółek",
+        "en": "A blanket for the bees"
       },
       "age": "4+",
       "steps": [
@@ -586,15 +570,14 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "koc-piknikowy",
-            "target": "beehive"
+            "item": "koc-piknikowy"
           },
           "lines": [
             {
               "id": "bees.queen.3",
               "who": "bees",
-              "pl": "Przykryjesz nasz ul?",
-              "en": "Will you tuck in our hive?"
+              "pl": "Przykryjesz nas kocykiem?",
+              "en": "Will you tuck us in with a blanket?"
             }
           ]
         },
@@ -605,7 +588,7 @@
         }
       ],
       "sleep": {
-        "pose": "ul przykryty kocykiem, w środku śpiące pszczółki",
+        "pose": "pszczółki pod kocykiem przy ulu",
         "lines": [
           {
             "id": "bees.queen.gn",

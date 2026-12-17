@@ -29,21 +29,21 @@
       "pl": "Ważka potrafi zawisnąć w powietrzu i lecieć do tyłu.",
       "en": "A dragonfly can hover in the air and fly backwards.",
       "source": "https://www.iowadnr.gov/news-release/2019-08-08/6-cool-things-you-should-know-about-dragonflies",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"these insects can fly backwards, up and down. They can turn on a dime and can hover\")"
     },
     {
       "id": "dragonfly.fact.wings",
       "pl": "Ważka ma cztery skrzydełka.",
       "en": "A dragonfly has four wings.",
-      "source": "https://kids.britannica.com/students/article/dragonfly/274057",
-      "check": "pewne (cztery skrzydła to podstawowa cecha rzędu; wyniki wyszukiwania nie powtórzyły tego wprost, przejrzeć stronę przed nagraniem)"
+      "source": "https://www.iowadnr.gov/news-release/2019-08-08/6-cool-things-you-should-know-about-dragonflies",
+      "check": "pewne (sprawdzone 2026-12-17: \"dragonflies can move and rotate each of their four wings independently\")"
     },
     {
       "id": "dragonfly.fact.nymph",
       "pl": "Mała ważka najpierw mieszka w wodzie, bez skrzydeł.",
       "en": "A young dragonfly first lives in the water, without wings.",
-      "source": "https://mdc.mo.gov/discover-nature/field-guide/dragonfly-larvae",
-      "check": "pewne"
+      "source": "https://www.iowadnr.gov/news-release/2019-08-08/6-cool-things-you-should-know-about-dragonflies",
+      "check": "pewne (sprawdzone 2026-12-17: \"Nymphs, or dragonfly larvae, live underwater as wingless insects.\")"
     }
   ],
   "variants": [
@@ -61,26 +61,29 @@
             {
               "id": "dragonfly.wings.1",
               "who": "dragonfly",
-              "pl": "Bzzz… lecę nad stawem.",
-              "en": "Bzzz… I'm flying over the pond."
+              "pl": "Lecę cicho nad stawem.",
+              "en": "I'm flying quietly over the pond."
             }
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "wazka-skrzydlo",
-            "target": "wazka",
-            "n": 4,
-            "gender": "n",
-            "note": "stuknięcie w skrzydła"
+            "part": "wing"
           },
           "lines": [
             {
               "id": "dragonfly.wings.2",
               "who": "owl",
-              "pl": "Policzmy skrzydełka ważki.",
-              "en": "Let's count the dragonfly's wings."
+              "pl": "Dotkniesz skrzydełka ważki?",
+              "en": "Will you touch the dragonfly's wing?"
+            },
+            {
+              "id": "dragonfly.wings.3",
+              "who": "dragonfly",
+              "pl": "Mam cztery skrzydełka, po dwa z każdej strony.",
+              "en": "I have four wings, two on each side.",
+              "on": "right"
             }
           ]
         },
@@ -101,9 +104,7 @@
           }
         ]
       },
-      "needs": [
-        "wazka_skrzydla_do_liczenia"
-      ]
+      "needs": []
     },
     {
       "id": "hover",
@@ -191,8 +192,8 @@
             {
               "id": "dragonfly.colour.1",
               "who": "dragonfly",
-              "pl": "Jakie mam skrzydełka?",
-              "en": "What colour are my wings?"
+              "pl": "Ważki bywają różnych kolorów.",
+              "en": "Dragonflies come in different colours."
             }
           ]
         },
@@ -221,28 +222,28 @@
             {
               "id": "dragonfly.colour.2",
               "who": "owl",
-              "pl": "Wybierzmy kolor ważki.",
-              "en": "Let's choose the dragonfly's colour."
+              "pl": "Jaką ważkę spotkamy?",
+              "en": "Which dragonfly shall we meet?"
             },
             {
               "id": "dragonfly.colour.3",
               "who": "dragonfly",
-              "pl": "Niebieska! Jak woda.",
-              "en": "Blue! Like the water.",
+              "pl": "Niebieską! Jak woda.",
+              "en": "A blue one! Like the water.",
               "on": "blue"
             },
             {
               "id": "dragonfly.colour.4",
               "who": "dragonfly",
-              "pl": "Zielona! Jak trawa.",
-              "en": "Green! Like the grass.",
+              "pl": "Zieloną! Jak trawa.",
+              "en": "A green one! Like the grass.",
               "on": "green"
             },
             {
               "id": "dragonfly.colour.5",
               "who": "dragonfly",
-              "pl": "Czerwona! Jak maki.",
-              "en": "Red! Like poppies.",
+              "pl": "Czerwoną! Jak maki.",
+              "en": "A red one! Like poppies.",
               "on": "red"
             }
           ]
@@ -294,7 +295,7 @@
       },
       {
         "what": "pojedyncze skrzydełko ważki jako cel do stukania (4 sztuki)",
-        "why": "wariant 'wings' (count)",
+        "why": "wariant 'wings' (gdyby liczenie skrzydełek wróciło; teraz touch)",
         "where": "część rysunku wazka"
       }
     ]

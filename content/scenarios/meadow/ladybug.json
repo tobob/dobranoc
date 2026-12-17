@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "ladybug.fact.winter",
-      "pl": "Zimą biedronki chowają się razem w ciepłych szczelinach.",
-      "en": "In winter ladybirds hide together in cosy cracks.",
-      "source": "https://woodlandtrust.org.uk/trees-woods-and-wildlife/animals/beetles/7-spot-ladybird/",
-      "check": "pewne"
+      "pl": "Zimą biedronki śpią razem, w grupkach pod liśćmi.",
+      "en": "In winter ladybirds sleep together, in groups under dead leaves.",
+      "source": "https://en.wikipedia.org/wiki/Coccinellidae",
+      "check": "pewne (sprawdzone 2026-12-17: \"Overwintering insects can be found … aggregating under dead vegetation\")"
     },
     {
       "id": "ladybug.fact.legs",
       "pl": "Biedronka ma sześć nóżek, jak wszystkie owady.",
       "en": "A ladybird has six legs, like all insects.",
-      "source": "https://www.britannica.com/animal/insect",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Insect",
+      "check": "pewne (sprawdzone 2026-12-17: \"they have three pairs of legs on the thorax\")"
     },
     {
       "id": "ladybug.fact.spots",
-      "pl": "Biedronki mają różne wzorki: kropki, plamki albo prawie nic.",
-      "en": "Ladybirds have different patterns: dots, spots, or hardly any.",
-      "source": "https://www.britannica.com/animal/ladybug",
-      "check": "do sprawdzenia: ujednolicić z 'siedmiokropka' (7 kropek), jeśli Bob wybierze konkretny gatunek"
+      "pl": "Biedronki mają różną liczbę kropek.",
+      "en": "Ladybirds have different numbers of spots.",
+      "source": "https://en.wikipedia.org/wiki/Coccinellidae",
+      "check": "pewne (sprawdzone 2026-12-17: \"the spots vary in size and shape and numbers\")"
     }
   ],
   "variants": [
@@ -61,15 +61,15 @@
             {
               "id": "ladybug.together.1",
               "who": "ladybug",
-              "pl": "Zimą śpimy razem. Jest cieplej.",
-              "en": "In winter we sleep together. It's warmer."
+              "pl": "Zimą śpimy razem, pod liśćmi.",
+              "en": "In winter we sleep together, under leaves."
             }
           ]
         },
         {
           "mechanic": "count",
           "params": {
-            "item": "biedronka-na-lisciu",
+            "item": "ladybug",
             "target": "leaf",
             "n": 3,
             "gender": "f"
@@ -124,7 +124,7 @@
         {
           "mechanic": "hide",
           "params": {
-            "peek": "czułki",
+            "peek": "pancerzyk",
             "options": [
               "ladybug",
               "bee"
@@ -187,8 +187,8 @@
             {
               "id": "ladybug.sort.1",
               "who": "ladybug",
-              "pl": "Jedni mają kropki. Inni mają paski.",
-              "en": "Some have dots. Others have stripes."
+              "pl": "Jedne owady mają kropki, inne paski.",
+              "en": "Some insects have dots, others have stripes."
             }
           ]
         },
@@ -196,8 +196,20 @@
           "mechanic": "sort",
           "params": {
             "groups": [
-              "kropki",
-              "paski"
+              {
+                "id": "kropki",
+                "label": {
+                  "pl": "kropki",
+                  "en": "dots"
+                }
+              },
+              {
+                "id": "paski",
+                "label": {
+                  "pl": "paski",
+                  "en": "stripes"
+                }
+              }
             ],
             "items": [
               {

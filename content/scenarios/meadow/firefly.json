@@ -41,7 +41,7 @@
       "pt": "O vaga-lume brilha com a barriguinha.",
       "nl": "Een vuurvliegje geeft licht met zijn buikje.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"They have special organs under their abdomens … to light up the ends of their abdomen\")"
     },
     {
       "id": "firefly.fact.cold",
@@ -54,7 +54,7 @@
       "pt": "A luz do vaga-lume quase não esquenta.",
       "nl": "Het licht van een vuurvliegje geeft bijna geen warmte.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"combine the oxygen with a substance called luciferin to make light with almost no heat\")"
     },
     {
       "id": "firefly.fact.night",
@@ -67,7 +67,7 @@
       "pt": "Os vaga-lumes brilham no fim da tarde e à noite.",
       "nl": "Vuurvliegjes geven licht in de avond en in de nacht.",
       "source": "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"As the sun sets, tiny flashes of light start to flicker throughout the trees.\")"
     }
   ],
   "variants": [
@@ -107,7 +107,7 @@
           "params": {
             "items": "swietlik",
             "n": 3,
-            "gender": "m",
+            "gender": "n",
             "mode": "on"
           },
           "lines": [
@@ -370,8 +370,8 @@
           "params": {
             "pairs": [
               [
-                "hedgehog",
-                "worm"
+                "hen",
+                "miseczka-z-ziarenkami"
               ],
               [
                 "bee",

@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "frog.fact.skin",
-      "pl": "Żaba pije skórą. Skóra musi być wilgotna.",
-      "en": "A frog drinks through its skin. Its skin has to stay damp.",
+      "pl": "Żaba pije przez skórę. Jej skóra jest wilgotna.",
+      "en": "A frog drinks through its skin. Its skin is damp.",
       "source": "https://www.livescience.com/animals/frogs/how-do-frogs-breathe-and-drink-through-their-skin",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Frogs can breathe and drink through their thin skin … glands that produce mucus to keep the skin moist\")"
     },
     {
       "id": "frog.fact.tadpole",
       "pl": "Z jajeczek wylęgają się kijanki. Potem rosną z nich żaby.",
       "en": "Tadpoles hatch from eggs. Later they grow into frogs.",
       "source": "https://australian.museum/learn/teachers/learning/frog-life-cycle/",
-      "check": "pewne (niektóre gatunki pomijają stadium kijanki, mówimy o typowej żabie)"
+      "check": "pewne (sprawdzone 2026-12-17: \"Most tadpoles hatch from eggs as fully aquatic larvae.\")"
     },
     {
       "id": "frog.fact.croak",
       "pl": "Żaby kumkają. Kumkają głównie samce.",
       "en": "Frogs croak. Mostly the males do.",
-      "source": "https://www.britannica.com/animal/frog",
-      "check": "do sprawdzenia: uprościć do 'Żaby kumkają', jeśli Bob nie chce o płci"
+      "source": "https://en.wikipedia.org/wiki/Frog",
+      "check": "pewne (sprawdzone 2026-12-17: \"Males have vocal cords and make a range of croaks\")"
     }
   ],
   "variants": [
@@ -61,31 +61,42 @@
             {
               "id": "frog.tadpole.1",
               "who": "frog",
-              "pl": "Kiedyś byłam bardzo mała.",
-              "en": "Once I was very small."
+              "pl": "Kiedyś byłam małą kijanką.",
+              "en": "Once I was a little tadpole."
             }
           ]
         },
         {
-          "mechanic": "sequence",
+          "mechanic": "find",
           "params": {
-            "steps": [
-              "ikra",
-              "kijanka",
-              "frog"
+            "question": "frog.tadpole.2",
+            "options": [
+              "pond",
+              "tree",
+              "kamien"
             ],
-            "labels": [
-              "jajeczka",
-              "kijanka",
-              "żabka"
-            ]
+            "answer": "pond",
+            "hint": "frog.tadpole.4"
           },
           "lines": [
             {
               "id": "frog.tadpole.2",
               "who": "owl",
-              "pl": "Co było najpierw?",
-              "en": "What came first?"
+              "pl": "Gdzie mieszka mała kijanka?",
+              "en": "Where does a little tadpole live?"
+            },
+            {
+              "id": "frog.tadpole.3",
+              "who": "frog",
+              "pl": "W wodzie! Tam pływałam.",
+              "en": "In the water! I swam there.",
+              "on": "right"
+            },
+            {
+              "id": "frog.tadpole.4",
+              "who": "owl",
+              "pl": "Tam pływają rybki.",
+              "en": "Little fish swim there."
             }
           ]
         },
@@ -192,12 +203,12 @@
     "missing": [
       {
         "what": "jajeczka żaby (ikra)",
-        "why": "wariant 'tadpole' (sequence)",
+        "why": "wariant 'tadpole': gdy będzie rysunek, sequence ikra → kijanka → żabka (teraz find)",
         "where": ""
       },
       {
         "what": "kijanka",
-        "why": "wariant 'tadpole' (sequence)",
+        "why": "wariant 'tadpole': gdy będzie rysunek, sequence ikra → kijanka → żabka (teraz find)",
         "where": ""
       },
       {

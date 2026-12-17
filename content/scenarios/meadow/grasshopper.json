@@ -29,21 +29,21 @@
       "pl": "Konik polny gra nóżką o skrzydełko. To jego piosenka.",
       "en": "A grasshopper rubs its leg against its wing. That's its song.",
       "source": "https://www.amentsoc.org/insects/glossary/terms/stridulation",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Grasshoppers have a series of small pegs on the inside of their hind legs. These pegs are rubbed against the fore wing to produce the call.\")"
     },
     {
       "id": "grasshopper.fact.jump",
       "pl": "Konik polny skacze na długich tylnych nóżkach.",
       "en": "A grasshopper jumps on its long back legs.",
-      "source": "https://www.britannica.com/animal/grasshopper",
-      "check": "do sprawdzenia: URL"
+      "source": "https://en.wikipedia.org/wiki/Grasshopper",
+      "check": "pewne (sprawdzone 2026-12-17: \"powerful hind legs which allow them to escape from threats by leaping vigorously\")"
     },
     {
       "id": "grasshopper.fact.grass",
-      "pl": "Koniki polne jedzą trawę i liście.",
-      "en": "Grasshoppers eat grass and leaves.",
-      "source": "https://www.britannica.com/animal/grasshopper",
-      "check": "do sprawdzenia: URL"
+      "pl": "Koniki polne jedzą rośliny, najchętniej trawę.",
+      "en": "Grasshoppers eat plants, and they like grass best.",
+      "source": "https://en.wikipedia.org/wiki/Grasshopper",
+      "check": "pewne (sprawdzone 2026-12-17: \"In general their preference is for grasses\")"
     }
   ],
   "variants": [
@@ -67,13 +67,11 @@
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "kepka-trawy",
-            "target": "konik-polny",
+            "part": "body",
             "n": 3,
-            "gender": "m",
-            "note": "skoki z kępki na kępkę"
+            "gender": "m"
           },
           "lines": [
             {
@@ -144,8 +142,8 @@
             {
               "id": "grasshopper.match.2",
               "who": "owl",
-              "pl": "Dopasujmy do siebie.",
-              "en": "Let's match them up."
+              "pl": "Kto co lubi jeść?",
+              "en": "Who likes to eat what?"
             }
           ]
         },

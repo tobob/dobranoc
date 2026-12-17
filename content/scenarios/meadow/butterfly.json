@@ -29,28 +29,28 @@
       "pl": "Motyl smakuje nóżkami.",
       "en": "A butterfly tastes with its feet.",
       "source": "https://carleton.ca/biology/cu-faq/do-butterflies-really-taste-through-their-feet/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Butterflies do indeed have contact chemoreceptors on their feet, so yes, they “taste” plant chemicals through their feet\")"
     },
     {
       "id": "butterfly.fact.life",
       "pl": "Motyl był kiedyś gąsienicą, a potem poczwarką.",
       "en": "A butterfly was once a caterpillar, and then a chrysalis.",
-      "source": "https://www.britannica.com/animal/butterfly",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Butterfly",
+      "check": "pewne (sprawdzone 2026-12-17: \"four-stage life cycle: egg, larva (caterpillar), pupa (chrysalis) and imago (adult)\")"
     },
     {
       "id": "butterfly.fact.nectar",
       "pl": "Motyle piją nektar z kwiatków.",
       "en": "Butterflies drink nectar from flowers.",
-      "source": "https://www.usda.gov/media/blog/2012/06/07/butterflies-and-pollination",
-      "check": "do sprawdzenia: URL wskazać przy nagraniu (alternatywa: odcinek bob-pszczoly-motyle, USDA Forest Service)"
+      "source": "https://en.wikipedia.org/wiki/Butterfly",
+      "check": "pewne (sprawdzone 2026-12-17: \"The long proboscis can be coiled when not in use for sipping nectar from flowers.\")"
     },
     {
       "id": "butterfly.fact.rest",
-      "pl": "Na noc motyle siadają na liściach ze złożonymi skrzydłami.",
-      "en": "At night butterflies rest on leaves with their wings folded.",
-      "source": "https://www.britannica.com/animal/butterfly",
-      "check": "do sprawdzenia: odpoczynek nocny, źródło do potwierdzenia"
+      "pl": "Kiedy motyl odpoczywa, składa skrzydła nad grzbietem.",
+      "en": "When a butterfly rests, it folds its wings up over its back.",
+      "source": "https://en.wikipedia.org/wiki/Butterfly",
+      "check": "pewne (sprawdzone 2026-12-17: \"hold their wings vertically above their bodies when at rest\")"
     }
   ],
   "variants": [

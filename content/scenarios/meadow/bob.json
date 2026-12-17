@@ -33,16 +33,16 @@
   "facts": [
     {
       "id": "bob.fact.roost",
-      "pl": "Bażanty często śpią wysoko, na drzewach i w krzakach.",
-      "en": "Pheasants often sleep up high, in trees and bushes.",
-      "de": "Fasane schlafen oft hoch oben, in Bäumen und Büschen.",
-      "fr": "Les faisans dorment souvent en hauteur, dans les arbres et les buissons.",
-      "it": "I fagiani dormono spesso in alto, sugli alberi e nei cespugli.",
-      "es": "Los faisanes suelen dormir en alto, en árboles y arbustos.",
-      "pt": "Os faisões costumam dormir no alto, em árvores e arbustos.",
-      "nl": "Fazanten slapen vaak hoog, in bomen en struiken.",
-      "source": "https://www.allaboutbirds.org/guide/Ring-necked_Pheasant/lifehistory",
-      "check": "pewne (All About Birds: nocują na drzewach lub w gęstych krzewach; GWCT: nie muszą wysoko, więc słowo 'często', nie 'zawsze')"
+      "pl": "Bażanty śpią w nocy na drzewach.",
+      "en": "Pheasants sleep in trees at night.",
+      "de": "Fasane schlafen nachts auf Bäumen.",
+      "fr": "La nuit, les faisans dorment dans les arbres.",
+      "it": "Di notte i fagiani dormono sugli alberi.",
+      "es": "Por la noche, los faisanes duermen en los árboles.",
+      "pt": "À noite, os faisões dormem nas árvores.",
+      "nl": "Fazanten slapen 's nachts in bomen.",
+      "source": "https://en.wikipedia.org/wiki/Common_pheasant",
+      "check": "pewne (sprawdzone 2026-12-17: \"They roost in sheltered trees at night.\")"
     },
     {
       "id": "bob.fact.tail",
@@ -55,7 +55,7 @@
       "pt": "O papai faisão tem uma cauda muito comprida. A mamãe faisã tem a cauda mais curta.",
       "nl": "Papa fazant heeft een heel lange staart. Mama fazant een kortere.",
       "source": "https://en.wikipedia.org/wiki/Common_pheasant",
-      "check": "pewne (Wikipedia, Common pheasant: ogon samca ok. 50 cm, samicy ok. 20 cm)"
+      "check": "pewne (sprawdzone 2026-12-17: \"long brown streaked black tail, accounting for almost 50 cm … [female] including a tail of around 20 cm\")"
     },
     {
       "id": "bob.fact.nectar",
@@ -67,8 +67,8 @@
       "es": "Las abejas hacen la miel con el néctar de las flores. No crece en frascos.",
       "pt": "As abelhas fazem mel com o néctar das flores. Ele não cresce em potes.",
       "nl": "Bijen maken honing van nectar uit bloemen. Honing groeit niet in potjes.",
-      "source": "https://www.britannica.com/animal/honeybee",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Honey",
+      "check": "pewne (sprawdzone 2026-12-17: \"Bees produce honey by gathering and then refining the sugary secretions of plants (primarily floral nectar)\")"
     },
     {
       "id": "bob.fact.cow",
@@ -80,8 +80,8 @@
       "es": "La vaca dice muu.",
       "pt": "A vaca faz muu.",
       "nl": "Een koe zegt boe.",
-      "source": "https://www.britannica.com/animal/cow",
-      "check": "pewne (oczywiste; źródło formalne)"
+      "source": "https://en.wikipedia.org/wiki/List_of_animal_sounds",
+      "check": "pewne (sprawdzone 2026-12-17: \"Cattle moo, low\")"
     }
   ],
   "variants": [
@@ -274,13 +274,39 @@
           ]
         },
         {
+          "mechanic": "find",
+          "params": {
+            "question": "bob.moo.2",
+            "options": [
+              "krowa",
+              "duck"
+            ],
+            "answer": "duck",
+            "hint": "bob.moo.5"
+          },
+          "lines": [
+            {
+              "id": "bob.moo.2",
+              "who": "owl",
+              "pl": "Hmm… kto naprawdę mówi kwa-kwa?",
+              "en": "Hmm… who really says quack-quack?"
+            },
+            {
+              "id": "bob.moo.5",
+              "who": "owl",
+              "pl": "Pływa po stawie.",
+              "en": "It swims on the pond."
+            }
+          ]
+        },
+        {
           "mechanic": "say",
           "lines": [
             {
               "id": "bob.moo.3",
               "who": "bob",
-              "pl": "Muu? No tak, muu. Sprawdzałem, czy uważacie!",
-              "en": "Moo? Oh yes, moo. I was checking you were listening!"
+              "pl": "Kaczka! A krowa mówi muu. Pomyliło mi się.",
+              "en": "The duck! And a cow says moo. I mixed them up."
             }
           ]
         },
@@ -290,14 +316,14 @@
             "items": "star",
             "n": 3,
             "gender": "f",
-            "mode": "off"
+            "mode": "on"
           },
           "lines": [
             {
               "id": "bob.moo.4",
               "who": "owl",
-              "pl": "Zgaśmy trzy gwiazdki dla Boba.",
-              "en": "Let's put out three little stars for Bob."
+              "pl": "Zapalmy trzy gwiazdki dla Boba.",
+              "en": "Let's light three little stars for Bob."
             }
           ]
         },
@@ -436,14 +462,14 @@
             {
               "id": "bob.feathers.9",
               "who": "bob",
-              "pl": "Mój ogon jest najdłuższy na łące. Dotknij go!",
-              "en": "My tail is the longest on the meadow. Touch it!",
-              "de": "Mein Schwanz ist der längste auf der Wiese. Tipp ihn an!",
+              "pl": "Mój ogon jest najdłuższy na łące. Dotkniesz go?",
+              "en": "My tail is the longest on the meadow. Will you touch it?",
+              "de": "Mein Schwanz ist der längste auf der Wiese. Tippst du ihn an?",
               "fr": "Ma queue est la plus longue du pré. Tu la touches ?",
-              "it": "La mia coda è la più lunga del prato. Toccala!",
-              "es": "Mi cola es la más larga del prado. ¡Tócala!",
-              "pt": "Minha cauda é a mais comprida do campo. Toque nela!",
-              "nl": "Mijn staart is de langste van de wei. Tik er maar op!"
+              "it": "La mia coda è la più lunga del prato. La tocchi?",
+              "es": "Mi cola es la más larga del prado. ¿La tocas?",
+              "pt": "Minha cauda é a mais comprida do campo. Você toca nela?",
+              "nl": "Mijn staart is de langste van de wei. Tik je er even op?"
             },
             {
               "id": "bob.feathers.10",

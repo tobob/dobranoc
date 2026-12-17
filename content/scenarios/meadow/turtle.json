@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "turtle.fact.winter",
-      "pl": "Zimą żółw błotny śpi na dnie stawu, w mule.",
-      "en": "In winter the European pond turtle sleeps at the bottom of the pond, in the mud.",
+      "pl": "Zimą żółw błotny śpi zakopany w mule.",
+      "en": "In winter the European pond turtle sleeps buried in the mud.",
       "source": "https://animaldiversity.org/accounts/Emys_orbicularis/",
-      "check": "pewne (kilka źródeł zoo; ADW jako źródło główne, sprawdzić zdanie przed nagraniem)"
+      "check": "pewne (sprawdzone 2026-12-17: \"They hibernate during the cold season buried in the mud\")"
     },
     {
       "id": "turtle.fact.sun",
       "pl": "Żółw lubi wygrzewać się na słońcu.",
       "en": "A turtle likes to bask in the sun.",
-      "source": "https://doaj.org/article/abea6af1d686424a9f7da34b16ea9161",
-      "check": "pewne (PLoS ONE 2021 o wygrzewaniu żółwia błotnego)"
+      "source": "https://animaldiversity.org/accounts/Emys_orbicularis/",
+      "check": "pewne (sprawdzone 2026-12-17: \"During the day, these turtles bask with their bodies stretched out for long periods of time upon stones or banks\")"
     },
     {
       "id": "turtle.fact.shell",
-      "pl": "Skorupa żółwia to jego domek, rośnie razem z nim.",
-      "en": "A turtle's shell is its house, and it grows with the turtle.",
-      "source": "https://www.britannica.com/animal/turtle-reptile",
-      "check": "do sprawdzenia: źródło o rośnięciu skorupy"
+      "pl": "Skorupa żółwia jest częścią jego ciała. Jest zrośnięta z żebrami.",
+      "en": "A turtle's shell is part of its body. It is joined to its ribs.",
+      "source": "https://en.wikipedia.org/wiki/Turtle",
+      "check": "pewne (sprawdzone 2026-12-17: \"The carapace is fused with the vertebrae and ribs\")"
     }
   ],
   "variants": [
@@ -132,8 +132,8 @@
             {
               "id": "turtle.shell.1",
               "who": "turtle",
-              "pl": "Mam skorupę. To mój domek.",
-              "en": "I have a shell. It's my house."
+              "pl": "Mam twardą skorupę na plecach.",
+              "en": "I have a hard shell on my back."
             }
           ]
         },
@@ -143,8 +143,8 @@
             "peek": "shell",
             "options": [
               "turtle",
-              "snail",
-              "hedgehog"
+              "hedgehog",
+              "rabbit"
             ],
             "answer": "turtle",
             "hint": "turtle.shell.4"
@@ -204,8 +204,8 @@
             {
               "id": "turtle.winter.1",
               "who": "turtle",
-              "pl": "Zimą idę na dno stawu.",
-              "en": "In winter I go to the bottom of the pond."
+              "pl": "Zimą zakopuję się w mule.",
+              "en": "In winter I tuck myself into the mud."
             }
           ]
         },
@@ -246,7 +246,7 @@
         }
       ],
       "sleep": {
-        "pose": "żółw pod liściem na dnie stawu",
+        "pose": "żółw pod liściem, zakopany w mule",
         "lines": [
           {
             "id": "turtle.winter.gn",

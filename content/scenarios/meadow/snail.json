@@ -40,8 +40,8 @@
       "es": "El caparazón crece junto con el caracol.",
       "pt": "A concha cresce junto com o caracol.",
       "nl": "Het huisje groeit met de slak mee.",
-      "source": "https://www.britannica.com/animal/gastropod/The-shell",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Land_snail",
+      "check": "pewne (sprawdzone 2026-12-17: \"The shell grows with them in size\")"
     },
     {
       "id": "snail.fact.hide",
@@ -53,8 +53,8 @@
       "es": "Cuando hace frío o está seco, el caracol se esconde en su caparazón.",
       "pt": "Quando está frio ou seco, o caracol se esconde na concha.",
       "nl": "Als het koud of droog is, kruipt een slak in zijn huisje.",
-      "source": "https://mdc.mo.gov/discover-nature/field-guide/land-snails-slugs",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Land_snail",
+      "check": "pewne (sprawdzone 2026-12-17: \"Some snails hibernate during the winter … They may also estivate in the summer in drought conditions … a snail seals its shell opening\")"
     },
     {
       "id": "snail.fact.eyes",
@@ -67,7 +67,7 @@
       "pt": "O caracol tem os olhinhos na ponta das anteninhas.",
       "nl": "Een slak heeft oogjes aan het eind van zijn voelsprieten.",
       "source": "https://en.wikipedia.org/wiki/Land_snail",
-      "check": "pewne (u ślimaków lądowych; u wodnych oczy bywają u podstawy czułków, mówimy o ślimaku z łąki)"
+      "check": "pewne (sprawdzone 2026-12-17: \"In most land snails the eyes are carried on the first (upper) set of tentacles\")"
     }
   ],
   "variants": [
@@ -271,8 +271,8 @@
             {
               "id": "snail.house.4",
               "who": "owl",
-              "pl": "Chodzi bardzo powoli.",
-              "en": "It walks very slowly."
+              "pl": "Porusza się bardzo powoli.",
+              "en": "It moves very slowly."
             }
           ]
         },
