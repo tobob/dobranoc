@@ -17,6 +17,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Removed the "Who makes this sound?" games: the app has no animal sounds, so they asked about a sound nobody could hear. The elephant, lion, parrot, seal and Bob stories keep their other steps.
 - Stories that make sense: every animal fact is now checked against a real source (a few were not quite true, like seahorse dads looking after their babies or mum whales singing), riddles have just one right answer, counting games count the animal's own arms, hops and wings, and blankets go on the animal that needs them. Small fixes to the bee, whale, seahorse, firefly, Bob, sheep, horse and snowman stories.
 - The pictures now match the words: Bob the pheasant and the koala sleep on a branch, the whale's baby, the foal, the squirrel's nest and the seahorse's seagrass appear when the story mentions them, and the seahorse hides behind its stone
+- Stars now play hide-and-seek in the sky, the marmot snuggles into a heap of hay, Bob the pheasant sleeps on the meadow, and the ermine, polar bears, snowy owl, bat and badger have their own pictures
 
 ## [1.0.4] - 2026-12-17
 
