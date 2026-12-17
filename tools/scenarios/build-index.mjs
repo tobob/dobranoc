@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join, relative } from 'node:path';
 
 import { normalize } from './normalize.mjs';
-import { ENGINE_PROPS, groupWords, isLine, isObj, LANGS, librarySlugs, linesIn, MECHANICS, REGIONS, ROOT, scenarioFiles, scenarioSlugs } from './lib.mjs';
+import { ENGINE_PROPS, groupWords, HABITATS, isLine, isObj, LANGS, librarySlugs, linesIn, MECHANICS, REGIONS, ROOT, scenarioFiles, scenarioSlugs } from './lib.mjs';
 
 const args = new Set(process.argv.slice(2));
 const OUT_DIR = join(ROOT, 'src/story/generated');
@@ -45,6 +45,8 @@ for (const f of files) {
       else if (sc.id !== base) warnings.push(`id "${sc.id}" ≠ file name "${base}"`);
       if (!REGIONS.includes(sc.region)) errors.push(`region "${sc.region}" is not one of ${REGIONS.join(', ')}`);
       else if (!f.dir.startsWith('_') && sc.region !== f.dir) warnings.push(`region "${sc.region}" ≠ folder "${f.dir}"`);
+      if (sc.habitat != null && (sc.region !== 'faraway' || !HABITATS.includes(sc.habitat))) errors.push(`habitat "${sc.habitat}": only far away, one of ${HABITATS.join(', ')}`);
+      if (sc.region === 'faraway' && sc.habitat == null) warnings.push('habitat: missing (drawn on the savanna)');
       if (!isObj(sc.name) || typeof sc.name.pl !== 'string' || typeof sc.name.en !== 'string') errors.push('name.pl / name.en missing');
       if (!isObj(sc.art) || typeof sc.art.library !== 'string') errors.push('art.library missing');
       if (sc.friends != null && !Array.isArray(sc.friends)) errors.push('friends: not a list');
@@ -332,7 +334,7 @@ if (!args.has('--check')) {
     walk(c.variants);
   }
   const catalog = canon.map(({ p, c }) => ({
-    id: c.id, region: c.region, name: c.name, pic: c.pic, demo: p.f.dir.startsWith('_'), friends: c.friends, learning: c.learning,
+    id: c.id, region: c.region, ...(c.habitat ? { habitat: c.habitat } : {}), name: c.name, pic: c.pic, demo: p.f.dir.startsWith('_'), friends: c.friends, learning: c.learning,
     // stand-in art (art.stand_in): hidden in release builds until the real drawing exists (src/story/release.ts)
     ...(p.sc.art?.stand_in ? { standIn: true } : {}),
     // the mechanics of each variant (the evening's wind-down prefers calm ones later, src/story/evening.ts)

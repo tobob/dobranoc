@@ -1,6 +1,7 @@
 {
   "id": "koala",
   "region": "faraway",
+  "habitat": "eucalyptus",
   "name": {
     "pl": "Koala",
     "en": "Koala",

@@ -154,6 +154,8 @@ export interface CanonVariant {
 export interface CanonScenario {
   id: string;
   region: Region;
+  /** far away: the habitat behind the animal (src/feel/Scenery.tsx HABITATS; none = the savanna) */
+  habitat?: string;
   name: Texts;
   /** the library picture (or the stand-in while the real one is missing) */
   pic: string;
@@ -167,6 +169,7 @@ export interface CanonScenario {
 export interface CatalogEntry {
   id: string;
   region: Region;
+  habitat?: string;
   name: Texts;
   pic: string;
   demo: boolean;

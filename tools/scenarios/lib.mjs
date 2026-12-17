@@ -11,6 +11,8 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const CONTENT = join(ROOT, 'content/scenarios');
 
 export const REGIONS = ['farm', 'forest', 'meadow', 'winter', 'sea', 'faraway'];
+/** far away: the animal's habitat, the background behind it (src/feel/Scenery.tsx HABITATS, keep the two in step) */
+export const HABITATS = ['savanna', 'eucalyptus', 'bamboo', 'rainforest', 'lagoon', 'prehistoric'];
 export const MECHANICS = ['say', 'tuck', 'choose', 'find', 'count', 'match', 'sort', 'sequence', 'hide', 'sound', 'stroke', 'lights', 'memory', 'touch'];
 export const LANGS = ['pl', 'en', 'de', 'es', 'fr', 'it', 'pt', 'nl', 'sv', 'tr', 'ja', 'zh', 'uk', 'cs', 'sk', 'ro', 'hu'];
 

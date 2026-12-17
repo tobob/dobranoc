@@ -28,7 +28,7 @@ import { GpuFallback } from './GpuFallback';
 import { Goodnight, GOODNIGHT } from './Goodnight';
 import { DEV_LAMBS, DEV_NO_GPU, DEV_SOAK, devNextDay, report } from './e2e';
 import { eveningDate, getMemory, rememberAnimal, setMemory, syncLowPower } from './memory';
-import { regionInfo } from './regions';
+import { regionInfo, scenePalette } from './regions';
 import { SowaScene } from './SowaScene';
 import { CalmGrade } from './stage/CalmGrade';
 import { StoryPlayer, type PlayedStory } from './stage/StoryPlayer';
@@ -307,7 +307,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
           who={{ id: sc.id, pic: sc.pic, home: sc.home }}
           variant={withRitual(v, envOf(sc.region, sc.id) === 'underwater')}
           sleepBeat
-          palette={regionInfo(sc.region).palette}
+          palette={scenePalette(sc.region, sc.habitat)}
           clock={clock}
           ambient={ambient}
           night={night}

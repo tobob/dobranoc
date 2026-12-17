@@ -1,6 +1,7 @@
 {
   "id": "giraffe",
   "region": "faraway",
+  "habitat": "savanna",
   "name": {
     "pl": "Żyrafa",
     "en": "Giraffe"

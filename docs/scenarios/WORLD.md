@@ -19,7 +19,7 @@ Six lands. Each has its own animals (8–12), its own background and its own eve
 | `meadow` | Meadow and pond (Łąka i staw) | Bob's bees, Bob the pheasant, little frog, ladybird, butterfly, snail, fireflies, dragonfly, fish, pond turtle |
 | `winter` | Winter hill (Zimowe wzgórze) | bullfinches, snowman, hare, tit, seal, polar bear, reindeer, arctic fox |
 | `sea` | Sea (Morze) | whale, octopus, dolphin, seahorse, crab, starfish, sea turtle, penguin |
-| `faraway` | Faraway journey (savanna, jungle, long ago) | elephant, giraffe, lion, zebra, little monkey, tiger, flamingo, parrot, panda, koala, dinosaurs |
+| `faraway` | Faraway journey (savanna, eucalyptus, bamboo, rainforest, lagoon, long ago: the `habitat` field, §4) | elephant, giraffe, lion, zebra, little monkey, tiger, flamingo, parrot, panda, koala, dinosaurs |
 
 Mr Owl (Pan Sowa) is the guide: he always keeps watch and leads the way through the evening. Edyta (a sheep), Bob the
 pheasant and his bees are characters from the channel. Other animals can be friends with them.
@@ -92,6 +92,12 @@ that uses it gets `"needs": ["name"]`.
 ## 4. Animal file format
 
 Path: `content/scenarios/<region>/<animalId>.json` (UTF-8, indent 2). One file per animal.
+
+Far away only: `"habitat"` (next to `region`) says which place the animal's background shows, since far away is many
+places (Google Play test feedback, 2026-12-17): `savanna` (acacias and heat haze; also the default), `eucalyptus`
+(koala, kangaroo), `bamboo` under misty mountains (panda), `rainforest` (monkey, sloth, parrot), `lagoon` (flamingo),
+`prehistoric` tree ferns (dinosaur). Drawn by `src/feel/Scenery.tsx`; the hills' colours are in `src/story/regions.ts`.
+An unknown value is an error; a far-away file without one is a warning.
 
 ```json
 {

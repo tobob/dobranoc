@@ -1,6 +1,7 @@
 {
   "id": "zebra",
   "region": "faraway",
+  "habitat": "savanna",
   "name": {
     "pl": "Zebra",
     "en": "Zebra"

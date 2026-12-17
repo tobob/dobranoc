@@ -1,13 +1,19 @@
 /**
  * Each land's signature in the background of the animal scenes (Bob, 2026-12-08): soft shapes only, never library
  * characters, and calm motion only — the sea's waves and moon shimmer, snowfall on the winter hill, falling leaves and
- * a tree line in the forest, acacias and heat haze far away, a pond in the meadow, a fence on the farm; flowers that
- * sway with the grass and fireflies at night. Colours come from brand tokens and follow the evening (`night`).
+ * a tree line in the forest, a pond in the meadow, a fence on the farm; flowers that sway with the grass and fireflies
+ * at night. Colours come from brand tokens and follow the evening (`night`).
+ *
+ * Far away has one habitat per animal (Google Play test feedback, 2026-12-17: the koala stood on the savanna). The
+ * scenario says which (`habitat` in content/scenarios/faraway/<id>.json): acacias and heat haze on the savanna,
+ * eucalyptus woodland (koala, kangaroo), bamboo under misty mountains (panda), rainforest (monkey, sloth, parrot),
+ * a shallow lagoon (flamingo) and tree ferns long ago (dinosaur). `sceneOf` turns land + habitat into the Scene that
+ * every part below is keyed by.
  *
  * Performance: every shape is a path built once per window size; per frame only transforms and opacities change,
  * one derived value per moving thing (≤ 30 per land).
  */
-import { BlurMask, Circle, Group, LinearGradient, Oval, Path, Rect, Skia, vec } from 'react-native-skia';
+import { BlurMask, Circle, Group, LinearGradient, Oval, Path, Rect, RoundedRect, Skia, vec } from 'react-native-skia';
 import { useMemo } from 'react';
 import { interpolateColor, useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
@@ -19,6 +25,19 @@ import type { MeadowLayout } from './DuskMeadow';
 
 const TAU = Math.PI * 2;
 export type Land = 'meadow' | 'farm' | 'forest' | 'winter' | 'sea' | 'faraway';
+/** the habitats far away (`faraway` itself is the savanna) */
+export const HABITATS = ['savanna', 'eucalyptus', 'bamboo', 'rainforest', 'lagoon', 'prehistoric'] as const;
+export type Habitat = (typeof HABITATS)[number];
+/** what the background draws: a land, or one of the far-away habitats */
+export type Scene = Land | Exclude<Habitat, 'savanna'>;
+
+/** the scene for a land and (far away only) a habitat; unknown or missing habitats keep the savanna */
+export function sceneOf(land: Land, habitat?: string): Scene {
+  if (land !== 'faraway' || !habitat || habitat === 'savanna' || !(HABITATS as readonly string[]).includes(habitat)) return land;
+  return habitat as Scene;
+}
+/** the far-away scenes (they share the land's warm grass tufts) */
+export const isFaraway = (s: Scene) => s === 'faraway' || (HABITATS as readonly string[]).includes(s);
 
 /** the night tint that land colours sink into: plum-ink, never grey */
 export const NIGHT_TINT = mix(INK.DEFAULT, ACCENTS.plum.DEFAULT, 0.35);
@@ -35,14 +54,19 @@ export function eveningOf(c: string): string {
 
 type S = { layout: MeadowLayout; t: SharedValue<number>; night: SharedValue<number> };
 
-/** grass colour per land (day), drawn at 55 % */
-export const GRASS: Record<Land, string> = {
+/** grass colour per scene (day), drawn at 55 % */
+export const GRASS: Record<Scene, string> = {
   meadow: ACCENTS.leaf.DEFAULT,
   farm: ACCENTS.leaf.DEFAULT,
   forest: ACCENTS.leaf.deep,
   winter: ACCENTS.sky.soft,
   sea: mix(ACCENTS.leaf.DEFAULT, ACCENTS.peach.soft, 0.45),
   faraway: mix(ACCENTS.sun.deep, ACCENTS.peach.DEFAULT, 0.5),
+  eucalyptus: mix(mix(ACCENTS.sun.deep, ACCENTS.peach.DEFAULT, 0.5), ACCENTS.leaf.DEFAULT, 0.3),
+  bamboo: ACCENTS.leaf.DEFAULT,
+  rainforest: mix(ACCENTS.leaf.deep, ACCENTS.leaf.DEFAULT, 0.4),
+  lagoon: mix(ACCENTS.leaf.DEFAULT, ACCENTS.peach.soft, 0.5),
+  prehistoric: mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.DEFAULT, 0.2),
 };
 
 // ── behind the back hill (on the far horizon) ────────────────────────────────────────────────────────────
@@ -126,6 +150,251 @@ function HazeBand({ k, W, y, h, t, night }: { k: number; W: number; y: number; h
       <Rect x={-W * 0.1} y={-h / 2} width={W * 1.2} height={h}>
         <LinearGradient start={vec(0, -h / 2)} end={vec(0, h / 2)} colors={[rgba(ACCENTS.sun.tint, 0), rgba(ACCENTS.sun.tint, 0.7), rgba(ACCENTS.sun.tint, 0)]} />
       </Rect>
+    </Group>
+  );
+}
+
+// ── far away: the habitats (Google Play test feedback, 2026-12-17) ──────────────────────────────────────────
+// Same recipe as the acacias and the tree line: a few static paths built once per window size, one derived colour
+// each, a light blur; they sit on the far hill and sink into plum with the night.
+
+type B = ReturnType<typeof Skia.PathBuilder.Make>;
+/** a narrow leaf from (x, y) towards angle `a` (radians, 0 = right), `len` long */
+function leafTo(p: B, x: number, y: number, a: number, len: number, wide = 0.22) {
+  const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+  const mx = (x + ex) / 2, my = (y + ey) / 2;
+  const nx = -Math.sin(a) * len * wide, ny = Math.cos(a) * len * wide;
+  p.moveTo(x, y).quadTo(mx + nx, my + ny, ex, ey).quadTo(mx - nx, my - ny, x, y).close();
+}
+
+/** a far path in one day colour, through the evening to plum (one derived colour) */
+function FarPath({ path, day, a, night, blur = 1.2 }: { path: ReturnType<typeof Skia.Path.Make>; day: string; a: number; night: SharedValue<number>; blur?: number }) {
+  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(day, a), rgba(eveningOf(day), a), rgba(nightOf(day, 0.35), Math.min(1, a + 0.1))]));
+  return (
+    <Path path={path} color={color}>
+      <BlurMask blur={blur} style="normal" />
+    </Path>
+  );
+}
+
+/** pale, misty mountains far behind the hills (bamboo, the lagoon, long ago); `low` = a gentler range */
+function Mountains({ layout, night, low }: Omit<S, 't'> & { low?: boolean }) {
+  const { width: W, height: H, horizon } = layout;
+  const path = useMemo(() => {
+    const base = horizon + H * 0.02;
+    const k = low ? 0.5 : 1;
+    const peaks = low
+      ? [{ x: 0.12, h: 0.12 }, { x: 0.42, h: 0.08 }, { x: 0.68, h: 0.14 }, { x: 0.95, h: 0.1 }]
+      : [{ x: 0.1, h: 0.2 }, { x: 0.33, h: 0.13 }, { x: 0.62, h: 0.17 }, { x: 0.88, h: 0.24 }];
+    const p = Skia.PathBuilder.Make().moveTo(-W * 0.05, base);
+    let px = -W * 0.05;
+    for (const pk of peaks) {
+      const x = pk.x * W, top = horizon - H * pk.h * (low ? 1 : 1) * (0.9 + 0.1 * k);
+      const half = W * (low ? 0.16 : 0.13);
+      // soft shoulders, a rounded top
+      p.quadTo((px + x - half) / 2, base - (base - top) * 0.15, x - half, base - (base - top) * 0.35);
+      p.quadTo(x - half * 0.35, top, x, top);
+      p.quadTo(x + half * 0.35, top, x + half, base - (base - top) * 0.35);
+      px = x + half;
+    }
+    p.lineTo(W * 1.05, base).close();
+    return p.build();
+  }, [W, H, horizon, low]);
+  return <FarPath path={path} day={mix(ACCENTS.sky.soft, ACCENTS.plum.soft, 0.45)} a={0.5} night={night} blur={3} />;
+}
+
+/** eucalyptus woodland (koala, kangaroo): tall pale trunks that fork, airy clumps of grey-green leaves */
+function Eucalypts({ layout, night }: Omit<S, 't'>) {
+  const { width: W, height: H, horizon } = layout;
+  const short = Math.min(W, H);
+  const { trunks, crowns } = useMemo(() => {
+    const t = Skia.PathBuilder.Make(), c = Skia.PathBuilder.Make();
+    const trees = [
+      { x: 0.09, s: 1, l: 0.05 },
+      { x: 0.25, s: 0.62, l: -0.04 },
+      { x: 0.76, s: 0.8, l: 0.03 },
+      { x: 0.93, s: 0.55, l: -0.05 },
+    ];
+    for (const tr of trees) {
+      const x = tr.x * W;
+      const h = short * 0.27 * tr.s;
+      const w = h * 0.035;
+      const base = horizon + H * 0.008;
+      const fx = x + tr.l * h, fy = base - h * 0.58;
+      // a slender trunk, a little bent, forking into two thin limbs
+      t.moveTo(x - w, base).quadTo(x - w * 0.6, base - h * 0.3, fx - w * 0.55, fy).lineTo(fx + w * 0.55, fy).quadTo(x + w * 0.6, base - h * 0.3, x + w, base).close();
+      t.moveTo(fx - w * 0.5, fy + w).lineTo(fx - h * 0.2, base - h * 0.84).lineTo(fx - h * 0.17, base - h * 0.86).lineTo(fx + w * 0.4, fy - w).close();
+      t.moveTo(fx - w * 0.3, fy).lineTo(fx + h * 0.15, base - h * 0.9).lineTo(fx + h * 0.18, base - h * 0.88).lineTo(fx + w * 0.6, fy + w).close();
+      // loose, drooping clumps of leaves
+      const clumps = [
+        [-0.2, -0.86, 0.24, 0.17], [0.15, -0.92, 0.26, 0.18], [-0.02, -1.0, 0.26, 0.17], [0.3, -0.78, 0.16, 0.14],
+        [-0.33, -0.74, 0.15, 0.13], [0.05, -0.8, 0.18, 0.13], [-0.14, -0.98, 0.16, 0.12], [0.22, -1.0, 0.14, 0.11],
+      ] as const;
+      for (const [dx, dy, cw, ch] of clumps) c.addOval({ x: fx + dx * h - (cw * h) / 2, y: base + dy * h - (ch * h) / 2, width: cw * h, height: ch * h });
+    }
+    return { trunks: t.build(), crowns: c.build() };
+  }, [W, H, horizon, short]);
+  return (
+    <Group>
+      <FarPath path={trunks} day={mix(CREAM[300], ACCENTS.peach.soft, 0.5)} a={0.8} night={night} blur={0.8} />
+      <FarPath path={crowns} day={mix(mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.DEFAULT, 0.3), CREAM[50], 0.3)} a={0.55} night={night} blur={2.2} />
+    </Group>
+  );
+}
+
+/** bamboo groves (panda): thin stalks with light nodes and sprays of narrow leaves, under misty mountains */
+function Bamboo({ layout, night }: Omit<S, 't'>) {
+  const { width: W, height: H, horizon } = layout;
+  const short = Math.min(W, H);
+  const { stalks, nodes, leaves } = useMemo(() => {
+    const s = Skia.PathBuilder.Make(), n = Skia.PathBuilder.Make(), l = Skia.PathBuilder.Make();
+    const groves = [0.05, 0.17, 0.29, 0.73, 0.86, 0.97];
+    groves.forEach((gx, g) => {
+      const count = 4 + (g % 2);
+      for (let i = 0; i < count; i++) {
+        const x = gx * W + (i - count / 2) * short * 0.018 + short * 0.008 * rand(97, g * 7 + i, 1);
+        const h = short * (0.17 + 0.12 * rand(97, g * 7 + i, 2)) * (g === 2 || g === 3 ? 0.75 : 1);
+        const w = short * 0.0065;
+        const base = horizon + H * 0.012;
+        const lean = (rand(97, g * 7 + i, 3) - 0.5) * h * 0.08;
+        s.moveTo(x - w, base).lineTo(x + lean - w * 0.8, base - h).lineTo(x + lean + w * 0.8, base - h).lineTo(x + w, base).close();
+        for (let k = 1; k <= 4; k++) {
+          const u = k / 5;
+          const nx = x + lean * u, ny = base - h * u;
+          n.addRRect({ rect: { x: nx - w * 1.15, y: ny - w * 0.35, width: w * 2.3, height: w * 0.7 }, rx: w * 0.3, ry: w * 0.3 });
+          // a spray of leaves on the upper nodes, hanging out to one side
+          if (k >= 3) {
+            const side = (k + i) % 2 ? 1 : -1;
+            for (let j = 0; j < 3; j++) leafTo(l, nx, ny, side > 0 ? 0.35 + j * 0.35 : Math.PI - 0.35 - j * 0.35, short * (0.035 + 0.008 * j));
+          }
+        }
+        for (let j = 0; j < 3; j++) leafTo(l, x + lean, base - h, -Math.PI / 2 + (j - 1) * 0.7, short * 0.03);
+      }
+    });
+    return { stalks: s.build(), nodes: n.build(), leaves: l.build() };
+  }, [W, H, horizon, short]);
+  return (
+    <Group>
+      <Mountains layout={layout} night={night} />
+      <FarPath path={stalks} day={mix(ACCENTS.leaf.DEFAULT, ACCENTS.sun.soft, 0.4)} a={0.5} night={night} blur={1} />
+      <FarPath path={nodes} day={mix(ACCENTS.leaf.deep, ACCENTS.leaf.DEFAULT, 0.6)} a={0.35} night={night} blur={0.8} />
+      <FarPath path={leaves} day={mix(ACCENTS.leaf.DEFAULT, ACCENTS.leaf.soft, 0.3)} a={0.5} night={night} blur={1.3} />
+    </Group>
+  );
+}
+
+/** the rainforest (monkey, sloth, parrot): two rows of round, dense crowns, tall trees and palms over them */
+function Rainforest({ layout, night }: Omit<S, 't'>) {
+  const { width: W, height: H, horizon } = layout;
+  const short = Math.min(W, H);
+  const { back, front } = useMemo(() => {
+    const b = Skia.PathBuilder.Make(), f = Skia.PathBuilder.Make();
+    const base = horizon + H * 0.015;
+    const n = Math.round(W / 46);
+    for (let i = 0; i <= n; i++) {
+      const x = (i + 0.4 * rand(101, i, 1)) * (W / n);
+      const r = short * (0.045 + 0.03 * rand(101, i, 2));
+      b.addCircle(x, base - H * 0.03 - r * 0.7, r);
+      const r2 = short * (0.04 + 0.025 * rand(103, i, 2));
+      f.addCircle(x + W / n / 2, base - r2 * 0.45, r2);
+    }
+    // a few tall trees with flat-round crowns above the canopy
+    for (const [tx, s] of [[0.12, 1], [0.84, 0.85], [0.6, 0.6]] as const) {
+      const x = tx * W, h = short * 0.3 * s, w = h * 0.03;
+      b.addRect({ x: x - w, y: base - h * 0.85, width: w * 2, height: h * 0.85 });
+      // round, billowing crowns (not the flat tops of the savanna's acacias)
+      b.addCircle(x, base - h * 0.95, h * 0.2);
+      b.addCircle(x - h * 0.2, base - h * 0.84, h * 0.15);
+      b.addCircle(x + h * 0.2, base - h * 0.85, h * 0.16);
+    }
+    // palms: a curved trunk and drooping fronds
+    for (const [px, s, lean] of [[0.3, 1, 1], [0.95, 0.8, -1]] as const) {
+      const x = px * W, h = short * 0.22 * s, w = h * 0.025;
+      const tx = x + lean * h * 0.15, ty = base - h;
+      f.moveTo(x - w, base).quadTo(x + lean * h * 0.02, base - h * 0.6, tx - w * 0.6, ty).lineTo(tx + w * 0.6, ty).quadTo(x + lean * h * 0.06, base - h * 0.6, x + w, base).close();
+      for (let j = 0; j < 7; j++) leafTo(f, tx, ty, -Math.PI + (j / 6) * Math.PI + 0.25 * Math.sin(j * 1.3) + (j < 3 ? -0.4 : j > 3 ? 0.4 : 0), h * 0.42, 0.14);
+    }
+    return { back: b.build(), front: f.build() };
+  }, [W, H, horizon, short]);
+  return (
+    <Group>
+      <FarPath path={back} day={mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.soft, 0.3)} a={0.5} night={night} blur={2} />
+      <FarPath path={front} day={mix(ACCENTS.leaf.deep, ACCENTS.leaf.DEFAULT, 0.45)} a={0.72} night={night} blur={1.2} />
+    </Group>
+  );
+}
+
+/** long ago (dinosaur): tree ferns with drooping fronds and squat cycads in front of soft old mountains */
+function TreeFerns({ layout, night }: Omit<S, 't'>) {
+  const { width: W, height: H, horizon } = layout;
+  const short = Math.min(W, H);
+  const { trunks, fronds } = useMemo(() => {
+    const t = Skia.PathBuilder.Make(), f = Skia.PathBuilder.Make();
+    const base = horizon + H * 0.01;
+    for (const [fx, s, lean] of [[0.08, 1, 0.5], [0.22, 0.7, -0.4], [0.74, 0.85, 0.3], [0.9, 1.05, -0.5], [0.4, 0.5, 0.2]] as const) {
+      const x = fx * W, h = short * 0.24 * s, w = h * 0.045;
+      const tx = x + lean * h * 0.12, ty = base - h;
+      t.moveTo(x - w * 1.2, base).quadTo(x - w, base - h * 0.5, tx - w * 0.8, ty).lineTo(tx + w * 0.8, ty).quadTo(x + w, base - h * 0.5, x + w * 1.2, base).close();
+      // fronds arching out and down from the crown
+      for (let j = 0; j < 8; j++) {
+        const a = -Math.PI + (j / 7) * Math.PI;
+        const len = h * (0.42 + 0.08 * Math.sin(j * 2.1));
+        const ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * 0.45 + len * 0.25 * Math.abs(Math.cos(a));
+        const mx = tx + Math.cos(a) * len * 0.5, my = ty - len * 0.22 * (1 - Math.abs(Math.cos(a)) * 0.4);
+        const wd = len * 0.08;
+        f.moveTo(tx, ty).quadTo(mx, my - wd, ex, ey).quadTo(mx, my + wd, tx, ty).close();
+      }
+    }
+    // squat cycads near the ground
+    for (const [cx, s] of [[0.32, 1], [0.6, 0.8], [0.98, 0.9]] as const) {
+      const x = cx * W, h = short * 0.07 * s, y = base;
+      t.addOval({ x: x - h * 0.2, y: y - h * 0.5, width: h * 0.4, height: h * 0.55 });
+      for (let j = 0; j < 7; j++) leafTo(f, x, y - h * 0.45, -Math.PI + (j / 6) * Math.PI, h * 0.9, 0.12);
+    }
+    return { trunks: t.build(), fronds: f.build() };
+  }, [W, H, horizon, short]);
+  return (
+    <Group>
+      <Mountains layout={layout} night={night} low />
+      <FarPath path={trunks} day={mix(ACCENTS.peach.deep, ACCENTS.plum.soft, 0.45)} a={0.55} night={night} blur={0.8} />
+      <FarPath path={fronds} day={mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.DEFAULT, 0.2)} a={0.62} night={night} blur={1} />
+    </Group>
+  );
+}
+
+/** the lagoon (flamingo): a wide, shallow, still water across the back hill, mirroring the sky, with a pale salt rim,
+ * soft reeds at its ends and slow glints */
+function Lagoon({ layout, t, night }: S) {
+  const { width: W, height: H, horizon } = layout;
+  const short = Math.min(W, H);
+  const x = -W * 0.08, y = horizon + H * 0.012, w = W * 1.16, h = H * 0.07;
+  const colors = useDerivedValue(() => [
+    interpolateColor(night.get(), [0, 1], [rgba(mix(ACCENTS.sky.tint, ACCENTS.rose.tint, 0.5), 0.9), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.3), 0.85)]),
+    interpolateColor(night.get(), [0, 1], [rgba(mix(ACCENTS.sky.soft, ACCENTS.rose.soft, 0.25), 0.9), rgba(mix(ACCENTS.sky.DEFAULT, INK.DEFAULT, 0.45), 0.85)]),
+  ]);
+  const reeds = useMemo(() => {
+    const p = Skia.PathBuilder.Make();
+    for (const [g, rx, n] of [[0, 0.03, 7], [1, 0.13, 4], [2, 0.88, 5], [3, 0.97, 7]] as const) {
+      for (let i = 0; i < n; i++) {
+        const bx = rx * W + (i - n / 2) * short * 0.008;
+        const by = y + h * (0.5 + 0.3 * rand(107, g * 10 + i, 1));
+        const rh = short * (0.04 + 0.04 * rand(107, g * 10 + i, 2));
+        const lean = (rand(107, g * 10 + i, 3) - 0.5) * rh * 0.5;
+        p.moveTo(bx, by).quadTo(bx + lean * 0.2, by - rh * 0.5, bx + lean, by - rh);
+      }
+    }
+    return p.build();
+  }, [W, short, y, h]);
+  return (
+    <Group>
+      <RoundedRect x={x} y={y} width={w} height={h} r={h / 2}>
+        <LinearGradient start={vec(0, y)} end={vec(0, y + h)} colors={colors} />
+        <BlurMask blur={2} style="normal" />
+      </RoundedRect>
+      <Tinted path={reeds} colors={tri(mix(ACCENTS.leaf.DEFAULT, ACCENTS.peach.soft, 0.4), 0.7)} night={night} stroke={Math.max(1.5, short * 0.004)} />
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <Glint key={k} k={k} x={W * (0.12 + 0.15 * k)} y={y + h * (0.3 + 0.18 * (k % 3))} len={W * 0.06} t={t} night={night} />
+      ))}
     </Group>
   );
 }
@@ -254,7 +523,12 @@ function Wave({ k, path, w, W, t, night }: { k: number; path: ReturnType<typeof 
 }
 
 /** what stands on the far/back hill of a land (drawn behind the back hill's own fill where it sits on the horizon) */
-export function LandFar({ land, layout, t, night }: S & { land: Land }) {
+export function LandFar({ land, layout, t, night }: S & { land: Scene }) {
+  if (land === 'eucalyptus') return <Eucalypts layout={layout} night={night} />;
+  if (land === 'bamboo') return <Bamboo layout={layout} night={night} />;
+  if (land === 'rainforest') return <Rainforest layout={layout} night={night} />;
+  if (land === 'prehistoric') return <TreeFerns layout={layout} night={night} />;
+  if (land === 'lagoon') return <Mountains layout={layout} night={night} low />;
   if (land === 'forest') return <TreeLine layout={layout} night={night} />;
   if (land === 'winter') return <TreeLine layout={layout} night={night} snowy />;
   if (land === 'faraway')
@@ -268,7 +542,8 @@ export function LandFar({ land, layout, t, night }: S & { land: Land }) {
 }
 
 /** what lies on the back hill (in front of its fill) */
-export function LandMid({ land, layout, t, night }: S & { land: Land }) {
+export function LandMid({ land, layout, t, night }: S & { land: Scene }) {
+  if (land === 'lagoon') return <Lagoon layout={layout} t={t} night={night} />;
   if (land === 'sea') return <Sea layout={layout} t={t} night={night} />;
   if (land === 'meadow') return <Pond layout={layout} t={t} night={night} />;
   if (land === 'farm') return <Fence layout={layout} night={night} />;
@@ -299,14 +574,18 @@ function Flower({ x, y, h, color, i, t, night }: { x: number; y: number; h: numb
   );
 }
 
-const FLOWER_COLORS: Partial<Record<Land, string[]>> = {
+const FLOWER_COLORS: Partial<Record<Scene, string[]>> = {
   meadow: [ACCENTS.rose.soft, ACCENTS.sun.soft, ACCENTS.plum.soft, CREAM[50]],
   farm: [ACCENTS.sun.soft, ACCENTS.rose.soft, CREAM[50]],
   forest: [ACCENTS.plum.soft, ACCENTS.rose.soft],
   faraway: [ACCENTS.peach.soft, ACCENTS.rose.soft],
+  eucalyptus: [ACCENTS.sun.soft, ACCENTS.peach.soft],
+  bamboo: [CREAM[50], ACCENTS.rose.soft],
+  rainforest: [ACCENTS.rose.soft, ACCENTS.plum.soft, ACCENTS.sun.soft],
+  lagoon: [ACCENTS.rose.soft, CREAM[50]],
 };
 
-export function LandFlowers({ land, layout, t, night }: S & { land: Land }) {
+export function LandFlowers({ land, layout, t, night }: S & { land: Scene }) {
   const { width: W, height: H, ground } = layout;
   const short = Math.min(W, H);
   const colors = FLOWER_COLORS[land];
@@ -379,8 +658,8 @@ function Drifter({ kind, i, W, H, y0, y1, t, vis }: { kind: 'snow' | 'leaf' | 'f
   );
 }
 
-/** the land's air: snowfall (winter), falling leaves (forest), fireflies at night (meadow, farm, forest, sea) */
-export function LandAir({ land, layout, t, night }: S & { land: Land }) {
+/** the land's air: snowfall (winter), falling leaves (forest), fireflies at night (meadow, farm, forest, sea, rainforest) */
+export function LandAir({ land, layout, t, night }: S & { land: Scene }) {
   const { width: W, height: H, horizon } = layout;
   const snowVis = useDerivedValue(() => 0.85);
   const leafVis = useDerivedValue(() => 0.9 - 0.3 * night.get());
@@ -393,7 +672,7 @@ export function LandAir({ land, layout, t, night }: S & { land: Land }) {
       {land === 'forest'
         ? Array.from({ length: 8 }, (_, i) => <Drifter key={`l${i}`} kind="leaf" i={i} W={W} H={H} y0={-H * 0.05} y1={H * 1.02} t={t} vis={leafVis} />)
         : null}
-      {land === 'meadow' || land === 'farm' || land === 'forest' || land === 'sea'
+      {land === 'meadow' || land === 'farm' || land === 'forest' || land === 'sea' || land === 'rainforest'
         ? Array.from({ length: 7 }, (_, i) => <Drifter key={`f${i}`} kind="firefly" i={i} W={W} H={H} y0={horizon - H * 0.08} y1={H * 0.95} t={t} vis={ffVis} />)
         : null}
     </Group>
@@ -428,7 +707,7 @@ function Foam({ k, path, W, t, night }: { k: number; path: ReturnType<typeof Ski
   );
 }
 
-function useGround(land: Land, W: number, H: number, ground: number) {
+function useGround(land: Scene, W: number, H: number, ground: number) {
   return useMemo(() => {
     const short = Math.min(W, H);
     const top = ground + H * 0.05;
@@ -480,7 +759,7 @@ function useGround(land: Land, W: number, H: number, ground: number) {
       }
       out.a = shade.build();
       out.b = drifts.build();
-    } else if (land === 'forest') {
+    } else if (land === 'forest' || land === 'prehistoric' || land === 'rainforest') {
       // ferns and fallen leaves
       const ferns = P(), leaves = P();
       for (let i = 0; i < 6; i++) {
@@ -519,7 +798,7 @@ function useGround(land: Land, W: number, H: number, ground: number) {
   }, [land, W, H, ground]);
 }
 
-const GROUND_COLORS: Record<Land, { a?: Tri; b?: Tri; c?: Tri; d?: Tri }> = {
+const GROUND_COLORS: Record<Scene, { a?: Tri; b?: Tri; c?: Tri; d?: Tri }> = {
   sea: {
     a: tri(mix(ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT, 0.3), 0.35),
     b: tri(mix(ACCENTS.plum.soft, ACCENTS.sky.soft, 0.4), 0.75),
@@ -531,15 +810,20 @@ const GROUND_COLORS: Record<Land, { a?: Tri; b?: Tri; c?: Tri; d?: Tri }> = {
   meadow: { b: tri(mix(ACCENTS.leaf.DEFAULT, ACCENTS.sun.soft, 0.3), 0.45) },
   farm: { b: tri(mix(ACCENTS.peach.soft, ACCENTS.leaf.soft, 0.4), 0.5) },
   faraway: { b: tri(mix(ACCENTS.peach.deep, ACCENTS.rose.soft, 0.4), 0.45) },
+  eucalyptus: { b: tri(mix(ACCENTS.peach.deep, ACCENTS.rose.soft, 0.4), 0.45) },
+  bamboo: { b: tri(mix(ACCENTS.leaf.DEFAULT, ACCENTS.sun.soft, 0.3), 0.45) },
+  rainforest: { a: tri(ACCENTS.leaf.deep, 0.6, 0.25), b: tri(mix(ACCENTS.leaf.deep, ACCENTS.peach.DEFAULT, 0.4), 0.55, 0.25) },
+  lagoon: { b: tri(mix(ACCENTS.rose.soft, ACCENTS.peach.soft, 0.5), 0.5) },
+  prehistoric: { a: tri(mix(ACCENTS.leaf.deep, ACCENTS.sky.deep, 0.2), 0.65, 0.25), b: tri(mix(ACCENTS.peach.DEFAULT, ACCENTS.leaf.DEFAULT, 0.4), 0.5, 0.25) },
 };
 
-export function LandGround({ land, layout, t, night }: S & { land: Land }) {
+export function LandGround({ land, layout, t, night }: S & { land: Scene }) {
   const { width: W, height: H, ground } = layout;
   const g = useGround(land, W, H, ground);
   const c = GROUND_COLORS[land];
   return (
     <Group>
-      {g.a && c.a ? <Tinted path={g.a} colors={c.a} night={night} blur={land === 'winter' ? 3 : undefined} stroke={land === 'sea' ? 2.5 : land === 'forest' ? 2.2 : undefined} /> : null}
+      {g.a && c.a ? <Tinted path={g.a} colors={c.a} night={night} blur={land === 'winter' ? 3 : undefined} stroke={land === 'sea' ? 2.5 : land === 'forest' || land === 'prehistoric' || land === 'rainforest' ? 2.2 : undefined} /> : null}
       {g.foam ? g.foam.map((f, k) => <Foam key={k} k={k} path={f} W={W} t={t} night={night} />) : null}
       {g.b && c.b ? <Tinted path={g.b} colors={c.b} night={night} blur={land === 'winter' ? 2 : 0.6} /> : null}
       {g.c && c.c ? <Tinted path={g.c} colors={c.c} night={night} /> : null}

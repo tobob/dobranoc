@@ -12,100 +12,10 @@
  * wave across, extremes (every part at the far end of its range, both ways), with the tucked prop (if any), asleep
  * under the prop. Each cell is 300 × 300 px with the animal 220 px tall.
  */
-import { createRequire, Module } from 'node:module';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const require = createRequire(join(ROOT, 'package.json'));
-const ts = require('typescript');
-
-// ── shims ─────────────────────────────────────────────────────────────────────────────────────────────────────
-const sv = (v) => {
-  const o = { _isReanimatedSharedValue: true, value: v };
-  o.get = () => o.value;
-  o.set = (x) => {
-    o.value = typeof x === 'function' ? x(o.value) : x;
-  };
-  o.modify = (f) => {
-    o.value = f(o.value);
-  };
-  return o;
-};
-const ease = () => (t) => t;
-const REANIMATED = {
-  useSharedValue: sv,
-  useDerivedValue: (f) => sv(f()),
-  useAnimatedReaction: () => {},
-  useReducedMotion: () => false,
-  useFrameCallback: () => {},
-  withTiming: (v) => v,
-  ReduceMotion: { System: "system", Always: "always", Never: "never" },
-  withSpring: (v) => v,
-  withRepeat: (v) => v,
-  withSequence: (...v) => v[v.length - 1],
-  withDelay: (_d, v) => v,
-  cancelAnimation: () => {},
-  runOnJS: (f) => f,
-  runOnUI: (f) => f,
-  makeMutable: sv,
-  Easing: { linear: (t) => t, quad: (t) => t * t, cubic: (t) => t * t * t, in: ease, out: ease, inOut: ease, bezier: ease, ease: (t) => t, sin: (t) => t, exp: (t) => t },
-};
-const RN = {
-  Platform: { OS: 'ios', select: (o) => o.ios ?? o.native ?? o.default },
-  AppState: { addEventListener: () => ({ remove() {} }), currentState: 'active' },
-  Settings: { get: () => null, set: () => {} },
-  Dimensions: { get: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }) },
-  StyleSheet: { create: (s) => s },
-};
-const SHIMS = {
-  'react-native-reanimated': REANIMATED,
-  'react-native-worklets': { scheduleOnRN: (f, ...a) => f(...a), scheduleOnUI: (f, ...a) => f(...a), runOnJS: (f) => f },
-  'react-native': RN,
-  'expo-haptics': { impactAsync: () => {}, ImpactFeedbackStyle: {} },
-  'expo-audio': { createAudioPlayer: () => ({}), setAudioModeAsync: async () => {} },
-  '@/audio': { sfx: () => {}, music: () => {} },
-  'expo-sqlite/kv-store': { default: { getItemSync: () => null, setItemSync: () => {} } },
-};
-
-// headless Skia: CanvasKit first, then the headless entry plus the `Skia` object the app imports
-const CanvasKitInit = require('canvaskit-wasm/bin/full/canvaskit');
-globalThis.CanvasKit = await CanvasKitInit();
-const headless = require('react-native-skia/lib/commonjs/headless');
-const { Skia } = headless.getSkiaExports();
-globalThis.__DEV__ = false;
-SHIMS['react-native-skia'] = { ...headless, Skia };
-
-const origResolve = Module._resolveFilename;
-Module._resolveFilename = function (req, parent, ...rest) {
-  if (SHIMS[req]) return `shim:${req}`;
-  if (req.startsWith('@/')) {
-    const base = join(ROOT, 'src', req.slice(2));
-    for (const c of [`${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx'), base]) if (existsSync(c) && /\.(ts|tsx|js|json)$/.test(c)) return c;
-  }
-  if ((req.startsWith('./') || req.startsWith('../')) && parent?.filename?.match(/\.tsx?$/)) {
-    const base = resolve(dirname(parent.filename), req);
-    for (const c of [`${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx'), base]) if (existsSync(c) && /\.(ts|tsx|js|json)$/.test(c)) return c;
-  }
-  return origResolve.call(this, req, parent, ...rest);
-};
-const origLoad = Module._load;
-Module._load = function (req, parent, ...rest) {
-  if (SHIMS[req]) return SHIMS[req];
-  return origLoad.call(this, req, parent, ...rest);
-};
-for (const ext of ['.m4a', '.mp3', '.wav', '.png', '.jpg', '.ttf', '.otf']) Module._extensions[ext] = (m) => { m.exports = 1; };
-for (const ext of ['.ts', '.tsx']) {
-  Module._extensions[ext] = (m, filename) => {
-    const src = readFileSync(filename, 'utf8');
-    const out = ts.transpileModule(src, {
-      fileName: filename,
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
-    });
-    m._compile(out.outputText, filename);
-  };
-}
+import { headless, require, ROOT, sv } from './headless.mjs';
 
 const React = require('react');
 const { Group, Rect, Path } = headless;

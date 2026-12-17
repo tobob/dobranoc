@@ -1,6 +1,7 @@
 {
   "id": "kangaroo",
   "region": "faraway",
+  "habitat": "eucalyptus",
   "name": {
     "pl": "Kangur",
     "en": "Kangaroo",

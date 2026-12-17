@@ -301,6 +301,7 @@ export function normalize(sc, ctx) {
     canon: {
       id: sc.id,
       region: sc.region,
+      ...(typeof sc.habitat === 'string' ? { habitat: sc.habitat } : {}),
       name: textsOf(sc.name),
       pic: ctx.stand(sc),
       home: typeof sc.art?.home === 'string' && (ctx.library.has(sc.art.home)) ? sc.art.home : undefined,

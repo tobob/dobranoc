@@ -1,6 +1,7 @@
 {
   "id": "lion",
   "region": "faraway",
+  "habitat": "savanna",
   "name": {
     "pl": "Lew",
     "en": "Lion"

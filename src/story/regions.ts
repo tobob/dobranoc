@@ -50,3 +50,26 @@ export const REGION_INFO: Record<Region, { name: Texts; palette: Palette }> = {
 for (const [region, names] of Object.entries(REGION_NAMES)) Object.assign(REGION_INFO[region as Region].name, names);
 
 export const regionInfo = (r: string) => REGION_INFO[(r in REGION_INFO ? r : 'farm') as Region];
+
+/**
+ * Far away is many places (Google Play test feedback, 2026-12-17): each habitat keeps the land's warm sky but tints
+ * the hills its own way (src/feel/Scenery.tsx draws what stands on them). The animal's habitat comes from its
+ * scenario file (`habitat`, content/scenarios/faraway/<id>.json).
+ */
+const HABITAT_PALETTE: Record<string, Partial<Palette>> = {
+  eucalyptus: { hillBack: mix(ACCENTS.sun.soft, ACCENTS.leaf.soft, 0.3), hillFront: mix(ACCENTS.peach.tint, ACCENTS.leaf.tint, 0.4) },
+  bamboo: { sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, mix(ACCENTS.sun.tint, ACCENTS.leaf.tint, 0.5)], hillBack: mix(ACCENTS.leaf.soft, ACCENTS.sky.tint, 0.3), hillFront: ACCENTS.leaf.tint },
+  rainforest: { sky: [ACCENTS.plum.soft, ACCENTS.peach.soft, ACCENTS.sun.tint], hillBack: mix(ACCENTS.leaf.DEFAULT, ACCENTS.leaf.soft, 0.6), hillFront: mix(ACCENTS.leaf.soft, ACCENTS.leaf.tint, 0.4) },
+  lagoon: { sky: [ACCENTS.plum.soft, ACCENTS.rose.soft, ACCENTS.peach.tint], hillBack: mix(ACCENTS.rose.tint, ACCENTS.peach.soft, 0.45), hillFront: mix(ACCENTS.peach.tint, ACCENTS.rose.tint, 0.5) },
+  prehistoric: { hillBack: mix(ACCENTS.leaf.soft, ACCENTS.sky.soft, 0.3), hillFront: mix(ACCENTS.leaf.tint, ACCENTS.sun.tint, 0.4) },
+};
+const scenePalettes = new Map<string, Palette & { habitat?: string }>();
+/** the story's palette for an animal: its region's, with the habitat's hills far away (one object per pair, so memos hold) */
+export function scenePalette(region: string, habitat?: string): Palette & { habitat?: string } {
+  const base = regionInfo(region).palette;
+  if (region !== 'faraway' || !habitat || habitat === 'savanna') return base;
+  const key = `${region}/${habitat}`;
+  let p = scenePalettes.get(key);
+  if (!p) scenePalettes.set(key, (p = { ...base, ...HABITAT_PALETTE[habitat], habitat }));
+  return p;
+}

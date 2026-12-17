@@ -1,6 +1,7 @@
 {
   "id": "monkey",
   "region": "faraway",
+  "habitat": "rainforest",
   "name": {
     "pl": "Małpka",
     "en": "Monkey"

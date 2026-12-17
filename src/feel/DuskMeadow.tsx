@@ -28,7 +28,7 @@ import { mix, rgba } from './color';
 import { SleepyMoon } from './Moon';
 import { FirstStars, Floaters, Ray, ShootingStar, SkyGlow, Sparkles, TiltGlints, TwinkleStars } from './NightSky';
 import type { SkyPlan } from './skyMood';
-import { eveningOf, GRASS, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, type Land } from './Scenery';
+import { eveningOf, GRASS, isFaraway, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, sceneOf, type Land, type Scene } from './Scenery';
 import { sharedTilt, TiltSensor, TILT, TILT_DUST, TILT_MARGIN, tiltLayer, tiltShift, useTilt, type Tilt, type TiltDepth } from './tilt';
 
 const TAU = Math.PI * 2;
@@ -46,6 +46,8 @@ export interface MeadowPalette {
   hillBack: string;
   hillFront: string;
   land?: string;
+  /** far away only: the animal's habitat (src/feel/Scenery.tsx HABITATS; none = the savanna) */
+  habitat?: string;
 }
 /** the channel banner's meadow at dusk (the prototype's look) */
 export const DEFAULT_PALETTE: MeadowPalette = {
@@ -144,19 +146,26 @@ type MeadowProps = P & {
 };
 
 const LANDS: Land[] = ['meadow', 'farm', 'forest', 'winter', 'sea', 'faraway'];
-/** the saturated hue each land's hills keep through the night */
-const LAND_HUE: Record<Land, string> = {
+/** the saturated hue each land's (or habitat's) hills keep through the night */
+const LAND_HUE: Record<Scene, string> = {
   meadow: ACCENTS.leaf.DEFAULT,
   farm: ACCENTS.leaf.DEFAULT,
   forest: ACCENTS.leaf.deep,
   winter: ACCENTS.sky.DEFAULT,
   sea: mix(ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT, 0.3),
   faraway: ACCENTS.peach.DEFAULT,
+  eucalyptus: mix(ACCENTS.peach.DEFAULT, ACCENTS.leaf.DEFAULT, 0.25),
+  // the green habitats lean teal, so their night (hue + plum) stays blue-violet instead of grey
+  bamboo: mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.DEFAULT, 0.45),
+  rainforest: mix(ACCENTS.leaf.deep, ACCENTS.sky.DEFAULT, 0.4),
+  lagoon: mix(ACCENTS.peach.DEFAULT, ACCENTS.rose.DEFAULT, 0.5),
+  prehistoric: mix(ACCENTS.leaf.DEFAULT, ACCENTS.sky.DEFAULT, 0.5),
 };
 
 export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALETTE, lift, dream, reveal, skyT, onTwinkle, onFall, sky, rise, lite }: MeadowProps) {
   const pal = palette;
   const land: Land = LANDS.includes(pal.land as Land) ? (pal.land as Land) : 'meadow';
+  const scene = sceneOf(land, pal.habitat);
   const { width: W, height: H, horizon, ground } = layout;
   const short = Math.min(W, H);
   const sun = { x: W * 0.84, y: Math.min(horizon - H * 0.1, H * 0.24) };
@@ -299,7 +308,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
     const backLow = pal === DEFAULT_PALETTE ? ACCENTS.leaf.soft : mix(pal.hillBack, ACCENTS.leaf.soft, 0.5);
     const air = (c: string, k: number) => mix(c, pal.sky[2], k);
     // the evening keeps (even deepens) the land's hue; the night leans it to plum and ink, never to grey
-    const hue = LAND_HUE[land];
+    const hue = LAND_HUE[scene];
     const tri = (c: string, k: number) => [c, mix(eveningOf(c), hue, 0.3), mix(mix(hue, ACCENTS.plum.DEFAULT, 0.42), INK.deep, k)] as const;
     return {
       far: [tri(air(pal.hillBack, 0.55), 0.55), tri(air(backLow, 0.45), 0.55)],
@@ -307,7 +316,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
       front: [tri(pal.hillFront, 0.3), tri(pal.hillBack, 0.4), tri(mix(pal.hillBack, hue, 0.3), 0.48)],
       nightAir: mix(nightOf(pal.hillBack, 0.5), DEEP[2], 0.45),
     };
-  }, [pal, land]);
+  }, [pal, scene]);
   const farColors = useDerivedValue(() => {
     const n = night.get();
     return [interpolateColor(n, [0, 0.5, 1], [hillCols.far[0]![0], hillCols.far[0]![1], hillCols.nightAir]), interpolateColor(n, [0, 0.5, 1], [...hillCols.far[1]!])];
@@ -358,7 +367,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const SW = W + 2 * TILT_MARGIN;
   const wide = useMemo(() => [{ translateX: -TILT_MARGIN }], []);
   const nebN = dream ? NEBULA_LAYERS.length : 3;
-  const grassy = land === 'meadow' || land === 'farm' || land === 'faraway';
+  const grassy = land === 'meadow' || land === 'farm' || isFaraway(scene);
 
   return (
     <Group>
@@ -476,14 +485,14 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           <LinearGradient start={vec(0, horizon - H * 0.08)} end={vec(0, horizon + H * 0.1)} colors={farColors} />
           <BlurMask blur={4} style="normal" />
         </Path>
-        <LandFar land={land} layout={layout} t={t} night={night} />
+        <LandFar land={scene} layout={layout} t={t} night={night} />
       </Group>
       <Group transform={backT}>
         <Path path={hills.back}>
           <LinearGradient start={vec(0, horizon - H * 0.05)} end={vec(0, H)} colors={backColors} />
           <BlurMask blur={2.5} style="normal" />
         </Path>
-        <LandMid land={land} layout={layout} t={t} night={night} />
+        <LandMid land={scene} layout={layout} t={t} night={night} />
       </Group>
       <Group transform={mistT}>
         <Rect x={-16} y={horizon - H * 0.07} width={W + 32} height={H * 0.16} opacity={mistOpacity}>
@@ -495,7 +504,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           <LinearGradient start={vec(0, ground - H * 0.03)} end={vec(0, H)} colors={frontColors} />
           <BlurMask blur={2} style="normal" />
         </Path>
-        <LandGround land={land} layout={layout} t={t} night={night} />
+        <LandGround land={scene} layout={layout} t={t} night={night} />
         {D ? null : (
           <Group clip={hills.back}>
             <Rect x={-16} y={horizon - H * 0.08} width={W + 32} height={H - horizon + H * 0.1}>
@@ -504,10 +513,10 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           </Group>
         )}
         {(grassy ? [...tufts, ...lowTufts] : tufts).map((tf, i) => (
-          <Tuft key={i} i={i} t={t} night={night} grass={GRASS[land]} {...tf} />
+          <Tuft key={i} i={i} t={t} night={night} grass={GRASS[scene]} {...tf} />
         ))}
-        <LandFlowers land={land} layout={layout} t={t} night={night} />
-        <LandAir land={land} layout={layout} t={t} night={night} />
+        <LandFlowers land={scene} layout={layout} t={t} night={night} />
+        <LandAir land={scene} layout={layout} t={t} night={night} />
         {D ? null : (
           <Floaters W={W} t={t} vis={fireflyVis} n={lite ? 5 : 10} seed={31} band={[horizon - H * 0.03, H * 0.9]} size={[short * 0.022, short * 0.036]} colors={FIREFLY} positions={FIREFLY_POS} wander={short * 0.06} />
         )}

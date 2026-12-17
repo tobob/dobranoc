@@ -1,6 +1,7 @@
 {
   "id": "panda",
   "region": "faraway",
+  "habitat": "bamboo",
   "name": {
     "pl": "Panda",
     "en": "Panda"

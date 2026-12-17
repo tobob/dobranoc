@@ -1,6 +1,7 @@
 {
   "id": "dinosaur",
   "region": "faraway",
+  "habitat": "prehistoric",
   "name": {
     "pl": "Dinozaur",
     "en": "Dinosaur"

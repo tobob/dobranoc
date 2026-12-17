@@ -1,6 +1,7 @@
 {
   "id": "elephant",
   "region": "faraway",
+  "habitat": "savanna",
   "name": {
     "pl": "Słoń",
     "en": "Elephant"

@@ -1,6 +1,7 @@
 {
   "id": "parrot",
   "region": "faraway",
+  "habitat": "rainforest",
   "name": {
     "pl": "Papuga",
     "en": "Parrot"
