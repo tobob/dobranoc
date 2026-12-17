@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { setAudioSettings, useAudioSettings } from '@/audio';
 import { AppText } from '@/components/app-text';
 import { ParentalGate } from '@/components/parental-gate';
+import { SiteLinks } from '@/components/site-links';
 import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
 import { isLowPower, setPowerMode, usePowerMode, type PowerMode } from '@/engine/power';
 import { isSupported, langName, SUPPORTED, useLang, useT, type Key, type Lang } from '@/i18n';
@@ -24,12 +25,13 @@ import { tx } from '@/story/text';
  * language, lock until morning — docs/CONCEPT.md §7) come later.
  *
  * At the end: "Jak to działa" ("How it works"; the evening explained for a parent; the bubbles note shows only while Mr Owl has
- * no recorded voice in the language) and "O aplikacji i prywatność" ("About the app and privacy"; version, the privacy summary, the policy and code as plain text:
- * no links leave the app). They sit last so the settings above keep their places on screen (E2E flows).
+ * no recorded voice in the language), "O aplikacji i prywatność" ("About the app and privacy"; version, the privacy summary, the policy and code as plain text)
+ * and "Na naszej stronie" ("On our website"; SiteLinks: pastelki.club pages, a notice first, then the system browser).
+ * They sit last so the settings above keep their places on screen (E2E flows).
  *
  * testIDs (E2E, keep stable): grownups-screen, grownups-close, setting-lang-auto / -<lang>, setting-length-short/long,
  * setting-tilt(-on/-off), setting-lowpower(-auto/-on/-off), setting-music, setting-sounds, setting-reset,
- * grownups-how, grownups-about.
+ * grownups-how, grownups-about, grownups-site, site-* (SiteLinks).
  */
 /** how long the second tap of “Zacznij od nowa” (“Start over”) waits (ms) */
 const RESET_CONFIRM_MS = 6000;
@@ -234,6 +236,8 @@ export default function GrownUps() {
               <AppText style={styles.note} selectable>{t('grownups.aboutPolicy')}</AppText>
               <AppText style={styles.note} selectable>{t('grownups.aboutCode')}</AppText>
             </View>
+
+            <SiteLinks titleMaxScale={TITLE_MAX_SCALE} />
           </View>
         ) : (
           <ParentalGate onPass={() => setOpen(true)} onFail={() => router.back()} />
