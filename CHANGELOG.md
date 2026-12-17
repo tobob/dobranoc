@@ -6,6 +6,9 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+### Changed
+- Refreshed pictures from Pastelki.
+
 ### Fixed
 - Scarves and blankets fit better: the bullfinch's scarf sits under its head, and blankets cover the whole lower body.
 - Far-away animals now sleep in their own home: koala and kangaroo among eucalyptus trees, panda in bamboo under misty mountains, monkey, sloth and parrot in the rainforest, flamingo by a lagoon and the dinosaur among tree ferns. The savanna stays for the elephant, giraffe, lion and zebra.
