@@ -28,17 +28,17 @@
   "facts": [
     {
       "id": "monkey.fact.trees",
-      "pl": "Wiele małp śpi na drzewach, a niektóre przytulone do siebie.",
-      "en": "Many monkeys sleep in trees, and some snuggle up together.",
-      "source": "https://www.ab.mpg.de/306525/Sleeping-in-Groups",
-      "check": "pewne: dotyczy wielu, nie wszystkich gatunków"
+      "pl": "Małpki kapucynki śpią na wysokich drzewach.",
+      "en": "Capuchin monkeys sleep in tall trees.",
+      "source": "https://en.wikipedia.org/wiki/Capuchin_monkey",
+      "check": "pewne (sprawdzone 2026-12-17: \"Capuchins generally prefer to nest in tall, emergent trees with many horizontal branches\")"
     },
     {
       "id": "monkey.fact.friends",
-      "pl": "Małpy, które w dzień czeszą sobie futerko, częściej śpią blisko siebie.",
-      "en": "Monkeys that groom each other by day often sleep close together at night.",
+      "pl": "Makaki, które w dzień czeszą sobie futerko, w nocy częściej śpią przytulone.",
+      "en": "Macaques that groom each other by day more often huddle together at night.",
       "source": "https://discovermagazine.com/planet-earth/friendly-monkeys-have-more-cuddle-buddies",
-      "check": "do sprawdzenia: dotyczy makaków; sprawdzić badanie źródłowe"
+      "check": "pewne (sprawdzone 2026-12-17: \"if two macaques hung out and groomed each other during the day, they were more likely to huddle together at night\")"
     }
   ],
   "variants": [
@@ -169,8 +169,8 @@
             {
               "id": "monkey.kto-zjada.4",
               "who": "owl",
-              "pl": "Liście dla małpki jak kołderka.",
-              "en": "Leaves as a blanket for the monkey."
+              "pl": "Listek dla małpki jak kołderka.",
+              "en": "A leaf as a blanket for the monkey."
             }
           ]
         }

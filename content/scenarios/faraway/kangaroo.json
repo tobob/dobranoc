@@ -43,7 +43,7 @@
       "pt": "No começo, o filhote de canguru é do tamanho de um feijãozinho e mora na bolsa da mamãe.",
       "nl": "Een pasgeboren kangoeroetje is eerst zo groot als een boontje en woont in de buidel van mama.",
       "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"the size of a jellybean\")"
     },
     {
       "id": "kangaroo.fact.pouch",
@@ -56,7 +56,7 @@
       "pt": "O filhote de canguru sai da bolsa depois de uns oito meses.",
       "nl": "Een kangoeroetje komt na ongeveer acht maanden uit de buidel.",
       "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
-      "check": "pewne: ok. 235 dni (kangur rudy)"
+      "check": "pewne (sprawdzone 2026-12-17: \"around 235 days old\")"
     }
   ],
   "variants": [
@@ -341,8 +341,8 @@
     {
       "id": "kocyk",
       "title": {
-        "pl": "Kocyk w torbie",
-        "en": "A blanket in the pouch"
+        "pl": "Poduszka w torbie",
+        "en": "A pillow in the pouch"
       },
       "age": "3+",
       "steps": [
@@ -381,8 +381,8 @@
             {
               "id": "kangaroo.kocyk.3",
               "who": "kangaroo",
-              "pl": "Pogłaszcz kangurka.",
-              "en": "Stroke the little joey."
+              "pl": "Pogłaszczesz kangurka?",
+              "en": "Will you stroke the joey?"
             }
           ]
         },

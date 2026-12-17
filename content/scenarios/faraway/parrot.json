@@ -28,17 +28,17 @@
   "facts": [
     {
       "id": "parrot.fact.mimic",
-      "pl": "Papugi potrafią naśladować dźwięki, nawet ludzkie słowa.",
-      "en": "Parrots can copy sounds, even human words.",
-      "source": "https://www.britannica.com/animal/parrot-bird",
-      "check": "do sprawdzenia: Britannica nie dała się pobrać (403); sprawdzić zdanie w źródle"
+      "pl": "Wiele papug potrafi naśladować dźwięki, nawet ludzkie słowa.",
+      "en": "Many parrots can copy sounds, even human words.",
+      "source": "https://en.wikipedia.org/wiki/Parrot",
+      "check": "pewne (sprawdzone 2026-12-17: \"Many parrots can imitate human speech or other sounds.\")"
     },
     {
-      "id": "parrot.fact.perch",
-      "pl": "Papuga śpi na gałęzi i mocno trzyma ją łapką.",
-      "en": "A parrot sleeps on a branch and holds on tight with its foot.",
-      "source": "https://www.allaboutparrots.com/?p=224915",
-      "check": "do sprawdzenia: słabe źródło (poradnik dla właścicieli). Potrzebne źródło ornitologiczne"
+      "id": "parrot.fact.food",
+      "pl": "Papugi jedzą ziarenka i owoce.",
+      "en": "Parrots eat seeds and fruit.",
+      "source": "https://en.wikipedia.org/wiki/Parrot",
+      "check": "pewne (sprawdzone 2026-12-17: \"The diet of parrots includes of seeds, fruit, nectar, pollen, buds\")"
     }
   ],
   "variants": [
@@ -105,7 +105,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "parrot.fact.perch",
+          "fact": "parrot.fact.food",
           "lines": []
         }
       ],
@@ -142,13 +142,23 @@
           ]
         },
         {
-          "mechanic": "say",
+          "mechanic": "touch",
+          "params": {
+            "part": "beak"
+          },
           "lines": [
+            {
+              "id": "parrot.echo.2",
+              "who": "parrot",
+              "pl": "Dotkniesz mojego dzioba?",
+              "en": "Will you touch my beak?"
+            },
             {
               "id": "parrot.echo.4",
               "who": "parrot",
               "pl": "Dobra-noc, do-bra-noc.",
-              "en": "Good-night, good-night."
+              "en": "Good-night, good-night.",
+              "on": "right"
             }
           ]
         },
@@ -219,7 +229,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "parrot.fact.mimic",
+          "fact": "parrot.fact.food",
           "lines": []
         }
       ],
@@ -229,8 +239,8 @@
           {
             "id": "parrot.pamiec.gn",
             "who": "parrot",
-            "pl": "Dobranoc, kolego.",
-            "en": "Goodnight, friend."
+            "pl": "Dobranoc, papugo ara.",
+            "en": "Goodnight, macaw."
           }
         ]
       },

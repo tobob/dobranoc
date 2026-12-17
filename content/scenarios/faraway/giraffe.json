@@ -27,24 +27,24 @@
   "facts": [
     {
       "id": "giraffe.fact.nap",
-      "pl": "Żyrafa śpi bardzo krótko, po kilka minut naraz.",
-      "en": "A giraffe sleeps very briefly, a few minutes at a time.",
-      "source": "https://adminblogs.sandiegozoo.org/?p=119902",
-      "check": "pewne"
+      "pl": "Żyrafa śpi bardzo krótko, po minutę albo dwie naraz.",
+      "en": "A giraffe sleeps very briefly, a minute or two at a time.",
+      "source": "https://animals.sandiegozoo.org/animals/giraffe",
+      "check": "pewne (sprawdzone 2026-12-17: \"They often achieve that in quick naps that may last only a minute or two at a time\")"
     },
     {
       "id": "giraffe.fact.neck",
       "pl": "Żyrafa ma długą szyję i bardzo długie nogi.",
       "en": "A giraffe has a long neck and very long legs.",
       "source": "https://animals.sandiegozoo.org/animals/giraffe",
-      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+      "check": "pewne (sprawdzone 2026-12-17: \"A giraffe's 6-foot (1.8-meter) neck … The legs of a giraffe are also 6 feet (1.8 meters) long\")"
     },
     {
       "id": "giraffe.fact.curl",
-      "pl": "Odpoczywając, żyrafa może położyć głowę na grzbiecie, jak poduszkę.",
-      "en": "When resting, a giraffe may lay its head on its back like a pillow.",
-      "source": "https://pubmed.ncbi.nlm.nih.gov/8795798/",
-      "check": "do sprawdzenia: badanie opisuje sen w zoo; potrzeba potwierdzenia opisu pozy"
+      "pl": "Żyrafa czasem kładzie się i opiera głowę o grzbiet, jak o poduszkę.",
+      "en": "Sometimes a giraffe lies down and rests its head on its back, like a pillow.",
+      "source": "https://animals.sandiegozoo.org/animals/giraffe",
+      "check": "pewne (sprawdzone 2026-12-17: \"they sometimes also lie down with their head resting on their rump\")"
     }
   ],
   "variants": [
@@ -62,39 +62,22 @@
             {
               "id": "giraffe.drzemka.1",
               "who": "owl",
-              "pl": "Żyrafa wysoko ma głowę. Pomóżmy jej odpocząć.",
+              "pl": "Żyrafa ma głowę wysoko. Pomóżmy jej odpocząć.",
               "en": "The giraffe holds her head high. Let's help her rest."
             }
           ]
         },
         {
-          "mechanic": "sequence",
+          "mechanic": "stroke",
           "params": {
-            "steps": [
-              {
-                "art": "zyrafa-maluch-z-kokardka"
-              },
-              {
-                "art": "zyrafka-w-szaliku"
-              },
-              {
-                "art": "giraffe"
-              }
-            ],
-            "hint": "giraffe.drzemka.2"
+            "strokes": 3
           },
           "lines": [
             {
-              "id": "giraffe.drzemka.3",
+              "id": "giraffe.drzemka.4",
               "who": "giraffe",
-              "pl": "Najpierw mała, potem większa.",
-              "en": "First small, then bigger."
-            },
-            {
-              "id": "giraffe.drzemka.2",
-              "who": "owl",
-              "pl": "Od najmniejszej do najwyższej.",
-              "en": "From the smallest to the tallest."
+              "pl": "Pogłaszczesz moją długą szyję?",
+              "en": "Will you stroke my long neck?"
             }
           ]
         },
@@ -120,8 +103,8 @@
     {
       "id": "szalik",
       "title": {
-        "pl": "Szalik na długą szyję",
-        "en": "A scarf for a long neck"
+        "pl": "Kocyk dla żyrafy",
+        "en": "A blanket for the giraffe"
       },
       "age": "3+",
       "steps": [
@@ -131,8 +114,8 @@
             {
               "id": "giraffe.szalik.1",
               "who": "giraffe",
-              "pl": "Brr… mam zimną szyję.",
-              "en": "Brr… my neck is cold."
+              "pl": "Jestem śpiąca. Położę się na chwilkę.",
+              "en": "I'm sleepy. I'll lie down for a bit."
             }
           ]
         },
@@ -141,30 +124,21 @@
           "params": {
             "options": [
               {
-                "art": "scarf",
+                "color": "yellow",
                 "line": {
                   "id": "giraffe.szalik.2",
                   "who": "giraffe",
-                  "pl": "Szalik w paski. Pasuje.",
-                  "en": "A striped scarf. Lovely."
+                  "pl": "Żółty! Jak moje futerko.",
+                  "en": "Yellow! Like my coat."
                 }
               },
               {
-                "art": "cieply-szalik-w-paski",
+                "color": "orange",
                 "line": {
                   "id": "giraffe.szalik.3",
                   "who": "giraffe",
-                  "pl": "Ciepły, cieplutki!",
-                  "en": "Warm, so warm!"
-                }
-              },
-              {
-                "art": "hat",
-                "line": {
-                  "id": "giraffe.szalik.4",
-                  "who": "giraffe",
-                  "pl": "Czapka? Na głowę, nie na szyję.",
-                  "en": "A hat? For my head, not my neck."
+                  "pl": "Pomarańczowy! Jak zachód słońca.",
+                  "en": "Orange! Like the sunset."
                 }
               }
             ]
@@ -173,23 +147,22 @@
             {
               "id": "giraffe.szalik.5",
               "who": "owl",
-              "pl": "Jaki szalik wybierzemy?",
-              "en": "Which scarf shall we pick?"
+              "pl": "Jaki kocyk wybierzemy?",
+              "en": "Which blanket shall we pick?"
             }
           ]
         },
         {
           "mechanic": "tuck",
           "params": {
-            "item": "zyrafka-w-szaliku",
-            "target": "giraffe"
+            "item": "blanket-chosen"
           },
           "lines": [
             {
               "id": "giraffe.szalik.6",
               "who": "owl",
-              "pl": "Owińmy szyję żyrafy.",
-              "en": "Let's wrap the giraffe's neck."
+              "pl": "Kocyk dla żyrafy.",
+              "en": "A blanket for the giraffe."
             }
           ]
         },
@@ -200,7 +173,7 @@
         }
       ],
       "sleep": {
-        "pose": "żyrafa stoi z szyją owiniętą szalikiem",
+        "pose": "żyrafa leży pod kocykiem, nogi pod sobą",
         "lines": [
           {
             "id": "giraffe.szalik.gn",
@@ -226,8 +199,8 @@
             {
               "id": "giraffe.kto.1",
               "who": "owl",
-              "pl": "Coś wystaje zza drzewa. Długa szyja!",
-              "en": "Something is peeking from behind the tree. A long neck!"
+              "pl": "Coś wystaje zza kamienia. Długa szyja!",
+              "en": "Something peeks out from behind a stone. A long neck!"
             }
           ]
         },

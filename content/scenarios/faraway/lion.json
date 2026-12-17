@@ -31,14 +31,14 @@
       "pl": "Lwy odpoczywają przez większość dnia, nawet do dwudziestu godzin.",
       "en": "Lions rest for most of the day, up to twenty hours.",
       "source": "https://ielc.libguides.com/sdzg/factsheets/lions/behavior",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"May rest up to 20-21 hours per day\")"
     },
     {
       "id": "lion.fact.pride",
       "pl": "Lwy mieszkają w rodzinie. Nazywa się ją stadem.",
       "en": "Lions live in a family called a pride.",
       "source": "https://animals.sandiegozoo.org/animals/lion",
-      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+      "check": "pewne (sprawdzone 2026-12-17: \"Lions are also the only cats that live in large, social groups called \"prides.\"\")"
     }
   ],
   "variants": [
@@ -86,8 +86,8 @@
             {
               "id": "lion.kupka.3",
               "who": "lion",
-              "pl": "Pogłaszcz mnie po grzywie.",
-              "en": "Stroke my mane, please."
+              "pl": "Pogłaszczesz moją grzywę?",
+              "en": "Will you stroke my mane?"
             }
           ]
         },
@@ -124,8 +124,8 @@
             {
               "id": "lion.kto-mruczy.1",
               "who": "owl",
-              "pl": "Lwiątka cichutko mruczą przed snem.",
-              "en": "Lion cubs purr softly before bed."
+              "pl": "Lwy lubią odpoczywać razem, blisko siebie.",
+              "en": "Lions like to rest together, close by."
             }
           ]
         },
@@ -199,7 +199,7 @@
           "params": {
             "options": [
               {
-                "art": "sun",
+                "color": "yellow",
                 "line": {
                   "id": "lion.kolor.2",
                   "who": "lion",
@@ -208,7 +208,7 @@
                 }
               },
               {
-                "art": "cloud",
+                "color": "white",
                 "line": {
                   "id": "lion.kolor.3",
                   "who": "lion",
@@ -222,29 +222,28 @@
             {
               "id": "lion.kolor.4",
               "who": "owl",
-              "pl": "Jaki kocyk dla lwiątka?",
-              "en": "Which blanket for the cub?"
+              "pl": "Jaki kocyk dla lewka?",
+              "en": "Which blanket for the little lion?"
             }
           ]
         },
         {
           "mechanic": "tuck",
           "params": {
-            "item": "pillow",
-            "target": "maly-lew"
+            "item": "blanket-chosen"
           },
           "lines": [
             {
               "id": "lion.kolor.5",
               "who": "owl",
-              "pl": "Przykryjmy lwiątko.",
-              "en": "Let's tuck in the cub."
+              "pl": "Przykryjmy lewka kocykiem.",
+              "en": "Let's tuck the little lion in."
             }
           ]
         }
       ],
       "sleep": {
-        "pose": "lwiątko zwinięte pod kocykiem przy mamie",
+        "pose": "lewek zwinięty pod kocykiem",
         "lines": [
           {
             "id": "lion.kolor.gn",

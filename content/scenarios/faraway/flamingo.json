@@ -30,15 +30,15 @@
       "id": "flamingo.fact.leg",
       "pl": "Flamingi często śpią, stojąc na jednej nodze.",
       "en": "Flamingos often sleep standing on one leg.",
-      "source": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-flamingos-stand-one-leg-180956323/",
-      "check": "pewne: mówimy tylko, że tak robią. Powód jest sporny, więc go nie podajemy"
+      "source": "https://qbios.gatech.edu/node/873",
+      "check": "pewne (sprawdzone 2026-12-17: \"how flamingos are able to stand and sleep on one leg so easily for so long\")"
     },
     {
       "id": "flamingo.fact.flock",
       "pl": "Flamingi żyją w dużych stadach.",
       "en": "Flamingos live in big flocks.",
       "source": "https://animals.sandiegozoo.org/animals/flamingo",
-      "check": "do sprawdzenia: adres strony zoo, nie pobrany w tej sesji"
+      "check": "pewne (sprawdzone 2026-12-17: \"Flamingos are social birds that live in groups of varying sizes … they usually fly together in large flocks\")"
     }
   ],
   "variants": [
@@ -56,24 +56,33 @@
             {
               "id": "flamingo.noga.1",
               "who": "owl",
-              "pl": "Flaming stoi w wodzie. Ile ma nóg?",
-              "en": "The flamingo stands in the water. How many legs?"
+              "pl": "Flaming stoi w płytkiej wodzie.",
+              "en": "The flamingo stands in shallow water."
             }
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "flamingo",
-            "n": 1,
-            "gender": "f"
+            "part": "paw",
+            "at": [
+              56,
+              82
+            ]
           },
           "lines": [
             {
               "id": "flamingo.noga.2",
               "who": "flamingo",
-              "pl": "Jedna noga w wodzie.",
-              "en": "One leg in the water."
+              "pl": "Stoję na jednej nodze. Dotkniesz jej?",
+              "en": "I stand on one leg. Will you touch it?"
+            },
+            {
+              "id": "flamingo.noga.3",
+              "who": "flamingo",
+              "pl": "Hi, hi! Drugą chowam w piórka.",
+              "en": "Hee hee! The other one is tucked in my feathers.",
+              "on": "right"
             }
           ]
         },
@@ -151,8 +160,7 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "pillow",
-            "target": "flamingo"
+            "item": "blanket-chosen"
           },
           "lines": [
             {
@@ -170,8 +178,8 @@
           {
             "id": "flamingo.rozowy.gn",
             "who": "flamingo",
-            "pl": "Dobranoc… różowo.",
-            "en": "Goodnight… pinkly."
+            "pl": "Ciepło… dobranoc.",
+            "en": "Cosy… goodnight."
           }
         ]
       },
@@ -191,15 +199,15 @@
             {
               "id": "flamingo.kto-wyglada.1",
               "who": "owl",
-              "pl": "Nad stawem coś różowego.",
-              "en": "Something pink above the pond."
+              "pl": "Za kamieniem coś różowego.",
+              "en": "Something pink behind a stone."
             }
           ]
         },
         {
           "mechanic": "hide",
           "params": {
-            "peek": "rozowe pioro",
+            "peek": "szyja",
             "options": [
               {
                 "art": "flamingo"
@@ -224,8 +232,8 @@
             {
               "id": "flamingo.kto-wyglada.2",
               "who": "owl",
-              "pl": "Stoi na jednej nodze.",
-              "en": "It stands on one leg."
+              "pl": "Ma długą, różową szyję.",
+              "en": "It has a long pink neck."
             }
           ]
         },

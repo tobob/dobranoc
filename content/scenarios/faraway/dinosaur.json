@@ -28,31 +28,31 @@
   "facts": [
     {
       "id": "dinosaur.fact.egg",
-      "pl": "Dinozaury wykluwały się z jajek.",
-      "en": "Dinosaurs hatched from eggs.",
-      "source": "https://www.amnh.org/dinosaurs",
-      "check": "do sprawdzenia: adres ogólny AMNH, nie pobrany w tej sesji; fakt powszechnie potwierdzony"
+      "pl": "Małe dinozaury wykluwały się z jajek.",
+      "en": "Baby dinosaurs hatched from eggs.",
+      "source": "https://en.wikipedia.org/wiki/Dinosaur",
+      "check": "pewne (sprawdzone 2026-12-17: \"Evidence suggests that most dinosaurs were egg-laying\")"
     },
     {
       "id": "dinosaur.fact.mei",
       "pl": "Małego dinozaura Mei znaleziono w Chinach. Spał jak ptak, z głową pod ramieniem.",
       "en": "A little dinosaur called Mei was found in China. It slept like a bird, head tucked under its arm.",
       "source": "https://www.nature.com/news/2004/041011/full/news041011-7.html",
-      "check": "pewne (Nature 2004, AMNH, Smithsonian)"
+      "check": "pewne (sprawdzone 2026-12-17: \"head tucked under a forelimb, just as birds roost with their head under their wing\")"
     },
     {
       "id": "dinosaur.fact.plants",
       "pl": "Wiele dinozaurów z długą szyją jadło rośliny.",
       "en": "Many long-necked dinosaurs ate plants.",
-      "source": "https://www.smithsonianmag.com/legacy_blog/how-did-dinosaurs-sleep/",
-      "check": "do sprawdzenia: potwierdzić w muzeum (np. NHM Londyn); źródło Smithsonian dotyczy snu"
+      "source": "https://en.wikipedia.org/wiki/Dinosaur",
+      "check": "pewne (sprawdzone 2026-12-17: \"mostly large herbivorous quadrupeds with long necks and tails\")"
     },
     {
       "id": "dinosaur.fact.birds",
-      "pl": "Ptaki to dalecy krewni dinozaurów.",
-      "en": "Birds are distant relatives of dinosaurs.",
-      "source": "https://www.smithsonianmag.com/legacy_blog/how-did-dinosaurs-sleep/",
-      "check": "do sprawdzenia: potwierdzić w AMNH lub muzeum"
+      "pl": "Ptaki pochodzą od dinozaurów.",
+      "en": "Birds come from dinosaurs.",
+      "source": "https://en.wikipedia.org/wiki/Dinosaur",
+      "check": "pewne (sprawdzone 2026-12-17: \"The fossil record shows that birds are feathered dinosaurs\")"
     }
   ],
   "variants": [
@@ -118,8 +118,8 @@
           {
             "id": "dinosaur.jajko.gn",
             "who": "dinosaur",
-            "pl": "Dobranoc… z jajka.",
-            "en": "Goodnight… from the egg."
+            "pl": "Dobranoc… ciepło jak w jajku.",
+            "en": "Goodnight… cosy as in an egg."
           }
         ]
       },
@@ -239,8 +239,8 @@
             {
               "id": "dinosaur.jak-ptak.3",
               "who": "dinosaur",
-              "pl": "Pogłaszcz mnie. Mmm.",
-              "en": "Stroke me. Mmm."
+              "pl": "Pogłaszczesz mnie? Mmm.",
+              "en": "Will you stroke me? Mmm."
             }
           ]
         },

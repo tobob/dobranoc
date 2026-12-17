@@ -31,14 +31,14 @@
       "pl": "Panda je bambus przez wiele godzin dziennie. Między posiłkami odpoczywa.",
       "en": "A panda eats bamboo for many hours a day. It rests between meals.",
       "source": "https://nationalzoo.si.edu/animals/giant-panda",
-      "check": "pewne: 10-16 godz. jedzenia, drzemki 2-4 godz. (National Zoo)"
+      "check": "pewne (sprawdzone 2026-12-17: \"must spend 10 to 16 hours a day foraging and eating … between feedings for two to four hours at a time\")"
     },
     {
       "id": "panda.fact.cub",
       "pl": "Maluch pandy jest na początku bardzo, bardzo malutki.",
       "en": "A baby panda is very, very tiny at first.",
       "source": "https://nationalzoo.si.edu/animals/giant-panda",
-      "check": "pewne: ok. 85-140 g, 1/900 masy mamy"
+      "check": "pewne (sprawdzone 2026-12-17: \"A newborn cub weighs 3-5 ounces … 1/900th the size of its mother\")"
     }
   ],
   "variants": [
@@ -64,16 +64,16 @@
         {
           "mechanic": "count",
           "params": {
-            "item": "bambus",
+            "item": "leaf",
             "n": 3,
-            "gender": "f"
+            "gender": "m"
           },
           "lines": [
             {
               "id": "panda.bambus.2",
               "who": "panda",
-              "pl": "Przynieś mi trzy łodygi.",
-              "en": "Bring me three stalks, please."
+              "pl": "Poproszę trzy listki bambusa.",
+              "en": "Three bamboo leaves, please."
             }
           ]
         },
@@ -100,7 +100,7 @@
           {
             "id": "panda.bambus.gn",
             "who": "panda",
-            "pl": "Dobranoc… chrum.",
+            "pl": "Dobranoc… chrup.",
             "en": "Goodnight… crunch."
           }
         ]
@@ -110,8 +110,8 @@
     {
       "id": "maluch",
       "title": {
-        "pl": "Od malucha do pandy",
-        "en": "From cub to panda"
+        "pl": "Panda i maluch",
+        "en": "Panda and her cub"
       },
       "age": "3+",
       "steps": [
@@ -127,33 +127,41 @@
           ]
         },
         {
-          "mechanic": "sequence",
+          "mechanic": "match",
           "params": {
-            "steps": [
-              {
-                "art": "maluch-pandy"
-              },
-              {
-                "art": "panda"
-              },
-              {
-                "art": "slon"
-              }
-            ],
-            "hint": "panda.maluch.2"
+            "pairs": [
+              [
+                {
+                  "art": "maluch-pandy"
+                },
+                {
+                  "art": "panda"
+                }
+              ],
+              [
+                {
+                  "art": "koala-maluch"
+                },
+                {
+                  "art": "koala"
+                }
+              ],
+              [
+                {
+                  "art": "mlody-slon"
+                },
+                {
+                  "art": "slon"
+                }
+              ]
+            ]
           },
           "lines": [
             {
               "id": "panda.maluch.3",
               "who": "owl",
-              "pl": "Od najmniejszego do największego.",
-              "en": "From smallest to biggest."
-            },
-            {
-              "id": "panda.maluch.2",
-              "who": "owl",
-              "pl": "Najpierw maluszek.",
-              "en": "The little one comes first."
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose little one is whose?"
             }
           ]
         },
@@ -201,16 +209,16 @@
             "question": "panda.co-je.3",
             "options": [
               {
-                "art": "bambus"
+                "art": "leaf"
               },
               {
-                "art": "apple"
+                "art": "bone"
               },
               {
                 "art": "cheese"
               }
             ],
-            "answer": "bambus",
+            "answer": "leaf",
             "hint": "panda.co-je.2"
           },
           "lines": [
@@ -223,8 +231,8 @@
             {
               "id": "panda.co-je.2",
               "who": "owl",
-              "pl": "Jest zielone i wysokie.",
-              "en": "It's green and tall."
+              "pl": "Zielony listek z bambusa.",
+              "en": "A green bamboo leaf."
             }
           ]
         },
@@ -237,8 +245,8 @@
             {
               "id": "panda.co-je.4",
               "who": "panda",
-              "pl": "Pogłaszcz mnie po brzuszku.",
-              "en": "Stroke my tummy, please."
+              "pl": "Pogłaszczesz mój brzuszek?",
+              "en": "Will you stroke my tummy?"
             }
           ]
         }

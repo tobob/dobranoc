@@ -31,14 +31,14 @@
       "pl": "Dziki słoń śpi tylko ze dwie godziny na dobę, najczęściej stojąc.",
       "en": "A wild elephant sleeps only about two hours a day, mostly standing up.",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382951",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"had an average daily total sleep time of 2 h … with recumbent sleep occurring roughly every third or fourth night\")"
     },
     {
       "id": "elephant.fact.calf",
-      "pl": "Słoniątko odpoczywa tuż przy mamie.",
-      "en": "A baby elephant rests right next to its mum.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382951",
-      "check": "do sprawdzenia: źródło mówi o dorosłych; potrzebne źródło (zoo/park) o młodych, które leżą przy mamie"
+      "pl": "Słoniątko lubi spać przytulone do mamy.",
+      "en": "A baby elephant likes to sleep snuggled up to its mum.",
+      "source": "https://sandiegozoowildlifealliance.org/story-hub/zoonooz/you-herd-right",
+      "check": "pewne (sprawdzone 2026-12-17: \"At night, when Ndlula lays down on her side, Zuli snuggles up under her chin\")"
     }
   ],
   "variants": [
@@ -83,10 +83,10 @@
               ],
               [
                 {
-                  "art": "kangurek-z-mama"
+                  "art": "zyrafa-maluch-z-kokardka"
                 },
                 {
-                  "art": "kangur"
+                  "art": "giraffe"
                 }
               ]
             ]
@@ -113,7 +113,7 @@
         }
       ],
       "sleep": {
-        "pose": "słoniątko leży przy nodze mamy, mama stoi nad nim",
+        "pose": "słoniątko śpi wtulone pod brodę leżącej mamy",
         "lines": [
           {
             "id": "elephant.mama.gn",
@@ -128,8 +128,8 @@
     {
       "id": "traba",
       "title": {
-        "pl": "Poduszka dla słonika",
-        "en": "The little elephant's pillow"
+        "pl": "Kocyk dla słonia",
+        "en": "A blanket for the elephant"
       },
       "age": "2+",
       "steps": [
@@ -139,23 +139,22 @@
             {
               "id": "elephant.traba.1",
               "who": "elephant",
-              "pl": "Tuuu! Mam długą trąbę.",
-              "en": "Toot! I have a long trunk."
+              "pl": "Mam długą trąbę. Tuuu…",
+              "en": "I have a long trunk. Toot…"
             }
           ]
         },
         {
           "mechanic": "tuck",
           "params": {
-            "item": "pillow",
-            "target": "mlody-slon"
+            "item": "kocyk"
           },
           "lines": [
             {
               "id": "elephant.traba.4",
               "who": "owl",
-              "pl": "Poduszka dla słonika.",
-              "en": "A pillow for the little elephant."
+              "pl": "Kocyk dla słonia.",
+              "en": "A blanket for the elephant."
             }
           ]
         },
@@ -166,7 +165,7 @@
         }
       ],
       "sleep": {
-        "pose": "słonik z trąbą zwiniętą na poduszce",
+        "pose": "słoń stoi pod kocykiem, trąba zwinięta",
         "lines": [
           {
             "id": "elephant.traba.gn",
@@ -222,8 +221,8 @@
             {
               "id": "elephant.trawa.3",
               "who": "elephant",
-              "pl": "Pogłaszcz mnie po trąbie.",
-              "en": "Stroke my trunk, please."
+              "pl": "Pogłaszczesz mnie po trąbie?",
+              "en": "Will you stroke my trunk?"
             }
           ]
         },

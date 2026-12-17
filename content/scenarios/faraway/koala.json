@@ -43,7 +43,7 @@
       "pt": "O coala dorme a maior parte do dia, até dezoito horas.",
       "nl": "Een koala slaapt het grootste deel van de dag, wel achttien uur.",
       "source": "https://www.pbs.org/wnet/nature/cracking-the-koala-code-koala-fact-sheet/7681",
-      "check": "pewne: źródła podają 18-20 (PBS), a 18-22 (inne); używamy dolnej wartości"
+      "check": "pewne (sprawdzone 2026-12-17: \"koalas spend anywhere from 18 to 20 hours of their day sleeping\")"
     },
     {
       "id": "koala.fact.leaves",
@@ -55,8 +55,8 @@
       "es": "El koala come hojas de eucalipto. Dan poca energía, así que el koala descansa mucho.",
       "pt": "O coala come folhas de eucalipto. Elas dão pouca energia, por isso ele descansa muito.",
       "nl": "Een koala eet eucalyptusblaadjes. Die geven weinig energie, dus een koala rust veel.",
-      "source": "https://www.wildlife.vic.gov.au/__data/assets/pdf_file/0027/92439/Koala.pdf",
-      "check": "pewne (departament środowiska stanu Wiktoria)"
+      "source": "https://en.wikipedia.org/wiki/Koala",
+      "check": "pewne (sprawdzone 2026-12-17: \"This eucalypt diet has low nutritional and caloric content … Their low-energy diet limits their activity\")"
     }
   ],
   "variants": [
@@ -268,10 +268,10 @@
               ],
               [
                 {
-                  "art": "kangurek-z-mama"
+                  "art": "mlody-slon"
                 },
                 {
-                  "art": "kangur"
+                  "art": "slon"
                 }
               ]
             ]
@@ -295,8 +295,8 @@
             {
               "id": "koala.mama.3",
               "who": "owl",
-              "pl": "Poduszka dla malucha.",
-              "en": "A pillow for the little one."
+              "pl": "Mięciutka poduszka dla koali.",
+              "en": "A soft pillow for the koala."
             }
           ]
         }

@@ -29,15 +29,15 @@
       "id": "sloth.fact.sleep",
       "pl": "Leniwiec na wolności śpi około dziesięciu godzin na dobę.",
       "en": "A wild sloth sleeps about ten hours a day.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2610152",
-      "check": "pewne: ok. 9,6 godz. (Rattenborg i in. 2008); w zoo śpią dłużej"
+      "source": "https://en.wikipedia.org/wiki/Sloth",
+      "check": "pewne (sprawdzone 2026-12-17: \"Wild brown-throated three-toed sloths sleep on average 9.6 hours a day\")"
     },
     {
       "id": "sloth.fact.hang",
       "pl": "Leniwiec wisi na gałęzi i porusza się bardzo wolno.",
       "en": "A sloth hangs from a branch and moves very slowly.",
-      "source": "https://slothconservation.org/",
-      "check": "do sprawdzenia: adres fundacji, nie pobrany w tej sesji"
+      "source": "https://en.wikipedia.org/wiki/Sloth",
+      "check": "pewne (sprawdzone 2026-12-17: \"tree sloths spend most of their lives hanging upside down … Sloths move only when necessary and even then, very slowly\")"
     }
   ],
   "variants": [
@@ -78,9 +78,9 @@
           "lines": [
             {
               "id": "sloth.wolno.3",
-              "who": "sloth",
-              "pl": "Kto idzie najwolniej?",
-              "en": "Who walks the slowest?"
+              "who": "owl",
+              "pl": "Kto rusza się najwolniej?",
+              "en": "Who moves the slowest?"
             },
             {
               "id": "sloth.wolno.2",
@@ -153,8 +153,8 @@
             {
               "id": "sloth.liscie.3",
               "who": "sloth",
-              "pl": "Pogłaszcz… bardzo powoli.",
-              "en": "Stroke… very slowly."
+              "pl": "Pogłaszczesz mnie? Bardzo powoli…",
+              "en": "Will you stroke me? Very slowly…"
             }
           ]
         },
