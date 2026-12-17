@@ -9,6 +9,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 ### Fixed
 - Scarves and blankets fit better: the bullfinch's scarf sits under its head, and blankets cover the whole lower body.
 - Far-away animals now sleep in their own home: koala and kangaroo among eucalyptus trees, panda in bamboo under misty mountains, monkey, sloth and parrot in the rainforest, flamingo by a lagoon and the dinosaur among tree ferns. The savanna stays for the elephant, giraffe, lion and zebra.
+- The Valley of Dreams is sharp again: no more frosted haze over the animal cards; the animals not met yet are just a little faded.
 
 ## [1.0.4] - 2026-12-17
 
