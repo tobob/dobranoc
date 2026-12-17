@@ -170,10 +170,25 @@
               "en": "I'm almost all water."
             }
           ]
+        },
+        {
+          "mechanic": "tuck",
+          "params": {
+            "item": "cloud",
+            "target": "meduza"
+          },
+          "lines": [
+            {
+              "id": "jellyfish.colors.7",
+              "who": "jellyfish",
+              "pl": "Chmurka w moim kolorze, na dobranoc?",
+              "en": "A cloud in my colour, for the night?"
+            }
+          ]
         }
       ],
       "sleep": {
-        "pose": "unosi się, dzwon opuszczony",
+        "pose": "unosi się pod chmurką w wybranym kolorze, dzwon opuszczony",
         "lines": [
           {
             "id": "jellyfish.colors.gn",
