@@ -6,11 +6,10 @@
     "en": "Badger"
   },
   "art": {
-    "library": "bear",
-    "version": null,
+    "library": "borsuk",
+    "version": 1,
     "home": "kamien",
-    "channel": "",
-    "stand_in": "bear (borsuk: zwalista sylwetka, zastępczo do czasu rysunku borsuka)"
+    "channel": ""
   },
   "voice": "niski, spokojny, mruczący; cichy pan z nory",
   "age": "2+",
@@ -269,6 +268,7 @@
   ],
   "assets": {
     "have": [
+      "borsuk",
       "kepka-trawy",
       "lody-w-rozku",
       "lamp",
@@ -276,11 +276,6 @@
       "kamien"
     ],
     "missing": [
-      {
-        "what": "borsuk (zwierzę, pasiasta główka)",
-        "why": "brak w bibliotece",
-        "where": "zlecenie w Pastelkach"
-      },
       {
         "what": "nora borsucza (wejście, korytarze)",
         "why": "dom i scena snu",

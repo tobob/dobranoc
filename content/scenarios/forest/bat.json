@@ -6,11 +6,10 @@
     "en": "Bat"
   },
   "art": {
-    "library": "bird",
-    "version": null,
+    "library": "nietoperz",
+    "version": 1,
     "home": "star",
-    "channel": "nietoperze w jaskini z odcinka bob-pszczoly-sen-zimowy",
-    "stand_in": "bird (nietoperz: zastępczo ptaszek, do czasu rysunku nietoperza)"
+    "channel": "nietoperze w jaskini z odcinka bob-pszczoly-sen-zimowy"
   },
   "voice": "szeptem, delikatny",
   "age": "2+",
@@ -270,17 +269,13 @@
   ],
   "assets": {
     "have": [
+      "nietoperz",
       "star",
       "sun",
       "moon",
       "flower"
     ],
     "missing": [
-      {
-        "what": "nietoperz (wiszący głową w dół, i lecący)",
-        "why": "brak w bibliotece",
-        "where": "zlecenie w Pastelkach; w odcinku sen-zimowy są nietoperze w jaskini (kod sceny)"
-      },
       {
         "what": "jaskinia",
         "why": "dom, scena snu",

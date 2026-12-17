@@ -6,11 +6,10 @@
     "en": "Ermine"
   },
   "art": {
-    "library": "mouse",
-    "version": 4,
+    "library": "gronostaj",
+    "version": 1,
     "home": "slady-zajaca",
-    "channel": null,
-    "stand_in": "mouse (zastępczo, brak rysunku gronostaja)"
+    "channel": null
   },
   "voice": "cienki, żwawy, szeptem",
   "age": "3+",
@@ -305,7 +304,7 @@
   ],
   "assets": {
     "have": [
-      "mouse",
+      "gronostaj",
       "snowflake",
       "snowman",
       "carrot",
@@ -316,11 +315,6 @@
       "tomato"
     ],
     "missing": [
-      {
-        "what": "gronostaj w białym zimowym futrze z czarnym czubkiem ogona",
-        "why": "bohater",
-        "where": "brak w bibliotece (stand-in: mouse)"
-      },
       {
         "what": "gronostaj w brązowym letnim futrze",
         "why": "wariant coat",

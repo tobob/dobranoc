@@ -9,8 +9,9 @@
       "category": "zwierzeta",
       "brief": "Cały gronostaj w zimowym futrze, z boku (3/4), siedzi spokojnie na czterech łapkach. Futro białe #FAF7F0 z jasnoszarym cieniem, długi smukły tułów, krótkie łapki, małe okrągłe uszka, długi ogon z wyraźnie CZARNYM czubkiem (cecha rozpoznawcza). Oczy otwarte, łagodny uśmiech, różowe policzki. Do animacji (aplikacja Dobranoc sama zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r i pk-mouth w środku, pk-ear-l i pk-ear-r wewnątrz pk-head, pk-leg-l, pk-leg-r, pk-tail. Duży, spokojny tułów (aplikacja kładzie na nim kocyk i dziecko go głaszcze). Bez śniegu i tła.",
       "asset_id": 848,
-      "status": "queued",
-      "submitted": "2026-12-17"
+      "status": "approved",
+      "submitted": "2026-12-17",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     },
     {
       "animal": "marmot",
@@ -30,8 +31,9 @@
       "name_en": "polar bear mum with cub",
       "category": "zwierzeta",
       "brief": "Cała niedźwiedzica polarna z boku (3/4), leży spokojnie, a przy jej brzuchu wtulony mały niedźwiadek polarny (widoczna głowa i przednie łapki malucha). Oba białe #FAF7F0 z jasnoszarym cieniem, czarne noski, małe okrągłe uszy. Oczy otwarte, łagodne uśmiechy, różowe policzki, bez zębów i pazurów. Do animacji (aplikacja Dobranoc zamyka oczka i ziewa): części mamy pk-head z pk-eye-l, pk-eye-r, pk-mouth, pk-ear-l, pk-ear-r w środku, pk-leg-l, pk-leg-r; oczka malucha jako pk-eye-l2 i pk-eye-r2, żeby też mrugały. Szeroki tułów mamy (kocyk, głaskanie). Bez śniegu i tła.",
-      "status": "queued",
-      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)"
+      "status": "approved",
+      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     },
     {
       "animal": "snowyowl",
@@ -40,8 +42,9 @@
       "name_en": "snowy owl",
       "category": "zwierzeta",
       "brief": "Cała sowa śnieżna, przodem lub 3/4, siedzi spokojnie, okrągła i puszysta. Pióra białe #FAF7F0 z kilkoma małymi ciemnymi kropeczkami (cętki) na skrzydłach i brzuszku, buzia czysta bez cętek. Duże okrągłe oczy na żółtych krążkach, mały ciemny haczykowaty dziób (bez uśmiechu), łapki całe w pierzu jak w skarpetkach. Bez uszek z piór. Do animacji (aplikacja Dobranoc zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r i pk-beak w środku, pk-arm-l i pk-arm-r (skrzydła), pk-leg-l, pk-leg-r. Wyraźna główka na górze (gra Kto się chowa? pokazuje górę obrazka). Bez tła.",
-      "status": "queued",
-      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)"
+      "status": "approved",
+      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     },
     {
       "animal": "bat",
@@ -50,8 +53,9 @@
       "name_en": "bat",
       "category": "zwierzeta",
       "brief": "Cały mały nietoperz przodem, główką do góry, skrzydła łagodnie rozłożone na boki (błona między palcami, zaokrąglone brzegi, bez ostrych kolców). Ciałko szaro-fioletowe #9B6BC9 albo szare #A3A7AE, jaśniejszy brzuszek, DUŻE uszy (cecha rozpoznawcza), mały nosek. To ssak: BEZ dzioba, bez piór, buzia z małym uśmiechem i różowymi policzkami, bez kłów. Oczy otwarte. Do animacji (aplikacja Dobranoc zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r, pk-mouth, pk-ear-l, pk-ear-r w środku, pk-arm-l i pk-arm-r (skrzydła, oś przy ramieniu), pk-leg-l, pk-leg-r (małe stópki). Słodki, nie straszny. Bez tła.",
-      "status": "queued",
-      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)"
+      "status": "approved",
+      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     },
     {
       "animal": "badger",
@@ -60,8 +64,9 @@
       "name_en": "badger",
       "category": "zwierzeta",
       "brief": "Cały borsuk z boku, stoi spokojnie na czterech krótkich łapkach, krępy i niski. Tułów szary #A3A7AE, główka biała z dwoma czarnymi pasami od noska przez oczy do uszu (cecha rozpoznawcza; pasy nie zakrywają oczu, oczy na białym tle lub z białym krążkiem), małe okrągłe uszka z białym brzegiem, czarny nosek, krótki ogonek. Oczy otwarte, łagodny uśmiech, różowe policzki, bez zębów i pazurów. Do animacji (aplikacja Dobranoc zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r, pk-mouth, pk-ear-l, pk-ear-r w środku, pk-leg-l, pk-leg-r, pk-tail. Szeroki tułów (kocyk, głaskanie). Bez tła.",
-      "status": "queued",
-      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)"
+      "status": "approved",
+      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     }
   ]
 }

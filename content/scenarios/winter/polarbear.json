@@ -6,11 +6,10 @@
     "en": "Polar bear mum and cub"
   },
   "art": {
-    "library": "bear",
-    "version": 4,
+    "library": "niedzwiedzica-polarna-z-maluszkiem",
+    "version": 1,
     "home": "osniezony-szczyt",
-    "channel": null,
-    "stand_in": "bear (brązowy miś, zastępczo do czasu rysunku białego niedźwiedzia)"
+    "channel": null
   },
   "voice": "mama niska i spokojna, maluszek cienki i senny",
   "age": "2+",
@@ -238,7 +237,7 @@
   ],
   "assets": {
     "have": [
-      "bear",
+      "niedzwiedzica-polarna-z-maluszkiem",
       "ciepla-czapka-dla-misia",
       "sunglasses",
       "kapelusz-slomkowy",
@@ -246,16 +245,6 @@
       "osniezony-szczyt"
     ],
     "missing": [
-      {
-        "what": "niedźwiedź polarny (mama)",
-        "why": "`bear` jest brązowy",
-        "where": "brak w bibliotece"
-      },
-      {
-        "what": "niedźwiadek polarny (maluch)",
-        "why": "bohater scenariusza",
-        "where": "brak w bibliotece"
-      },
       {
         "what": "nora ze śniegu (przekrój albo wejście)",
         "why": "dom",

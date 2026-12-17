@@ -15,6 +15,7 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - bobr (bóbr / beaver) v3
 - bocian (bocian / stork) v1
 - bocian-bialy (bocian biały / white stork) v1
+- borsuk (borsuk / badger) v1
 - butterfly (motyl / butterfly) v3
 - cat (kot / cat) v4
 - crow (wrona / crow) v2
@@ -33,6 +34,7 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - gil-samica (gil (samica) / female bullfinch) v1
 - giraffe (żyrafa / giraffe) v4
 - golab (gołąb / pigeon) v1
+- gronostaj (gronostaj / ermine) v1
 - hedgehog (jeż / hedgehog) v4
 - hen (kura / hen) v4
 - hipopotam (hipopotam / hippo) v2
@@ -62,6 +64,8 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - malpka (małpka / monkey) v1
 - mazurek (mazurek / tree sparrow) v1
 - mouse (myszka / mouse) v4
+- niedzwiedzica-polarna-z-maluszkiem (niedźwiedzica polarna z maluszkiem / polar bear mum with cub) v1
+- nietoperz (nietoperz / bat) v1
 - nosorozec (nosorożec / rhinoceros) v2
 - octopus (ośmiornica / octopus) v5
 - osiolek (osiołek / donkey) v6
@@ -84,6 +88,7 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - slon (słoń / elephant) v1
 - snail (ślimak / snail) v4
 - sojka (sójka / Eurasian jay) v1
+- sowa-sniezna (sowa śnieżna / snowy owl) v1
 - squirrel (wiewiórka / squirrel) v4
 - swistak (świstak / marmot) v1
 - turtle (żółw / turtle) v4
@@ -701,7 +706,7 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - dinozaurek-z-kwiatkiem (dinozaurek z kwiatkiem / little dinosaur with a flower) v1
 - diplodok (diplodok / diplodocus) v1
 - jajko-dinozaura (jajko dinozaura / dinosaur egg) v4
-- maly-dinozaur-spiacy (mały dinozaur śpiący / sleeping little dinosaur) v1
+- maly-dinozaur-spiacy (dinozaurek / little dinosaur) v3
 - maly-pterodaktyl (mały pterodaktyl / little pterodactyl) v3
 - parazaurolof (parazaurolof / parasaurolophus) v2
 - smok (smok / dragon) v4

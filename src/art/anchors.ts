@@ -44,12 +44,15 @@ export interface RigAnchors {
   headK?: number;
   /** the nose (or beak tip / snout) to touch, picture units (`touch` reads it) */
   nose?: [number, number];
+  /** tucked hay becomes a heap it settles into, only the head above it (story/art/hayPile.tsx), not a bale on its lap */
+  nest?: boolean;
   /** the widest the mouth opens (0 … 1; a small chin keeps a yawn inside the face) */
   mouthMax?: number;
   wave?: { part: PartName | 'body'; lift: number };
   body?: BoxAnchor;
   neck?: NeckAnchor;
-  lap?: { x: number; y: number; size: number; rot?: number; top?: boolean };
+  /** `under`: drawn under the whole picture (lying on the ground); `flat`: squashed to this height (0..1), lying flat */
+  lap?: { x: number; y: number; size: number; rot?: number; top?: boolean; under?: boolean; flat?: number };
   hide?: Partial<Record<'scarf' | 'blanket', string[]>>;
   /** a bird's wing that turns at its shoulder (pivots armL/armR) up to `turn` degrees and opens bigger as it rises
    * (1 + `grow` times when fully raised): waves and flight show a big open wing, not a flap against the body */
@@ -74,7 +77,7 @@ export const ANCHORS: Record<string, RigAnchors> = {
   sheep: { nose: [51, 60], wave: { part: 'legR', lift: 26 }, body: { x: 50, y: 76, w: 86, h: 46 } },
   cat: { nose: [50, 50], pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 82, w: 60, h: 36 }, lap: { x: 50, y: 82, size: 40 } },
   horse: { nose: [81, 44], pivots: { tail: [21, 58] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 68, w: 56, h: 26 } },
-  hedgehog: { nose: [14, 66], wave: { part: 'legL', lift: 32 }, lap: { x: 68, y: 52, size: 56, rot: 72 }, body: { x: 62, y: 62, w: 56, h: 30 } },
+  hedgehog: { nose: [14, 66], wave: { part: 'legL', lift: 32 }, lap: { x: 50, y: 95, size: 78, rot: -12, under: true, flat: 0.45 }, body: { x: 62, y: 62, w: 56, h: 30 } },
   squirrel: { nose: [40, 46], pivots: { tail: [62, 80] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 78, w: 44, h: 26 }, lap: { x: 44, y: 78, size: 34 } },
   bee: { nose: [32, 67], wave: { part: 'armR', lift: 26 }, body: { x: 56, y: 86, w: 74, h: 17 } },
   bazant: { nose: [12, 44], pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 45, y: 74, w: 58, h: 44 } },
@@ -105,12 +108,20 @@ export const ANCHORS: Record<string, RigAnchors> = {
   giraffe: { body: { x: 53, y: 76, w: 54, h: 24 } },
   // the marmot (swistak v1, 2026-12-17): round sitting body (43/69, r 17), paws held in front, tail on the right
   swistak: {
+    nest: true,
     nose: [43, 41.5],
     pivots: { armL: [32, 55], armR: [54, 55], tail: [67, 79] },
     wave: { part: 'armR', lift: 60 },
     body: { x: 45, y: 75, w: 50, h: 24 },
     lap: { x: 43, y: 78, size: 34 },
   },
+  // the stand-ins' own drawings (Pastelki v1, approved 2026-12-17), measured on the SVGs and checked with pose.mjs
+  gronostaj: { nose: [28, 41.5], pivots: { tail: [71, 67] }, body: { x: 50, y: 68, w: 56, h: 20 } },
+  // the mum lies with the cub at her belly: the blanket covers her back half and the cub's paws, under the cub's face
+  'niedzwiedzica-polarna-z-maluszkiem': { nose: [30, 51.5], pivots: { armL: [38, 72], tail: [86, 53] }, wave: { part: 'armL', lift: 18 }, body: { x: 62, y: 75, w: 62, h: 15 } },
+  'sowa-sniezna': { nose: [50, 45], pivots: { armL: [30, 51], armR: [70, 51] }, wave: { part: 'armR', lift: 100 }, wing: { turn: 130, grow: 0.4 }, body: { x: 50, y: 72, w: 46, h: 22 } },
+  nietoperz: { nose: [50, 48], pivots: { armL: [42, 58], armR: [58, 58] }, wave: { part: 'armR', lift: 25 }, body: { x: 50, y: 72, w: 32, h: 20 } },
+  borsuk: { nose: [33, 60], pivots: { tail: [81, 54] }, body: { x: 58, y: 62, w: 56, h: 20 } },
   'dzieciol-duzy': { nose: [67, 29], wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },

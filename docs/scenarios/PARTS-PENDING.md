@@ -222,6 +222,10 @@ release builds never play them. Briefs and order status: `tools/art/orders/2026-
   `pk-tail` where there is one, and a wide calm body for the blanket and stroking. No background.
 
 - 2026-12-17: `swistak` (marmot) v1 approved and integrated (anchors, names, `marmot.json`); it is no longer a stand-in.
+- 2026-12-17: `gronostaj`, `niedzwiedzica-polarna-z-maluszkiem`, `sowa-sniezna`, `nietoperz` and `borsuk` v1 approved and
+  integrated the same way; no animal uses a stand-in any more. Open: the polar bear cub's eyes are not `pk-eye-*` parts
+  (the brief asked for `pk-eye-l2/r2`), so the cub keeps its eyes open while the mum sleeps; the homes (snow den,
+  badger sett, cave) are still missing.
 
 After Bob approves a drawing, in this app:
 1. `npm run sync-art -- --refresh` (or `studio sync-art dobranoc`); the first time the slug is new, so point the

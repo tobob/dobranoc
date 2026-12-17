@@ -128,6 +128,14 @@
   "pt": "osso",
   "nl": "bot"
  },
+ "borsuk": {
+  "de": "Dachs",
+  "es": "tejón",
+  "fr": "blaireau",
+  "it": "tasso",
+  "pt": "texugo",
+  "nl": "das"
+ },
  "bucket": {
   "de": "Eimer",
   "es": "cubo",
@@ -463,6 +471,14 @@
   "it": "giraffa",
   "pt": "girafa",
   "nl": "giraf"
+ },
+ "gronostaj": {
+  "de": "Hermelin",
+  "es": "armiño",
+  "fr": "hermine",
+  "it": "ermellino",
+  "pt": "arminho",
+  "nl": "hermelijn"
  },
  "hat": {
   "de": "Hut",
@@ -921,12 +937,12 @@
   "nl": "pandaatje"
  },
  "maly-dinozaur-spiacy": {
-  "de": "schlafender kleiner Dino",
-  "es": "dinosaurio pequeño dormido",
-  "fr": "petit dinosaure endormi",
-  "it": "dinosauro piccolo che dorme",
-  "pt": "dinossauro pequeno a dormir",
-  "nl": "slapend dinosaurusje"
+  "de": "kleiner Dino",
+  "es": "dinosaurio pequeño",
+  "fr": "petit dinosaure",
+  "it": "dinosauro piccolo",
+  "pt": "dinossauro pequeno",
+  "nl": "dinosaurusje"
  },
  "maly-lew": {
   "de": "Löwenjunges",
@@ -1087,6 +1103,22 @@
   "it": "nido",
   "pt": "ninho",
   "nl": "nest"
+ },
+ "niedzwiedzica-polarna-z-maluszkiem": {
+  "de": "Eisbärmama mit Jungem",
+  "es": "osa polar con su cría",
+  "fr": "maman ourse polaire et son petit",
+  "it": "mamma orsa polare con il cucciolo",
+  "pt": "mamãe ursa-polar com o filhote",
+  "nl": "ijsberenmoeder met jong"
+ },
+ "nietoperz": {
+  "de": "Fledermaus",
+  "es": "murciélago",
+  "fr": "chauve-souris",
+  "it": "pipistrello",
+  "pt": "morcego",
+  "nl": "vleermuis"
  },
  "octopus": {
   "de": "Oktopus",
@@ -1503,6 +1535,14 @@
   "it": "ghiaccioli",
   "pt": "pingentes de gelo",
   "nl": "ijspegels"
+ },
+ "sowa-sniezna": {
+  "de": "Schneeeule",
+  "es": "búho nival",
+  "fr": "harfang des neiges",
+  "it": "civetta delle nevi",
+  "pt": "coruja-das-neves",
+  "nl": "sneeuwuil"
  },
  "squirrel": {
   "de": "Eichhörnchen",

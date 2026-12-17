@@ -6,11 +6,10 @@
     "en": "Snowy owl"
   },
   "art": {
-    "library": "owl",
-    "version": 4,
+    "library": "sowa-sniezna",
+    "version": 1,
     "home": "osniezony-szczyt",
-    "channel": null,
-    "stand_in": "owl (zastępczo, ten sam rysunek co Pan Sowa; sowa śnieżna jest biała)"
+    "channel": null
   },
   "voice": "ten sam ciepły głos co Pan Sowa, ale cichszy; kuzynka",
   "age": "2+",
@@ -137,11 +136,11 @@
           "params": {
             "peek": "głowa",
             "options": [
-              "owl",
+              "sowa-sniezna",
               "hen",
               "mouse"
             ],
-            "answer": "owl"
+            "answer": "sowa-sniezna"
           },
           "lines": [
             {
@@ -309,7 +308,7 @@
   ],
   "assets": {
     "have": [
-      "owl",
+      "sowa-sniezna",
       "sock",
       "shoe",
       "hen",
@@ -318,12 +317,6 @@
       "moon",
       "star"
     ],
-    "missing": [
-      {
-        "what": "sowa śnieżna (biała, żółte oczy)",
-        "why": "bohater",
-        "where": "brak w bibliotece (stand-in: owl)"
-      }
-    ]
+    "missing": []
   }
 }
