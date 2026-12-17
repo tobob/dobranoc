@@ -218,6 +218,15 @@ part of `npm run check`).
   horns, comb, neck, antlers, whiskers, tusks) → the top of the picture sticks out from behind the cloud; ogon,
   łapki, płetwa, skorupa, skrzydło etc. (tail, paws, fin, shell, wing) → the side sticks out; anything else → a
   soft shadow.
+- **`scene` (variant, 2026-12-17):** `{ "home": "<slug>" | "none", "perch": "branch", "from": <step> | "sleep" }` so that
+  what is said matches what is shown: `home` replaces the animal's home picture in this variant, `perch: "branch"`
+  sits the animal on a tree branch (`src/story/art/Branch.tsx`), both from step `from` (1-based, default 1; before it
+  no home and no branch). Start them after a riddle whose answer they would show (the check flags a `find` answer
+  standing on the stage, and a `tree` answer while the animal already sits on a branch). Example: the great tit's
+  birdhouse after "Gdzie śpi sikorka?", Bob on a branch after "Gdzie bażant śpi w nocy?".
+- **Hiding behind its stone:** in a `hide` whose answer is the animal itself and whose words name its own home
+  picture (the crab's and the seahorse's `kamien`), the stone slides over the animal and it hides behind it on the
+  stage; otherwise it walks off screen.
 - **`art.stand_in`:** `"slug (description)"`. The engine draws that slug until the proper drawing is in the library.
 - **`needs`:** free text, the engine does not read it (it is a note for the studio). All that matters is whether the
   engine knows every mechanic of the variant. `needs: ["sound:<id>"]` goes to the variant's `sounds` for later.

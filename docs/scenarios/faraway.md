@@ -33,7 +33,7 @@ The ids of friends from outside my land (`whale`, `horse`, `owl`, `cat`, `squirr
 | elephant | `traba` | sound, tuck, say | 2+ | animal sounds |
 | elephant | `trawa` | count (3), stroke | 2+ | counting, tenderness |
 | giraffe | `drzemka` | sequence (small→big) | 2+ | order, height |
-| giraffe | `szalik` | choose (3), tuck | 3+ | names of things, caring |
+| giraffe | `kocyk` (was `szalik`) | choose (3), tuck | 3+ | names of things, caring |
 | giraffe | `kto` | hide, lights (2) | 2+ | observation, counting |
 | lion | `kupka` | count (3), stroke | 2+ | counting, tenderness |
 | lion | `kto-mruczy` | sound, sort (big/small) | 3+ | sounds, classification |
