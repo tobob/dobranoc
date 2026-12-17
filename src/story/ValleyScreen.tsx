@@ -16,7 +16,7 @@ import { mix, rgba } from '@/feel/color';
 import { translate, useLang, useT } from '@/i18n';
 
 import { Picture } from './art/Picture';
-import { animalsIn } from './content';
+import { valleyAnimalsIn } from './content';
 import { tapHaptic } from './stage/api';
 import { useMemory } from './memory';
 import { REGION_INFO } from './regions';
@@ -27,7 +27,7 @@ const CELL = 112;
 
 /** the grid of a land's card: columns, cell width, the centre of animal i and the card's height */
 function landGrid(region: Region, width: number) {
-  const animals = animalsIn(region);
+  const animals = valleyAnimalsIn(region);
   const cols = Math.max(2, Math.floor((width - 24) / CELL));
   const rows = Math.ceil(animals.length / cols);
   const cellW = (width - 24) / cols;
@@ -116,7 +116,7 @@ export function ValleyScreen() {
     clock.set((f.timestamp - t0.get()) / 1000);
   });
   const w = Math.min(width - insets.left - insets.right - 24, 720);
-  const lands = useMemo(() => REGIONS.filter((r) => animalsIn(r).length), []);
+  const lands = useMemo(() => REGIONS.filter((r) => valleyAnimalsIn(r).length), []);
   return (
     <View style={styles.root}>
       <ScrollView contentContainerStyle={[styles.body, { paddingTop: insets.top + 64, paddingBottom: insets.bottom + 40 }]}>

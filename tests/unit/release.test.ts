@@ -32,3 +32,17 @@ describe('release 1.0 catalog (E2E-REL-01)', () => {
     for (const a of ANIMALS) for (const v of scenario(a.id)!.variants) expect(v.playable).toBe(true);
   });
 });
+
+describe('the Valley never shows a stand-in picture (2026-12-17 review)', () => {
+  it('hides stand-in animals from every land row, in DEV too', () => {
+    const { valleyAnimalsIn, animalsIn } = require('@/story/content') as typeof import('@/story/content');
+    const { REGIONS } = require('@/story/types') as typeof import('@/story/types');
+    let standIns = 0;
+    for (const r of REGIONS) {
+      standIns += animalsIn(r).filter((a) => a.standIn).length;
+      for (const a of valleyAnimalsIn(r)) expect(a.standIn).toBeFalsy();
+    }
+    // the DEV catalog does have stand-ins (bat, badger, …), so the filter is what hides them
+    expect(standIns).toBeGreaterThan(0);
+  });
+});

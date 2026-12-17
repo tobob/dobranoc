@@ -16,6 +16,12 @@ const BY_ID = new Map(ANIMALS.map((a) => [a.id, a]));
 
 export const animal = (id: string): CatalogEntry | undefined => BY_ID.get(id);
 export const animalsIn = (r: Region) => ANIMALS.filter((a) => a.region === r);
+/**
+ * The animals in a land's row of the Valley: never one drawn with a stand-in picture (art.stand_in), in DEV builds
+ * too (2026-12-17 review: the bat showed as a blue bird and the badger as a second bear). Release builds have none
+ * anyway (release.ts); they come back here when their real drawing is in the library.
+ */
+export const valleyAnimalsIn = (r: Region) => animalsIn(r).filter((a) => !a.standIn);
 
 const cache = new Map<string, CanonScenario>();
 /** the full scenario (loaded on first use) */
