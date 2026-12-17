@@ -60,3 +60,4 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-17 22:19 — wersja 1.0.4 → 1.0.5 (każdy upload do sklepu = nowa wersja): Refreshed pictures and small improvements.
 - 2026-12-17 22:23 — build all (production) wysłany na EAS
 - 2026-12-17 22:46 — metadata:push 1.0.5 (bez apple.review)
+- 2026-12-17 22:47 — 2026-12-17 - 1.0.5 (build 6) submitted to App Review: WAITING_FOR_REVIEW. 1.0.4 was already approved and live, nothing withdrawn. Review notes updated for the grown-ups links.
