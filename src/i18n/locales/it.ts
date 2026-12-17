@@ -79,7 +79,7 @@ const it: Locale = {
     "grownups.about": "Informazioni e privacy",
     "grownups.aboutVersion": "Dobranoc, zwierzątka {version} · tobob · Pastelki",
     "grownups.aboutPrivacy": "L'app non raccoglie alcun dato e non si collega a internet. Non ci sono account, pubblicità, analisi statistiche né acquisti. Su questo dispositivo salva solo le impostazioni, gli animaletti incontrati e le curiosità di stasera: “Ricomincia da capo” li cancella, ed eliminando l'app si cancella tutto. “Movimento con l'inclinazione” legge il sensore di movimento solo mentre disegna e non salva nulla.",
-    "grownups.aboutPolicy": "Informativa sulla privacy completa: tobob.github.io/dobranoc-site/en/privacy",
+    "grownups.aboutPolicy": "Informativa sulla privacy completa: pastelki.club/en/apps/dobranoc/privacy",
     "grownups.aboutCode": "Il codice dell'app è aperto (MIT): github.com/tobob/dobranoc. I disegni vengono dalla libreria Pastelki (MIT); la musica e i suoni sono nostri.",
   },
   numbers: ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove"],

@@ -86,7 +86,7 @@ Note: the descriptions say "from 2 to 6 years" (as in the App Store), while the 
 | Does the app collect or share the required data types? | **No** |
 | Encryption / data deletion | not applicable |
 | Play Families compliance badge | tick, if offered |
-| Privacy policy | `https://tobob.github.io/dobranoc-site/en/privacy/` (English version; Polish: `https://tobob.github.io/dobranoc-site/privacy/`). Both published (last updated 10 December 2026) and identical to the ones in the app (`grownups.aboutPolicy`) and in `store.config.json` → `privacyPolicyUrl` |
+| Privacy policy | `https://pastelki.club/en/apps/dobranoc/privacy` (English version; Polish: `https://pastelki.club/pl/apps/dobranoc/privacy`). Both published (last updated 10 December 2026) and identical to the ones in the app (`grownups.aboutPolicy`) and in `store.config.json` → `privacyPolicyUrl` |
 
 Checked in the code:
 - No `fetch`/XHR/WebView and no `Linking.openURL` in `src/`: nothing leaves the device.
@@ -111,7 +111,7 @@ Checked in the code:
 | Foreground service | none (FOREGROUND_SERVICE blocked; music does not play in the background) |
 | Photo and video permissions | **does not use** (READ_MEDIA_IMAGES/VIDEO blocked) |
 | Full-screen intents / alarms / accessibility | does not use |
-| Privacy policy | `https://tobob.github.io/dobranoc-site/en/privacy/` |
+| Privacy policy | `https://pastelki.club/en/apps/dobranoc/privacy` |
 | DSA (EU) | as per the account (an individual) |
 
 ## 8. Category and tags
@@ -121,7 +121,7 @@ Checked in the code:
 | App/game | App |
 | Category | **Education** (recommendation, like Kolorowanki; true facts about animal sleep, the audience is toddlers, alongside Families/Teacher Approved). Alternative: **Parenting** (an evening ritual for a parent with a child) - less visible to families looking for apps for children. The category can be changed later. |
 | Tags | up to 5 from the Console list: for children/toddlers, bedtime/lullabies (if available), animals, education (preschool), offline |
-| Contact details | E-mail `<public contact e-mail>` (required), website `https://tobob.github.io/dobranoc-site/` (en: `.../en/`), phone optional |
+| Contact details | E-mail `<public contact e-mail>` (required), website `https://pastelki.club/pl/apps/dobranoc/support` (en: `.../en/`), phone optional |
 
 ## 9. Main store listing
 

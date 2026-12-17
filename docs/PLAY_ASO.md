@@ -16,8 +16,8 @@ descriptions and the Play fr-CA / es-419 / pt-PT listings); this file covers Goo
 | Icon 512 / feature graphic | one feature graphic for all locales: sleeping owl on the moon, no text | Works; the characters people know (Edyta) are missing (see 3.3) |
 | Phone screenshots | 6, Polish UI for pl-PL, English UI for the other 11 locales, no captions | Good count; German/French/... listings show English UI (the app has those languages since 1.0.3) |
 | 7" / 10" tablet screenshots | none | **Fixed 2026-12-17** (see 2) |
-| Contact | `https://tobob.github.io/dobranoc-site/`, public email set | OK |
-| Privacy policy | `https://tobob.github.io/dobranoc-site/privacy/` answers 200 | OK |
+| Contact | `https://pastelki.club/pl/apps/dobranoc/support`, public email set | OK |
+| Privacy policy | `https://pastelki.club/pl/apps/dobranoc/privacy` answers 200 | OK |
 
 **Inconsistency to settle before production:** every description says "for children aged 2 to 6" ("od 2 do 6 lat"),
 while the declared target audience is "5 and under" only (`store/play/console-answers.md`, line "Age groups").

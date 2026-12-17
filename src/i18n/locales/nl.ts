@@ -79,7 +79,7 @@ const nl: Locale = {
     "grownups.about": "Over de app en privacy",
     "grownups.aboutVersion": "Dobranoc, zwierzątka {version} · tobob · Pastelki",
     "grownups.aboutPrivacy": "De app verzamelt geen gegevens en maakt geen verbinding met internet. Er zijn geen accounts, reclame, analyses of aankopen. Op dit apparaat worden alleen de instellingen, de ontmoete dieren en de weetjes van vanavond bewaard: “Opnieuw beginnen” wist die, en als je de app verwijdert, is alles weg. “Bewegen bij kantelen” leest de bewegingssensor alleen tijdens het tekenen en slaat niets op.",
-    "grownups.aboutPolicy": "Volledig privacybeleid: tobob.github.io/dobranoc-site/en/privacy",
+    "grownups.aboutPolicy": "Volledig privacybeleid: pastelki.club/en/apps/dobranoc/privacy",
     "grownups.aboutCode": "De code van de app is open source (MIT): github.com/tobob/dobranoc. De plaatjes komen uit de Pastelki-bibliotheek (MIT); de muziek en geluiden zijn van onszelf.",
   },
   numbers: ["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen"],

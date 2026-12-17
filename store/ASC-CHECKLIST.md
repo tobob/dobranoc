@@ -9,8 +9,8 @@ the screen does not turn off during the evening, "Dobranoc" under the icon). The
 
 | What | Where | Status |
 |---|---|---|
-| The app's privacy policy (pl/en) | https://tobob.github.io/dobranoc-site/privacy/ · https://tobob.github.io/dobranoc-site/en/privacy/ | ✅ published 2026-12-10 (in the "To check" ("Do sprawdzenia") inbox, r56) |
-| Support page (support URL) | https://tobob.github.io/dobranoc-site/ · /en/ | ✅ tells the truth about 1.0 (speech bubbles, no links, 6–10 min) |
+| The app's privacy policy (pl/en) | https://pastelki.club/pl/apps/dobranoc/privacy · https://pastelki.club/en/apps/dobranoc/privacy | ✅ published 2026-12-10 (in the "To check" ("Do sprawdzenia") inbox, r56) |
+| Support page (support URL) | https://pastelki.club/pl/apps/dobranoc/support · /en/ | ✅ tells the truth about 1.0 (speech bubbles, no links, 6–10 min) |
 | Store texts, note for App Review (with the KIDS CATEGORY 1.3 section, no contact) | `store.config.json` | ✅ within limits (titles ≤ 30, keywords ≤ 100, note 3475/4000) |
 | Screenshots: iPhone 6.9" (1320×2868) and iPad 13" (2064×2752), 6 per language | `store/screenshots/<pl|en-US>/<iphone-6.9|ipad-13>/` | ✅ real frames from the app (DEV autoplay, `-dobranocRelease 1`) on a night background with a 3–5 word caption; uploaded to ASC for pl, en-US and en-GB (en-GB = the en-US set, because the primary language is Polish). All 36 files are COMPLETE in ASC. Tool: `tools/store/screenshots.mjs` |
 | App Preview script and recordings for App Review | `store/app-preview-script.md` | ✅ |
@@ -33,7 +33,7 @@ the screen does not turn off during the evening, "Dobranoc" under the icon). The
 **App Information**
 - Name / Subtitle: pl "Dobranoc, zwierzątka" / "Spokojny rytuał przed snem" (A calm bedtime ritual); en-US and en-GB "Dobranoc – Goodnight Animals" /
   "A calm bedtime ritual for kids".
-- Privacy Policy URL: pl `https://tobob.github.io/dobranoc-site/privacy/`, en-US and en-GB `https://tobob.github.io/dobranoc-site/en/privacy/`.
+- Privacy Policy URL: pl `https://pastelki.club/pl/apps/dobranoc/privacy`, en-US and en-GB `https://pastelki.club/en/apps/dobranoc/privacy`.
 - Category: Primary **Education**, Secondary **Entertainment** (the Kids category follows from "Made for Kids" in Age Rating).
 - Age Rating: all questions "None" / "No" (including the new ones: Shared Location, Dating & Relationships, Social Media,
   Messaging, User-Generated Content, Advertising, Gambling, Loot Boxes, Unrestricted Web Access, Age Assurance, Health

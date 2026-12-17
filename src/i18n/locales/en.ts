@@ -78,7 +78,7 @@ const en = {
     'grownups.about': 'About and privacy',
     'grownups.aboutVersion': 'Dobranoc, zwierzątka {version} · tobob · Pastelki',
     'grownups.aboutPrivacy': 'The app collects no data and never connects to the internet. There are no accounts, ads, analytics or purchases. On this device it keeps only the settings, the animals met and tonight’s facts: “Start over” clears them, and deleting the app deletes everything. “Move with tilt” reads the motion sensor only while it draws and stores nothing.',
-    'grownups.aboutPolicy': 'Full privacy policy: tobob.github.io/dobranoc-site/en/privacy',
+    'grownups.aboutPolicy': 'Full privacy policy: pastelki.club/en/apps/dobranoc/privacy',
     'grownups.aboutCode': 'The app’s code is open source (MIT): github.com/tobob/dobranoc. The pictures come from the Pastelki library (MIT); the music and sounds are our own.',
   },
   numbers: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],

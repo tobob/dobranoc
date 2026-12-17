@@ -80,7 +80,7 @@ const pl: Locale = {
     'grownups.about': 'O aplikacji i prywatność',
     'grownups.aboutVersion': 'Dobranoc, zwierzątka {version} · tobob · Pastelki',
     'grownups.aboutPrivacy': 'Aplikacja nie zbiera żadnych danych i nie łączy się z internetem. Nie ma kont, reklam, analityki ani zakupów. Na tym urządzeniu zapisuje tylko ustawienia, spotkane zwierzątka i dzisiejsze fakty: „Zacznij od nowa” je kasuje, a usunięcie aplikacji kasuje wszystko. „Ruch przy przechylaniu” czyta czujnik ruchu tylko podczas rysowania i niczego nie zapisuje.',
-    'grownups.aboutPolicy': 'Pełna polityka prywatności: tobob.github.io/dobranoc-site/privacy',
+    'grownups.aboutPolicy': 'Pełna polityka prywatności: pastelki.club/pl/apps/dobranoc/privacy',
     'grownups.aboutCode': 'Kod aplikacji jest otwarty (MIT): github.com/tobob/dobranoc. Obrazki pochodzą z biblioteki Pastelki (MIT), a muzyka i dźwięki są nasze własne.',
   },
   numbers: ['zero', 'jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć'],
