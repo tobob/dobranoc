@@ -419,7 +419,13 @@ function WholeBody({ pic, pose, clock, under }: { pic: string; pose: SharedValue
 }
 
 type CoverKind = 'blanket' | 'scarf' | 'item';
-const coverKind = (p: Pic): CoverKind => (p.prop === 'blanket' ? 'blanket' : /szalik|scarf/.test(p.slug ?? p.key) ? 'scarf' : 'item');
+/** a library blanket picture (the picnic blanket) is worn like a blanket too: over the whole lower body, not on the lap
+ * (Bob 2026-12-17: a blanket covers the whole lower body, no legs sticking out) */
+const isBlanketPicture = (p: Pic): boolean => /^koc(-|$)|blanket/.test(p.slug ?? '');
+const coverKind = (p: Pic): CoverKind =>
+  p.prop === 'blanket' || isBlanketPicture(p) ? 'blanket' : /szalik|scarf/.test(p.slug ?? p.key) ? 'scarf' : 'item';
+/** where the cloth lies inside a blanket picture's 100-unit box (the picnic blanket: 84 × 57 around (50, 51.5)) */
+const BLANKET_PIC = { x: 50, y: 51.5, w: 84, h: 57 };
 
 /**
  * A tucked thing on the animal, in its own 100-unit box (drawn under its head, breathing with it), placed by the
@@ -431,6 +437,14 @@ function Cover({ cover, anchors, clock, opacity }: { cover: { pic: Pic; chosen?:
   if (kind === 'scarf' && anchors.neck) return <ScarfWrap a={anchors.neck} opacity={opacity} />;
   if (kind === 'blanket' || (kind === 'scarf' && !anchors.lap)) {
     const b = anchors.body ?? DEFAULT_BODY;
+    if (isBlanketPicture(cover.pic)) {
+      // the library picture stretched over the same box as the drawn blanket, so it covers the body the same way
+      return (
+        <Group opacity={opacity} transform={[{ translateX: b.x }, { translateY: b.y }, { rotate: ((b.rot ?? 0) * Math.PI) / 180 }, { scaleX: b.w / BLANKET_PIC.w }, { scaleY: b.h / BLANKET_PIC.h }, { translateX: -BLANKET_PIC.x }, { translateY: -BLANKET_PIC.y }]}>
+          <Picture pic={cover.pic} x={0} y={0} size={100} clock={clock} life={0} chosen={cover.chosen} />
+        </Group>
+      );
+    }
     return (
       <Group transform={[{ translateX: b.x }, { translateY: b.y }, { rotate: ((b.rot ?? 0) * Math.PI) / 180 }, { scaleX: b.w / BLANKET_W }, { scaleY: b.h / BLANKET_H }, { translateX: -BLANKET_W / 2 }, { translateY: -BLANKET_H / 2 }]}>
         <BlanketShape c={blanketColor(cover.chosen ?? cover.pic.color ?? '#F29BB8')} opacity={opacity} />

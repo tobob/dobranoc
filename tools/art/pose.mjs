@@ -41,6 +41,7 @@ const REANIMATED = {
   useReducedMotion: () => false,
   useFrameCallback: () => {},
   withTiming: (v) => v,
+  ReduceMotion: { System: "system", Always: "always", Never: "never" },
   withSpring: (v) => v,
   withRepeat: (v) => v,
   withSequence: (...v) => v[v.length - 1],

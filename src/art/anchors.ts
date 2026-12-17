@@ -71,19 +71,19 @@ const ARCTIC_FOX: RigAnchors = {
 };
 
 export const ANCHORS: Record<string, RigAnchors> = {
-  sheep: { nose: [51, 60], wave: { part: 'legR', lift: 26 }, body: DEFAULT_BODY },
-  cat: { nose: [50, 50], pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 80, w: 58, h: 30 }, lap: { x: 50, y: 82, size: 40 } },
+  sheep: { nose: [51, 60], wave: { part: 'legR', lift: 26 }, body: { x: 50, y: 76, w: 86, h: 46 } },
+  cat: { nose: [50, 50], pivots: { tail: [70, 82] }, wave: { part: 'tail', lift: 30 }, body: { x: 50, y: 82, w: 60, h: 36 }, lap: { x: 50, y: 82, size: 40 } },
   horse: { nose: [81, 44], pivots: { tail: [21, 58] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 68, w: 56, h: 26 } },
   hedgehog: { nose: [14, 66], wave: { part: 'legL', lift: 32 }, lap: { x: 68, y: 52, size: 56, rot: 72 }, body: { x: 62, y: 62, w: 56, h: 30 } },
   squirrel: { nose: [40, 46], pivots: { tail: [62, 80] }, wave: { part: 'tail', lift: 26 }, body: { x: 44, y: 78, w: 44, h: 26 }, lap: { x: 44, y: 78, size: 34 } },
-  bee: { nose: [32, 67], wave: { part: 'armR', lift: 26 } },
-  bazant: { nose: [12, 44], pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 44, y: 66, w: 54, h: 26 } },
+  bee: { nose: [32, 67], wave: { part: 'armR', lift: 26 }, body: { x: 56, y: 86, w: 74, h: 17 } },
+  bazant: { nose: [12, 44], pivots: { tail: [60, 62] }, wave: { part: 'tail', lift: 18 }, body: { x: 45, y: 74, w: 58, h: 44 } },
   snail: { nose: [25, 57], pivots: { head: [25, 64] }, headK: 0.45, wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 72, size: 52, rot: 70, top: true } },
   swietlik: { nose: [50, 44], pivots: { armL: [39, 40], armR: [61, 40] }, wave: { part: 'armR', lift: 40 } },
   gil: { nose: [86, 41],
     pivots: { tail: [32, 65], armR: [55, 58] },
     wave: { part: 'armR', lift: 28 },
-    neck: { x: 61.5, y: 57, w: 28, h: 9, rot: -20, sag: 2.5, end: 1, endLen: 12, over: true },
+    neck: { x: 64, y: 58, w: 31, h: 9, rot: 14, sag: 3.5, end: 1, endLen: 14, over: true },
   },
   snowman: { nose: [57, 39],
     // the sticks turn where they come out of the body (they are drawn behind it), so a raised arm stays in sight
@@ -95,6 +95,8 @@ export const ANCHORS: Record<string, RigAnchors> = {
   },
   'lis-polarny-zima': ARCTIC_FOX,
   'lis-polarny-latem': ARCTIC_FOX,
+  osiolek: { body: { x: 54, y: 73, w: 66, h: 40 } },
+  mors: { body: { x: 50, y: 85, w: 70, h: 22 } },
   whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
