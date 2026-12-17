@@ -132,10 +132,15 @@ export const HOME_SCALE: Record<string, number> = {
   'gajno-wiewiorki': 1.35,
 };
 
+/** homes moved further out to the side (a fraction of the animal's box), so a big tail does not hide them */
+export const HOME_SHIFT: Record<string, number> = {
+  'gajno-wiewiorki': 0.1,
+};
+
 /** the home picture's box next to an animal at centre x with box `size`: left edge and size */
 export function homeBox(slug: string, x: number, size: number): { x: number; size: number } {
   const s = size * 0.42 * (HOME_SCALE[slug] ?? 1);
-  return { x: x + size * 0.72 - s, size: s };
+  return { x: x + size * (0.72 + (HOME_SHIFT[slug] ?? 0)) - s, size: s };
 }
 
 export const anchorsOf = (slug: string | undefined): RigAnchors => (slug ? ANCHORS[slug] : undefined) ?? {};
