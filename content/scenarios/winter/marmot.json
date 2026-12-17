@@ -31,21 +31,21 @@
       "pl": "Świstaki przesypiają prawie całą zimę w norze, pod ziemią.",
       "en": "Marmots sleep through most of the winter in a burrow underground.",
       "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"spend up to nine months per year in hibernation\")"
     },
     {
       "id": "marmot.fact.together",
       "pl": "W norze świstaki śpią razem, przytulone.",
       "en": "In the burrow marmots sleep together, snuggled up.",
       "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"huddle next to each other and begin hibernation\")"
     },
     {
       "id": "marmot.fact.tatra",
       "pl": "Świstak mieszka wysoko w górach, także w Tatrach.",
       "en": "Marmots live high up in the mountains, including the Tatras.",
       "source": "https://en.wikipedia.org/wiki/Alpine_marmot",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Tatra marmots inhabit Tatry Mountains and Nízke Tatry Mountains\")"
     }
   ],
   "variants": [
@@ -187,15 +187,15 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "pillow",
+            "item": "hay",
             "target": "squirrel"
           },
           "lines": [
             {
               "id": "marmot.cuddle.2",
               "who": "owl",
-              "pl": "Dajmy świstakowi poduszkę.",
-              "en": "Let's give the marmot a pillow."
+              "pl": "Wyścielmy norkę miękkim sianem.",
+              "en": "Let's line the burrow with soft hay."
             }
           ]
         },

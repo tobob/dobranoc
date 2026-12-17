@@ -41,7 +41,7 @@
       "pt": "O papai dom-fafe tem o peito vermelho. A mamãe dom-fafe é acinzentada.",
       "nl": "Papa goudvink heeft een rode borst. Mama goudvink is grijzig.",
       "source": "https://www.rspb.org.uk/birds-and-wildlife/bullfinch",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Males have a rose-pink breast and back is blue-grey. Females have a pinkish-grey chest and back\")"
     },
     {
       "id": "bullfinch.fact.winter",
@@ -54,7 +54,7 @@
       "pt": "No inverno é fácil ver os dom-fafes, porque as árvores não têm folhas.",
       "nl": "In de winter zie je goudvinken goed, want de bomen hebben geen bladeren.",
       "source": "https://www.national-geographic.pl/przyroda/to-piekny-ale-skryty-ptak-najlatwiej-zaobserwowac-go-zima/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"zimą, gdy na drzewach nie ma liści i wszędzie dookoła zalega śnieg\")"
     },
     {
       "id": "bullfinch.fact.buds",
@@ -66,8 +66,8 @@
       "es": "Los camachuelos comen semillas y brotes.",
       "pt": "Os dom-fafes comem sementinhas e botões de plantas.",
       "nl": "Goudvinken eten zaadjes en knoppen.",
-      "source": "https://www.kentwildlifetrust.org.uk/wildlife-explorer/birds/finches-and-buntings/bullfinch",
-      "check": "pewne"
+      "source": "https://www.rspb.org.uk/birds-and-wildlife/bullfinch",
+      "check": "pewne (sprawdzone 2026-12-17: \"They mainly eat seeds, fruits and buds\")"
     }
   ],
   "variants": [
@@ -488,7 +488,7 @@
             "peek": "czarna czapeczka",
             "options": [
               "gil",
-              "sikora-bogatka",
+              "chick",
               "wrobel"
             ],
             "answer": "gil"

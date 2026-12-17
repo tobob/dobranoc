@@ -30,21 +30,21 @@
       "pl": "Małe foki szare rodzą się w białym, puszystym futerku.",
       "en": "Baby grey seals are born in soft, fluffy white fur.",
       "source": "https://en.wikipedia.org/wiki/Grey_seal",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"have dense, soft, silky white fur\")"
     },
     {
       "id": "seal.fact.rest",
       "pl": "Foki odpoczywają na skałach, piasku albo lodzie.",
       "en": "Seals rest on rocks, sand or ice.",
-      "source": "https://en.wikipedia.org/wiki/Grey_seal",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Pinniped",
+      "check": "pewne (sprawdzone 2026-12-17: \"In non-polar regions, they haul out on to rocky shores ... In polar regions, seals haul out on to both fast ice and drift ice\")"
     },
     {
       "id": "seal.fact.water",
-      "pl": "Foki potrafią drzemać też w wodzie.",
-      "en": "Seals can also nap in the water.",
-      "source": "https://oceanservice.noaa.gov/facts/",
-      "check": "do sprawdzenia: znaleźć dokładną stronę NOAA/uczelni o śnie fok w wodzie"
+      "pl": "Niektóre foki potrafią spać w wodzie.",
+      "en": "Some seals can sleep in the water.",
+      "source": "https://www.fisheries.noaa.gov/species/harbor-seal",
+      "check": "pewne (sprawdzone 2026-12-17: \"They can sleep underwater and come up for air once every 30 minutes\")"
     }
   ],
   "variants": [
@@ -190,8 +190,8 @@
             "peek": "wąsy",
             "options": [
               "foka",
-              "mors",
-              "cat"
+              "penguin",
+              "duck"
             ],
             "answer": "foka"
           },

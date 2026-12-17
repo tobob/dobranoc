@@ -31,14 +31,14 @@
       "pl": "W chłodnych krajach gronostaj zimą ma białe futro.",
       "en": "In cold lands the ermine has a white coat in winter.",
       "source": "https://en.wikipedia.org/wiki/Stoat",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"In the stoat's northern range, it adopts a completely white coat (save for the black tail-tip) during the winter period\")"
     },
     {
       "id": "ermine.fact.tip",
       "pl": "Czubek ogonka gronostaja zostaje czarny.",
       "en": "The tip of the ermine's tail stays black.",
       "source": "https://en.wikipedia.org/wiki/Stoat",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"a completely white coat (save for the black tail-tip)\")"
     }
   ],
   "variants": [

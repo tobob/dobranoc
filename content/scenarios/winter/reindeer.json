@@ -29,21 +29,21 @@
       "pl": "Renifery mają rogi, nie tylko tatusiowie, ale i mamy.",
       "en": "Reindeer have antlers. Not only dads, but mums too.",
       "source": "https://en.wikipedia.org/wiki/Reindeer",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Male (\"bull\") and female (\"cow\") reindeer can grow antlers annually\")"
     },
     {
       "id": "reindeer.fact.hooves",
-      "pl": "Renifery mają szerokie kopyta, które dobrze chodzą po śniegu.",
-      "en": "Reindeer have wide hooves that walk well on snow.",
+      "pl": "Renifery mają duże kopyta. Dobrze się w nich chodzi po śniegu.",
+      "en": "Reindeer have big hooves, good for walking in snow.",
       "source": "https://en.wikipedia.org/wiki/Reindeer",
-      "check": "do sprawdzenia: sekcja Hooves w Wikipedii nie została przeczytana, potwierdzić w drugim źródle"
+      "check": "pewne (sprawdzone 2026-12-17: \"The reindeer has large feet with crescent-shaped cloven hooves for walking in snow or swamps\")"
     },
     {
       "id": "reindeer.fact.north",
       "pl": "Renifery mieszkają w chłodnych krajach na północy.",
       "en": "Reindeer live in the cold lands of the north.",
       "source": "https://en.wikipedia.org/wiki/Reindeer",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"native to the Arctic, subarctic, tundra, boreal, and mountainous regions\")"
     }
   ],
   "variants": [
@@ -104,8 +104,8 @@
           {
             "id": "reindeer.antlers.gn",
             "who": "reindeer",
-            "pl": "Dobranoc… dzyń.",
-            "en": "Goodnight… ding."
+            "pl": "Dobranoc, gwiazdy.",
+            "en": "Goodnight, stars."
           }
         ]
       },
@@ -125,8 +125,8 @@
             {
               "id": "reindeer.bells.1",
               "who": "reindeer",
-              "pl": "Mam dzwoneczki na uprzęży.",
-              "en": "I have bells on my harness."
+              "pl": "Moje sanki mają dzwoneczki.",
+              "en": "My sled has little bells."
             }
           ]
         },

@@ -42,7 +42,7 @@
       "pt": "A raposa-do-ártico tem o pelo branco no inverno e marrom no verão.",
       "nl": "Een poolvos heeft in de winter een witte vacht en in de zomer een bruine.",
       "source": "https://en.wikipedia.org/wiki/Arctic_fox",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"switching between their summer coat, which is darker, and their winter coat, which is lighter\")"
     },
     {
       "id": "arcticfox.fact.tail",
@@ -55,7 +55,7 @@
       "pt": "A raposa-do-ártico se enrola como uma bolinha e se cobre com a cauda.",
       "nl": "Een poolvos rolt zich op en dekt zich toe met zijn staart.",
       "source": "https://en.wikipedia.org/wiki/Arctic_fox",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"the Arctic fox curls up tightly tucking its legs and head under its body and behind its furry tail\")"
     }
   ],
   "variants": [
@@ -348,8 +348,8 @@
             {
               "id": "arcticfox.sort.1",
               "who": "arcticfox",
-              "pl": "Mam kuzynkę pardwę.",
-              "en": "I have a cousin, the ptarmigan."
+              "pl": "Pardwa też zimą jest biała.",
+              "en": "The ptarmigan is white in winter too."
             }
           ]
         },
@@ -410,8 +410,8 @@
           {
             "id": "arcticfox.sort.gn",
             "who": "arcticfox",
-            "pl": "Dobranoc, kuzynko.",
-            "en": "Goodnight, cousin."
+            "pl": "Dobranoc, pardwo.",
+            "en": "Goodnight, ptarmigan."
           }
         ]
       },
@@ -442,7 +442,7 @@
             "peek": "puszysty ogon",
             "options": [
               "lis-polarny-zima",
-              "rabbit",
+              "foka",
               "mouse"
             ],
             "answer": "lis-polarny-zima"

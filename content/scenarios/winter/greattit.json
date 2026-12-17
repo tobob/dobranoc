@@ -29,22 +29,22 @@
       "id": "greattit.fact.feeder",
       "pl": "Zimą sikorki jedzą nasionka i odwiedzają karmniki.",
       "en": "In winter great tits eat seeds and visit bird feeders.",
-      "source": "https://www.rspb.org.uk/birds-and-wildlife/great-tit",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Great_tit",
+      "check": "pewne (sprawdzone 2026-12-17: \"they will readily take table scraps, peanuts and seeds from bird tables\")"
     },
     {
       "id": "greattit.fact.roost",
-      "pl": "Zimą sikorki nocują w dziuplach i budkach.",
-      "en": "In winter great tits spend the night in tree holes and nest boxes.",
-      "source": "https://www.bto.org/volunteer-surveys/gbw/about/background/projects/roosting-survey/results/conclusions",
-      "check": "pewne"
+      "pl": "Zimą sikorki często nocują w budkach dla ptaków.",
+      "en": "In winter great tits often spend the night in nest boxes.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6145545",
+      "check": "pewne (sprawdzone 2026-12-17: \"blue tits and great tits that use the nest-boxes for roosting during the winter period\")"
     },
     {
       "id": "greattit.fact.nofood",
-      "pl": "Ptaszkom dajemy nasionka i słoninę, a nie ciastka.",
-      "en": "Birds get seeds and suet, not cookies.",
-      "source": "https://www.rspb.org.uk/get-involved/activities/feed-the-birds/",
-      "check": "do sprawdzenia: wskazać dokładną stronę RSPB o tym, czym nie karmić"
+      "pl": "Ptaszkom dajemy ziarenka, a nie słone jedzenie.",
+      "en": "Birds get seeds, not salty food.",
+      "source": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/open-a-bird-cafe",
+      "check": "pewne (sprawdzone 2026-12-17: \"All salted foods, as they dehydrate birds\")"
     }
   ],
   "variants": [
@@ -116,8 +116,8 @@
             {
               "id": "greattit.menu.1",
               "who": "greattit",
-              "pl": "Pomóż wybrać jedzenie.",
-              "en": "Help me choose the food."
+              "pl": "Pomożesz mi wybrać jedzenie?",
+              "en": "Will you help me choose the food?"
             }
           ]
         },
@@ -225,15 +225,15 @@
             {
               "id": "greattit.hole.2",
               "who": "owl",
-              "pl": "W drzewie! W dziupli.",
-              "en": "In a tree! In a hole.",
+              "pl": "Tak! W budce na drzewie.",
+              "en": "Yes! In a little box on a tree.",
               "on": "right"
             },
             {
               "id": "greattit.hole.4",
               "who": "owl",
-              "pl": "Szuka małej dziupli.",
-              "en": "It looks for a little hollow."
+              "pl": "Szuka małej budki na drzewie.",
+              "en": "She looks for a little box on a tree."
             }
           ]
         },
@@ -244,7 +244,7 @@
         }
       ],
       "sleep": {
-        "pose": "w dziupli drzewa, sama",
+        "pose": "w budce na drzewie, sama",
         "lines": [
           {
             "id": "greattit.hole.gn",

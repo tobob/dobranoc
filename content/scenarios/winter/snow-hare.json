@@ -30,21 +30,21 @@
       "pl": "Zając bielak zimą ma białe futro.",
       "en": "The mountain hare has a white coat in winter.",
       "source": "https://en.wikipedia.org/wiki/Mountain_hare",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Mountain hares have a brown coat in summer and white to grey in winter\")"
     },
     {
       "id": "snow-hare.fact.form",
-      "pl": "Zające nie kopią norek. Odpoczywają w płytkim dołku w trawie.",
-      "en": "Hares don't dig burrows. They rest in a shallow dip in the grass.",
-      "source": "https://mammal.org.uk/british-mammals/brown-hare",
-      "check": "pewne"
+      "pl": "Zając bielak zwykle odpoczywa w płytkim dołku.",
+      "en": "The mountain hare usually rests in a shallow dip.",
+      "source": "https://mammal.org.uk/british-mammals/mountain-hare",
+      "check": "pewne (sprawdzone 2026-12-17: \"rest during the day in forms and scrapes which provide shelter\")"
     },
     {
       "id": "snow-hare.fact.young",
       "pl": "Małe zające rodzą się z futerkiem i otwartymi oczami.",
       "en": "Baby hares are born furry, with their eyes open.",
-      "source": "https://www.scottishspca.org/advice/hare/",
-      "check": "do sprawdzenia: źródło potwierdza ogólnie, dopasować do bielaka"
+      "source": "https://mammal.org.uk/british-mammals/mountain-hare",
+      "check": "pewne (sprawdzone 2026-12-17: \"The newly born leverets are fully-furred, have open eyes\")"
     }
   ],
   "variants": [
@@ -126,8 +126,8 @@
             {
               "id": "snow-hare.dip.1",
               "who": "snow-hare",
-              "pl": "Gdzie mam spać? Nie mam norki.",
-              "en": "Where do I sleep? I have no burrow."
+              "pl": "Gdzie mam spać? W dołku w trawie.",
+              "en": "Where do I sleep? In a dip in the grass."
             }
           ]
         },

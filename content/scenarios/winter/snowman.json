@@ -33,16 +33,16 @@
   "facts": [
     {
       "id": "snowman.fact.flake",
-      "pl": "Płatek śniegu ma sześć ramion.",
-      "en": "A snowflake has six arms.",
-      "de": "Eine Schneeflocke hat sechs Arme.",
-      "fr": "Un flocon de neige a six branches.",
-      "it": "Un fiocco di neve ha sei braccia.",
-      "es": "Un copo de nieve tiene seis brazos.",
-      "pt": "Um floco de neve tem seis braços.",
-      "nl": "Een sneeuwvlok heeft zes armen.",
-      "source": "https://www.snowcrystals.com/",
-      "check": "pewne"
+      "pl": "Płatek śniegu zwykle ma sześć ramion.",
+      "en": "A snowflake usually has six arms.",
+      "de": "Eine Schneeflocke hat meistens sechs Arme.",
+      "fr": "Un flocon de neige a le plus souvent six branches.",
+      "it": "Un fiocco di neve di solito ha sei braccia.",
+      "es": "Un copo de nieve suele tener seis brazos.",
+      "pt": "Um floco de neve costuma ter seis braços.",
+      "nl": "Een sneeuwvlok heeft meestal zes armen.",
+      "source": "https://en.wikipedia.org/wiki/Snowflake",
+      "check": "pewne (sprawdzone 2026-12-17: \"the growth of a non-aggregated snowflake often approximates six-fold radial symmetry\")"
     },
     {
       "id": "snowman.fact.water",
@@ -55,28 +55,28 @@
       "pt": "A neve é água congelada. Quando esquenta, volta a ser água.",
       "nl": "Sneeuw is bevroren water. Als het warm wordt, is het weer water.",
       "source": "https://en.wikipedia.org/wiki/Snow",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"It consists of frozen crystalline water throughout its life cycle ... snow typically melts seasonally\")"
     },
     {
       "id": "snowman.fact.shortest",
-      "pl": "Najkrótszy dzień w roku jest 21 grudnia. Potem dni znów robią się dłuższe.",
-      "en": "The shortest day of the year is 21 December. After that the days grow longer again.",
-      "de": "Der kürzeste Tag im Jahr ist der 21. Dezember. Danach werden die Tage wieder länger.",
-      "fr": "Le jour le plus court de l’année est le 21 décembre. Ensuite, les jours rallongent.",
-      "it": "Il giorno più corto dell'anno è il 21 dicembre. Poi le giornate tornano ad allungarsi.",
-      "es": "El día más corto del año es el 21 de diciembre. Después, los días vuelven a alargarse.",
-      "pt": "No hemisfério norte, o dia mais curto do ano é 21 de dezembro. Depois, os dias voltam a ficar mais longos.",
-      "nl": "De kortste dag van het jaar is 21 december. Daarna worden de dagen weer langer.",
-      "source": "https://www.rmg.co.uk/stories/time/when-winter-solstice-shortest-day",
-      "check": "pewne"
+      "pl": "Najkrótszy dzień w roku jest około 21 grudnia. Potem dni znów robią się dłuższe.",
+      "en": "The shortest day of the year is around 21 December. After that the days grow longer again.",
+      "de": "Der kürzeste Tag im Jahr ist um den 21. Dezember. Danach werden die Tage wieder länger.",
+      "fr": "Le jour le plus court de l’année tombe vers le 21 décembre. Ensuite, les jours rallongent.",
+      "it": "Il giorno più corto dell'anno è intorno al 21 dicembre. Poi le giornate tornano ad allungarsi.",
+      "es": "El día más corto del año es hacia el 21 de diciembre. Después, los días vuelven a alargarse.",
+      "pt": "No hemisfério norte, o dia mais curto do ano é por volta de 21 de dezembro. Depois, os dias voltam a ficar mais longos.",
+      "nl": "De kortste dag van het jaar is rond 21 december. Daarna worden de dagen weer langer.",
+      "source": "https://en.wikipedia.org/wiki/Winter_solstice",
+      "check": "pewne (sprawdzone 2026-12-17: \"In the Northern Hemisphere, this is the December solstice (December 21 or 22)\")"
     }
   ],
   "variants": [
     {
       "id": "hat",
       "title": {
-        "pl": "Czapka i szalik",
-        "en": "Hat and scarf"
+        "pl": "Szalik i płatki śniegu",
+        "en": "A scarf and snowflakes"
       },
       "age": "2+",
       "steps": [
@@ -107,17 +107,18 @@
           ]
         },
         {
-          "mechanic": "tuck",
+          "mechanic": "count",
           "params": {
-            "item": "czapka-z-pomponem",
-            "target": "snowman"
+            "item": "snowflake",
+            "n": 4,
+            "gender": "m"
           },
           "lines": [
             {
               "id": "snowman.hat.3",
               "who": "snowman",
-              "pl": "A teraz czapka. Dziękuję!",
-              "en": "And now a hat. Thank you!"
+              "pl": "Pada śnieg. Policzymy płatki?",
+              "en": "It's snowing. Shall we count the flakes?"
             }
           ]
         },
@@ -128,7 +129,7 @@
         }
       ],
       "sleep": {
-        "pose": "stoi pod gwiazdami w czapce i szaliku",
+        "pose": "stoi pod gwiazdami w szaliku",
         "lines": [
           {
             "id": "snowman.hat.gn",
@@ -398,14 +399,14 @@
             {
               "id": "snowman.stars.1",
               "who": "snowman",
-              "pl": "Dziś jest bardzo krótki dzień.",
-              "en": "Today is a very short day.",
-              "de": "Heute ist ein ganz kurzer Tag.",
-              "fr": "Aujourd’hui, le jour est très court.",
-              "it": "Oggi è un giorno molto corto.",
-              "es": "Hoy el día es muy cortito.",
-              "pt": "Hoje o dia é bem curtinho.",
-              "nl": "Vandaag is een heel korte dag."
+              "pl": "Zimą dni są bardzo krótkie.",
+              "en": "In winter the days are very short.",
+              "de": "Im Winter sind die Tage ganz kurz.",
+              "fr": "En hiver, les jours sont très courts.",
+              "it": "In inverno le giornate sono molto corte.",
+              "es": "En invierno los días son muy cortitos.",
+              "pt": "No inverno os dias são bem curtinhos.",
+              "nl": "In de winter zijn de dagen heel kort."
             }
           ]
         },

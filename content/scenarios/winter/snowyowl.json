@@ -30,22 +30,22 @@
       "id": "snowyowl.fact.feet",
       "pl": "Sowa śnieżna ma pióra nawet na łapkach.",
       "en": "The snowy owl has feathers even on its feet.",
-      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Snowy_owl",
+      "check": "pewne (sprawdzone 2026-12-17: \"Snowy owls have powerful feet that are heavily covered with feathering\")"
     },
     {
       "id": "snowyowl.fact.warm",
       "pl": "Gęste pióra ogrzewają sowę śnieżną w mrozie.",
       "en": "Thick feathers keep the snowy owl warm in the frost.",
-      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Snowy_owl",
+      "check": "pewne (sprawdzone 2026-12-17: \"perhaps the second lowest thermal conduction to the plumage on average of any bird\")"
     },
     {
       "id": "snowyowl.fact.white",
-      "pl": "Sowa śnieżna jest biała jak śnieg.",
-      "en": "The snowy owl is white like snow.",
-      "source": "https://www.allaboutbirds.org/guide/Snowy_Owl/",
-      "check": "pewne"
+      "pl": "Sowa śnieżna jest prawie cała biała.",
+      "en": "The snowy owl is mostly white.",
+      "source": "https://en.wikipedia.org/wiki/Snowy_owl",
+      "check": "pewne (sprawdzone 2026-12-17: \"The snowy owl is mostly white.\")"
     }
   ],
   "variants": [
@@ -83,8 +83,8 @@
             {
               "id": "snowyowl.feet.2",
               "who": "snowyowl",
-              "pl": "Co grzeje łapki jak pióra?",
-              "en": "What warms feet like feathers?"
+              "pl": "Co jest miękkie jak pióra na łapkach?",
+              "en": "What is soft like feathers on feet?"
             },
             {
               "id": "snowyowl.feet.3",
@@ -139,7 +139,7 @@
             "options": [
               "owl",
               "hen",
-              "cat"
+              "mouse"
             ],
             "answer": "owl"
           },
@@ -174,8 +174,8 @@
     {
       "id": "sky",
       "title": {
-        "pl": "Od słońca do gwiazd",
-        "en": "From sun to stars"
+        "pl": "Dzień i noc",
+        "en": "Day and night"
       },
       "age": "4+",
       "steps": [
@@ -185,26 +185,53 @@
             {
               "id": "snowyowl.sky.1",
               "who": "snowyowl",
-              "pl": "Niebo zmienia się co wieczór.",
-              "en": "The sky changes every evening."
+              "pl": "Dzień się kończy. Idzie noc.",
+              "en": "The day is ending. Night is coming."
             }
           ]
         },
         {
-          "mechanic": "sequence",
+          "mechanic": "sort",
           "params": {
-            "steps": [
-              "sun",
-              "moon",
-              "star"
+            "groups": [
+              {
+                "id": "day",
+                "slug": "sun",
+                "pl": "dzień",
+                "en": "day"
+              },
+              {
+                "id": "night",
+                "slug": "moon",
+                "pl": "noc",
+                "en": "night"
+              }
+            ],
+            "items": [
+              {
+                "slug": "sunglasses",
+                "group": "day"
+              },
+              {
+                "slug": "star",
+                "group": "night"
+              },
+              {
+                "slug": "butterfly",
+                "group": "day"
+              },
+              {
+                "slug": "bed",
+                "group": "night"
+              }
             ]
           },
           "lines": [
             {
               "id": "snowyowl.sky.2",
               "who": "owl",
-              "pl": "Słońce, księżyc… a potem?",
-              "en": "Sun, moon… and then?"
+              "pl": "Co do dnia, co do nocy?",
+              "en": "What goes with day, what with night?"
             }
           ]
         },
