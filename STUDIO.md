@@ -48,3 +48,6 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-16 10:40 — build ios (production) wysłany na EAS
 - 2026-12-16 - ASO pass on the store texts (Claude): new subtitles, keywords, winter promo texts and description hooks in all 12 App Store locales; Play short descriptions without "no ads"; Play listings for fr-CA, es-419, pt-PT; pt-PT localised for Portugal. Rationale, tags, custom pages and test plan: `docs/ASO.md`.
 - 2026-12-17 10:55 — wersja 1.0.3 → 1.0.4 (każdy upload do sklepu = nowa wersja): In the grown-ups' area: a tip on gently getting your child used to another language.
+- 2026-12-17 10:57 — build ios (production) wysłany na EAS
+- 2026-12-17 11:08 — metadata:push 1.0.4 (bez apple.review)
+- 2026-12-17 — 1.0.4 (5) wysłane do App Review przez Chrome/iris (zrzuty APP_IPHONE_DUO 12 języków; What's New z metadata:push); automatyczne wydanie po akceptacji.
