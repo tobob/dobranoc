@@ -16,7 +16,10 @@ import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { music } from '@/audio';
 import { useLang } from '@/i18n';
 
-import { E2E, report, useProbe, type Probe } from './e2e';
+import { devArg, E2E, report, useProbe, type Probe } from './e2e';
+
+/** DEV: `-dobranocProbeHidden 1` keeps the probe working but invisible (clean review screenshots) */
+const HIDDEN = devArg('dobranocProbeHidden') === '1';
 
 const FIELDS: (keyof Probe)[] = ['phase', 'sowa', 'options', 'by', 'story', 'done', 'stage', 'step', 'answer', 'wrong', 'tries', 'glow', 'hand', 'busy', 'count', 'landed', 'ending', 'lambs', 'lit', 'litSkip', 'night', 'music', 'lang', 'screen', 'gpu', 'keep', 'date', 'perf', 'stall', 'errors', 'lastError'];
 
@@ -106,7 +109,7 @@ function ProbeView() {
     return () => clearInterval(id);
   }, [frames, long, max, worst]);
   return (
-    <View pointerEvents="none" style={styles.box}>
+    <View pointerEvents="none" style={[styles.box, HIDDEN && { opacity: 0 }]}>
       {FIELDS.map((f) => (
         <Text key={f} testID={`e2e-${f}`} style={styles.text} numberOfLines={1}>
           {p[f] ?? '-'}
