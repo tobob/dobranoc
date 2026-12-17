@@ -24,7 +24,7 @@ import { translate } from '@/i18n';
 
 import { Card } from '../stage/Card';
 import { HandHint } from '../stage/HandHint';
-import { grid, isAloft, skyArch, type StageLayout } from '../stage/layout';
+import { grid, isAloft, skyArch, skyScatter, type StageLayout } from '../stage/layout';
 import { tapHaptic, type MechanicProps } from '../stage/api';
 import { DEV_AUTO_WRONG_ORDER, report } from '../e2e';
 import { countLine, ENGINE_LINES } from '../text';
@@ -74,7 +74,15 @@ export function Lights({ step, api, onDone }: MechanicProps) {
   // stars and fireflies are where they really are, up in the sky over the animal (Bob, 2026-12-10); windows and
   // lanterns stay in the tray
   const aloft = isAloft(item);
-  const arch = useMemo(() => (aloft ? skyArch(n, L, 104, bodyRect(rigOf(api.animal.pic), L.animal)) : null), [aloft, n, L, api.animal.pic]);
+  // lighting stars up is hide-and-seek (Bob, 2026-12-17): the stars hide all over the sky, a different sky every night,
+  // and only one waits at a time, twinkling softly, until the child finds it; then the next one shows somewhere else.
+  // Numbered (ordered) stars keep the plain arch, so the numbers read in order.
+  const seek = on && starTune && aloft && !ordered;
+  const arch = useMemo(() => {
+    if (!aloft) return null;
+    const body = bodyRect(rigOf(api.animal.pic), L.animal);
+    return seek ? skyScatter(n, L, Math.random, 92, body) : skyArch(n, L, 104, body);
+  }, [aloft, seek, n, L, api.animal.pic]);
   const tray = useMemo(() => grid(n, L.tray, Math.min(L.cell, 128), 12), [n, L]);
   const { pts, cell } = arch ? { pts: arch.pts, cell: arch.size } : tray;
   const area = arch ? arch.band : L.tray;
@@ -115,8 +123,10 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on, n, hintAt]);
 
+  /** hide-and-seek: the star still hiding (not shown, not touchable) */
+  const hidden = (i: number) => seek && !done.current[i] && i !== pts.findIndex((_, k) => !done.current[k]);
   const toggle = (i: number) => {
-    if (i < 0 || done.current[i] || countRef.current >= n) return;
+    if (i < 0 || done.current[i] || countRef.current >= n || hidden(i)) return;
     if (ordered) {
       const next = pts.findIndex((_, k) => !done.current[k]);
       if (i !== next) {
@@ -153,6 +163,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
     let best = -1;
     let bestD = Math.max(cell * 0.62, aloft ? 56 : 0);
     pts.forEach((p, i) => {
+      if (done.current[i] || hidden(i)) return;
       const d = Math.hypot(p.x - sx, p.y - sy);
       if (d < bestD) {
         bestD = d;
@@ -175,7 +186,7 @@ export function Lights({ step, api, onDone }: MechanicProps) {
 
   return (
     <>
-      {pts.map((p, i) => (
+      {pts.map((p, i) => (seek && !doneList.includes(i) && i !== doneList.length ? null : (
         <Sway key={i} i={i} on={aloft}>
           <Card
             pic={item}
@@ -184,16 +195,16 @@ export function Lights({ step, api, onDone }: MechanicProps) {
             size={cell}
             clock={api.clock}
             lang={api.lang}
-            delay={i * 80}
+            delay={seek ? 250 : i * 80}
             bare
             lit={lits[i]}
             dim={!item.prop && (on ? !doneList.includes(i) : doneList.includes(i))}
-            glow={(on ? hintAt === i || ans.glow : hintAt === i) && !doneList.includes(i)}
+            glow={(on ? hintAt === i || ans.glow || (seek && i === doneList.length) : hintAt === i) && !doneList.includes(i)}
             to={on && !aloft && doneList.includes(i) ? sky[i] : null}
             toScale={on && !aloft ? skySize / cell : undefined}
           />
         </Sway>
-      ))}
+      )))}
       {ordered
         ? pts.map((p, i) =>
             doneList.includes(i) ? null : (

@@ -174,3 +174,34 @@ export function skyArch(n: number, L: StageLayout, max = 104, body?: Rect): { pt
   const lo = Math.max(...pts.map((p) => p.y)) + size * 0.7;
   return { pts, size, band: { x: left - 12, y: top - 8, w: right - left + 24, h: lo - top + 8 } };
 }
+
+/**
+ * Hide-and-seek stars (Bob, 2026-12-17: lighting the stars was too plain, "a star somewhere the child has to look
+ * for"): n spots scattered over the whole sky between the speech bubble and the horizon, never on the animal, never
+ * on top of each other, a different sky each time (`rand`, 0..1). Returns the centres, the size and the band the
+ * touch area should cover.
+ */
+export function skyScatter(n: number, L: StageLayout, rand: () => number, max = 92, body?: Rect): { pts: { x: number; y: number }[]; size: number; band: Rect } {
+  const left = L.insets.left + 12;
+  const right = L.wide ? L.tray.x - 8 : L.width - L.insets.right - 12;
+  const top = L.bubbleTop + BUBBLE_H + 8;
+  const a = L.animal;
+  const b = body ?? { x: a.x - a.size / 2, y: a.feet - a.size, w: a.size, h: a.size };
+  const size = Math.max(60, Math.min(max, (right - left) / 4.2));
+  const bottom = Math.max(top + size * 2, Math.min(L.horizon + size * 0.3, b.y + b.h * 0.7));
+  const pad = size * 0.35;
+  const onBody = (x: number, y: number) => x > b.x - pad && x < b.x + b.w + pad && y > b.y - pad && y < b.y + b.h + pad;
+  const pts: { x: number; y: number }[] = [];
+  for (let gap = size * 1.5; pts.length < n && gap > size * 0.6; gap *= 0.85) {
+    for (let tries = 0; tries < 400 && pts.length < n; tries++) {
+      const x = left + size / 2 + rand() * (right - left - size);
+      const y = top + size / 2 + rand() * (bottom - top - size);
+      if (onBody(x, y) || pts.some((p) => Math.hypot(p.x - x, p.y - y) < gap)) continue;
+      pts.push({ x, y });
+    }
+  }
+  // a very crowded sky: whatever is left goes where the plain layout would put it
+  if (pts.length < n) pts.push(...skyArch(n, L, size, body).pts.slice(pts.length));
+  const lo = Math.max(...pts.map((p) => p.y)) + size * 0.7;
+  return { pts, size, band: { x: left - 12, y: top - 8, w: right - left + 24, h: lo - top + 8 } };
+}
