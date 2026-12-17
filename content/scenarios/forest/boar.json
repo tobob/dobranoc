@@ -29,21 +29,21 @@
       "pl": "Małe dziki mają pasiaste futerko.",
       "en": "Baby wild boars have a striped coat.",
       "source": "https://mammal.org.uk/british-mammals/wild-boar",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Piglets have longitudinal ginger-brown and cream stripes across their body\")"
     },
     {
       "id": "boar.fact.nest",
-      "pl": "Locha robi dla maluchów gniazdo z traw i gałązek.",
-      "en": "The mother boar makes a nest of grass and twigs for her piglets.",
-      "source": "https://mammal.org.uk/british-mammals/wild-boar",
-      "check": "pewne"
+      "pl": "Małe dziki rodzą się w gnieździe z gałązek i traw.",
+      "en": "Wild boar piglets are born in a nest of twigs and grass.",
+      "source": "https://en.wikipedia.org/wiki/Wild_boar",
+      "check": "pewne (sprawdzone 2026-12-17: \"The piglets are whelped in a nest constructed from twigs, grasses and leaves\")"
     },
     {
       "id": "boar.fact.acorn",
       "pl": "Dziki lubią żołędzie.",
       "en": "Wild boars like acorns.",
-      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/wild-boar/",
-      "check": "do sprawdzenia: potwierdzić zdanie o żołędziach na stronie"
+      "source": "https://en.wikipedia.org/wiki/Wild_boar",
+      "check": "pewne (sprawdzone 2026-12-17: \"Acorns and beechnuts are invariably its most important food items in temperate zones\")"
     }
   ],
   "variants": [

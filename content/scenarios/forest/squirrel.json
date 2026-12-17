@@ -41,7 +41,7 @@
       "pt": "Os esquilos escondem nozes para o inverno.",
       "nl": "Eekhoorns verstoppen noten voor de winter.",
       "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"begin to cache foods in late summer or autumn … make up a significant part of the diet in winter\")"
     },
     {
       "id": "squirrel.fact.drey",
@@ -53,8 +53,8 @@
       "es": "La ardilla duerme en un nido de ramitas que se llama «drey».",
       "pt": "O esquilo dorme em um ninho feito de galhinhos.",
       "nl": "Een eekhoorn slaapt in een nest van takjes. Dat heet een kobel.",
-      "source": "https://www.woodlandtrust.org.uk/blog/2026/04/red-squirrel-facts/",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Drey",
+      "check": "pewne (sprawdzone 2026-12-17: \"A drey is the nest of a tree squirrel … Dreys are usually built of leaves and twigs\")"
     },
     {
       "id": "squirrel.fact.oak",
@@ -66,8 +66,8 @@
       "es": "De una bellota olvidada puede crecer un roble.",
       "pt": "De uma bolota esquecida pode nascer um carvalho.",
       "nl": "Uit een vergeten eikel kan een eik groeien.",
-      "source": "https://ptes.org/cache-back-in-a-changing-world-it-can-pay-to-look-to-the-future/",
-      "check": "pewne"
+      "source": "https://www.nwf.org/Magazines/National-Wildlife/1999/When-Nature-Goes-Nuts",
+      "check": "pewne (sprawdzone 2026-12-17: \"when as much as 75 percent of the reserves are left, oak seedlings will sprout up all over the place\")"
     }
   ],
   "variants": [

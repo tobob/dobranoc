@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "fox.fact.tail",
-      "pl": "Lis zwija się w kłębek i przykrywa nos puszystym ogonem.",
-      "en": "A fox curls up and covers its nose with its fluffy tail.",
-      "source": "https://www.wildlifeonline.me.uk/animals/article/red-fox-dens-earths-resting-sites",
-      "check": "pewne"
+      "pl": "Lis śpi otulony puszystym ogonem, jak kocykiem.",
+      "en": "A fox sleeps wrapped in its fluffy tail, like a blanket.",
+      "source": "https://www.fws.gov/story/living-hygge-lifestyle",
+      "check": "pewne (sprawdzone 2026-12-17: \"they sleep in the open and wrap up in their tails for warmth – like a built-in blanket\")"
     },
     {
       "id": "fox.fact.line",
       "pl": "Lis stawia łapy w jednej linii, ślad za śladem.",
       "en": "A fox puts its paws in a straight line, one print after another.",
       "source": "https://www.woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Foxes and many cats leave a straight line of pawprints\")"
     },
     {
       "id": "fox.fact.family",
       "pl": "Lisiątka mieszkają z mamą w norze.",
       "en": "Fox cubs live with their mum in a den.",
       "source": "https://www.wildlifeonline.me.uk/animals/article/red-fox-dens-earths-resting-sites",
-      "check": "do sprawdzenia: źródło mówi o norach i lisicy z młodymi, doczytać dokładne zdanie"
+      "check": "pewne (sprawdzone 2026-12-17: \"normally it is only inhabited by the vixen and cubs\")"
     }
   ],
   "variants": [
@@ -111,7 +111,7 @@
                 "slug": "slady-lisa"
               },
               {
-                "slug": "slady-kota"
+                "slug": "slady-zajaca"
               },
               {
                 "slug": "slady-sarny"
@@ -257,8 +257,8 @@
             {
               "id": "fox.peek.3",
               "who": "fox",
-              "pl": "Tak, to ja! Dobranoc.",
-              "en": "Yes, it's me! Goodnight."
+              "pl": "Tak, to ja! Już ziewam.",
+              "en": "Yes, it's me! I'm yawning now."
             }
           ]
         }

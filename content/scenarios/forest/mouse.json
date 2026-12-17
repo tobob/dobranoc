@@ -28,22 +28,22 @@
       "id": "mouse.fact.night",
       "pl": "Myszki leśne są aktywne głównie nocą.",
       "en": "Wood mice are mostly active at night.",
-      "source": "https://www.mammal.org.uk/british-mammals/wood-mouse",
-      "check": "pewne"
+      "source": "https://ptes.org/get-informed/facts-figures/wood-long-tailed-field-mouse/",
+      "check": "pewne (sprawdzone 2026-12-17: \"Wood mice are mostly nocturnal\")"
     },
     {
       "id": "mouse.fact.store",
-      "pl": "Myszka chowa nasionka blisko swojego gniazda.",
-      "en": "A mouse stores seeds near its nest.",
+      "pl": "Myszka chowa nasionka na zimę w swojej norce.",
+      "en": "A mouse stores seeds for winter in its burrow.",
       "source": "https://ptes.org/get-informed/facts-figures/wood-long-tailed-field-mouse/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Food is stored in chambers for the winter months\")"
     },
     {
       "id": "mouse.fact.ears",
-      "pl": "Myszka ma duże uszy i duże oczy. Dzięki nim widzi i słyszy w ciemności.",
-      "en": "A mouse has big ears and big eyes. They help it see and hear in the dark.",
-      "source": "https://www.mammal.org.uk/british-mammals/wood-mouse",
-      "check": "pewne"
+      "pl": "Myszka leśna ma duże oczy i duże uszy.",
+      "en": "A wood mouse has big eyes and big ears.",
+      "source": "https://ptes.org/get-informed/facts-figures/wood-long-tailed-field-mouse/",
+      "check": "pewne (sprawdzone 2026-12-17: \"They have large eyes and ears\")"
     }
   ],
   "variants": [

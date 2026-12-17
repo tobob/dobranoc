@@ -30,21 +30,21 @@
       "pl": "Borsuk wyściela legowisko suchą trawą i liśćmi.",
       "en": "A badger lines its bed with dry grass and leaves.",
       "source": "https://www.wildlifeonline.me.uk/animals/article/european-badger-setts",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"bedding in the form of dried grass and leaves\")"
     },
     {
       "id": "badger.fact.sett",
       "pl": "Borsuk mieszka pod ziemią, w norze z wieloma korytarzami.",
       "en": "A badger lives underground, in a burrow with many tunnels.",
       "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/badger/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"lives in a network of underground burrows and tunnels know as a sett\")"
     },
     {
       "id": "badger.fact.night",
       "pl": "Borsuk wychodzi z nory wieczorem, gdy robi się ciemno.",
       "en": "A badger comes out of its burrow in the evening, when it gets dark.",
       "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/badger/",
-      "check": "do sprawdzenia: potwierdzić zdanie na stronie"
+      "check": "pewne (sprawdzone 2026-12-17: \"wait for the inhabitants to emerge, usually around dusk\")"
     }
   ],
   "variants": [
@@ -205,8 +205,8 @@
           {
             "id": "badger.dark.gn",
             "who": "badger",
-            "pl": "Dobranoc… dzień idzie.",
-            "en": "Goodnight… the day is coming."
+            "pl": "Świta… wracam do nory. Dobranoc.",
+            "en": "Dawn… back to my burrow. Goodnight."
           }
         ]
       }

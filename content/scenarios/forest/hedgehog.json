@@ -42,7 +42,7 @@
       "pt": "Os ouriços dormem o inverno todo, até a primavera.",
       "nl": "Egels slapen de hele winter, tot de lente.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Usually, hibernation ends about mid-March to early-April\")"
     },
     {
       "id": "hedgehog.fact.food",
@@ -55,7 +55,7 @@
       "pt": "Os ouriços comem minhocas, besouros e lagartas.",
       "nl": "Egels eten wormen, kevers en rupsen.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"This energy comes from their food (beetles, caterpillars, worms etc)\")"
     },
     {
       "id": "hedgehog.fact.nest",
@@ -68,7 +68,7 @@
       "pt": "Para o inverno, o ouriço faz um ninho de folhas secas.",
       "nl": "Voor de winter maakt een egel een nest van droge bladeren.",
       "source": "https://www.britishhedgehogs.org.uk/leaflets/L2-Hedgehog-Hibernation.pdf",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"well-constructed from old dry leaves, grass and other vegetation\")"
     }
   ],
   "variants": [
@@ -473,8 +473,8 @@
           {
             "id": "hedgehog.seasons.gn",
             "who": "hedgehog",
-            "pl": "Obudź mnie wiosną.",
-            "en": "Wake me in spring."
+            "pl": "Do zobaczenia wiosną. Dobranoc.",
+            "en": "See you in spring. Goodnight."
           }
         ]
       }

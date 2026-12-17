@@ -29,21 +29,21 @@
       "pl": "Zając nie kopie nory. Odpoczywa w dołku w trawie.",
       "en": "A hare doesn't dig a burrow. It rests in a dip in the grass.",
       "source": "https://mammal.org.uk/british-mammals/brown-hare",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Hares do not use burrows, but make a small depression in the ground among long grass\")"
     },
     {
       "id": "hare.fact.eyes",
       "pl": "Małe zajączki rodzą się z futerkiem i otwartymi oczami.",
       "en": "Baby hares are born furry, with their eyes open.",
       "source": "https://mammal.org.uk/british-mammals/brown-hare",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"The young, known as leverets, are born fully furred with their eyes open\")"
     },
     {
       "id": "hare.fact.ears",
-      "pl": "Zając kładzie uszy na grzbiet i prawie go nie widać.",
-      "en": "A hare lays its ears on its back and is hard to see.",
+      "pl": "Zając ma bardzo długie uszy z czarnymi końcami.",
+      "en": "A hare has very long ears with black tips.",
       "source": "https://mammal.org.uk/british-mammals/brown-hare",
-      "check": "do sprawdzenia: sformułowanie z wyników wyszukiwania, potwierdzić na stronie"
+      "check": "pewne (sprawdzone 2026-12-17: \"The brown hare has very long black-tipped ears\")"
     }
   ],
   "variants": [
@@ -102,7 +102,7 @@
             "id": "hare.tracks.gn",
             "who": "hare",
             "pl": "Dobranoc, pole.",
-            "en": "Goodnight, meadow."
+            "en": "Goodnight, field."
           }
         ]
       }
@@ -163,8 +163,8 @@
           {
             "id": "hare.ears.gn",
             "who": "hare",
-            "pl": "Prawie mnie nie widać. Dobranoc.",
-            "en": "Hard to see me. Goodnight."
+            "pl": "Długie uszy już śpią. Dobranoc.",
+            "en": "Long ears are asleep. Goodnight."
           }
         ]
       }

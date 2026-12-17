@@ -29,21 +29,21 @@
       "pl": "Sarna zostawia ślad jak dwie wąskie połówki.",
       "en": "A roe deer leaves a print like two narrow halves.",
       "source": "https://www.woodlandtrust.org.uk/blog/2022/01/animal-tracks-snow-print-identification/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"hooves leave two long imprints with a gap in between\")"
     },
     {
       "id": "roedeer.fact.fawn",
-      "pl": "Mała sarenka leży cichutko w trawie. Mama jest niedaleko.",
-      "en": "A baby roe deer lies very still in the grass. Its mum is nearby.",
-      "source": "https://sussexwildlifetrust.org.uk/news/roe-deer-fawns",
-      "check": "do sprawdzenia: źródło potwierdza ukrycie w wysokiej trawie; 'mama niedaleko' pochodzi ze źródeł o jeleniowatych ogólnie"
+      "pl": "Mała sarenka leży ukryta w wysokiej trawie. Mama przychodzi ją nakarmić.",
+      "en": "A baby roe deer lies hidden in long grass. Its mum comes to feed it.",
+      "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/roe-deer/",
+      "check": "pewne (sprawdzone 2026-12-17: \"the kids are left hidden in long grass and only visited by their mother for short periods to suckle\")"
     },
     {
       "id": "roedeer.fact.food",
-      "pl": "Sarny jedzą trawę, liście i młode pędy.",
-      "en": "Roe deer eat grass, leaves and young shoots.",
+      "pl": "Sarny jedzą liście, pędy drzew i zioła.",
+      "en": "Roe deer eat leaves, tree shoots and herbs.",
       "source": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/roe-deer/",
-      "check": "do sprawdzenia: potwierdzić dokładne sformułowanie na stronie"
+      "check": "pewne (sprawdzone 2026-12-17: \"tree shoots, leaves, herbs and brambles\")"
     }
   ],
   "variants": [
@@ -120,7 +120,7 @@
           "lines": [
             {
               "id": "roedeer.fawn.1",
-              "who": "roedeer",
+              "who": "owl",
               "pl": "Ćśś… mała sarenka śpi.",
               "en": "Shh… the little fawn is sleeping."
             }
@@ -134,7 +134,7 @@
           "lines": [
             {
               "id": "roedeer.fawn.2",
-              "who": "roedeer",
+              "who": "owl",
               "pl": "Pogłaszczesz ją cichutko?",
               "en": "Will you stroke her very softly?"
             }

@@ -27,31 +27,31 @@
   "facts": [
     {
       "id": "owl.fact.night",
-      "pl": "Sowy są aktywne nocą. W dzień odpoczywają.",
-      "en": "Owls are active at night. They rest by day.",
-      "source": "https://kids.britannica.com/students/article/owl/332197",
-      "check": "pewne"
+      "pl": "Większość sów jest aktywna nocą.",
+      "en": "Most owls are active at night.",
+      "source": "https://en.wikipedia.org/wiki/Owl",
+      "check": "pewne (sprawdzone 2026-12-17: \"Most owls are nocturnal\")"
     },
     {
       "id": "owl.fact.silent",
       "pl": "Sowy latają prawie bezgłośnie, bo mają miękkie piórka.",
       "en": "Owls fly almost silently, thanks to their soft feathers.",
       "source": "https://www.audubon.org/magazine/silent-flight-of-owls-explained",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"a velvety texture unique to owl feathers … absorb the sound produced\")"
     },
     {
       "id": "owl.fact.eyes",
       "pl": "Sowa nie rusza oczami, więc kręci głową.",
       "en": "An owl can't move its eyes, so it turns its head.",
       "source": "https://www.adfg.alaska.gov/index.cfm?adfg=owls.features",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Owls compensate for immovable eyes by the ability to rotate their heads about 270 degrees\")"
     },
     {
       "id": "owl.fact.ears",
       "pl": "Sowa ma bardzo dobry słuch.",
       "en": "An owl has very good hearing.",
       "source": "https://www.adfg.alaska.gov/index.cfm?adfg=owls.features",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"allow them to pinpoint faint sounds\")"
     }
   ],
   "variants": [
@@ -233,32 +233,41 @@
     {
       "id": "sky",
       "title": {
-        "pl": "Co po kolei na niebie?",
-        "en": "What comes next in the sky?"
+        "pl": "Kto gdzie śpi?",
+        "en": "Who sleeps where?"
       },
       "age": "3+",
       "steps": [
         {
-          "mechanic": "sequence",
+          "mechanic": "match",
           "params": {
-            "steps": [
-              "sun",
-              "moon",
-              "star"
+            "pairs": [
+              {
+                "a": "squirrel",
+                "b": "gajno-wiewiorki"
+              },
+              {
+                "a": "dog",
+                "b": "doghouse"
+              },
+              {
+                "a": "bee",
+                "b": "beehive"
+              }
             ]
           },
           "lines": [
             {
               "id": "owl.sky.1",
               "who": "owl",
-              "pl": "Co wchodzi na niebo po kolei?",
-              "en": "What comes up in the sky, one by one?"
+              "pl": "Kto gdzie śpi? Połączymy?",
+              "en": "Who sleeps where? Shall we match?"
             },
             {
               "id": "owl.sky.2",
               "who": "owl",
-              "pl": "Słońce, księżyc, gwiazdy.",
-              "en": "Sun, moon, stars."
+              "pl": "Każdy ma swój domek.",
+              "en": "Everyone has a home."
             }
           ]
         },
@@ -270,13 +279,13 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "na gałęzi, gwiazdy nad głową",
+        "pose": "na gałęzi, wszyscy w domkach",
         "lines": [
           {
             "id": "owl.sky.gn",
             "who": "owl",
-            "pl": "Gwiazdy już są. Dobranoc.",
-            "en": "The stars are out. Goodnight."
+            "pl": "Wszyscy w domkach. Dobranoc.",
+            "en": "Everyone is home. Goodnight."
           }
         ]
       }

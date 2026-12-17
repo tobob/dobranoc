@@ -27,24 +27,24 @@
   "facts": [
     {
       "id": "bat.fact.night",
-      "pl": "Nietoperze budzą się o zmroku i latają nocą.",
-      "en": "Bats wake at dusk and fly at night.",
-      "source": "https://www.bats.org.uk/about-bats",
-      "check": "pewne"
+      "pl": "Większość nietoperzy jest aktywna nocą.",
+      "en": "Most bats are active at night.",
+      "source": "https://en.wikipedia.org/wiki/Bat",
+      "check": "pewne (sprawdzone 2026-12-17: \"Most bats are nocturnal\")"
     },
     {
       "id": "bat.fact.hang",
       "pl": "Nietoperze śpią zawieszone głową w dół.",
       "en": "Bats sleep hanging upside down.",
-      "source": "https://www.bats.org.uk/about-bats",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Bat",
+      "check": "pewne (sprawdzone 2026-12-17: \"When not flying, bats hang upside down from their feet\")"
     },
     {
       "id": "bat.fact.winter",
-      "pl": "Zimą nietoperze śpią w jaskiniach i piwnicach. Nie budzimy ich.",
-      "en": "In winter bats sleep in caves and cellars. We don't wake them.",
-      "source": "https://www.bats.org.uk/about-bats",
-      "check": "pewne (treść jak w odcinku sen-zimowy, decyzja Boba 2026-11-28; doczytać stronę)"
+      "pl": "Zimą nietoperze długo śpią, na przykład w jaskiniach. Nie budzimy ich.",
+      "en": "In winter bats have a long sleep, for example in caves. We don't wake them.",
+      "source": "https://www.woodlandtrust.org.uk/blog/2018/12/do-bats-hibernate-in-winter-and-more-bat-facts/",
+      "check": "pewne (sprawdzone 2026-12-17: \"Caves and old mine shafts can also provide good conditions for bats to winter in … not disturb them\")"
     }
   ],
   "variants": [
@@ -231,16 +231,18 @@
           ]
         },
         {
-          "mechanic": "stroke",
+          "mechanic": "lights",
           "params": {
-            "strokes": 3
+            "items": "latarenka",
+            "n": 3,
+            "mode": "off"
           },
           "lines": [
             {
               "id": "bat.hush.2",
               "who": "bat",
-              "pl": "Pogłaszczesz powietrze obok?",
-              "en": "Will you stroke the air beside me?"
+              "pl": "Zgasimy trzy latarenki. Cichutko.",
+              "en": "Let's put out three lanterns. Quietly."
             }
           ]
         },

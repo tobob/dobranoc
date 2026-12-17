@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "woodpecker.fact.drum",
-      "pl": "Dzięcioł puka w drzewo, żeby dać znać innym ptakom.",
-      "en": "A woodpecker taps on a tree to send a message to other birds.",
-      "source": "https://www.allaboutbirds.org/news/how-to-recognize-woodpeckers-by-their-drumming-sounds/",
-      "check": "pewne"
+      "pl": "Dzięcioł bębni w drzewo, żeby dać znać innym dzięciołom.",
+      "en": "A woodpecker drums on a tree to send a message to other woodpeckers.",
+      "source": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "check": "pewne (sprawdzone 2026-12-17: \"serves to maintain contact between paired adults and to advertise ownership of territory\")"
     },
     {
       "id": "woodpecker.fact.tongue",
       "pl": "Dzięcioł ma bardzo długi język. Zwija go wokół głowy.",
       "en": "A woodpecker has a very long tongue. It curls it around its head.",
       "source": "https://abcbirds.org/blog21/woodpecker-tongues/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"a woodpecker’s tongue is so long that it needs to be coiled around the back of its owner’s skull\")"
     },
     {
       "id": "woodpecker.fact.hole",
-      "pl": "Dzięcioł wykuwa dziuplę w drzewie.",
-      "en": "A woodpecker carves a hole in a tree.",
+      "pl": "Dzięcioł wykuwa dziuplę w drzewie. Nocą śpi w dziupli.",
+      "en": "A woodpecker carves a hole in a tree. At night it sleeps in a hole.",
       "source": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
-      "check": "do sprawdzenia: znaleźć źródło o noclegu w dziupli (park narodowy / RSPB)"
+      "check": "pewne (sprawdzone 2026-12-17: \"The pair excavate a new hole … roost at night, and sometimes during the day, in old nest cavities\")"
     }
   ],
   "variants": [
@@ -56,9 +56,9 @@
       "age": "2+",
       "steps": [
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "tree",
+            "part": "body",
             "n": 3,
             "gender": "n"
           },
@@ -66,8 +66,8 @@
             {
               "id": "woodpecker.count.1",
               "who": "woodpecker",
-              "pl": "Zapukamy trzy razy w drzewo.",
-              "en": "We'll knock three times on the tree."
+              "pl": "Dotkniesz mnie? Zapukam trzy razy.",
+              "en": "Touch me and I'll knock three times."
             }
           ]
         },
@@ -84,8 +84,8 @@
           {
             "id": "woodpecker.count.gn",
             "who": "woodpecker",
-            "pl": "Trzy puk. Dobranoc.",
-            "en": "Three knocks. Goodnight."
+            "pl": "Puk, puk, puk. Dobranoc.",
+            "en": "Knock, knock, knock. Goodnight."
           }
         ]
       }
