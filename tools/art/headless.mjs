@@ -92,6 +92,9 @@ const SHIMS = {
   '@/audio': { sfx: () => {}, music: () => {} },
   'expo-sqlite/kv-store': { default: { getItemSync: () => null, setItemSync: () => {} } },
   '@/story/memory': { useMemory: () => ({ settings: {}, met: {} }) },
+  'expo-router': { router: {}, useLocalSearchParams: () => ({}) },
+  'expo-localization': { useLocales: () => [{ languageCode: 'en' }], getLocales: () => [{ languageCode: 'en' }] },
+  'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }), SafeAreaView: () => null },
 };
 
 // headless Skia: CanvasKit first, then the headless entry plus the `Skia` object the app imports
