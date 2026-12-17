@@ -6,10 +6,12 @@
  *
  * Site languages: the app pages exist in Polish and English (others 301 to English), the home page in all 17.
  *
+ * DEV (iOS): `-dobranocSite <home|support|privacy|terms>` opens with that notice up (screenshots).
+ *
  * testIDs (E2E): site-home, site-support, site-privacy, site-terms, site-notice, site-open, site-cancel.
  */
 import { useState } from 'react';
-import { Linking, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Modal, Platform, Pressable, Settings, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { ACCENTS, NIGHT, RADIUS } from '@/constants/ui';
@@ -33,7 +35,11 @@ const LINKS: { id: keyof ReturnType<typeof siteUrls>; key: Key }[] = [
 export function SiteLinks({ titleMaxScale }: { titleMaxScale?: number }) {
   const t = useT();
   const urls = siteUrls(useLang());
-  const [pending, setPending] = useState<string | null>(null);
+  // DEV screenshots: `-dobranocSite support` opens with that link's notice up (never in release)
+  const [pending, setPending] = useState<string | null>(() => {
+    const id = __DEV__ && Platform.OS === 'ios' ? (Settings.get('dobranocSite') as string | undefined) : undefined;
+    return id && id in urls ? urls[id as keyof typeof urls] : null;
+  });
   const open = () => {
     const url = pending;
     setPending(null);
