@@ -32,19 +32,6 @@
   ],
   "facts": [
     {
-      "id": "bob.fact.roost",
-      "pl": "Bażanty śpią w nocy na drzewach.",
-      "en": "Pheasants sleep in trees at night.",
-      "de": "Fasane schlafen nachts auf Bäumen.",
-      "fr": "La nuit, les faisans dorment dans les arbres.",
-      "it": "Di notte i fagiani dormono sugli alberi.",
-      "es": "Por la noche, los faisanes duermen en los árboles.",
-      "pt": "À noite, os faisões dormem nas árvores.",
-      "nl": "Fazanten slapen 's nachts in bomen.",
-      "source": "https://en.wikipedia.org/wiki/Common_pheasant",
-      "check": "pewne (sprawdzone 2026-12-17: \"They roost in sheltered trees at night.\")"
-    },
-    {
       "id": "bob.fact.tail",
       "pl": "Bażant-tata ma bardzo długi ogon. Bażantka ma krótszy.",
       "en": "A daddy pheasant has a very long tail. A mummy pheasant's is shorter.",
@@ -172,36 +159,36 @@
           "mechanic": "find",
           "params": {
             "options": [
-              "tree",
+              "kepka-trawy",
               "pond",
               "bed"
             ],
-            "answer": "tree"
+            "answer": "kepka-trawy"
           },
           "lines": [
             {
               "id": "bob.tail.5",
               "who": "owl",
-              "pl": "Gdzie bażant śpi w nocy?",
-              "en": "Where does a pheasant sleep at night?",
-              "de": "Wo schläft der Fasan in der Nacht?",
-              "fr": "Où dort le faisan, la nuit ?",
-              "it": "Dove dorme il fagiano di notte?",
-              "es": "¿Dónde duerme el faisán por la noche?",
-              "pt": "Onde o faisão dorme à noite?",
-              "nl": "Waar slaapt een fazant 's nachts?"
+              "pl": "Gdzie Bob schowa się na noc?",
+              "en": "Where will Bob hide for the night?",
+              "de": "Wo versteckt sich Bob für die Nacht?",
+              "fr": "Où Bob va-t-il se cacher pour la nuit ?",
+              "it": "Dove si nasconde Bob per la notte?",
+              "es": "¿Dónde se esconderá Bob por la noche?",
+              "pt": "Onde o Bob vai se esconder à noite?",
+              "nl": "Waar verstopt Bob zich voor de nacht?"
             },
             {
               "id": "bob.tail.6",
               "who": "bob",
-              "pl": "Na drzewie! Tam jest bezpiecznie.",
-              "en": "In a tree! It's safe up there.",
-              "de": "Auf einem Baum! Dort ist es sicher.",
-              "fr": "Dans un arbre ! Là-haut, on est à l’abri.",
-              "it": "Su un albero! Lassù si è al sicuro.",
-              "es": "¡En un árbol! Es un lugar seguro.",
-              "pt": "Na árvore! Lá em cima é seguro.",
-              "nl": "In een boom! Daar is het veilig.",
+              "pl": "W wysokiej trawie! Tam mnie nie widać.",
+              "en": "In the tall grass! Nobody can see me there.",
+              "de": "Im hohen Gras! Da sieht mich keiner.",
+              "fr": "Dans les hautes herbes ! Là, personne ne me voit.",
+              "it": "Nell'erba alta! Lì nessuno mi vede.",
+              "es": "¡En la hierba alta! Allí nadie me ve.",
+              "pt": "Na grama alta! Lá ninguém me vê.",
+              "nl": "In het hoge gras! Daar ziet niemand me.",
               "on": "right"
             }
           ]
@@ -234,7 +221,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob na gałęzi, pod kocykiem",
+        "pose": "Bob na łące w trawie, pod kocykiem",
         "lines": [
           {
             "id": "bob.tail.gn",
@@ -254,9 +241,7 @@
         "bazant_ogon_do_hide"
       ],
       "scene": {
-        "home": "none",
-        "perch": "branch",
-        "from": 4
+        "home": "none"
       }
     },
     {
@@ -339,7 +324,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob na gałęzi, głowa pod skrzydłem",
+        "pose": "Bob na łące, głowa pod skrzydłem",
         "lines": [
           {
             "id": "bob.moo.gn",
@@ -351,8 +336,7 @@
       },
       "needs": [],
       "scene": {
-        "home": "none",
-        "perch": "branch"
+        "home": "none"
       }
     },
     {
@@ -553,7 +537,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "bob.fact.roost",
+          "fact": "bob.fact.tail",
           "lines": []
         },
         {
@@ -578,7 +562,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob na gałęzi, pod kocykiem w kolorze piórka",
+        "pose": "Bob na łące, pod kocykiem w kolorze piórka",
         "lines": [
           {
             "id": "bob.feathers.gn",
@@ -596,8 +580,7 @@
       },
       "needs": [],
       "scene": {
-        "home": "none",
-        "perch": "branch"
+        "home": "none"
       }
     },
     {

@@ -12,8 +12,16 @@ const cases: [string, string, CanonStep[], CanonScenario][] = Object.entries(rel
   const s = load(id);
   return vs.map((v) => [id, v, s.variants.find((x) => x.id === v)!.steps, s] as [string, string, CanonStep[], CanonScenario]);
 });
+/** the home standing beside the animal at step i (0-based): the variant's scene from its step on (none before it), else the animal's */
+const homeAt = (s: CanonScenario, v: string, i: number): string | null | undefined => {
+  const sc = s.variants.find((x) => x.id === v)!.scene;
+  if (!sc) return s.home;
+  // before the scene starts there is no home (normalize.mjs sceneOf)
+  if (typeof sc.from === 'number' && i + 1 < sc.from) return null;
+  return 'home' in sc ? sc.home : s.home;
+};
 
-describe.each(cases)('%s.%s', (id, _v, steps, s) => {
+describe.each(cases)('%s.%s', (id, v, steps, s) => {
   it('sort: no basket is one of the things to sort, both baskets get something (E2E-QUIZ-01)', () => {
     for (const st of steps.filter((x) => x.mechanic === 'sort')) {
       const baskets = (st.groups ?? []).map((g) => g.pic?.slug ?? g.key);
@@ -26,13 +34,15 @@ describe.each(cases)('%s.%s', (id, _v, steps, s) => {
       for (const [a, b] of st.pairs ?? []) expect(a.slug ?? a.key).not.toBe(b.slug ?? b.key);
   });
   it('find/hide: one right answer among 2–4, and the answer is not the home standing beside (E2E-QUIZ-03)', () => {
-    for (const st of steps.filter((x) => x.mechanic === 'find' || x.mechanic === 'hide')) {
+    for (const [i, st] of steps.entries()) {
+      if (st.mechanic !== 'find' && st.mechanic !== 'hide') continue;
+      const home = homeAt(s, v, i);
       const opts = st.options ?? [];
       expect(opts.length).toBeGreaterThanOrEqual(2);
       expect(opts.length).toBeLessThanOrEqual(4);
       const right = opts.filter((o) => (st.answers ?? []).includes(o.key));
       expect(right.length).toBeGreaterThanOrEqual(1);
-      if (s.home) for (const o of right) expect(o.slug).not.toBe(s.home);
+      if (home) for (const o of right) expect(o.slug).not.toBe(home);
     }
   });
   it('choose: 2–4 options (E2E-QUIZ-04)', () => {

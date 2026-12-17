@@ -123,7 +123,10 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     },
     {
       "id": "szyja",
@@ -194,7 +197,10 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     },
     {
       "id": "jak-ptak",
@@ -261,7 +267,10 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     }
   ],
   "assets": {

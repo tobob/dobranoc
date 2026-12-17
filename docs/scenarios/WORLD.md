@@ -223,7 +223,9 @@ part of `npm run check`).
   sits the animal on a tree branch (`src/story/art/Branch.tsx`), both from step `from` (1-based, default 1; before it
   no home and no branch). Start them after a riddle whose answer they would show (the check flags a `find` answer
   standing on the stage, and a `tree` answer while the animal already sits on a branch). Example: the great tit's
-  birdhouse after "Gdzie śpi sikorka?", Bob on a branch after "Gdzie bażant śpi w nocy?".
+  birdhouse after "Gdzie śpi sikorka?", the koala on a branch after "Gdzie się położę?". Not every animal needs a home
+  picture or a companion beside it (Bob, 2026-12-17): `"home": "none"` leaves it alone on its scenery (Bob the
+  pheasant on the meadow, the marmot, the dinosaur).
 - **Hiding behind its stone:** in a `hide` whose answer is the animal itself and whose words name its own home
   picture (the crab's and the seahorse's `kamien`), the stone slides over the animal and it hides behind it on the
   stage; otherwise it walks off screen.
@@ -237,6 +239,12 @@ part of `npm run check`).
 - **`lights.items`:** the engine draws `star`/`gwiazda`, `swietlik`/`firefly`, `okno`/`window`, `latarenka`/`lantern`
   (gwiazda = star, swietlik = firefly, okno = window, latarenka = lantern). Any other slug shows a drawing that dims
   or brightens. `mode`: `off` (default, we switch off) or `on`.
+- **Lighting stars up is hide-and-seek** (Bob, 2026-12-17): with `mode: "on"` the stars hide all over the sky (a
+  different sky every night) and only one waits at a time, glowing softly (under 1 Hz), until the child finds it;
+  then the next one shows somewhere else. Numbered stars (`ordered`) keep the plain arch.
+- **Hay as bedding:** a `tuck` with `hay` on an animal whose anchors say `nest` (the marmot) becomes a soft heap it
+  sits in, only the head above it; elsewhere it is a bale on the lap. A leaf on the hedgehog lies flat on the ground
+  under it (anchors `lap.under`, `lap.flat`).
 
 **Engine lines** (same rules: id = recording name): `sowa.hello`, `sowa.sunset`, `sowa.help`, `sowa.next`,
 `sowa.friends`, `sowa.stars`, `sowa.watch`, `sowa.end`, `sowa.shh`, `hint.another` ("Hmm… może inny?" — "Hmm… maybe

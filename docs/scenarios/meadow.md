@@ -94,7 +94,7 @@ What it teaches (in detail): counting (bees to the hive, ladybugs, fish, jumps, 
 - `turtle.fact.shell`: growth of the shell; `turtle.fact.winter`: zoo source, match the sentence to ADW.
 - `grasshopper.fact.jump`, `grasshopper.fact.grass`: URL to be provided.
 - `dragonfly.fact.wings`: four wings, the search engine did not repeat it directly, review the Britannica Kids page.
-- `bob.fact.roost`: certain, but GWCT notes that it is not always in trees, hence the word "często" (often).
+- `bob.fact.roost`: removed 2026-12-17 (Bob sleeps on the meadow, on the ground, by Bob's decision; the fact said "in trees").
 - Sources from the search engine were not opened as pages (only search results): review the links before recording.
 
 ## Questions for Bob

@@ -100,7 +100,10 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     },
     {
       "id": "seasons",
@@ -162,13 +165,16 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     },
     {
       "id": "cuddle",
       "title": {
-        "pl": "Przytulone świstaki",
-        "en": "Snuggled marmots"
+        "pl": "Ciepła norka",
+        "en": "A warm burrow"
       },
       "age": "2+",
       "steps": [
@@ -178,8 +184,8 @@
             {
               "id": "marmot.cuddle.1",
               "who": "marmot",
-              "pl": "Śpię z całą rodziną.",
-              "en": "I sleep with my whole family."
+              "pl": "Mam ciepłą norkę. Śpię w niej sam.",
+              "en": "I have a warm burrow. I sleep in it alone."
             }
           ]
         },
@@ -207,29 +213,32 @@
             {
               "id": "marmot.cuddle.3",
               "who": "marmot",
-              "pl": "Ciepło… razem.",
-              "en": "Warm… together."
+              "pl": "Ciepło… i miękko.",
+              "en": "Warm… and soft."
             }
           ]
         },
         {
           "mechanic": "say",
-          "fact": "marmot.fact.together",
+          "fact": "marmot.fact.tatra",
           "lines": []
         }
       ],
       "sleep": {
-        "pose": "przytulony do rodziny w norze",
+        "pose": "sam w norce, zwinięty na sianie",
         "lines": [
           {
             "id": "marmot.cuddle.gn",
             "who": "marmot",
-            "pl": "Dobranoc, mamo.",
-            "en": "Goodnight, mum."
+            "pl": "Dobranoc, norko.",
+            "en": "Goodnight, little burrow."
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none"
+      }
     }
   ],
   "assets": {

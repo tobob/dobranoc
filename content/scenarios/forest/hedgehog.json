@@ -169,7 +169,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "zwinięty w kulkę w liściach",
+        "pose": "zwinięty w kulkę na listku",
         "lines": [
           {
             "id": "hedgehog.stroke.gn",
@@ -184,6 +184,9 @@
             "nl": "Welterusten… tot de lente!"
           }
         ]
+      },
+      "scene": {
+        "home": "none"
       }
     },
     {
@@ -372,7 +375,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "zwinięty pod listkiem",
+        "pose": "zwinięty na listku",
         "lines": [
           {
             "id": "hedgehog.leaves.gn",
@@ -387,6 +390,9 @@
             "nl": "Lekker warm… welterusten."
           }
         ]
+      },
+      "scene": {
+        "home": "none"
       }
     },
     {
