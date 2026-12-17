@@ -44,6 +44,13 @@
       "en": "Grasshoppers eat plants, and they like grass best.",
       "source": "https://en.wikipedia.org/wiki/Grasshopper",
       "check": "pewne (sprawdzone 2026-12-17: \"In general their preference is for grasses\")"
+    },
+    {
+      "id": "grasshopper.fact.day",
+      "pl": "Koniki polne są najbardziej żwawe w dzień.",
+      "en": "Grasshoppers are busiest during the day.",
+      "source": "https://www.amentsoc.org/insects/fact-files/orders/orthoptera.html",
+      "check": "pewne (sprawdzone 2026-12-17: \"grasshoppers tend to be out and about during the day\")"
     }
   ],
   "variants": [
@@ -161,6 +168,75 @@
             "who": "grasshopper",
             "pl": "Cyk… dobranoc, łąko.",
             "en": "Chirp… goodnight, meadow."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "cisza",
+      "title": {
+        "pl": "Cichutko na łące",
+        "en": "Quiet on the meadow"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "grasshopper.cisza.1",
+              "who": "grasshopper",
+              "pl": "Cały dzień skakałem. Uff.",
+              "en": "I hopped all day. Phew."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "grasshopper.fact.day",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "grasshopper.cisza.2",
+              "who": "grasshopper",
+              "pl": "Pogłaszczesz mnie? Cichutko.",
+              "en": "Will you stroke me? Very softly."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "grasshopper.cisza.3",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad łąką.",
+              "en": "Let's light the stars over the meadow."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "konik wtulony w kępkę trawy",
+        "lines": [
+          {
+            "id": "grasshopper.cisza.gn",
+            "who": "grasshopper",
+            "pl": "Cyk… cichutko. Dobranoc.",
+            "en": "Chirp… so quiet. Goodnight."
           }
         ]
       },

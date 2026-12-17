@@ -64,7 +64,7 @@ All variants have 2–3 steps, so they fit within 1–2 min. The first step is a
 | | `tusks` Kły i lód (Tusks and ice) | 3+ | **hide** (tusks), say+fact | observation |
 | | `pup` Maluch i kocyk (The little one and a blanket) | 3+ | **match**, tuck | family |
 | Jellyfish | `glow` Zgaś światełka (Turn off the little lights) | 2+ | **lights** (3 stars), say+fact | counting, night |
-| | `colors` Kolorowa meduza (A colorful jellyfish) | 2+ | choose (3 colors), say+fact | colors |
+| | `colors` Kolorowa meduza (A colorful jellyfish) | 2+ | choose (3 colors), say+fact, tuck (a cloud in the chosen colour) | colors |
 | | `peek` Kto się kołysze? (Who is swaying?) | 3+ | **hide** (tentacles), tuck | observation |
 
 Bold marks the "thinking" variant (each animal has at least one). 2+ has at most 2 options, 3+ at most 3.

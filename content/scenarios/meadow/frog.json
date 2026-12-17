@@ -44,6 +44,13 @@
       "en": "Frogs croak. Mostly the males do.",
       "source": "https://en.wikipedia.org/wiki/Frog",
       "check": "pewne (sprawdzone 2026-12-17: \"Males have vocal cords and make a range of croaks\")"
+    },
+    {
+      "id": "frog.fact.eyelids",
+      "pl": "Żabka ma powieki. Może zamknąć oczka.",
+      "en": "A frog has eyelids. It can close its eyes.",
+      "source": "https://en.wikipedia.org/wiki/Frog",
+      "check": "pewne (sprawdzone 2026-12-17: \"Each eye has closable upper and lower lids\")"
     }
   ],
   "variants": [
@@ -184,6 +191,61 @@
             "who": "frog",
             "pl": "Kum… dobranoc.",
             "en": "Ribbit… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "oczka",
+      "title": {
+        "pl": "Oczka żabki",
+        "en": "The little frog's eyes"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "frog.oczka.1",
+              "who": "frog",
+              "pl": "Kum… nad stawem robi się ciemno.",
+              "en": "Ribbit… it's getting dark over the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "mode": "off",
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "frog.oczka.2",
+              "who": "owl",
+              "pl": "Zgaśmy świetliki, jeden po drugim.",
+              "en": "Let's dim the fireflies, one by one."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "frog.fact.eyelids",
+          "lines": []
+        }
+      ],
+      "sleep": {
+        "pose": "żabka na liściu lilii, oczy zamknięte",
+        "lines": [
+          {
+            "id": "frog.oczka.gn",
+            "who": "frog",
+            "pl": "Zamykam oczka. Dobranoc.",
+            "en": "Closing my eyes. Goodnight."
           }
         ]
       },

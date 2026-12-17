@@ -25,6 +25,7 @@ Drawing categories: insects and bugs, animals, nature. The mole was not created 
 | Frog | `kum` Kto tak kumka? (Who is croaking?) | 2+ | sound | animals, sounds |
 | Frog | `tadpole` Z kijanki żabka (From a tadpole, a frog) | 3+ | sequence | animals, sounds |
 | Frog | `dew` Krople dla żabki (Drops for the frog) | 2+ | count, tuck | animals, sounds |
+| Frog | `oczka` Oczka żabki (The little frog's eyes) | 2+ | lights (3 fireflies off), say+fact | night, body |
 | Ladybug | `together` Biedronki razem (Ladybugs together) | 2+ | count | counting, animals |
 | Ladybug | `dots` Kto ma kropki? (Who has dots?) | 2+ | hide | counting, animals |
 | Ladybug | `sort` Kropki albo paski (Dots or stripes) | 4+ | sort, tuck | counting, animals |
@@ -49,6 +50,7 @@ Drawing categories: insects and bugs, animals, nature. The mole was not created 
 | Grasshopper | `song` Kto tak gra? (Who is playing like that?) | 2+ | sound | sounds, counting |
 | Grasshopper | `jumps` Skok, skok, skok (Jump, jump, jump) | 2+ | count | sounds, counting |
 | Grasshopper | `match` Co kto lubi (Who likes what) | 4+ | match | sounds, counting |
+| Grasshopper | `cisza` Cichutko na łące (Quiet on the meadow) | 2+ | say+fact, stroke, lights (3 stars) | day and night, tenderness |
 
 What it teaches (in detail): counting (bees to the hive, ladybugs, fish, jumps, dragonfly wings, fireflies' lights), colors (the bees' flowers, Bob's feathers, butterflies, the dragonfly), order (honey, tadpole, caterpillar), sounds (frog, cow, grasshopper), categories (day/night, water/meadow, dots/stripes), memory (4+).
 

@@ -41,7 +41,7 @@ The field `art.stand_in` (not in WORLD.md) means a placeholder drawing until the
 | greattit | seeds | count 5 seeds | 2+ | counting, bird feeder |
 | greattit | song | sound (great tit / blackbird / sparrow) | 3+ | bird voices |
 | greattit | menu | sort for birds / for people | 3+ | what to feed birds |
-| greattit | hole | find (tree / bed) | 2+ | where birds sleep |
+| greattit | hole | find (birdhouse `domek-dla-ptakow` / bed) | 2+ | where birds sleep |
 | seal | fluff | stroke 4 | 2+ | tenderness |
 | seal | homes | match animal and place (3 pairs) | 3+ | associations, homes |
 | seal | whiskers | hide (whiskers) | 3+ | observation |

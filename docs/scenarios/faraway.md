@@ -44,6 +44,7 @@ The ids of friends from outside my land (`whale`, `horse`, `owl`, `cat`, `squirr
 | monkey | `banany` | count (3) | 2+ | counting, food |
 | monkey | `kto-krzyczy` | sound (3 options) | 3+ | sounds |
 | monkey | `kto-zjada` | find (3), tuck | 3+ | knowledge about food |
+| monkey | `przytulanki` | stroke, say+fact, lights (3 stars) | 2+ | tenderness, night |
 | sloth | `wolno` | find | 2+ | fast/slow |
 | sloth | `liscie` | count (3), stroke | 2+ | counting |
 | sloth | `dzien-noc` | sort (day/night), lights (3) | 3+ | day and night, counting |

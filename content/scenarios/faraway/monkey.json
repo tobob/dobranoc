@@ -187,6 +187,75 @@
         ]
       },
       "needs": []
+    },
+    {
+      "id": "przytulanki",
+      "title": {
+        "pl": "Przytulanki na gałęzi",
+        "en": "Cuddles on a branch"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "monkey.przytulanki.1",
+              "who": "monkey",
+              "pl": "Uuu… już mi się chce spać.",
+              "en": "Ooh… I'm getting sleepy."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "monkey.przytulanki.2",
+              "who": "monkey",
+              "pl": "Pogłaszczesz mi futerko?",
+              "en": "Will you stroke my fur?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "monkey.fact.friends",
+          "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "monkey.przytulanki.3",
+              "who": "owl",
+              "pl": "Zapalmy trzy gwiazdki nad dżunglą.",
+              "en": "Let's light three stars over the jungle."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "małpka zwinięta na gałęzi, ogon owinięty wokół niej",
+        "lines": [
+          {
+            "id": "monkey.przytulanki.gn",
+            "who": "monkey",
+            "pl": "Mmm… dobranoc, gwiazdki.",
+            "en": "Mmm… goodnight, little stars."
+          }
+        ]
+      },
+      "needs": []
     }
   ],
   "assets": {
