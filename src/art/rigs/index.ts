@@ -202,6 +202,7 @@ export const RIGS: Record<string, () => Rig> = {
   "sun": () => require('./sun').SUN,
   "sunglasses": () => require('./sunglasses').SUNGLASSES,
   "swietlik": () => require('./swietlik').SWIETLIK,
+  "swistak": () => require('./swistak').SWISTAK,
   "tomato": () => require('./tomato').TOMATO,
   "tree": () => require('./tree').TREE,
   "triceratops": () => require('./triceratops').TRICERATOPS,

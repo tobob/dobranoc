@@ -85,6 +85,7 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 - snail (ślimak / snail) v4
 - sojka (sójka / Eurasian jay) v1
 - squirrel (wiewiórka / squirrel) v4
+- swistak (świstak / marmot) v1
 - turtle (żółw / turtle) v4
 - tygrys (tygrys / tiger) v1
 - whale (wieloryb / whale) v4

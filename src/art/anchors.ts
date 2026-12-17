@@ -100,6 +100,17 @@ export const ANCHORS: Record<string, RigAnchors> = {
   whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
   // the great spotted woodpecker clings to its trunk (the trunk is part of the drawing): it says hello with a sway of
   // the whole body, not by lifting its wing off the bark; the eye closes in sleep since the rig reads its clipped head
+  // the blanket tucks the giraffe's body only (body ellipse 52/70, 26 × 12.5, and the tops of the legs), under the
+  // neck, and stops before the calf standing at its side (2026-12-17 review: the default box covered both)
+  giraffe: { body: { x: 53, y: 76, w: 54, h: 24 } },
+  // the marmot (swistak v1, 2026-12-17): round sitting body (43/69, r 17), paws held in front, tail on the right
+  swistak: {
+    nose: [43, 41.5],
+    pivots: { armL: [32, 55], armR: [54, 55], tail: [67, 79] },
+    wave: { part: 'armR', lift: 60 },
+    body: { x: 45, y: 75, w: 50, h: 24 },
+    lap: { x: 43, y: 78, size: 34 },
+  },
   'dzieciol-duzy': { nose: [67, 29], wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
