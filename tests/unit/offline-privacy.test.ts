@@ -33,6 +33,8 @@ function sources(dir = 'src'): string[] {
   return out;
 }
 const SRC = sources();
+/** the grown-ups area's links to pastelki.club (gate + notice), the only allowed exit from the app */
+const SITE_LINKS = path.join('src', 'components', 'site-links.tsx');
 /** the code without comments (`// …` lines, block comments) and without the SVG/XML namespace strings */
 const code = (p: string) =>
   read(p)
@@ -57,8 +59,18 @@ describe('no network in app code (E2E-OFF-02)', () => {
     ['Linking.openURL (leaving the app)', /openURL\s*\(/],
     ['a remote image/sound source', /uri\s*:\s*['"`]https?:/],
   ])('no %s', (_name, re) => {
-    const hits = SRC.filter((p) => re.test(code(p)));
+    // the one way out of the app (Bob 2026-12-17): the grown-ups area's links to our own pages on pastelki.club,
+    // behind the parental gate and a "we're opening the browser" notice; checked on its own below
+    const hits = SRC.filter((p) => p !== SITE_LINKS && re.test(code(p)));
     expect(hits).toEqual([]);
+  });
+  it('the only links out are https://pastelki.club pages, opened after the notice', () => {
+    const src = code(SITE_LINKS);
+    const urls = src.match(/https?:\/\/[^'"`\s)]+/g) ?? [];
+    expect(urls.length).toBeGreaterThan(0);
+    for (const u of urls) expect(u).toMatch(/^https:\/\/pastelki\.club(\/|$)/);
+    expect(src).toMatch(/leave(Ios|Android|Title)/);
+    expect(src).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon/);
   });
   it('no network or web-view packages in the dependencies', () => {
     const banned = /^(axios|ky|got|superagent|socket\.io|expo-web-browser|react-native-webview|expo-updates|expo-network|@react-native-community\/netinfo|expo-auth-session)/;
