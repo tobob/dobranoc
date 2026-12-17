@@ -13,7 +13,7 @@ import { useFrameCallback, useSharedValue, type SharedValue } from 'react-native
 import { useAppInsets } from '@/components/insets';
 import { CREAM, FONT, INK, RADIUS } from '@/constants/ui';
 import { mix, rgba } from '@/feel/color';
-import { useLang, useT } from '@/i18n';
+import { translate, useLang, useT } from '@/i18n';
 
 import { Picture } from './art/Picture';
 import { animalsIn } from './content';
@@ -80,7 +80,9 @@ function Land({ region, width, clock, met }: { region: Region; width: number; cl
       <Canvas style={StyleSheet.absoluteFill}>
         <ValleyLandArt region={region} width={width} clock={clock} met={met} />
       </Canvas>
-      <Text style={styles.land}>{tx(info.name, lang)}</Text>
+      <Text style={styles.land} accessibilityRole="header">
+        {tx(info.name, lang)}
+      </Text>
       {animals.map((a: CatalogEntry, i) => {
         const p = pos(i);
         return (
@@ -88,7 +90,8 @@ function Land({ region, width, clock, met }: { region: Region; width: number; cl
             key={a.id}
             testID={`valley-${a.id}`}
             accessibilityRole="button"
-            accessibilityLabel={tx(a.name, lang)}
+            accessibilityLabel={translate(lang, met[a.id] ? 'a11y.valleyAsleep' : 'a11y.valleyNew', { name: tx(a.name, lang) })}
+            accessibilityHint={translate(lang, 'a11y.valleyHint')}
             onPress={() => {
               tapHaptic();
               router.dismissTo({ pathname: '/', params: { animal: a.id } });
@@ -125,7 +128,9 @@ export function ValleyScreen() {
         <Pressable onPress={() => router.back()} testID="valley-back" accessibilityRole="button" accessibilityLabel={t('grownups.back')} hitSlop={10} style={styles.back}>
           <Text style={styles.backText}>‹</Text>
         </Pressable>
-        <Text style={styles.title}>{t('valley.title')}</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          {t('valley.title')}
+        </Text>
         {/* keeps the title centred; no background, or it reads as an empty button */}
         <View style={styles.spacer} />
       </View>

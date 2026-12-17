@@ -96,3 +96,46 @@ describe('Reduce Motion is honoured (E2E-A11Y-01, code)', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('names for screen readers (Google Play test feedback, 2026-12-17: uiautomator saw no app content)', () => {
+  const LOCALE_FILES = ['pl', 'en', 'de', 'es', 'fr', 'it', 'pt', 'nl'];
+  it('the new labels exist in every UI language', () => {
+    const keys = ['a11y.hidden', 'a11y.prop.blanket', 'a11y.prop.star', 'a11y.prop.firefly', 'a11y.prop.window', 'a11y.prop.lantern', 'a11y.valleyAsleep', 'a11y.valleyNew', 'a11y.valleyHint', 'a11y.animal'];
+    for (const l of LOCALE_FILES) {
+      const src = read(`src/i18n/locales/${l}.ts`);
+      for (const k of keys) expect([l, k, new RegExp(`['"]${k.replace(/\./g, '\\.')}['"]: ['"][^'"]{2,}`).test(src)]).toEqual([l, k, true]);
+    }
+  });
+  it('every picture in the stories has a name in every story language', () => {
+    const pictures = JSON.parse(read('src/story/generated/pictures.json')) as string[];
+    const names = JSON.parse(read('content/picture-names.json')) as Record<string, Record<string, string>>;
+    const missing = pictures.filter((s) => ['de', 'es', 'fr', 'it', 'pt', 'nl'].some((l) => !names[s]?.[l]?.trim()));
+    expect(missing).toEqual([]);
+  });
+  it('story cards are named by their picture, and a hiding animal stays a riddle', () => {
+    const card = read('src/story/stage/Card.tsx');
+    expect(card).toMatch(/accessibilityLabel=\{a11y\}/);
+    expect(card).toMatch(/picName\(pic, p\.lang\)/);
+    expect(card).toMatch(/'a11y\.hidden'/);
+    expect(read('src/story/stage/StoryPlayer.tsx')).toMatch(/testID="stage-animal"[\s\S]{0,200}accessibilityLabel=/);
+    expect(read('src/story/stage/Bubble.tsx')).toMatch(/accessibilityLiveRegion="polite"/);
+  });
+});
+
+describe('far away: every animal in its own habitat (Google Play test feedback, 2026-12-17)', () => {
+  const HABITATS = ['savanna', 'eucalyptus', 'bamboo', 'rainforest', 'lagoon', 'prehistoric'];
+  const dir = 'content/scenarios/faraway';
+  const files = (fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }) as { name: string }[]).map((e) => e.name).filter((n) => n.endsWith('.json'));
+  it.each(files)('%s names a known habitat', (f) => {
+    const sc = JSON.parse(read(`${dir}/${f}`)) as { habitat?: string };
+    expect(HABITATS).toContain(sc.habitat);
+  });
+  it('the koala is not on the savanna, the lion is', () => {
+    expect((JSON.parse(read(`${dir}/koala.json`)) as { habitat: string }).habitat).toBe('eucalyptus');
+    expect((JSON.parse(read(`${dir}/lion.json`)) as { habitat: string }).habitat).toBe('savanna');
+  });
+  it('the app and the generator know the same habitats', () => {
+    expect(read('src/feel/Scenery.tsx')).toContain(`HABITATS = [${HABITATS.map((h) => `'${h}'`).join(', ')}]`);
+    expect(read('tools/scenarios/lib.mjs')).toContain(`HABITATS = [${HABITATS.map((h) => `'${h}'`).join(', ')}]`);
+  });
+});

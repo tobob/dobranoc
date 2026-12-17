@@ -1,0 +1,1739 @@
+{
+ "_note": "Names of the library pictures used in the stories, for screen readers (accessibility labels of the cards). pl and en come from docs/scenarios/LIBRARY.md; de es fr it pt nl here are MACHINE TRANSLATION (2026-12-17), not yet reviewed by native speakers.",
+ "acorn": {
+  "de": "Eichel",
+  "es": "bellota",
+  "fr": "gland",
+  "it": "ghianda",
+  "pt": "bolota",
+  "nl": "eikel"
+ },
+ "apple": {
+  "de": "Apfel",
+  "es": "manzana",
+  "fr": "pomme",
+  "it": "mela",
+  "pt": "maçã",
+  "nl": "appel"
+ },
+ "ball": {
+  "de": "Ball",
+  "es": "pelota",
+  "fr": "ballon",
+  "it": "palla",
+  "pt": "bola",
+  "nl": "bal"
+ },
+ "banana": {
+  "de": "Banane",
+  "es": "plátano",
+  "fr": "banane",
+  "it": "banana",
+  "pt": "banana",
+  "nl": "banaan"
+ },
+ "banki-mydlane": {
+  "de": "Seifenblasen",
+  "es": "pompas de jabón",
+  "fr": "bulles de savon",
+  "it": "bolle di sapone",
+  "pt": "bolhas de sabão",
+  "nl": "zeepbellen"
+ },
+ "barn": {
+  "de": "Scheune",
+  "es": "granero",
+  "fr": "grange",
+  "it": "fienile",
+  "pt": "celeiro",
+  "nl": "schuur"
+ },
+ "bazant": {
+  "de": "Fasan",
+  "es": "faisán",
+  "fr": "faisan",
+  "it": "fagiano",
+  "pt": "faisão",
+  "nl": "fazant"
+ },
+ "bear": {
+  "de": "Bär",
+  "es": "oso",
+  "fr": "ours",
+  "it": "orso",
+  "pt": "urso",
+  "nl": "beer"
+ },
+ "bed": {
+  "de": "Bett",
+  "es": "cama",
+  "fr": "lit",
+  "it": "letto",
+  "pt": "cama",
+  "nl": "bed"
+ },
+ "bee": {
+  "de": "Biene",
+  "es": "abeja",
+  "fr": "abeille",
+  "it": "ape",
+  "pt": "abelha",
+  "nl": "bij"
+ },
+ "beehive": {
+  "de": "Bienenstock",
+  "es": "colmena",
+  "fr": "ruche",
+  "it": "alveare",
+  "pt": "colmeia",
+  "nl": "bijenkorf"
+ },
+ "biedronka-na-lisciu": {
+  "de": "Marienkäfer auf einem Blatt",
+  "es": "mariquita en una hoja",
+  "fr": "coccinelle sur une feuille",
+  "it": "coccinella su una foglia",
+  "pt": "joaninha numa folha",
+  "nl": "lieveheersbeestje op een blad"
+ },
+ "bielinek": {
+  "de": "Kohlweißling",
+  "es": "mariposa blanca",
+  "fr": "piéride du chou",
+  "it": "cavolaia",
+  "pt": "borboleta-branca",
+  "nl": "koolwitje"
+ },
+ "bird": {
+  "de": "Vogel",
+  "es": "pájaro",
+  "fr": "oiseau",
+  "it": "uccellino",
+  "pt": "passarinho",
+  "nl": "vogeltje"
+ },
+ "blueberries": {
+  "de": "Heidelbeeren",
+  "es": "arándanos",
+  "fr": "myrtilles",
+  "it": "mirtilli",
+  "pt": "mirtilos",
+  "nl": "bosbessen"
+ },
+ "bone": {
+  "de": "Knochen",
+  "es": "hueso",
+  "fr": "os",
+  "it": "osso",
+  "pt": "osso",
+  "nl": "bot"
+ },
+ "bucket": {
+  "de": "Eimer",
+  "es": "cubo",
+  "fr": "seau",
+  "it": "secchio",
+  "pt": "balde",
+  "nl": "emmer"
+ },
+ "butterfly": {
+  "de": "Schmetterling",
+  "es": "mariposa",
+  "fr": "papillon",
+  "it": "farfalla",
+  "pt": "borboleta",
+  "nl": "vlinder"
+ },
+ "cake": {
+  "de": "Kuchen",
+  "es": "pastel",
+  "fr": "gâteau",
+  "it": "torta",
+  "pt": "bolo",
+  "nl": "taart"
+ },
+ "carrot": {
+  "de": "Karotte",
+  "es": "zanahoria",
+  "fr": "carotte",
+  "it": "carota",
+  "pt": "cenoura",
+  "nl": "wortel"
+ },
+ "cat": {
+  "de": "Katze",
+  "es": "gato",
+  "fr": "chat",
+  "it": "gatto",
+  "pt": "gato",
+  "nl": "kat"
+ },
+ "cheese": {
+  "de": "Käse",
+  "es": "queso",
+  "fr": "fromage",
+  "it": "formaggio",
+  "pt": "queijo",
+  "nl": "kaas"
+ },
+ "chick": {
+  "de": "Küken",
+  "es": "pollito",
+  "fr": "poussin",
+  "it": "pulcino",
+  "pt": "pintinho",
+  "nl": "kuikentje"
+ },
+ "choinka": {
+  "de": "Weihnachtsbaum",
+  "es": "árbol de Navidad",
+  "fr": "sapin de Noël",
+  "it": "albero di Natale",
+  "pt": "árvore de Natal",
+  "nl": "kerstboom"
+ },
+ "ciastko": {
+  "de": "Keks",
+  "es": "galleta",
+  "fr": "biscuit",
+  "it": "biscotto",
+  "pt": "bolacha",
+  "nl": "koekje"
+ },
+ "cielatko": {
+  "de": "Kälbchen",
+  "es": "ternero",
+  "fr": "veau",
+  "it": "vitellino",
+  "pt": "bezerro",
+  "nl": "kalfje"
+ },
+ "ciepla-czapka-dla-misia": {
+  "de": "Wintermütze für den Teddy",
+  "es": "gorro de invierno para el osito",
+  "fr": "bonnet d’hiver pour le nounours",
+  "it": "cappello invernale per l’orsetto",
+  "pt": "gorro de inverno para o ursinho",
+  "nl": "wintermuts voor de teddybeer"
+ },
+ "cieply-szalik-w-paski": {
+  "de": "gestreifter Schal",
+  "es": "bufanda de rayas",
+  "fr": "écharpe à rayures",
+  "it": "sciarpa a righe",
+  "pt": "cachecol às riscas",
+  "nl": "gestreepte sjaal"
+ },
+ "cloud": {
+  "de": "Wolke",
+  "es": "nube",
+  "fr": "nuage",
+  "it": "nuvola",
+  "pt": "nuvem",
+  "nl": "wolk"
+ },
+ "cytrynek": {
+  "de": "Zitronenfalter",
+  "es": "mariposa limonera",
+  "fr": "citron",
+  "it": "cedronella",
+  "pt": "borboleta-limão",
+  "nl": "citroenvlinder"
+ },
+ "czapka-z-pomponem": {
+  "de": "Bommelmütze",
+  "es": "gorro con pompón",
+  "fr": "bonnet à pompon",
+  "it": "berretto con pompon",
+  "pt": "gorro com pompom",
+  "nl": "muts met pompon"
+ },
+ "delfin": {
+  "de": "Delfin",
+  "es": "delfín",
+  "fr": "dauphin",
+  "it": "delfino",
+  "pt": "golfinho",
+  "nl": "dolfijn"
+ },
+ "delfinek-skaczacy": {
+  "de": "springender Delfin",
+  "es": "delfín saltando",
+  "fr": "dauphin qui saute",
+  "it": "delfino che salta",
+  "pt": "golfinho a saltar",
+  "nl": "springende dolfijn"
+ },
+ "dinozaur-z-dluga-szyja": {
+  "de": "Langhalsdinosaurier",
+  "es": "dinosaurio de cuello largo",
+  "fr": "dinosaure au long cou",
+  "it": "dinosauro dal collo lungo",
+  "pt": "dinossauro de pescoço comprido",
+  "nl": "dinosaurus met lange nek"
+ },
+ "dinozaurek-w-skorupce": {
+  "de": "schlüpfender Dino",
+  "es": "dinosaurio saliendo del huevo",
+  "fr": "bébé dinosaure qui éclot",
+  "it": "dinosauro che nasce dall’uovo",
+  "pt": "dinossauro a sair do ovo",
+  "nl": "dinosaurusje uit het ei"
+ },
+ "dog": {
+  "de": "Hund",
+  "es": "perro",
+  "fr": "chien",
+  "it": "cane",
+  "pt": "cão",
+  "nl": "hond"
+ },
+ "doghouse": {
+  "de": "Hundehütte",
+  "es": "caseta del perro",
+  "fr": "niche",
+  "it": "cuccia",
+  "pt": "casota",
+  "nl": "hondenhok"
+ },
+ "duck": {
+  "de": "Ente",
+  "es": "pato",
+  "fr": "canard",
+  "it": "anatra",
+  "pt": "pato",
+  "nl": "eend"
+ },
+ "duckling": {
+  "de": "Entenküken",
+  "es": "patito",
+  "fr": "caneton",
+  "it": "anatroccolo",
+  "pt": "patinho",
+  "nl": "eendje"
+ },
+ "dzieciol-duzy": {
+  "de": "Buntspecht",
+  "es": "pájaro carpintero",
+  "fr": "pic épeiche",
+  "it": "picchio rosso",
+  "pt": "pica-pau",
+  "nl": "grote bonte specht"
+ },
+ "dzik": {
+  "de": "Wildschwein",
+  "es": "jabalí",
+  "fr": "sanglier",
+  "it": "cinghiale",
+  "pt": "javali",
+  "nl": "wild zwijn"
+ },
+ "dzwonek": {
+  "de": "Glocke",
+  "es": "campana",
+  "fr": "clochette",
+  "it": "campanella",
+  "pt": "sino",
+  "nl": "belletje"
+ },
+ "egg": {
+  "de": "Ei",
+  "es": "huevo",
+  "fr": "œuf",
+  "it": "uovo",
+  "pt": "ovo",
+  "nl": "ei"
+ },
+ "fala": {
+  "de": "Welle",
+  "es": "ola",
+  "fr": "vague",
+  "it": "onda",
+  "pt": "onda",
+  "nl": "golf"
+ },
+ "fish": {
+  "de": "Fisch",
+  "es": "pez",
+  "fr": "poisson",
+  "it": "pesce",
+  "pt": "peixe",
+  "nl": "vis"
+ },
+ "flamingo": {
+  "de": "Flamingo",
+  "es": "flamenco",
+  "fr": "flamant rose",
+  "it": "fenicottero",
+  "pt": "flamingo",
+  "nl": "flamingo"
+ },
+ "flower": {
+  "de": "Blume",
+  "es": "flor",
+  "fr": "fleur",
+  "it": "fiore",
+  "pt": "flor",
+  "nl": "bloem"
+ },
+ "foka": {
+  "de": "Robbe",
+  "es": "foca",
+  "fr": "phoque",
+  "it": "foca",
+  "pt": "foca",
+  "nl": "zeehond"
+ },
+ "foka-maluch": {
+  "de": "Robbenbaby",
+  "es": "foca bebé",
+  "fr": "bébé phoque",
+  "it": "cucciolo di foca",
+  "pt": "foca bebé",
+  "nl": "zeehondje"
+ },
+ "fox": {
+  "de": "Fuchs",
+  "es": "zorro",
+  "fr": "renard",
+  "it": "volpe",
+  "pt": "raposa",
+  "nl": "vos"
+ },
+ "frog": {
+  "de": "Frosch",
+  "es": "rana",
+  "fr": "grenouille",
+  "it": "rana",
+  "pt": "sapo",
+  "nl": "kikker"
+ },
+ "gajno-wiewiorki": {
+  "de": "Eichhörnchennest",
+  "es": "nido de ardilla",
+  "fr": "nid d’écureuil",
+  "it": "nido di scoiattolo",
+  "pt": "ninho de esquilo",
+  "nl": "eekhoornnest"
+ },
+ "galazka-jarzebiny": {
+  "de": "Vogelbeerzweig",
+  "es": "ramita de serbal",
+  "fr": "branche de sorbier",
+  "it": "rametto di sorbo",
+  "pt": "raminho de sorveira",
+  "nl": "lijsterbestak"
+ },
+ "gasienica": {
+  "de": "Raupe",
+  "es": "oruga",
+  "fr": "chenille",
+  "it": "bruco",
+  "pt": "lagarta",
+  "nl": "rups"
+ },
+ "gil": {
+  "de": "Gimpel",
+  "es": "camachuelo",
+  "fr": "bouvreuil",
+  "it": "ciuffolotto",
+  "pt": "dom-fafe",
+  "nl": "goudvink"
+ },
+ "gil-samica": {
+  "de": "Gimpelweibchen",
+  "es": "camachuelo hembra",
+  "fr": "bouvreuil femelle",
+  "it": "ciuffolotto femmina",
+  "pt": "dom-fafe fêmea",
+  "nl": "goudvinkvrouwtje"
+ },
+ "giraffe": {
+  "de": "Giraffe",
+  "es": "jirafa",
+  "fr": "girafe",
+  "it": "giraffa",
+  "pt": "girafa",
+  "nl": "giraf"
+ },
+ "hat": {
+  "de": "Hut",
+  "es": "sombrero",
+  "fr": "chapeau",
+  "it": "cappello",
+  "pt": "chapéu",
+  "nl": "hoed"
+ },
+ "hay": {
+  "de": "Heu",
+  "es": "heno",
+  "fr": "foin",
+  "it": "fieno",
+  "pt": "feno",
+  "nl": "hooi"
+ },
+ "hedgehog": {
+  "de": "Igel",
+  "es": "erizo",
+  "fr": "hérisson",
+  "it": "riccio",
+  "pt": "ouriço",
+  "nl": "egel"
+ },
+ "hen": {
+  "de": "Henne",
+  "es": "gallina",
+  "fr": "poule",
+  "it": "gallina",
+  "pt": "galinha",
+  "nl": "kip"
+ },
+ "honey": {
+  "de": "Honig",
+  "es": "miel",
+  "fr": "miel",
+  "it": "miele",
+  "pt": "mel",
+  "nl": "honing"
+ },
+ "horse": {
+  "de": "Pferd",
+  "es": "caballo",
+  "fr": "cheval",
+  "it": "cavallo",
+  "pt": "cavalo",
+  "nl": "paard"
+ },
+ "hutch": {
+  "de": "Kaninchenstall",
+  "es": "conejera",
+  "fr": "clapier",
+  "it": "conigliera",
+  "pt": "coelheira",
+  "nl": "konijnenhok"
+ },
+ "iceberg": {
+  "de": "Eisberg",
+  "es": "iceberg",
+  "fr": "iceberg",
+  "it": "iceberg",
+  "pt": "icebergue",
+  "nl": "ijsberg"
+ },
+ "jablon-jesien": {
+  "de": "Apfelbaum im Herbst",
+  "es": "manzano en otoño",
+  "fr": "pommier en automne",
+  "it": "melo in autunno",
+  "pt": "macieira no outono",
+  "nl": "appelboom in de herfst"
+ },
+ "jablon-wiosna": {
+  "de": "Apfelbaum im Frühling",
+  "es": "manzano en primavera",
+  "fr": "pommier au printemps",
+  "it": "melo in primavera",
+  "pt": "macieira na primavera",
+  "nl": "appelboom in de lente"
+ },
+ "jablon-zima": {
+  "de": "Apfelbaum im Winter",
+  "es": "manzano en invierno",
+  "fr": "pommier en hiver",
+  "it": "melo in inverno",
+  "pt": "macieira no inverno",
+  "nl": "appelboom in de winter"
+ },
+ "jajko-dinozaura": {
+  "de": "Dinosaurierei",
+  "es": "huevo de dinosaurio",
+  "fr": "œuf de dinosaure",
+  "it": "uovo di dinosauro",
+  "pt": "ovo de dinossauro",
+  "nl": "dinosaurusei"
+ },
+ "jezyk": {
+  "de": "Igelbaby",
+  "es": "erizo bebé",
+  "fr": "bébé hérisson",
+  "it": "riccetto",
+  "pt": "ouriço bebé",
+  "nl": "egeltje"
+ },
+ "kalamarnica": {
+  "de": "Tintenfisch",
+  "es": "calamar",
+  "fr": "calmar",
+  "it": "calamaro",
+  "pt": "lula",
+  "nl": "pijlinktvis"
+ },
+ "kaloryfer": {
+  "de": "Heizkörper",
+  "es": "radiador",
+  "fr": "radiateur",
+  "it": "termosifone",
+  "pt": "aquecedor",
+  "nl": "radiator"
+ },
+ "kamien": {
+  "de": "Stein",
+  "es": "piedra",
+  "fr": "pierre",
+  "it": "sasso",
+  "pt": "pedra",
+  "nl": "steen"
+ },
+ "kangur": {
+  "de": "Känguru",
+  "es": "canguro",
+  "fr": "kangourou",
+  "it": "canguro",
+  "pt": "canguru",
+  "nl": "kangoeroe"
+ },
+ "kangurek-w-woreczku": {
+  "de": "Kängurubaby im Beutel",
+  "es": "canguro bebé en la bolsa",
+  "fr": "bébé kangourou dans la poche",
+  "it": "cucciolo di canguro nel marsupio",
+  "pt": "canguru bebé na bolsa",
+  "nl": "kangoeroejong in de buidel"
+ },
+ "kangurek-z-mama": {
+  "de": "Känguru mit Mama",
+  "es": "canguro con su mamá",
+  "fr": "kangourou avec sa maman",
+  "it": "canguro con la mamma",
+  "pt": "canguru com a mãe",
+  "nl": "kangoeroe met mama"
+ },
+ "kapelusz-slomkowy": {
+  "de": "Strohhut",
+  "es": "sombrero de paja",
+  "fr": "chapeau de paille",
+  "it": "cappello di paglia",
+  "pt": "chapéu de palha",
+  "nl": "strohoed"
+ },
+ "karmnik": {
+  "de": "Vogelhäuschen",
+  "es": "comedero de pájaros",
+  "fr": "mangeoire",
+  "it": "mangiatoia",
+  "pt": "comedouro de pássaros",
+  "nl": "vogelvoederhuisje"
+ },
+ "kennel-bowl": {
+  "de": "Futternapf",
+  "es": "cuenco",
+  "fr": "gamelle",
+  "it": "ciotola",
+  "pt": "tigela",
+  "nl": "etensbak"
+ },
+ "kepka-trawy": {
+  "de": "Grasbüschel",
+  "es": "mata de hierba",
+  "fr": "touffe d’herbe",
+  "it": "ciuffo d’erba",
+  "pt": "tufo de erva",
+  "nl": "graspolletje"
+ },
+ "kepka-trawy-ze-szronem": {
+  "de": "Gras mit Raureif",
+  "es": "hierba escarchada",
+  "fr": "herbe givrée",
+  "it": "erba brinata",
+  "pt": "erva com geada",
+  "nl": "berijpt gras"
+ },
+ "klebek-welny": {
+  "de": "Wollknäuel",
+  "es": "ovillo de lana",
+  "fr": "pelote de laine",
+  "it": "gomitolo di lana",
+  "pt": "novelo de lã",
+  "nl": "bolletje wol"
+ },
+ "koala": {
+  "de": "Koala",
+  "es": "koala",
+  "fr": "koala",
+  "it": "koala",
+  "pt": "coala",
+  "nl": "koala"
+ },
+ "koala-maluch": {
+  "de": "Koalababy",
+  "es": "koala bebé",
+  "fr": "bébé koala",
+  "it": "cucciolo di koala",
+  "pt": "coala bebé",
+  "nl": "koalaatje"
+ },
+ "koc-piknikowy": {
+  "de": "Picknickdecke",
+  "es": "manta de picnic",
+  "fr": "couverture de pique-nique",
+  "it": "coperta da picnic",
+  "pt": "toalha de piquenique",
+  "nl": "picknickkleed"
+ },
+ "kogut": {
+  "de": "Hahn",
+  "es": "gallo",
+  "fr": "coq",
+  "it": "gallo",
+  "pt": "galo",
+  "nl": "haan"
+ },
+ "kominek": {
+  "de": "Kamin",
+  "es": "chimenea",
+  "fr": "cheminée",
+  "it": "camino",
+  "pt": "lareira",
+  "nl": "open haard"
+ },
+ "konik-morski": {
+  "de": "Seepferdchen",
+  "es": "caballito de mar",
+  "fr": "hippocampe",
+  "it": "cavalluccio marino",
+  "pt": "cavalo-marinho",
+  "nl": "zeepaardje"
+ },
+ "konik-polny": {
+  "de": "Grashüpfer",
+  "es": "saltamontes",
+  "fr": "sauterelle",
+  "it": "cavalletta",
+  "pt": "gafanhoto",
+  "nl": "sprinkhaan"
+ },
+ "kos": {
+  "de": "Amsel",
+  "es": "mirlo",
+  "fr": "merle",
+  "it": "merlo",
+  "pt": "melro",
+  "nl": "merel"
+ },
+ "koszyk": {
+  "de": "Korb",
+  "es": "cesta",
+  "fr": "panier",
+  "it": "cestino",
+  "pt": "cesto",
+  "nl": "mandje"
+ },
+ "kot-drzemie": {
+  "de": "schlafende Katze",
+  "es": "gato dormitando",
+  "fr": "chat qui fait la sieste",
+  "it": "gatto che sonnecchia",
+  "pt": "gato a dormitar",
+  "nl": "dutjende kat"
+ },
+ "kotwica": {
+  "de": "Anker",
+  "es": "ancla",
+  "fr": "ancre",
+  "it": "ancora",
+  "pt": "âncora",
+  "nl": "anker"
+ },
+ "kozlatko": {
+  "de": "Zicklein",
+  "es": "cabrito",
+  "fr": "chevreau",
+  "it": "capretto",
+  "pt": "cabrito",
+  "nl": "geitje"
+ },
+ "krab": {
+  "de": "Krabbe",
+  "es": "cangrejo",
+  "fr": "crabe",
+  "it": "granchio",
+  "pt": "caranguejo",
+  "nl": "krab"
+ },
+ "krewetka": {
+  "de": "Garnele",
+  "es": "gamba",
+  "fr": "crevette",
+  "it": "gamberetto",
+  "pt": "camarão",
+  "nl": "garnaal"
+ },
+ "kroliczek": {
+  "de": "Häschen",
+  "es": "conejito",
+  "fr": "lapereau",
+  "it": "coniglietto",
+  "pt": "coelhinho",
+  "nl": "konijntje"
+ },
+ "kropla-miodu-na-lyzeczce": {
+  "de": "Honiglöffel",
+  "es": "cuchara de miel",
+  "fr": "cuillère à miel",
+  "it": "cucchiaino di miele",
+  "pt": "colher de mel",
+  "nl": "honinglepel"
+ },
+ "krowa": {
+  "de": "Kuh",
+  "es": "vaca",
+  "fr": "vache",
+  "it": "mucca",
+  "pt": "vaca",
+  "nl": "koe"
+ },
+ "krzak-z-czerwonymi-owocami": {
+  "de": "Busch mit roten Beeren",
+  "es": "arbusto con bayas rojas",
+  "fr": "buisson aux baies rouges",
+  "it": "cespuglio con bacche rosse",
+  "pt": "arbusto com bagas vermelhas",
+  "nl": "struik met rode bessen"
+ },
+ "kubek-kakao": {
+  "de": "Becher Kakao",
+  "es": "taza de cacao",
+  "fr": "tasse de chocolat chaud",
+  "it": "tazza di cioccolata",
+  "pt": "caneca de chocolate quente",
+  "nl": "beker warme chocolademelk"
+ },
+ "kurczatko-w-skorupce": {
+  "de": "schlüpfendes Küken",
+  "es": "pollito saliendo del huevo",
+  "fr": "poussin qui éclot",
+  "it": "pulcino che nasce dall’uovo",
+  "pt": "pintinho a sair do ovo",
+  "nl": "kuikentje uit het ei"
+ },
+ "ladybug": {
+  "de": "Marienkäfer",
+  "es": "mariquita",
+  "fr": "coccinelle",
+  "it": "coccinella",
+  "pt": "joaninha",
+  "nl": "lieveheersbeestje"
+ },
+ "lamb": {
+  "de": "Lamm",
+  "es": "cordero",
+  "fr": "agneau",
+  "it": "agnellino",
+  "pt": "cordeirinho",
+  "nl": "lammetje"
+ },
+ "lamp": {
+  "de": "Lampe",
+  "es": "lámpara",
+  "fr": "lampe",
+  "it": "lampada",
+  "pt": "candeeiro",
+  "nl": "lamp"
+ },
+ "leaf": {
+  "de": "Blatt",
+  "es": "hoja",
+  "fr": "feuille",
+  "it": "foglia",
+  "pt": "folha",
+  "nl": "blad"
+ },
+ "leniwiec": {
+  "de": "Faultier",
+  "es": "perezoso",
+  "fr": "paresseux",
+  "it": "bradipo",
+  "pt": "preguiça",
+  "nl": "luiaard"
+ },
+ "lew": {
+  "de": "Löwe",
+  "es": "león",
+  "fr": "lion",
+  "it": "leone",
+  "pt": "leão",
+  "nl": "leeuw"
+ },
+ "lis-polarny-latem": {
+  "de": "Polarfuchs im Sommer",
+  "es": "zorro ártico en verano",
+  "fr": "renard polaire en été",
+  "it": "volpe artica d’estate",
+  "pt": "raposa-do-ártico no verão",
+  "nl": "poolvos in de zomer"
+ },
+ "lis-polarny-zima": {
+  "de": "Polarfuchs im Winter",
+  "es": "zorro ártico en invierno",
+  "fr": "renard polaire en hiver",
+  "it": "volpe artica d’inverno",
+  "pt": "raposa-do-ártico no inverno",
+  "nl": "poolvos in de winter"
+ },
+ "lisc-jesienny": {
+  "de": "Herbstblatt",
+  "es": "hoja de otoño",
+  "fr": "feuille d’automne",
+  "it": "foglia d’autunno",
+  "pt": "folha de outono",
+  "nl": "herfstblad"
+ },
+ "lody-w-rozku": {
+  "de": "Eistüte",
+  "es": "cucurucho de helado",
+  "fr": "cornet de glace",
+  "it": "cono gelato",
+  "pt": "cone de gelado",
+  "nl": "ijshoorntje"
+ },
+ "malpka": {
+  "de": "Äffchen",
+  "es": "monito",
+  "fr": "petit singe",
+  "it": "scimmietta",
+  "pt": "macaquinho",
+  "nl": "aapje"
+ },
+ "maluch-pandy": {
+  "de": "Pandababy",
+  "es": "panda bebé",
+  "fr": "bébé panda",
+  "it": "cucciolo di panda",
+  "pt": "panda bebé",
+  "nl": "pandaatje"
+ },
+ "maly-dinozaur-spiacy": {
+  "de": "schlafender kleiner Dino",
+  "es": "dinosaurio pequeño dormido",
+  "fr": "petit dinosaure endormi",
+  "it": "dinosauro piccolo che dorme",
+  "pt": "dinossauro pequeno a dormir",
+  "nl": "slapend dinosaurusje"
+ },
+ "maly-lew": {
+  "de": "Löwenjunges",
+  "es": "cachorro de león",
+  "fr": "lionceau",
+  "it": "cucciolo di leone",
+  "pt": "leãozinho",
+  "nl": "leeuwenwelp"
+ },
+ "maly-wieloryb": {
+  "de": "kleiner Wal",
+  "es": "ballena bebé",
+  "fr": "baleineau",
+  "it": "balenottero",
+  "pt": "baleia bebé",
+  "nl": "walvisje"
+ },
+ "meduza": {
+  "de": "Qualle",
+  "es": "medusa",
+  "fr": "méduse",
+  "it": "medusa",
+  "pt": "medusa",
+  "nl": "kwal"
+ },
+ "mewa": {
+  "de": "Möwe",
+  "es": "gaviota",
+  "fr": "mouette",
+  "it": "gabbiano",
+  "pt": "gaivota",
+  "nl": "meeuw"
+ },
+ "milk": {
+  "de": "Milch",
+  "es": "leche",
+  "fr": "lait",
+  "it": "latte",
+  "pt": "leite",
+  "nl": "melk"
+ },
+ "miseczka-z-ziarenkami": {
+  "de": "Schale mit Körnern",
+  "es": "cuenco de semillas",
+  "fr": "bol de graines",
+  "it": "ciotola di semi",
+  "pt": "tigela de sementes",
+  "nl": "bakje met zaadjes"
+ },
+ "mlode-lisiatko": {
+  "de": "Fuchsjunges",
+  "es": "cachorro de zorro",
+  "fr": "renardeau",
+  "it": "volpacchiotto",
+  "pt": "raposinha",
+  "nl": "vossenwelp"
+ },
+ "mlody-dab-z-zoledzia": {
+  "de": "junge Eiche",
+  "es": "roble joven",
+  "fr": "jeune chêne",
+  "it": "giovane quercia",
+  "pt": "carvalho jovem",
+  "nl": "jonge eik"
+ },
+ "mlody-slon": {
+  "de": "Elefantenbaby",
+  "es": "elefante bebé",
+  "fr": "éléphanteau",
+  "it": "elefantino",
+  "pt": "elefante bebé",
+  "nl": "olifantje"
+ },
+ "modraszek": {
+  "de": "Bläuling",
+  "es": "mariposa azul",
+  "fr": "azuré",
+  "it": "licena",
+  "pt": "borboleta-azul",
+  "nl": "icarusblauwtje"
+ },
+ "moon": {
+  "de": "Mond",
+  "es": "luna",
+  "fr": "lune",
+  "it": "luna",
+  "pt": "lua",
+  "nl": "maan"
+ },
+ "mors": {
+  "de": "Walross",
+  "es": "morsa",
+  "fr": "morse",
+  "it": "tricheco",
+  "pt": "morsa",
+  "nl": "walrus"
+ },
+ "mors-2": {
+  "de": "Walross",
+  "es": "morsa",
+  "fr": "morse",
+  "it": "tricheco",
+  "pt": "morsa",
+  "nl": "walrus"
+ },
+ "mors-maluch": {
+  "de": "Walrossbaby",
+  "es": "morsa bebé",
+  "fr": "bébé morse",
+  "it": "cucciolo di tricheco",
+  "pt": "morsa bebé",
+  "nl": "walrusje"
+ },
+ "motyl-na-kwiatku": {
+  "de": "Schmetterling auf einer Blume",
+  "es": "mariposa en una flor",
+  "fr": "papillon sur une fleur",
+  "it": "farfalla su un fiore",
+  "pt": "borboleta numa flor",
+  "nl": "vlinder op een bloem"
+ },
+ "motylek-w-kropki": {
+  "de": "gepunkteter Schmetterling",
+  "es": "mariposa de lunares",
+  "fr": "papillon à pois",
+  "it": "farfalla a pois",
+  "pt": "borboleta às bolinhas",
+  "nl": "stippenvlinder"
+ },
+ "mouse": {
+  "de": "Maus",
+  "es": "ratón",
+  "fr": "souris",
+  "it": "topolino",
+  "pt": "rato",
+  "nl": "muis"
+ },
+ "muszelka": {
+  "de": "Muschel",
+  "es": "concha",
+  "fr": "coquillage",
+  "it": "conchiglia",
+  "pt": "concha",
+  "nl": "schelp"
+ },
+ "nasionko": {
+  "de": "Samen",
+  "es": "semilla",
+  "fr": "graine",
+  "it": "semino",
+  "pt": "semente",
+  "nl": "zaadje"
+ },
+ "nest": {
+  "de": "Nest",
+  "es": "nido",
+  "fr": "nid",
+  "it": "nido",
+  "pt": "ninho",
+  "nl": "nest"
+ },
+ "octopus": {
+  "de": "Oktopus",
+  "es": "pulpo",
+  "fr": "pieuvre",
+  "it": "polpo",
+  "pt": "polvo",
+  "nl": "octopus"
+ },
+ "orzech-laskowy": {
+  "de": "Haselnuss",
+  "es": "avellana",
+  "fr": "noisette",
+  "it": "nocciola",
+  "pt": "avelã",
+  "nl": "hazelnoot"
+ },
+ "osa": {
+  "de": "Wespe",
+  "es": "avispa",
+  "fr": "guêpe",
+  "it": "vespa",
+  "pt": "vespa",
+  "nl": "wesp"
+ },
+ "osiolek": {
+  "de": "Eselchen",
+  "es": "burrito",
+  "fr": "petit âne",
+  "it": "asinello",
+  "pt": "burrinho",
+  "nl": "ezeltje"
+ },
+ "osmiornica-w-kapieli": {
+  "de": "Oktopus in der Badewanne",
+  "es": "pulpo en el baño",
+  "fr": "pieuvre dans le bain",
+  "it": "polpo nella vasca",
+  "pt": "polvo no banho",
+  "nl": "octopus in bad"
+ },
+ "osmiorniczka-w-kapeluszu": {
+  "de": "kleiner Oktopus mit Hut",
+  "es": "pulpito con sombrero",
+  "fr": "petite pieuvre au chapeau",
+  "it": "polpetto con il cappello",
+  "pt": "polvinho de chapéu",
+  "nl": "octopusje met hoed"
+ },
+ "osniezony-szczyt": {
+  "de": "verschneiter Berggipfel",
+  "es": "cumbre nevada",
+  "fr": "sommet enneigé",
+  "it": "cima innevata",
+  "pt": "pico nevado",
+  "nl": "besneeuwde bergtop"
+ },
+ "owl": {
+  "de": "Eule",
+  "es": "búho",
+  "fr": "hibou",
+  "it": "gufo",
+  "pt": "mocho",
+  "nl": "uil"
+ },
+ "panda": {
+  "de": "Panda",
+  "es": "panda",
+  "fr": "panda",
+  "it": "panda",
+  "pt": "panda",
+  "nl": "panda"
+ },
+ "papuga-ara": {
+  "de": "Ara",
+  "es": "guacamayo",
+  "fr": "ara",
+  "it": "ara",
+  "pt": "arara",
+  "nl": "ara"
+ },
+ "pardwa-latem": {
+  "de": "Schneehuhn im Sommer",
+  "es": "perdiz nival en verano",
+  "fr": "lagopède en été",
+  "it": "pernice bianca d’estate",
+  "pt": "lagópode no verão",
+  "nl": "sneeuwhoen in de zomer"
+ },
+ "pardwa-zima": {
+  "de": "Schneehuhn im Winter",
+  "es": "perdiz nival en invierno",
+  "fr": "lagopède en hiver",
+  "it": "pernice bianca d’inverno",
+  "pt": "lagópode no inverno",
+  "nl": "sneeuwhoen in de winter"
+ },
+ "parrot": {
+  "de": "Papagei",
+  "es": "loro",
+  "fr": "perroquet",
+  "it": "pappagallo",
+  "pt": "papagaio",
+  "nl": "papegaai"
+ },
+ "pig": {
+  "de": "Schwein",
+  "es": "cerdo",
+  "fr": "cochon",
+  "it": "maiale",
+  "pt": "porco",
+  "nl": "varken"
+ },
+ "pillow": {
+  "de": "Kissen",
+  "es": "almohada",
+  "fr": "oreiller",
+  "it": "cuscino",
+  "pt": "almofada",
+  "nl": "kussen"
+ },
+ "pingwin": {
+  "de": "Pinguin",
+  "es": "pingüino",
+  "fr": "manchot",
+  "it": "pinguino",
+  "pt": "pinguim",
+  "nl": "pinguïn"
+ },
+ "pingwinek-na-lodzie": {
+  "de": "Pinguin auf dem Eis",
+  "es": "pingüino en el hielo",
+  "fr": "manchot sur la glace",
+  "it": "pinguino sul ghiaccio",
+  "pt": "pinguim no gelo",
+  "nl": "pinguïn op het ijs"
+ },
+ "pingwinek-z-kokardka": {
+  "de": "Pinguin mit Fliege",
+  "es": "pingüino con pajarita",
+  "fr": "manchot au nœud papillon",
+  "it": "pinguino con il papillon",
+  "pt": "pinguim de laço",
+  "nl": "pinguïn met strikje"
+ },
+ "pizza": {
+  "de": "Pizza",
+  "es": "pizza",
+  "fr": "pizza",
+  "it": "pizza",
+  "pt": "piza",
+  "nl": "pizza"
+ },
+ "poczwarka-motyla": {
+  "de": "Schmetterlingspuppe",
+  "es": "crisálida",
+  "fr": "chrysalide",
+  "it": "crisalide",
+  "pt": "crisálida",
+  "nl": "pop van een vlinder"
+ },
+ "pond": {
+  "de": "Teich",
+  "es": "estanque",
+  "fr": "mare",
+  "it": "stagno",
+  "pt": "lago",
+  "nl": "vijver"
+ },
+ "prosiaczek": {
+  "de": "Ferkel",
+  "es": "cerdito",
+  "fr": "porcelet",
+  "it": "maialino",
+  "pt": "porquinho",
+  "nl": "biggetje"
+ },
+ "pszczolka-na-kwiatku": {
+  "de": "Biene auf einer Blume",
+  "es": "abeja en una flor",
+  "fr": "abeille sur une fleur",
+  "it": "ape su un fiore",
+  "pt": "abelha numa flor",
+  "nl": "bij op een bloem"
+ },
+ "puppy": {
+  "de": "Welpe",
+  "es": "cachorro",
+  "fr": "chiot",
+  "it": "cagnolino",
+  "pt": "cachorrinho",
+  "nl": "puppy"
+ },
+ "rabbit": {
+  "de": "Kaninchen",
+  "es": "conejo",
+  "fr": "lapin",
+  "it": "coniglio",
+  "pt": "coelho",
+  "nl": "konijn"
+ },
+ "rainbow": {
+  "de": "Regenbogen",
+  "es": "arcoíris",
+  "fr": "arc-en-ciel",
+  "it": "arcobaleno",
+  "pt": "arco-íris",
+  "nl": "regenboog"
+ },
+ "raindrop": {
+  "de": "Regentropfen",
+  "es": "gota de lluvia",
+  "fr": "goutte de pluie",
+  "it": "goccia di pioggia",
+  "pt": "gota de chuva",
+  "nl": "regendruppel"
+ },
+ "rak-pustelnik": {
+  "de": "Einsiedlerkrebs",
+  "es": "cangrejo ermitaño",
+  "fr": "bernard-l’ermite",
+  "it": "paguro",
+  "pt": "caranguejo-eremita",
+  "nl": "heremietkreeft"
+ },
+ "rekin-wielorybi": {
+  "de": "Walhai",
+  "es": "tiburón ballena",
+  "fr": "requin-baleine",
+  "it": "squalo balena",
+  "pt": "tubarão-baleia",
+  "nl": "walvishaai"
+ },
+ "renifer": {
+  "de": "Rentier",
+  "es": "reno",
+  "fr": "renne",
+  "it": "renna",
+  "pt": "rena",
+  "nl": "rendier"
+ },
+ "roza": {
+  "de": "Rose",
+  "es": "rosa",
+  "fr": "rose",
+  "it": "rosa",
+  "pt": "rosa",
+  "nl": "roos"
+ },
+ "rozgwiazda": {
+  "de": "Seestern",
+  "es": "estrella de mar",
+  "fr": "étoile de mer",
+  "it": "stella marina",
+  "pt": "estrela-do-mar",
+  "nl": "zeester"
+ },
+ "sandwich": {
+  "de": "Sandwich",
+  "es": "sándwich",
+  "fr": "sandwich",
+  "it": "panino",
+  "pt": "sanduíche",
+  "nl": "boterham"
+ },
+ "sanki": {
+  "de": "Schlitten",
+  "es": "trineo",
+  "fr": "luge",
+  "it": "slittino",
+  "pt": "trenó",
+  "nl": "slee"
+ },
+ "sarna": {
+  "de": "Reh",
+  "es": "corzo",
+  "fr": "chevreuil",
+  "it": "capriolo",
+  "pt": "corço",
+  "nl": "ree"
+ },
+ "scarf": {
+  "de": "Schal",
+  "es": "bufanda",
+  "fr": "écharpe",
+  "it": "sciarpa",
+  "pt": "cachecol",
+  "nl": "sjaal"
+ },
+ "sheep": {
+  "de": "Schaf",
+  "es": "oveja",
+  "fr": "mouton",
+  "it": "pecora",
+  "pt": "ovelha",
+  "nl": "schaap"
+ },
+ "shoe": {
+  "de": "Schuh",
+  "es": "zapato",
+  "fr": "chaussure",
+  "it": "scarpa",
+  "pt": "sapato",
+  "nl": "schoen"
+ },
+ "sikora-bogatka": {
+  "de": "Kohlmeise",
+  "es": "carbonero",
+  "fr": "mésange charbonnière",
+  "it": "cinciallegra",
+  "pt": "chapim-real",
+  "nl": "koolmees"
+ },
+ "slady-kota": {
+  "de": "Katzenspuren",
+  "es": "huellas de gato",
+  "fr": "traces de chat",
+  "it": "impronte di gatto",
+  "pt": "pegadas de gato",
+  "nl": "kattensporen"
+ },
+ "slady-lisa": {
+  "de": "Fuchsspuren",
+  "es": "huellas de zorro",
+  "fr": "traces de renard",
+  "it": "impronte di volpe",
+  "pt": "pegadas de raposa",
+  "nl": "vossensporen"
+ },
+ "slady-ptaszka": {
+  "de": "Vogelspuren",
+  "es": "huellas de pájaro",
+  "fr": "traces d’oiseau",
+  "it": "impronte di uccellino",
+  "pt": "pegadas de pássaro",
+  "nl": "vogelsporen"
+ },
+ "slady-sarny": {
+  "de": "Rehspuren",
+  "es": "huellas de corzo",
+  "fr": "traces de chevreuil",
+  "it": "impronte di capriolo",
+  "pt": "pegadas de corço",
+  "nl": "reeënsporen"
+ },
+ "slady-zajaca": {
+  "de": "Hasenspuren",
+  "es": "huellas de liebre",
+  "fr": "traces de lièvre",
+  "it": "impronte di lepre",
+  "pt": "pegadas de lebre",
+  "nl": "hazensporen"
+ },
+ "slon": {
+  "de": "Elefant",
+  "es": "elefante",
+  "fr": "éléphant",
+  "it": "elefante",
+  "pt": "elefante",
+  "nl": "olifant"
+ },
+ "slonecznik": {
+  "de": "Sonnenblume",
+  "es": "girasol",
+  "fr": "tournesol",
+  "it": "girasole",
+  "pt": "girassol",
+  "nl": "zonnebloem"
+ },
+ "slonina-dla-ptakow": {
+  "de": "Meisenknödel",
+  "es": "sebo para pájaros",
+  "fr": "boule de graisse pour oiseaux",
+  "it": "palla di grasso per uccelli",
+  "pt": "bola de sebo para pássaros",
+  "nl": "vetbol voor vogels"
+ },
+ "snail": {
+  "de": "Schnecke",
+  "es": "caracol",
+  "fr": "escargot",
+  "it": "lumaca",
+  "pt": "caracol",
+  "nl": "slak"
+ },
+ "snowflake": {
+  "de": "Schneeflocke",
+  "es": "copo de nieve",
+  "fr": "flocon de neige",
+  "it": "fiocco di neve",
+  "pt": "floco de neve",
+  "nl": "sneeuwvlok"
+ },
+ "snowman": {
+  "de": "Schneemann",
+  "es": "muñeco de nieve",
+  "fr": "bonhomme de neige",
+  "it": "pupazzo di neve",
+  "pt": "boneco de neve",
+  "nl": "sneeuwpop"
+ },
+ "sock": {
+  "de": "Socke",
+  "es": "calcetín",
+  "fr": "chaussette",
+  "it": "calzino",
+  "pt": "meia",
+  "nl": "sok"
+ },
+ "sople": {
+  "de": "Eiszapfen",
+  "es": "carámbanos",
+  "fr": "stalactites de glace",
+  "it": "ghiaccioli",
+  "pt": "pingentes de gelo",
+  "nl": "ijspegels"
+ },
+ "squirrel": {
+  "de": "Eichhörnchen",
+  "es": "ardilla",
+  "fr": "écureuil",
+  "it": "scoiattolo",
+  "pt": "esquilo",
+  "nl": "eekhoorn"
+ },
+ "star": {
+  "de": "Stern",
+  "es": "estrella",
+  "fr": "étoile",
+  "it": "stella",
+  "pt": "estrela",
+  "nl": "ster"
+ },
+ "stegozaur": {
+  "de": "Stegosaurus",
+  "es": "estegosaurio",
+  "fr": "stégosaure",
+  "it": "stegosauro",
+  "pt": "estegossauro",
+  "nl": "stegosaurus"
+ },
+ "stokrotka": {
+  "de": "Gänseblümchen",
+  "es": "margarita",
+  "fr": "pâquerette",
+  "it": "margherita",
+  "pt": "margarida",
+  "nl": "madeliefje"
+ },
+ "sun": {
+  "de": "Sonne",
+  "es": "sol",
+  "fr": "soleil",
+  "it": "sole",
+  "pt": "sol",
+  "nl": "zon"
+ },
+ "sunglasses": {
+  "de": "Sonnenbrille",
+  "es": "gafas de sol",
+  "fr": "lunettes de soleil",
+  "it": "occhiali da sole",
+  "pt": "óculos de sol",
+  "nl": "zonnebril"
+ },
+ "swietlik": {
+  "de": "Glühwürmchen",
+  "es": "luciérnaga",
+  "fr": "luciole",
+  "it": "lucciola",
+  "pt": "pirilampo",
+  "nl": "glimworm"
+ },
+ "tomato": {
+  "de": "Tomate",
+  "es": "tomate",
+  "fr": "tomate",
+  "it": "pomodoro",
+  "pt": "tomate",
+  "nl": "tomaat"
+ },
+ "tree": {
+  "de": "Baum",
+  "es": "árbol",
+  "fr": "arbre",
+  "it": "albero",
+  "pt": "árvore",
+  "nl": "boom"
+ },
+ "triceratops": {
+  "de": "Triceratops",
+  "es": "triceratops",
+  "fr": "tricératops",
+  "it": "triceratopo",
+  "pt": "tricerátops",
+  "nl": "triceratops"
+ },
+ "tulipan": {
+  "de": "Tulpe",
+  "es": "tulipán",
+  "fr": "tulipe",
+  "it": "tulipano",
+  "pt": "tulipa",
+  "nl": "tulp"
+ },
+ "turtle": {
+  "de": "Schildkröte",
+  "es": "tortuga",
+  "fr": "tortue",
+  "it": "tartaruga",
+  "pt": "tartaruga",
+  "nl": "schildpad"
+ },
+ "tygrys": {
+  "de": "Tiger",
+  "es": "tigre",
+  "fr": "tigre",
+  "it": "tigre",
+  "pt": "tigre",
+  "nl": "tijger"
+ },
+ "umbrella": {
+  "de": "Regenschirm",
+  "es": "paraguas",
+  "fr": "parapluie",
+  "it": "ombrello",
+  "pt": "guarda-chuva",
+  "nl": "paraplu"
+ },
+ "wazka": {
+  "de": "Libelle",
+  "es": "libélula",
+  "fr": "libellule",
+  "it": "libellula",
+  "pt": "libélula",
+  "nl": "libel"
+ },
+ "whale": {
+  "de": "Wal",
+  "es": "ballena",
+  "fr": "baleine",
+  "it": "balena",
+  "pt": "baleia",
+  "nl": "walvis"
+ },
+ "worm": {
+  "de": "Wurm",
+  "es": "gusano",
+  "fr": "ver de terre",
+  "it": "lombrico",
+  "pt": "minhoca",
+  "nl": "worm"
+ },
+ "wrobel": {
+  "de": "Spatz",
+  "es": "gorrión",
+  "fr": "moineau",
+  "it": "passerotto",
+  "pt": "pardal",
+  "nl": "mus"
+ },
+ "wydra-morska": {
+  "de": "Seeotter",
+  "es": "nutria marina",
+  "fr": "loutre de mer",
+  "it": "lontra marina",
+  "pt": "lontra-marinha",
+  "nl": "zeeotter"
+ },
+ "zaba-na-lisciu-lilii": {
+  "de": "Frosch auf einem Seerosenblatt",
+  "es": "rana en un nenúfar",
+  "fr": "grenouille sur un nénuphar",
+  "it": "rana su una ninfea",
+  "pt": "sapo num nenúfar",
+  "nl": "kikker op een waterlelieblad"
+ },
+ "zajac": {
+  "de": "Hase",
+  "es": "liebre",
+  "fr": "lièvre",
+  "it": "lepre",
+  "pt": "lebre",
+  "nl": "haas"
+ },
+ "zebra": {
+  "de": "Zebra",
+  "es": "cebra",
+  "fr": "zèbre",
+  "it": "zebra",
+  "pt": "zebra",
+  "nl": "zebra"
+ },
+ "zebra-2": {
+  "de": "Zebra",
+  "es": "cebra",
+  "fr": "zèbre",
+  "it": "zebra",
+  "pt": "zebra",
+  "nl": "zebra"
+ },
+ "zielony-dinozaurek": {
+  "de": "kleiner grüner Dino",
+  "es": "dinosaurio verde",
+  "fr": "petit dinosaure vert",
+  "it": "dinosauro verde",
+  "pt": "dinossauro verde",
+  "nl": "groen dinosaurusje"
+ },
+ "zlota-rybka": {
+  "de": "Goldfisch",
+  "es": "pez dorado",
+  "fr": "poisson rouge",
+  "it": "pesciolino rosso",
+  "pt": "peixinho-dourado",
+  "nl": "goudvis"
+ },
+ "zolw-morski": {
+  "de": "Meeresschildkröte",
+  "es": "tortuga marina",
+  "fr": "tortue de mer",
+  "it": "tartaruga marina",
+  "pt": "tartaruga-marinha",
+  "nl": "zeeschildpad"
+ },
+ "zolw-w-skorupie-z-kwiatkiem": {
+  "de": "Schildkröte mit Blume",
+  "es": "tortuga con una flor",
+  "fr": "tortue avec une fleur",
+  "it": "tartaruga con un fiore",
+  "pt": "tartaruga com uma flor",
+  "nl": "schildpad met een bloem"
+ },
+ "zrebaczek": {
+  "de": "Fohlen",
+  "es": "potrillo",
+  "fr": "poulain",
+  "it": "puledro",
+  "pt": "potro",
+  "nl": "veulen"
+ },
+ "zyrafa-maluch-z-kokardka": {
+  "de": "Giraffenbaby mit Schleife",
+  "es": "jirafa bebé con lazo",
+  "fr": "bébé girafe avec un nœud",
+  "it": "giraffina con il fiocco",
+  "pt": "girafa bebé com laço",
+  "nl": "girafje met strik"
+ },
+ "zyrafka-w-szaliku": {
+  "de": "Giraffe mit Schal",
+  "es": "jirafa con bufanda",
+  "fr": "girafe avec une écharpe",
+  "it": "giraffa con la sciarpa",
+  "pt": "girafa de cachecol",
+  "nl": "giraf met sjaal"
+ }
+}

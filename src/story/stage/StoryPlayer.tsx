@@ -21,13 +21,14 @@ import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { envOf, useFloat } from '@/feel/env';
 import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
 import { Underwater } from '@/feel/Underwater';
-import { useLang } from '@/i18n';
+import { translate, useLang } from '@/i18n';
 
 import { Picture } from '../art/Picture';
 import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
 import { hidesFirst } from '../mechanics/common';
 import { fast, report } from '../e2e';
+import { picName } from '../names';
 import { factLine } from '../text';
 import type { CanonLine, CanonStep, CanonVariant, Fact, Pic } from '../types';
 import { useSpeech } from '../voice';
@@ -282,11 +283,15 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
         <Vignette layout={L} night={night} />
         <TouchGlow glow={glow} size={Math.min(L.width, L.height) * 0.3} />
       </Canvas>
-      {/* e2e: where the animal stands (its picture box; the centre is inside overAnimal: a tap / drop target for Maestro) */}
+      {/* e2e: where the animal stands (its picture box; the centre is inside overAnimal: a tap / drop target for Maestro);
+          screen readers: the animal's name (or "someone is hiding" while it hides) */}
       <View
         testID="stage-animal"
         pointerEvents="none"
         collapsable={false}
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={current && hidesFirst(current.step, who) ? translate(lang, 'a11y.hidden') : translate(lang, 'a11y.animal', { name: picName({ key: who.id, animal: who.id }, lang) })}
         style={[styles.marker, { left: L.animal.x - L.animal.size / 2, top: L.animal.feet - L.animal.size * 0.92, width: L.animal.size, height: L.animal.size * 0.92 }]}
       />
       {Mech && current ?<Mech key={current.n} step={current.step} api={api} onDone={current.done} /> : null}

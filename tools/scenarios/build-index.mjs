@@ -361,11 +361,36 @@ export const VOICES: Record<string, Record<string, number>> = {
 ${voiceSrc}
 };
 
+/** the pictures' names for screen readers (docs/scenarios/LIBRARY.md pl/en + content/picture-names.json) */
+export const PICTURE_NAMES: Record<string, Partial<Record<string, string>>> = ${JSON.stringify(pictureNames([...pictures]))};
+
 /** the validator's verdict at generation time (failed files are not in CATALOG) */
 export const REPORT = ${JSON.stringify({ files: files.length, loaded: ok.length, playable, failed: report.filter((r) => !r.ok).map((r) => ({ file: r.file, errors: r.errors })) })};
 `;
   writeFileSync(join(OUT_DIR, 'index.ts'), ts);
   writeFileSync(join(OUT_DIR, 'pictures.json'), JSON.stringify([...pictures].sort(), null, 1) + '\n');
   console.log(`✓ src/story/generated/index.ts (+ ${canon.length} scenarios, ${pictures.size} pictures)`);
+}
+
+/**
+ * The names of the pictures in the stories, for the cards' accessibility labels (Google Play test feedback,
+ * 2026-12-17: a screen reader / uiautomator saw no names). pl / en from LIBRARY.md, the other story languages from
+ * content/picture-names.json (machine translation for now).
+ */
+function pictureNames(slugs) {
+  const md = readFileSync(join(ROOT, 'docs/scenarios/LIBRARY.md'), 'utf8');
+  const lib = new Map();
+  for (const m of md.matchAll(/^- ([a-z0-9][a-z0-9-]*) \((.*) \/ (.*)\) v\d+\s*$/gm)) lib.set(m[1], { pl: m[2].trim(), en: m[3].trim() });
+  const more = JSON.parse(readFileSync(join(ROOT, 'content/picture-names.json'), 'utf8'));
+  const out = {};
+  const missing = [];
+  for (const s of slugs.sort()) {
+    const base = lib.get(s);
+    if (!base) continue;
+    if (!more[s]) missing.push(s);
+    out[s] = { ...base, ...more[s] };
+  }
+  if (missing.length && !args.has('--quiet')) console.log(`~ content/picture-names.json: no translations for ${missing.join(', ')} (English is used)`);
+  return out;
 }
 process.exit(nErr ? 1 : 0);

@@ -19,9 +19,10 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { sfx } from '@/audio';
 import { ACCENTS, FONT, INK, RADIUS, TOUCH_2CM } from '@/constants/ui';
 import { callJs, useJsCall } from '@/engine/jsCall';
-import type { Lang } from '@/i18n';
+import { translate, type Lang } from '@/i18n';
 
 import { hasDrawing, Picture } from '../art/Picture';
+import { picName } from '../names';
 import { tx } from '../text';
 import type { Pic } from '../types';
 import type { Rect } from './layout';
@@ -282,6 +283,9 @@ export function Card(p: CardProps) {
   const inner = size - 2 * pad;
   const label = p.label ?? (!hasDrawing(pic) ? tx(pic.label, p.lang) || pic.key.replace(/-/g, ' ') : undefined);
   const peeking = p.peek === 'top' || p.peek === 'side' ? p.peek : null;
+  // what a screen reader says: the card's own words, else the picture's name; a hiding animal (peeking, or its label
+  // blanked by `hide`) is "someone is hiding" so the riddle stays a riddle
+  const a11y = p.a11y || (peeking || p.label === '' ? translate(p.lang, 'a11y.hidden') : label || picName(pic, p.lang));
 
   return (
     <Animated.View
@@ -293,7 +297,7 @@ export function Card(p: CardProps) {
       <Animated.View pointerEvents="none" style={[styles.shadow, { borderRadius: RADIUS.tile + 6 }, shadowStyle]} />
       <Animated.View pointerEvents="none" style={[styles.halo, { borderRadius: RADIUS.tile + 10 }, haloStyle]} />
       <GestureDetector gesture={gesture}>
-        <Pressable testID={p.testID ?? `card-${pic.key}`} accessibilityRole="button" accessibilityLabel={p.a11y ?? label ?? tx(pic.label, p.lang) ?? pic.key} style={[styles.fill, !p.bare && styles.frost, p.dim && styles.dim]}>
+        <Pressable testID={p.testID ?? `card-${pic.key}`} accessibilityRole="button" accessibilityLabel={a11y} style={[styles.fill, !p.bare && styles.frost, p.dim && styles.dim]}>
           <Canvas style={{ position: 'absolute', left: pad, top: pad, width: inner, height: inner }}>
             {peeking ? (
               <PeekPicture pic={pic} inner={inner} clock={clock} peek={peeking} cover={p.cover ?? 'kamien'} />

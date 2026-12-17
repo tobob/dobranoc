@@ -68,9 +68,9 @@ export function ParentalGate({ onPass, onFail }: { onPass: () => void; onFail: (
   if (stage === 'hold') {
     return (
       <View style={styles.box} testID="gate">
-        <AppText style={styles.title}>{t('gate.title')}</AppText>
+        <AppText style={styles.title} accessibilityRole="header">{t('gate.title')}</AppText>
         <AppText style={styles.body}>{t('gate.hold')}</AppText>
-        <Pressable onPressIn={startHold} onPressOut={stopHold} accessibilityRole="button" accessibilityLabel={t('gate.holdButton')} testID="gate-hold">
+        <Pressable onPressIn={startHold} onPressOut={stopHold} accessibilityRole="button" accessibilityLabel={t('gate.holdButton')} accessibilityHint={t('gate.hold')} testID="gate-hold">
           <View style={styles.holdButton}>
             <Animated.View style={[styles.holdFill, fillStyle]} />
             <AppText style={styles.holdText}>{t('gate.holdButton')}</AppText>
@@ -83,7 +83,7 @@ export function ParentalGate({ onPass, onFail }: { onPass: () => void; onFail: (
 
   return (
     <View style={styles.box} testID="gate">
-      <AppText style={styles.title}>{t('gate.title')}</AppText>
+      <AppText style={styles.title} accessibilityRole="header">{t('gate.title')}</AppText>
       <AppText style={styles.body} testID="gate-question">{t('gate.question', { a: numberWord(lang, question.a), b: numberWord(lang, question.b) })}</AppText>
       <View style={styles.options}>
         {question.options.map((n) => (

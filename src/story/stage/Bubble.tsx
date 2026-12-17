@@ -1,9 +1,12 @@
 /**
  * The soft speech bubble (a placeholder until voices exist): frosted, a tiny living portrait of who speaks, the
  * text in the rounded font (Polish letters ą ć ę ł ń ó ś ź ż render as in any RN Text). Fades in and out.
+ * Screen readers hear every new line (a polite live region on Android, an announcement on iOS): the story steps are
+ * drawn in Skia, so the words are what tells a grown-up with TalkBack / VoiceOver what to do.
  */
 import { Canvas } from 'react-native-skia';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, type SharedValue } from 'react-native-reanimated';
 
 import { useAppInsets } from '@/components/insets';
@@ -19,6 +22,12 @@ export function Bubble({ speech, top, clock, maxWidth }: { speech: Speech; top: 
   // centred in the room between the side insets (the iPhone Duo's status-bar rail sits on one side)
   const ins = useAppInsets();
   const s = speech.said;
+  const said = s ? `${s.n}:${s.text}` : '';
+  useEffect(() => {
+    if (s && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(s.text);
+    // once per line
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [said]);
   if (!s) return null;
   return (
     <Animated.View key={s.n} entering={FadeIn.duration(350)} exiting={FadeOut.duration(350)} pointerEvents="none" style={[styles.wrap, { top, left: 16 + ins.left, right: 16 + ins.right }]}>
@@ -28,7 +37,9 @@ export function Bubble({ speech, top, clock, maxWidth }: { speech: Speech; top: 
             <Picture pic={picOf(s.line.who)} x={2} y={4} size={AV - 4} clock={clock} life={0.6} id={`bubble-${s.line.who}`} />
           </Canvas>
         </View>
-        <Text style={styles.text}>{s.text}</Text>
+        <Text style={styles.text} accessibilityLiveRegion="polite">
+          {s.text}
+        </Text>
       </View>
     </Animated.View>
   );
