@@ -9,13 +9,14 @@
 import { Canvas, Group } from 'react-native-skia';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { type SharedValue } from 'react-native-reanimated';
+import { useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { useAppInsets } from '@/components/insets';
 import { withTiming } from '@/engine/anim';
 
 import { sfx } from '@/audio';
 import { homeBox } from '@/art/anchors';
 import { Particles, type Emitter } from '@/engine';
+import { facingOf } from '@/engine/acting';
 import { useLowPower } from '@/engine/power';
 import { DuskMeadow, Vignette, type MeadowPalette } from '@/feel/DuskMeadow';
 import { envOf, useFloat } from '@/feel/env';
@@ -23,10 +24,11 @@ import { TouchGlow, useTouchGlow } from '@/feel/TouchGlow';
 import { Underwater } from '@/feel/Underwater';
 import { translate, useLang } from '@/i18n';
 
-import { Picture } from '../art/Picture';
+import { Branch } from '../art/Branch';
+import { Picture, rigOf } from '../art/Picture';
 import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
-import { hidesFirst } from '../mechanics/common';
+import { hidesBehindHome, hidesFirst } from '../mechanics/common';
 import { fast, report } from '../e2e';
 import { picName } from '../names';
 import { factLine } from '../text';
@@ -46,7 +48,7 @@ export interface PlayedStory {
 interface Props {
   /** the animal (or the ending's host) */
   who: { id: string; pic: string; home?: string };
-  variant: Pick<CanonVariant, 'steps' | 'sleep' | 'learning'>;
+  variant: Pick<CanonVariant, 'steps' | 'sleep' | 'learning' | 'scene'>;
   palette: MeadowPalette;
   clock: SharedValue<number>;
   /** the ambient clock (sky, clouds, grass), slowing down with the wind-down (calm.ts) */
@@ -86,6 +88,21 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   const [cover, setCover] = useState<{ pic: Pic; chosen?: string } | null>(null);
   const [current, setCurrent] = useState<{ step: CanonStep; n: number; done: () => void } | null>(null);
   const [emitters, setEmitters] = useState<Emitter[]>([]);
+  // the variant's own scene (its home picture, a branch to sit on) shows from its step on (`scene.from`, 1-based;
+  // steps + 1 = the goodnight); `stepNo` is the step playing now (0 = arriving)
+  const [stepNo, setStepNo] = useState(0);
+  const scene = variant.scene;
+  const sceneOn = !!scene && stepNo >= scene.from;
+  const homeSlug = scene && scene.home !== undefined ? (sceneOn ? (scene.home ?? undefined) : undefined) : who.home;
+  const perchOn = !!scene?.perch && sceneOn;
+  const perchK = useSharedValue(scene?.perch && scene.from <= 1 ? 1 : 0);
+  useEffect(() => {
+    if (perchOn && perchK.get() < 1) perchK.set(withTiming(1, { duration: 900 }));
+  }, [perchOn, perchK]);
+  // "who is hiding behind the stone?": the home picture (a stone) slides over the animal and grows, the animal hides
+  // behind it; `behindK` 0 → 1 while it covers, `behind` while it is drawn in front of the animal
+  const behindK = useSharedValue(0);
+  const [behind, setBehind] = useState(false);
   const chosen = useRef<Pic | null>(null);
   const alive = useRef(true);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -121,10 +138,33 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   );
 
   const homeAt = useMemo(() => {
-    if (!who.home) return undefined;
-    const h = homeBox(who.home, L.animal.x, L.animal.size);
-    return { slug: who.home, x: h.x + h.size / 2, y: L.animal.feet - h.size * 0.96 + h.size / 2, size: h.size };
-  }, [who.home, L]);
+    if (!homeSlug) return undefined;
+    const h = homeBox(homeSlug, L.animal.x, L.animal.size);
+    return { slug: homeSlug, x: h.x + h.size / 2, y: L.animal.feet - h.size * 0.96 + h.size / 2, size: h.size };
+  }, [homeSlug, L]);
+  // where the stone covers the hiding animal: a big stone a little to the home's side of the animal, on the ground
+  const coverBox = useMemo(() => {
+    const size = L.animal.size * 0.98;
+    const cx = L.animal.x + L.animal.size * 0.14;
+    return { x: cx - size / 2, y: L.animal.feet - size * 0.96, size };
+  }, [L]);
+  const facing = useMemo(() => facingOf(rigOf(who.pic)), [who.pic]);
+  const hideBehind = useCallback(
+    (on: boolean) => {
+      // the animal walks a short way towards the stone (sideways, it stays in sight) and back when it is found
+      const d = coverBox.x + coverBox.size / 2 - L.animal.x;
+      if (on) {
+        setBehind(true);
+        behindK.set(withTiming(1, { duration: 1400 }));
+        ctl.trip.set({ at: clock.get() + 0.3, arrive: 0, left: facing * d, right: facing * d, stay: 1 });
+      } else {
+        behindK.set(withTiming(0, { duration: 1400 }));
+        ctl.trip.set({ at: clock.get(), arrive: 1, left: -facing * d, right: -facing * d });
+        later(1500, () => setBehind(false));
+      }
+    },
+    [coverBox, L.animal.x, behindK, ctl.trip, clock, facing, later],
+  );
   const api: StageApi = useMemo(
     () => ({
       L,
@@ -133,6 +173,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       auto,
       animal: { id: who.id, pic: who.pic },
       home: homeAt,
+      hideBehind,
       head: { x: L.animal.x, y: L.animal.feet - L.animal.size * 0.55 },
       verbs,
       follow: ctl.follow,
@@ -147,7 +188,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       },
       setCover,
     }),
-    [L, lang, clock, auto, who.id, who.pic, homeAt, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
+    [L, lang, clock, auto, who.id, who.pic, homeAt, hideBehind, verbs, ctl.follow, speech.say, speech.hush, glow.add, sparkle, later],
   );
 
   // DEV e2e probe: a mechanic is waiting for the child
@@ -170,6 +211,10 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       if (opening?.length) await apiRef.current.say(opening);
       for (const st of variant.steps) {
         if (!alive.current) return;
+        const no = variant.steps.indexOf(st) + 1;
+        setStepNo(no);
+        // the animal hops up onto its branch when the branch comes in the middle of the story
+        if (variant.scene?.perch && variant.scene.from === no && no > 1) apiRef.current.verbs.joy();
         report({ stage: 'intro', step: `${variant.steps.indexOf(st) + 1}:${st.mechanic}`, answer: null, wrong: null, tries: null, glow: null });
         if (hidesFirst(st, { id: who.id, pic: who.pic }) && MECHANIC_VIEWS[st.mechanic]) {
           // "who is hiding?" (and any riddle whose answer is the animal itself, "who says that?"): hide first, then ask —
@@ -199,6 +244,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       if (!alive.current) return;
       // goodnight: a yawn, heavy lids, closed eyes; the sky one step darker; fireflies
       report({ stage: 'sleep', step: null, answer: null, wrong: null, tries: null, glow: null });
+      setStepNo(variant.steps.length + 1);
       const v = apiRef.current.verbs;
       v.lookAway();
       if (!awake) v.sleep();
@@ -250,10 +296,21 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   );
   const all = useMemo(() => [motes, ...emitters], [motes, emitters]);
   const Mech = current ? MECHANIC_VIEWS[current.step.mechanic] : null;
-  const home = homeBox(who.home ?? '', L.animal.x, L.animal.size);
+  const home = homeBox(homeSlug ?? '', L.animal.x, L.animal.size);
+  const hiding = !!current && hidesFirst(current.step, who);
+  const behindStep = !!current && !!homeAt && hidesBehindHome(current.step, who, homeAt.slug);
   // the sea's swimmers float underwater with a slow bob (src/feel/env.ts)
   const env = envOf(palette.land, who.id);
   const lowPower = useLowPower();
+  // the cover stone: from its home spot (k = 0) to over the animal (k = 1)
+  const coverT = useDerivedValue(() => {
+    const k = behindK.get();
+    const s = (home.size + (coverBox.size - home.size) * k) / coverBox.size;
+    const hy = L.animal.feet - home.size * 0.96;
+    const x = home.x + (coverBox.x - home.x) * k;
+    const y = hy + (coverBox.y - hy) * k;
+    return [{ translateX: x }, { translateY: y }, { scale: s }, { translateX: -coverBox.x }, { translateY: -coverBox.y }];
+  });
   const floatT = useFloat(clock, L.animal.x, L.animal.feet, L.animal.size, env === 'underwater');
 
   return (
@@ -273,11 +330,18 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
           <DuskMeadow layout={L} t={ambient ?? clock} night={night} breathId={who.id} palette={palette} />
         )}
         <Group transform={floatT}>
-        {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides) */}
-        {who.home && !(current && hidesFirst(current.step, who)) ? (
-          <Picture pic={who.home} x={home.x} y={L.animal.feet - home.size * 0.96} size={home.size} clock={clock} life={0.3} />
+        {scene?.perch ? <Branch layout={L} opacity={perchK} /> : null}
+        {/* the home picture steps aside during "who is hiding?" (it may show the very animal that hides), unless the
+            animal hides behind it (a stone): then it is drawn over the animal */}
+        {homeSlug && !behind && (!hiding || behindStep) ? (
+          <Picture pic={homeSlug} x={home.x} y={L.animal.feet - home.size * 0.96} size={home.size} clock={clock} life={0.3} />
         ) : null}
         <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
+        {homeSlug && behind ? (
+          <Group transform={coverT}>
+            <Picture pic={homeSlug} x={coverBox.x} y={coverBox.y} size={coverBox.size} clock={clock} life={0.3} />
+          </Group>
+        ) : null}
         </Group>
         <Particles t={clock} emitters={all} short={Math.min(L.width, L.height)} />
         <Vignette layout={L} night={night} />

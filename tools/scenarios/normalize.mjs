@@ -285,6 +285,7 @@ export function normalize(sc, ctx) {
     });
     if (unknown.length) guess(`${v.id}: needs ${[...new Set(unknown)].join(', ')} — variant not playable yet`);
     const needSound = (v.needs ?? []).filter((n) => typeof n === 'string' && /^sound:/.test(n));
+    const scene = sceneOf(v, steps.length);
     return {
       id: v.id,
       title: textsOf(v.title) ?? { pl: v.id, en: v.id },
@@ -294,8 +295,34 @@ export function normalize(sc, ctx) {
       steps,
       sleep: (v.sleep?.lines ?? []).filter(isLine).map(lineOf),
       ...(needSound.length ? { sounds: needSound.map((n) => n.slice(6)) } : {}),
+      ...(scene ? { scene } : {}),
     };
   });
+
+  /**
+   * A variant's own scene (so what is said matches what is shown): `home` replaces the animal's home picture
+   * (a library slug, or "none"), `perch: "branch"` puts the animal on a tree branch, both from step `from`
+   * (1-based, "sleep" = at the goodnight; default 1). Before `from` the variant shows no home and no branch.
+   */
+  function sceneOf(v, n) {
+    if (v.scene == null) return undefined;
+    if (!isObj(v.scene)) {
+      guess(`${v.id}: scene is not an object — ignored`);
+      return undefined;
+    }
+    const s = v.scene;
+    const out = {};
+    if (s.home === 'none' || s.home === null) out.home = null;
+    else if (typeof s.home === 'string') {
+      if (ctx.library.has(s.home)) out.home = s.home;
+      else guess(`${v.id}: scene.home "${s.home}" is not in the library — the animal's own home stays`);
+    }
+    if (s.perch === 'branch') out.perch = 'branch';
+    else if (s.perch != null) guess(`${v.id}: scene.perch "${s.perch}" unknown (only "branch") — ignored`);
+    const from = s.from === 'sleep' ? n + 1 : Number(s.from) || 1;
+    out.from = Math.max(1, Math.min(n + 1, Math.round(from)));
+    return Object.keys(out).length > 1 ? out : undefined;
+  }
 
   return {
     canon: {

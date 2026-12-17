@@ -357,7 +357,7 @@ export function travelDur(dist: number, size: number, gait: Gait): number {
  * after `dur` the body carries on a little and settles (follow-through), for one more second.
  * `arrive`: the pose comes from x − dx to x; else it goes from x to x + dx. Returns 1 while moving, else 0 (stillness).
  */
-export function travel(s: Pose, local: number, dur: number, dx: number, arrive: boolean, gait: Gait, rig: RigSet): number {
+export function travel(s: Pose, local: number, dur: number, dx: number, arrive: boolean, gait: Gait, rig: RigSet, stay = false): number {
   'worklet';
   if (local < 0) {
     if (arrive) s.x -= dx;
@@ -367,7 +367,8 @@ export function travel(s: Pose, local: number, dur: number, dx: number, arrive: 
   if (local >= dur) {
     if (!arrive) {
       s.x += dx;
-      s.visible = false;
+      // a short trip behind something on the stage stays in sight (the stone in front covers it)
+      if (!stay) s.visible = false;
       return 0;
     }
     const u = local - dur;

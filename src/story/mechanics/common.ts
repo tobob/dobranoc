@@ -91,6 +91,19 @@ export function answerIsAnimal(step: CanonStep, animal: { id: string; pic: strin
   return a.slug === animal.pic || a.key === animal.id || a.animal === animal.id;
 }
 
+/** what the hiding animal hides behind, as the step's words name it: a wave, a leaf, a bush, else a stone */
+export function coverOf(step: CanonStep): string {
+  const said = step.intro.map((l) => `${l.pl} ${l.en}`).join(' ').toLowerCase();
+  return /fal|wave/.test(said) ? 'fala' : /list|leaf/.test(said) ? 'leaf' : /krzak|bush/.test(said) ? 'krzak-z-czerwonymi-owocami' : 'kamien';
+}
+
+/**
+ * The animal hides behind its own home picture on the stage (the crab behind its stone, "Kto się schował za
+ * kamieniem?") instead of walking off screen: when it is the answer and the cover the step names is that picture.
+ */
+export const hidesBehindHome = (step: CanonStep, animal: { id: string; pic: string }, home: string | undefined) =>
+  !!home && answerIsAnimal(step, animal) && step.mechanic === 'hide' && coverOf(step) === home;
+
 /** steps where the animal hides before anything is said (the question comes once it is gone) */
 export const hidesFirst = (step: CanonStep, animal: { id: string; pic: string }) => step.mechanic === 'hide' || answerIsAnimal(step, animal);
 

@@ -247,8 +247,11 @@ const TOUCH_NEEDS = { nose: ['head', 'eyes'], ear: ['earL', 'earR'], tail: ['tai
 const picId = (o) => (o ? o.slug ?? o.prop ?? o.color ?? o.key : undefined);
 export function quizIssues(c) {
   const out = [];
-  const stage = new Set([c.pic, c.home].filter(Boolean));
   for (const v of c.variants) {
+    // what stands on the stage at step i: the variant's own scene from its step on, else the animal's home
+    const sc = v.scene;
+    const on = (i) => !!sc && i + 1 >= sc.from;
+    const homeAt = (i) => (sc && sc.home !== undefined ? (on(i) ? sc.home : null) : c.home);
     v.steps.forEach((st, i) => {
       const at = `${v.id} step ${i + 1} (${st.was ?? st.mechanic})`;
       const bad = (m) => out.push({ variant: v.id, msg: `${at}: ${m}` });
@@ -266,7 +269,8 @@ export function quizIssues(c) {
         const walksOff = !st.prompt && answers.length === 1 && answers.length < (st.options ?? []).length;
         if (st.mechanic === 'find' && answers.length && answers.length < (st.options ?? []).length)
           for (const o of answers)
-            if (picId(o) === c.home || (picId(o) === c.pic && !walksOff)) bad(`the answer "${picId(o)}" already stands on the stage (the animal or its home picture beside it)`);
+            if (picId(o) === homeAt(i) || (picId(o) === c.pic && !walksOff)) bad(`the answer "${picId(o)}" already stands on the stage (the animal or its home picture beside it)`);
+            else if (picId(o) === 'tree' && sc?.perch && on(i)) bad(`the answer "tree" while the animal already sits on a branch (scene.perch): start the perch after this step`);
         const ids = (st.options ?? []).map(picId);
         if (new Set(ids).size < ids.length) bad(`two options show the same picture`);
       } else if (st.mechanic === 'sequence') {
@@ -346,6 +350,7 @@ if (!args.has('--check')) {
     writeFileSync(join(SC_DIR, `${c.id}.json`), JSON.stringify(c) + '\n');
     pictures.add(c.pic);
     if (c.home) pictures.add(c.home);
+    for (const v of c.variants) if (v.scene?.home) pictures.add(v.scene.home);
     walk(c.variants);
   }
   const catalog = canon.map(({ p, c }) => ({

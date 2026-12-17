@@ -13,7 +13,7 @@ import { Card } from '../stage/Card';
 import { HandHint, useHint } from '../stage/HandHint';
 import { grid, trayRows } from '../stage/layout';
 import { overAnimal, type MechanicProps } from '../stage/api';
-import { answerIsAnimal, dragFeel, isAnswer, useAnswer, useAutoplay, useE2EAnswer } from './common';
+import { answerIsAnimal, coverOf, dragFeel, hidesBehindHome, isAnswer, useAnswer, useAutoplay, useE2EAnswer } from './common';
 
 export function Find({ step, api, onDone }: MechanicProps) {
   const opts = (step.options ?? []).slice(0, 4);
@@ -29,10 +29,12 @@ export function Find({ step, api, onDone }: MechanicProps) {
   // (a riddle whose answer is the animal itself — "who says that?", "who has a house on its back?" — plays the same:
   // it walks off first, so the answer is never standing there while the child guesses)
   const hidesItself = answerIsAnimal(step, api.animal);
-  const said = step.intro.map((l) => `${l.pl} ${l.en}`).join(' ').toLowerCase();
-  const cover = /fal|wave/.test(said) ? 'fala' : /list|leaf/.test(said) ? 'leaf' : /krzak|bush/.test(said) ? 'krzak-z-czerwonymi-owocami' : 'kamien';
+  const cover = coverOf(step);
+  // its own stone stands on the stage: it hides behind that one (as the question says) instead of walking off
+  const behind = hidesBehindHome(step, api.animal, api.home?.slug);
   useEffect(() => {
-    if (hidesItself) api.verbs.leave();
+    if (behind) api.hideBehind(true);
+    else if (hidesItself) api.verbs.leave();
     // once per step
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -45,7 +47,8 @@ export function Find({ step, api, onDone }: MechanicProps) {
     api.verbs.lookAt(pts[i]!.x, pts[i]!.y);
     if (isAnswer(step, o)) {
       setFound(i);
-      if (hidesItself) api.verbs.enter();
+      if (behind) api.hideBehind(false);
+      else if (hidesItself) api.verbs.enter();
       api.sparkle(pts[i]!.x, pts[i]!.y);
       ans.right(o).then(() => api.later(500, onDone));
     } else ans.wrong();

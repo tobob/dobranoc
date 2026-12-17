@@ -43,6 +43,8 @@ export interface Variant {
   age?: string;
   steps: Step[];
   sleep?: { pose?: string; lines?: Line[] };
+  /** the variant's own scene: a home picture (or "none") and a perch, from a step on (WORLD.md §5) */
+  scene?: { home?: string | null; perch?: 'branch'; from?: number | 'sleep' };
   /** proposed mechanics this variant needs (it is skipped until the engine has them) */
   needs?: string[];
   /** what this variant teaches (falls back to the animal's `learning`) */
@@ -149,6 +151,15 @@ export interface CanonVariant {
   steps: CanonStep[];
   sleep: CanonLine[];
   sounds?: string[];
+  /** the variant's own scene (normalize.mjs sceneOf): from step `from` (1-based; steps + 1 = the goodnight) the home
+   * picture is `home` (null = none) and the animal sits on a `perch`; before it, no home and no perch */
+  scene?: VariantScene;
+}
+
+export interface VariantScene {
+  home?: string | null;
+  perch?: 'branch';
+  from: number;
 }
 
 export interface CanonScenario {

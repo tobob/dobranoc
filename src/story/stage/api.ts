@@ -21,6 +21,8 @@ export interface StageApi {
   animal: { id: string; pic: string };
   /** the animal's home on the stage (its picture's centre and size on screen), when it has one */
   home?: { slug: string; x: number; y: number; size: number };
+  /** "who is hiding behind the stone?": the animal hides behind its home picture on the stage (on) and comes out (off) */
+  hideBehind: (on: boolean) => void;
   /** the animal's head, on screen (things fly there) */
   head: { x: number; y: number };
   verbs: AnimalVerbs;

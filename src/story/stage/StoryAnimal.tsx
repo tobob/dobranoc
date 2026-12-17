@@ -75,6 +75,8 @@ export interface Trip {
   arrive: number;
   left: number;
   right: number;
+  /** 1: a leave that stays in sight where it ends (hiding behind a stone on the stage) */
+  stay?: number;
 }
 
 export interface AnimalCtl {
@@ -248,7 +250,7 @@ function animalPose(now: number, a: PoseArgs): Pose {
     const dist = arrive ? (facing > 0 ? trip.left : trip.right) : facing > 0 ? trip.right : trip.left;
     const dx = facing * dist;
     const dur = travelDur(dist, size, gait);
-    moving = travel(p, trip.at >= PENDING ? -1 : now - trip.at, dur, dx, arrive, gait, parts);
+    moving = travel(p, trip.at >= PENDING ? -1 : now - trip.at, dur, dx, arrive, gait, parts, !!trip.stay);
     if (trip.at >= PENDING) moving = 1;
     if (moving) {
       v.gazeX = 0.35 * facing;
