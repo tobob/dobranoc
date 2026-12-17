@@ -327,6 +327,7 @@ export function Character({
   beforeHead,
   overHead,
   onTop,
+  underAll,
   winged = false,
   anchors,
   hide,
@@ -338,6 +339,8 @@ export function Character({
   overHead?: ReactNode;
   /** drawn over the whole picture (a leaf laid over a snail's body and shell) */
   onTop?: ReactNode;
+  /** drawn under the whole picture (a leaf lying flat on the ground under a hedgehog) */
+  underAll?: ReactNode;
   winged?: boolean;
   /** the picture's joints (src/art/anchors.ts) */
   anchors?: CharacterAnchors;
@@ -393,6 +396,7 @@ export function Character({
   const opacity = useDerivedValue(() => (pose.value.visible ? pose.value.opacity : 0));
   return (
     <Group transform={transform} opacity={opacity}>
+      {underAll}
       <NodeView node={rig.root} ctx={ctx} beforeHead={hasHead ? beforeHead : undefined} overHead={hasHead ? overHead : undefined} />
       {hasHead ? null : beforeHead}
       {hasHead ? null : overHead}

@@ -49,6 +49,7 @@ import {
 } from '@/engine';
 
 import { BLANKET_H, BLANKET_W, BlanketShape, blanketColor } from '../art/blanket';
+import { HAY_H, HAY_W, HayPile, hayBox } from '../art/hayPile';
 import { Picture, rigOf } from '../art/Picture';
 import { ScarfWrap } from '../art/scarf';
 import type { Pic } from '../types';
@@ -321,7 +322,7 @@ export function StoryAnimal({ id, pic, x, feet, size, clock, ctl, cover }: Props
   const act = reduced ? 0.5 : 1;
   const anchors = useMemo(() => anchorsOf(pic), [pic]);
   const wave = useMemo(() => waveOf(rig, anchors, parts, facing), [rig, anchors, parts, facing]);
-  const kind = cover ? coverKind(cover.pic) : null;
+  const kind = cover ? coverKind(cover.pic, anchors) : null;
   const hide = kind ? anchors.hide?.[kind === 'scarf' ? 'scarf' : 'blanket'] : undefined;
 
   const seen = useSharedValue<Seen>({
@@ -390,9 +391,11 @@ export function StoryAnimal({ id, pic, x, feet, size, clock, ctl, cover }: Props
   // a scarf on a bird goes over the bottom of its head; everything else lies under the face
   const overHead = kind === 'scarf' && anchors.neck?.over ? worn : null;
   const onTop = kind === 'item' && anchors.lap?.top ? worn : null;
-  const under = overHead || onTop ? null : worn;
+  // a leaf lying flat on the ground under a hedgehog (Bob, 2026-12-17): under the whole picture
+  const underAll = kind === 'item' && anchors.lap?.under ? worn : null;
+  const under = overHead || onTop || underAll ? null : worn;
 
-  if (rig) return <Character rig={rig} pose={pose} beforeHead={under} overHead={overHead} onTop={onTop} winged={winged} anchors={anchors} hide={hide} />;
+  if (rig) return <Character rig={rig} pose={pose} beforeHead={under} overHead={overHead} onTop={onTop} underAll={underAll} winged={winged} anchors={anchors} hide={hide} />;
   return <WholeBody pic={pic} pose={pose} clock={clock} under={worn} />;
 }
 
@@ -420,12 +423,12 @@ function WholeBody({ pic, pose, clock, under }: { pic: string; pose: SharedValue
   );
 }
 
-type CoverKind = 'blanket' | 'scarf' | 'item';
+type CoverKind = 'blanket' | 'scarf' | 'item' | 'hay';
 /** a library blanket picture (the picnic blanket) is worn like a blanket too: over the whole lower body, not on the lap
  * (Bob 2026-12-17: a blanket covers the whole lower body, no legs sticking out) */
 const isBlanketPicture = (p: Pic): boolean => /^koc(-|$)|blanket/.test(p.slug ?? '');
-const coverKind = (p: Pic): CoverKind =>
-  p.prop === 'blanket' || isBlanketPicture(p) ? 'blanket' : /szalik|scarf/.test(p.slug ?? p.key) ? 'scarf' : 'item';
+const coverKind = (p: Pic, an?: RigAnchors): CoverKind =>
+  p.slug === 'hay' && an?.nest ? 'hay' : p.prop === 'blanket' || isBlanketPicture(p) ? 'blanket' : /szalik|scarf/.test(p.slug ?? p.key) ? 'scarf' : 'item';
 /** where the cloth lies inside a blanket picture's 100-unit box (the picnic blanket: 84 × 57 around (50, 51.5)) */
 const BLANKET_PIC = { x: 50, y: 51.5, w: 84, h: 57 };
 
@@ -435,7 +438,16 @@ const BLANKET_PIC = { x: 50, y: 51.5, w: 84, h: 57 };
  * (a leaf, a cloud) lying on its lap or back at the anchor's size and tilt.
  */
 function Cover({ cover, anchors, clock, opacity }: { cover: { pic: Pic; chosen?: string }; anchors: RigAnchors; clock: SharedValue<number>; opacity: SharedValue<number> }) {
-  const kind = coverKind(cover.pic);
+  const kind = coverKind(cover.pic, anchors);
+  if (kind === 'hay') {
+    // hay becomes a soft heap the animal sits in, only the head above it (Bob, 2026-12-17)
+    const h = hayBox(anchors.body ?? DEFAULT_BODY);
+    return (
+      <Group transform={[{ translateX: h.x }, { translateY: h.y }, { scaleX: h.w / HAY_W }, { scaleY: h.h / HAY_H }]}>
+        <HayPile opacity={opacity} />
+      </Group>
+    );
+  }
   if (kind === 'scarf' && anchors.neck) return <ScarfWrap a={anchors.neck} opacity={opacity} />;
   if (kind === 'blanket' || (kind === 'scarf' && !anchors.lap)) {
     const b = anchors.body ?? DEFAULT_BODY;
@@ -455,7 +467,7 @@ function Cover({ cover, anchors, clock, opacity }: { cover: { pic: Pic; chosen?:
   }
   const l = anchors.lap ?? { x: 50, y: 80, size: 64 };
   return (
-    <Group opacity={opacity} transform={[{ translateX: l.x }, { translateY: l.y }, { rotate: ((l.rot ?? 0) * Math.PI) / 180 }]}>
+    <Group opacity={opacity} transform={[{ translateX: l.x }, { translateY: l.y }, { scaleY: l.flat ?? 1 }, { rotate: ((l.rot ?? 0) * Math.PI) / 180 }]}>
       <Picture pic={cover.pic} x={-l.size / 2} y={-l.size / 2} size={l.size} clock={clock} life={0} chosen={cover.chosen} />
     </Group>
   );
@@ -469,8 +481,12 @@ export function coverSpot(pic: string, item: Pic, a: { x: number; feet: number; 
   const an = anchorsOf(pic);
   const k = a.size / 100;
   const at = (px: number, py: number) => ({ x: a.x + (px - 50) * k, y: a.feet + (py - 100) * k });
-  const kind = coverKind(item);
+  const kind = coverKind(item, an);
   if (kind === 'scarf' && an.neck) return { ...at(an.neck.x, an.neck.y + an.neck.h * 0.6), box: (an.neck.w * k) / 0.8 };
+  if (kind === 'hay') {
+    const h = hayBox(an.body ?? DEFAULT_BODY);
+    return { ...at(h.x + h.w / 2, h.y + h.h / 2), box: (h.w * k) / 0.946 };
+  }
   if (kind === 'blanket' || (kind === 'scarf' && !an.lap)) {
     const b = an.body ?? DEFAULT_BODY;
     return { ...at(b.x, b.y), box: (b.w * k) / 0.946 };
