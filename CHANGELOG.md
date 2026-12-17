@@ -6,6 +6,9 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+### Fixed
+- Scarves and blankets fit better: the bullfinch's scarf sits under its head, and blankets cover the whole lower body.
+
 ## [1.0.4] - 2026-12-17
 
 ### Added
