@@ -35,14 +35,14 @@
       "pl": "Foka może spać w wodzie. Co jakiś czas wynurza się po powietrze.",
       "en": "A seal can sleep in the water. Now and then it comes up for air.",
       "source": "https://www.fisheries.noaa.gov/species/harbor-seal",
-      "check": "pewne (foka pospolita; nie mówimy 'co 30 minut')"
+      "check": "pewne (sprawdzone 2026-12-17: \"They can sleep underwater and come up for air once every 30 minutes.\") (nie mówimy \"co 30 minut\")"
     },
     {
       "id": "harbor-seal.fact.shore",
-      "pl": "Foki odpoczywają na brzegu, na kamieniach i na lodzie.",
-      "en": "Seals rest on the shore, on rocks and on ice.",
-      "source": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-surprising-seals",
-      "check": "pewne"
+      "pl": "Foki odpoczywają na kamieniach, na plaży i na lodzie.",
+      "en": "Seals rest on rocks, on beaches and on ice.",
+      "source": "https://www.fisheries.noaa.gov/species/harbor-seal",
+      "check": "pewne (sprawdzone 2026-12-17: \"haul out (rest) on rocks, reefs, beaches, and drifting glacial ice\")"
     }
   ],
   "variants": [
@@ -87,7 +87,7 @@
         }
       ],
       "sleep": {
-        "pose": "leży na brzegu, oczy zamknięte",
+        "pose": "śpi w wodzie, kołysze się na fali",
         "lines": [
           {
             "id": "harbor-seal.float.gn",
@@ -209,6 +209,11 @@
               "en": "Let's count the stones on the shore."
             }
           ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "harbor-seal.fact.shore",
+          "lines": []
         }
       ],
       "sleep": {
@@ -217,8 +222,8 @@
           {
             "id": "harbor-seal.bark.gn",
             "who": "harbor-seal",
-            "pl": "Dobranoc… hau.",
-            "en": "Goodnight… arf."
+            "pl": "Dobranoc, kamyki.",
+            "en": "Goodnight, little stones."
           }
         ]
       },

@@ -25,17 +25,17 @@
   "facts": [
     {
       "id": "jellyfish.fact.sleep",
-      "pl": "Meduza nie ma mózgu, a mimo to śpi.",
-      "en": "A jellyfish has no brain, but it still sleeps.",
-      "source": "https://www.nature.com/news/jellyfish-caught-snoozing-give-clues-to-origin-of-sleep-1.22654",
-      "check": "pewne (badanie na meduzie Cassiopea, Caltech 2017; część naukowców dyskutuje definicję snu; mówimy 'niektóre meduzy')"
+      "pl": "Meduza nie ma mózgu. A jednak niektóre meduzy śpią.",
+      "en": "A jellyfish has no brain. Yet some jellyfish sleep.",
+      "source": "https://en.wikipedia.org/wiki/Cassiopea",
+      "check": "pewne (sprawdzone 2026-12-17: \"are unusual in that they appear to sleep despite lacking a brain\")"
     },
     {
       "id": "jellyfish.fact.water",
       "pl": "Meduza jest prawie cała z wody.",
       "en": "A jellyfish is almost all water.",
       "source": "https://oceanservice.noaa.gov/facts/jellyfish.html",
-      "check": "pewne (ok. 95 procent)"
+      "check": "pewne (sprawdzone 2026-12-17: \"jellyfish are about 95 percent water\")"
     }
   ],
   "variants": [

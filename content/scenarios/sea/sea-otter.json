@@ -27,15 +27,15 @@
       "id": "sea-otter.fact.kelp",
       "pl": "Wydra morska owija się wodorostem, żeby nie odpłynąć we śnie.",
       "en": "A sea otter wraps itself in kelp so it doesn't drift away while it sleeps.",
-      "source": "https://montereybay.noaa.gov/visitor/access/sealssealionsotters.html",
-      "check": "pewne"
+      "source": "https://aquariumofpacific.org/onlinelearningcenter/species/southern_sea_otter",
+      "check": "pewne (sprawdzone 2026-12-17: \"When resting, sea otters sometimes tie themselves with kelp fronds to keep from drifting.\")"
     },
     {
       "id": "sea-otter.fact.paws",
       "pl": "Wydry czasem trzymają się za łapki, kiedy odpoczywają razem.",
       "en": "Sea otters sometimes hold paws when they rest together.",
       "source": "https://discovermagazine.com/planet-earth/sea-otters-hold-hands-while-sleeping-and-they-even-cuddle",
-      "check": "do sprawdzenia: znane głównie z akwariów, rzadkie na wolności, brak pracy naukowej; bezpieczniej zostawić wodorost"
+      "check": "pewne (sprawdzone 2026-12-17: \"It's quite rare to see sea otters holding paws, especially in the wild.\") (rzadkie, stąd \"czasem\"; wariant paws i tak niegrywalny)"
     }
   ],
   "variants": [
@@ -61,7 +61,7 @@
         {
           "mechanic": "tuck",
           "params": {
-            "item": "wodorost",
+            "item": "kepka-trawy",
             "target": "wydra-morska"
           },
           "lines": [
@@ -284,13 +284,14 @@
       "kamien",
       "fala",
       "kotwica",
-      "star"
+      "star",
+      "kepka-trawy"
     ],
     "missing": [
       {
         "what": "wodorost / kelp (rekwizyt do tuck)",
         "why": "v1",
-        "where": "nowy rysunek (w bibliotece brak glonów)"
+        "where": "na razie kepka-trawy (zielone liście, czyta się jak wodorost); docelowo nowy rysunek"
       },
       {
         "what": "druga wydra (para łapek)",

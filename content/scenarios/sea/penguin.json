@@ -34,14 +34,14 @@
       "pl": "Niektóre pingwiny drzemią bardzo krótko, po kilka sekund, wiele razy.",
       "en": "Some penguins nap very briefly, a few seconds at a time, many times.",
       "source": "https://www.mpg.de/21169426/1127-orni-penguins-nesting-in-a-dangerous-environment-obtain-large-quantities-of-sleep-via-seconds-long-microsleeps-154562-x",
-      "check": "do sprawdzenia: badanie dotyczy pingwinów maskowych na gnieździe (Science 2023); mówimy 'niektóre pingwiny'; nie wspominamy o zagrożeniach"
+      "check": "pewne (sprawdzone 2026-12-17: \"don't nod off for more than four seconds on average at a time\") (pingwiny maskowe; nie wspominamy o zagrożeniach)"
     },
     {
       "id": "penguin.fact.huddle",
       "pl": "Pingwiny cesarskie ogrzewają się, stojąc blisko siebie.",
       "en": "Emperor penguins keep warm by standing close together.",
       "source": "https://www.antarctica.gov.au/news/2011/penguin-huddle-makes-waves/",
-      "check": "pewne (zamieniają się miejscami, tak że każdy bywa w środku)"
+      "check": "pewne (sprawdzone 2026-12-17: \"Emperor penguins keep warm in the harsh Antarctic winter by huddling together.\")"
     }
   ],
   "variants": [
@@ -75,8 +75,8 @@
             {
               "id": "penguin.naps.2",
               "who": "owl",
-              "pl": "Policzmy drzemki.",
-              "en": "Let's count the naps."
+              "pl": "Policzmy gwiazdki nad lodem.",
+              "en": "Let's count the stars over the ice."
             }
           ]
         },
@@ -246,8 +246,8 @@
             {
               "id": "penguin.cold.5",
               "who": "penguin",
-              "pl": "To ja! Elegancko.",
-              "en": "That's me! Smart.",
+              "pl": "To mój kolega! Elegancko.",
+              "en": "That's my friend! So smart.",
               "on": "right"
             },
             {

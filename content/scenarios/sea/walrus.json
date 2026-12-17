@@ -31,15 +31,15 @@
       "id": "walrus.fact.together",
       "pl": "Morsy odpoczywają razem, blisko siebie, na lodzie albo na brzegu.",
       "en": "Walruses rest together, close to each other, on ice or on the shore.",
-      "source": "https://ocean.si.edu/ocean-life/marine-mammals/walrus-ice",
-      "check": "pewne"
+      "source": "https://www.usgs.gov/centers/alaska-science-center/science/walrus-research",
+      "check": "pewne (sprawdzone 2026-12-17: \"They rest on sea ice when it is available but use land when waters are ice free.\"); skupiska: en.wikipedia.org/wiki/Walrus \"massive aggregations of tens of thousands of individuals on rocky beaches\""
     },
     {
       "id": "walrus.fact.tusks",
       "pl": "Mors potrafi oprzeć kły o lód i odpoczywać w wodzie.",
       "en": "A walrus can rest its tusks on the ice and nap in the water.",
-      "source": "https://www.livescience.com/62041-walrus-hooks-teeth-on-ice.html",
-      "check": "do sprawdzenia: opis jednego obserwowanego morsa (USGS); lepsze źródło naukowe do potwierdzenia"
+      "source": "https://www.nbcnews.com/news/amp/wbna29616122",
+      "check": "pewne (sprawdzone 2026-12-17: \"resting in water while using their tusks to hang from ice floes\") (badanie snu morsów, J. Siegel, UCLA)"
     }
   ],
   "variants": [
@@ -208,14 +208,14 @@
           "mechanic": "tuck",
           "params": {
             "item": "koc-piknikowy",
-            "target": "mors-maluch"
+            "target": "mors"
           },
           "lines": [
             {
               "id": "walrus.pup.3",
               "who": "walrus",
-              "pl": "Przykryjesz maluszka?",
-              "en": "Will you tuck the baby in?"
+              "pl": "Przykryjesz nas kocykiem?",
+              "en": "Will you tuck us in with a blanket?"
             }
           ]
         }

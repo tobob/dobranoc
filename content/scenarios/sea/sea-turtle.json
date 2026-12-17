@@ -32,8 +32,8 @@
       "id": "sea-turtle.fact.hours",
       "pl": "Żółw morski śpi pod wodą. Wynurza się po powietrze, kiedy trzeba.",
       "en": "A sea turtle sleeps underwater. It comes up for air when it needs to.",
-      "source": "https://ocean.si.edu/ocean-life/reptiles/sea-turtles",
-      "check": "pewne w ogólności; podajemy 'długo, nawet kilka godzin' tylko po sprawdzeniu (źródła podają od 2 do 7 godzin)"
+      "source": "https://seaturtlestatus.org/articles/2024/2/14/faq-how-long-can-sea-turtles-hold-their-breath",
+      "check": "pewne (sprawdzone 2026-12-17: \"sea turtles will dive for 20 to 40 minutes while foraging and up to several hours when sleeping\") (nie podajemy liczby godzin)"
     }
   ],
   "variants": [
@@ -101,8 +101,8 @@
     {
       "id": "mama",
       "title": {
-        "pl": "Mama i maluszek",
-        "en": "Mama and baby"
+        "pl": "Mamy i maluszki",
+        "en": "Mamas and babies"
       },
       "age": "3+",
       "steps": [
@@ -112,8 +112,8 @@
             {
               "id": "sea-turtle.mama.1",
               "who": "sea-turtle",
-              "pl": "Gdzie mój maluszek?",
-              "en": "Where's my little one?"
+              "pl": "Pomożemy mamom znaleźć maluszki?",
+              "en": "Shall we help the mamas find their babies?"
             }
           ]
         },
@@ -122,12 +122,16 @@
           "params": {
             "pairs": [
               {
-                "a": "zolw-morski",
-                "b": "zolw-w-skorupie-z-kwiatkiem"
-              },
-              {
                 "a": "whale",
                 "b": "maly-wieloryb"
+              },
+              {
+                "a": "foka",
+                "b": "foka-maluch"
+              },
+              {
+                "a": "mors-2",
+                "b": "mors-maluch"
               }
             ]
           },
@@ -162,13 +166,13 @@
         }
       ],
       "sleep": {
-        "pose": "obok maluszka",
+        "pose": "spokojnie przy dnie",
         "lines": [
           {
             "id": "sea-turtle.mama.gn",
             "who": "sea-turtle",
-            "pl": "Dobranoc, maluszku.",
-            "en": "Goodnight, little one."
+            "pl": "Dobranoc, maluszki.",
+            "en": "Goodnight, little ones."
           }
         ]
       },
@@ -241,7 +245,7 @@
             "peek": "pancerz",
             "options": [
               "zolw-morski",
-              "krab",
+              "delfin",
               "snail"
             ],
             "answer": "zolw-morski"
@@ -280,14 +284,17 @@
   "assets": {
     "have": [
       "zolw-morski",
-      "zolw-w-skorupie-z-kwiatkiem",
       "whale",
       "maly-wieloryb",
       "banki-mydlane",
       "muszelka",
       "krewetka",
-      "krab",
-      "snail"
+      "snail",
+      "foka",
+      "foka-maluch",
+      "mors-2",
+      "mors-maluch",
+      "delfin"
     ],
     "missing": [
       {

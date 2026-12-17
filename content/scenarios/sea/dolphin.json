@@ -33,14 +33,14 @@
       "pl": "Delfin śpi jedną połową mózgu. Druga połowa czuwa.",
       "en": "A dolphin sleeps with one half of its brain. The other half stays awake.",
       "source": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Dolphins sleep with only half of their brains at a time.\")"
     },
     {
       "id": "dolphin.fact.whistle",
-      "pl": "Każdy delfin ma swój własny gwizd.",
-      "en": "Every dolphin has its own whistle.",
-      "source": "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
-      "check": "do sprawdzenia: wiedza ogólnie znana (signature whistles), ale URL niezweryfikowany; fakt nie jest jeszcze użyty w żadnym kroku"
+      "pl": "Każdy delfin butlonosy ma swój własny gwizd.",
+      "en": "Every bottlenose dolphin has its own whistle.",
+      "source": "https://dosits.org/animals/use-of-sound/marine-mammal-communication/individual-specific-vocalizations/",
+      "check": "pewne (sprawdzone 2026-12-17: \"Each bottlenose dolphin has a unique signature whistle used to broadcast the animal's identity and location.\")"
     }
   ],
   "variants": [
@@ -138,9 +138,9 @@
           "mechanic": "sequence",
           "params": {
             "steps": [
-              "fala",
+              "delfin",
               "delfinek-skaczacy",
-              "delfin"
+              "fala"
             ]
           },
           "lines": [
@@ -153,8 +153,8 @@
             {
               "id": "dolphin.jump.3",
               "who": "dolphin",
-              "pl": "Fala, skok, plusk!",
-              "en": "Wave, jump, splash!"
+              "pl": "Płynę, skaczę i… plusk!",
+              "en": "I swim, I jump and… splash!"
             }
           ]
         },
@@ -233,6 +233,11 @@
               "on": "right"
             }
           ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "dolphin.fact.whistle",
+          "lines": []
         },
         {
           "mechanic": "tuck",

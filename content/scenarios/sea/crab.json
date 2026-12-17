@@ -32,15 +32,15 @@
       "id": "crab.fact.side",
       "pl": "Kraby chodzą bokiem, bo nogi zginają się na boki.",
       "en": "Crabs walk sideways because their legs bend to the sides.",
-      "source": "https://utmsi.utexas.edu/science-and-the-sea/print-article/why-crabs-scuttle-sideways/",
-      "check": "pewne (uproszczenie; badania mówią też o ewolucji, nie wchodzimy w to)"
+      "source": "https://www.sciencefocus.com/nature/why-do-crabs-walk-sideways",
+      "check": "pewne (sprawdzone 2026-12-17: \"These joints are simple hinges, like our knees, and they only bend sideways.\")"
     },
     {
       "id": "crab.fact.rest",
-      "pl": "Kraby odpoczywają ukryte pod kamieniami albo w norkach.",
-      "en": "Crabs rest hidden under stones or in burrows.",
-      "source": "https://animaldiversity.org/",
-      "check": "do sprawdzenia: fakt ogólny, trzeba konkretnej podstrony (np. Carcinus maenas) i potwierdzenia, że to odpoczynek/sen"
+      "pl": "Kraby chowają się w piasku albo pod wodorostami.",
+      "en": "Crabs shelter in the sand or under seaweed.",
+      "source": "https://www.marlin.ac.uk/species/detail/1497",
+      "check": "pewne (sprawdzone 2026-12-17: \"capable of burrowing into sediment with its legs for shelter … mainly found sheltering under algae\")"
     }
   ],
   "variants": [
@@ -64,9 +64,9 @@
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "krab",
+            "part": "body",
             "n": 3,
             "gender": "m"
           },
@@ -74,8 +74,8 @@
             {
               "id": "crab.side.2",
               "who": "owl",
-              "pl": "Policzmy kroki w bok.",
-              "en": "Let's count the steps sideways."
+              "pl": "Każdy dotyk to krok w bok. Policzmy!",
+              "en": "Each touch is a step sideways. Let's count!"
             }
           ]
         },
@@ -91,8 +91,8 @@
           {
             "id": "crab.side.gn",
             "who": "crab",
-            "pl": "Dobranoc… klik, klik.",
-            "en": "Goodnight… click, click."
+            "pl": "Dobranoc… szur, szur.",
+            "en": "Goodnight… shuffle, shuffle."
           }
         ]
       },
@@ -154,8 +154,8 @@
             {
               "id": "crab.home.4",
               "who": "crab",
-              "pl": "Pod kamieniem ciepło.",
-              "en": "It's cosy under a stone."
+              "pl": "Tu jest mi przytulnie.",
+              "en": "It's cosy here."
             }
           ]
         }
@@ -219,17 +219,18 @@
           ]
         },
         {
-          "mechanic": "tuck",
+          "mechanic": "touch",
           "params": {
-            "item": "pillow",
-            "target": "krab"
+            "part": "paw",
+            "n": 2,
+            "gender": "m"
           },
           "lines": [
             {
               "id": "crab.claws.4",
               "who": "crab",
-              "pl": "Przykryjesz mnie poduszką?",
-              "en": "Will you tuck me in with a pillow?"
+              "pl": "Dotkniesz moich szczypiec? Policzymy.",
+              "en": "Will you touch my claws? Let's count."
             }
           ]
         }
@@ -240,8 +241,8 @@
           {
             "id": "crab.claws.gn",
             "who": "crab",
-            "pl": "Dobranoc… klik.",
-            "en": "Goodnight… click."
+            "pl": "Dobranoc, szczypce.",
+            "en": "Goodnight, claws."
           }
         ]
       },
@@ -254,8 +255,7 @@
       "rak-pustelnik",
       "muszelka",
       "kamien",
-      "rozgwiazda",
-      "pillow"
+      "rozgwiazda"
     ],
     "missing": [
       {

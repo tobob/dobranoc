@@ -40,20 +40,20 @@
       "pt": "O cavalo-marinho se segura no capim-marinho com a cauda, para a corrente não o levar.",
       "nl": "Een zeepaardje houdt zich met zijn staart vast aan zeegras, zodat de stroming hem niet meeneemt.",
       "source": "https://www.ifaw.org/animals/seahorses",
-      "check": "pewne (zwykle trawa morska lub koral)"
+      "check": "pewne (sprawdzone 2026-12-17: \"They use their prehensile tail to grip onto seagrasses and other plants to try and prevent this.\")"
     },
     {
       "id": "seahorse.fact.dad",
-      "pl": "U koników morskich maluszkami opiekuje się tata.",
-      "en": "In seahorses, the dad looks after the babies.",
-      "de": "Bei den Seepferdchen kümmert sich der Papa um die Babys.",
-      "fr": "Chez les hippocampes, c’est le papa qui s’occupe des petits.",
-      "it": "Tra i cavallucci marini è il papà che si prende cura dei piccoli.",
-      "es": "Entre los caballitos de mar, el papá cuida a los bebés.",
-      "pt": "Nos cavalos-marinhos, é o papai que cuida dos filhotinhos.",
-      "nl": "Bij zeepaardjes zorgt de papa voor de kleintjes.",
-      "source": "https://www.britannica.com/animal/sea-horse",
-      "check": "pewne (samiec nosi jaja w torbie); URL zwraca 403 przy pobraniu, treść potwierdzona innymi źródłami"
+      "pl": "U koników morskich maluszki nosi w torbie tata.",
+      "en": "In seahorses, the dad carries the babies in his pouch.",
+      "de": "Bei den Seepferdchen trägt der Papa die Babys in seiner Bruttasche.",
+      "fr": "Chez les hippocampes, c’est le papa qui porte les petits dans sa poche.",
+      "it": "Nei cavallucci marini è il papà a portare i piccoli nella sua tasca.",
+      "es": "En los caballitos de mar, el papá lleva a los bebés en su bolsa.",
+      "pt": "Nos cavalos-marinhos, é o papai que carrega os filhotinhos na bolsa.",
+      "nl": "Bij zeepaardjes draagt de papa de kleintjes in zijn buidel.",
+      "source": "https://www.ifaw.org/animals/seahorses",
+      "check": "pewne (sprawdzone 2026-12-17: \"Females put their eggs into a pouch located at the base of a male seahorse's tail.\") (po narodzinach tata już się nimi nie opiekuje, więc nie mówimy \"opiekuje się\")"
     }
   ],
   "variants": [
@@ -249,8 +249,8 @@
             {
               "id": "seahorse.dad.3",
               "who": "seahorse",
-              "pl": "Tata się nimi opiekuje.",
-              "en": "Dad takes care of them."
+              "pl": "Tata nosi je w torbie.",
+              "en": "Dad carries them in his pouch."
             }
           ]
         }

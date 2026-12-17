@@ -45,7 +45,7 @@
       "pt": "Os cachalotes dormem em pé, logo abaixo da superfície da água.",
       "nl": "Potvissen slapen rechtop, net onder het wateroppervlak.",
       "source": "https://news.st-andrews.ac.uk/archive/sperm-whales-blow-bubbles-to-achieve-restful-vertical-sleep/",
-      "check": "pewne (badanie Miller i in., Current Biology 2008; dotyczy kaszalotów)"
+      "check": "pewne (sprawdzone 2026-12-17: \"to sleep in a unique vertical position, just under the ocean surface\") (Miller i in., Current Biology 2008; kaszaloty)"
     },
     {
       "id": "whale.fact.song",
@@ -58,7 +58,7 @@
       "pt": "As baleias-jubarte cantam canções compridas.",
       "nl": "Bultruggen zingen lange liedjes.",
       "source": "https://sanctuaries.noaa.gov/news/sep22/mysteries-of-humpback-whale-song.html",
-      "check": "pewne (śpiewają samce; nie mówimy po co)"
+      "check": "pewne (sprawdzone 2026-12-17: \"Adult male humpbacks can sing in sessions that last from five minutes to over 24 hours.\") (śpiewają samce, więc nie \"mama śpiewa\")"
     }
   ],
   "variants": [
@@ -160,14 +160,14 @@
             {
               "id": "whale.mama.5",
               "who": "whale",
-              "pl": "Mama śpiewa mi piosenkę.",
-              "en": "Mum sings me a song.",
-              "de": "Mama singt mir ein Lied.",
-              "fr": "Maman me chante une chanson.",
-              "it": "La mamma mi canta una canzone.",
-              "es": "Mamá me canta una canción.",
-              "pt": "A mamãe canta uma canção para mim.",
-              "nl": "Mama zingt een liedje voor me."
+              "pl": "Słyszę, jak wieloryby śpiewają.",
+              "en": "I can hear the whales singing.",
+              "de": "Ich höre die Wale singen.",
+              "fr": "J’entends les baleines chanter.",
+              "it": "Sento le balene che cantano.",
+              "es": "Oigo cantar a las ballenas.",
+              "pt": "Ouço as baleias cantando.",
+              "nl": "Ik hoor de walvissen zingen."
             }
           ]
         },

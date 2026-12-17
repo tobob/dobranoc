@@ -44,7 +44,7 @@
       "pt": "O polvo muda de cor enquanto dorme.",
       "nl": "Een octopus verandert van kleur in zijn slaap.",
       "source": "https://www.smithsonianmag.com/smart-news/octopuses-have-two-stages-sleep-similar-mammals-180977353/",
-      "check": "pewne (nie mówimy, że jej się coś śni)"
+      "check": "pewne (sprawdzone 2026-12-17: \"they do change color while sleeping\") (nie mówimy, że jej się coś śni)"
     },
     {
       "id": "octopus.fact.hearts",
@@ -56,8 +56,8 @@
       "es": "El pulpo tiene ocho brazos y tres corazones.",
       "pt": "O polvo tem oito braços e três corações.",
       "nl": "Een octopus heeft acht armen en drie harten.",
-      "source": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
-      "check": "pewne"
+      "source": "https://en.wikipedia.org/wiki/Octopus",
+      "check": "pewne (sprawdzone 2026-12-17: \"Each of the eight arms senses and responds to light … They have three hearts\")"
     }
   ],
   "variants": [
@@ -235,9 +235,9 @@
           ]
         },
         {
-          "mechanic": "count",
+          "mechanic": "touch",
           "params": {
-            "item": "octopus",
+            "part": "body",
             "n": 8,
             "gender": "n"
           },
@@ -245,8 +245,8 @@
             {
               "id": "octopus.arms.2",
               "who": "owl",
-              "pl": "Policzmy ramiona.",
-              "en": "Let's count the arms."
+              "pl": "Policzmy ramiona, dotyk po dotyku.",
+              "en": "Let's count the arms, one touch at a time."
             }
           ]
         },
@@ -317,8 +317,8 @@
             {
               "id": "octopus.hat.3",
               "who": "octopus",
-              "pl": "Tak, to ja!",
-              "en": "Yes, that's me!",
+              "pl": "O, ośmiorniczka go pożyczyła!",
+              "en": "Oh, the little octopus borrowed it!",
               "on": "right"
             },
             {
@@ -346,13 +346,13 @@
         }
       ],
       "sleep": {
-        "pose": "zwinięta pod kapeluszem",
+        "pose": "zwinięta pod chmurką",
         "lines": [
           {
             "id": "octopus.hat.gn",
             "who": "octopus",
-            "pl": "Dobranoc… pod kapeluszem.",
-            "en": "Goodnight… under my hat."
+            "pl": "Dobranoc, ośmiorniczko.",
+            "en": "Goodnight, little octopus."
           }
         ]
       },
