@@ -1,19 +1,6 @@
 {
   "_doc": "Store \"What's New\" per store locale (keys = apple.info locales in store.config.json). Edit 'unreleased'; studio build/release moves it to versions[x.y.z] and into store.config.json releaseNotes. Short, friendly, for parents; max 500 characters (Google Play), 4000 (Apple).",
-  "unreleased": {
-    "pl": "W strefie rodzica: podpowiedź, jak pomału oswajać dziecko z innym językiem.",
-    "en-US": "In the grown-ups' area: a tip on gently getting your child used to another language.",
-    "en-GB": "In the grown-ups' area: a tip on gently getting your child used to another language.",
-    "de-DE": "Im Elternbereich: ein Tipp, wie dein Kind sanft eine andere Sprache kennenlernt.",
-    "fr-FR": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue.",
-    "fr-CA": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue.",
-    "es-ES": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma.",
-    "es-MX": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma.",
-    "it": "Nell'area genitori: un consiglio per abituare piano piano il bambino a un'altra lingua.",
-    "pt-BR": "Na área dos pais: uma dica para a criança se acostumar aos poucos com outro idioma.",
-    "pt-PT": "Na área dos pais: uma dica para a criança se habituar aos poucos a outro idioma.",
-    "nl-NL": "In het oudergedeelte: een tip om je kind rustig aan een andere taal te laten wennen."
-  },
+  "unreleased": {},
   "versions": {
     "1.0.0": {
       "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",
@@ -29,6 +16,20 @@
       "pl": "Bajki są teraz także po niemiecku, hiszpańsku, francusku, włosku, portugalsku i niderlandzku. Ładniejsza kołysanka na gwiazdkach. Niebo na dobranoc działa też przy włączonym „Ogranicz ruch”.",
       "en-US": "The stories are now also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on.",
       "en-GB": "The stories are now also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on."
+    },
+    "1.0.4": {
+      "pl": "W strefie rodzica: podpowiedź, jak pomału oswajać dziecko z innym językiem.",
+      "en-US": "In the grown-ups' area: a tip on gently getting your child used to another language.",
+      "en-GB": "In the grown-ups' area: a tip on gently getting your child used to another language.",
+      "de-DE": "Im Elternbereich: ein Tipp, wie dein Kind sanft eine andere Sprache kennenlernt.",
+      "fr-FR": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue.",
+      "fr-CA": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue.",
+      "es-ES": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma.",
+      "es-MX": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma.",
+      "it": "Nell'area genitori: un consiglio per abituare piano piano il bambino a un'altra lingua.",
+      "pt-BR": "Na área dos pais: uma dica para a criança se acostumar aos poucos com outro idioma.",
+      "pt-PT": "Na área dos pais: uma dica para a criança se habituar aos poucos a outro idioma.",
+      "nl-NL": "In het oudergedeelte: een tip om je kind rustig aan een andere taal te laten wennen."
     }
   }
 }

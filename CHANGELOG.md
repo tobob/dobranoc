@@ -6,6 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-17
+
 ### Added
 - Grown-ups' area: a tip that a parent can pick a language other than the phone's, so the child slowly gets to know new words at bedtime (Bob, r43).
 

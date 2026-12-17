@@ -66,7 +66,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/privacy/",
         "marketingUrl": "https://pastelki.club/pl/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Bajki są teraz także po niemiecku, hiszpańsku, francusku, włosku, portugalsku i niderlandzku. Ładniejsza kołysanka na gwiazdkach. Niebo na dobranoc działa też przy włączonym „Ogranicz ruch”."
+        "releaseNotes": "W strefie rodzica: podpowiedź, jak pomału oswajać dziecko z innym językiem."
       },
       "en-US": {
         "title": "Dobranoc – Goodnight Animals",
@@ -92,7 +92,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "The stories are now also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on."
+        "releaseNotes": "In the grown-ups' area: a tip on gently getting your child used to another language."
       },
       "en-GB": {
         "title": "Dobranoc – Goodnight Animals",
@@ -118,7 +118,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "The stories are now also in German, Spanish, French, Italian, Portuguese and Dutch. A prettier star lullaby. The goodnight sky now works with Reduce Motion on."
+        "releaseNotes": "In the grown-ups' area: a tip on gently getting your child used to another language."
       },
       "de-DE": {
         "title": "Dobranoc – Gute Nacht, Tiere",
@@ -140,7 +140,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Die Geschichten gibt es jetzt auch auf Deutsch, Spanisch, Französisch, Italienisch, Portugiesisch und Niederländisch. Ein schöneres Sternen-Schlaflied. Der Nachthimmel funktioniert jetzt auch mit „Bewegung reduzieren“."
+        "releaseNotes": "Im Elternbereich: ein Tipp, wie dein Kind sanft eine andere Sprache kennenlernt."
       },
       "fr-FR": {
         "title": "Dobranoc – Bonne nuit animaux",
@@ -166,7 +166,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Les histoires existent maintenant aussi en allemand, espagnol, français, italien, portugais et néerlandais. Une plus jolie berceuse des étoiles. Le ciel du soir fonctionne aussi avec « Réduire les animations »."
+        "releaseNotes": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue."
       },
       "es-ES": {
         "title": "Dobranoc – Animales a dormir",
@@ -193,7 +193,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Los cuentos ya están también en alemán, español, francés, italiano, portugués y neerlandés. Una nana de estrellas más bonita. El cielo de buenas noches funciona también con «Reducir movimiento»."
+        "releaseNotes": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma."
       },
       "it": {
         "title": "Dobranoc – Buonanotte animali",
@@ -219,7 +219,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Le storie ora sono anche in tedesco, spagnolo, francese, italiano, portoghese e olandese. Una ninna nanna delle stelle più bella. Il cielo della buonanotte funziona anche con «Riduci movimento»."
+        "releaseNotes": "Nell'area genitori: un consiglio per abituare piano piano il bambino a un'altra lingua."
       },
       "pt-BR": {
         "title": "Dobranoc – Boa noite animais",
@@ -245,7 +245,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "As histórias agora também estão em alemão, espanhol, francês, italiano, português e holandês. Uma canção de ninar das estrelas mais bonita. O céu de boa noite agora funciona com «Reduzir movimento»."
+        "releaseNotes": "Na área dos pais: uma dica para a criança se acostumar aos poucos com outro idioma."
       },
       "nl-NL": {
         "title": "Dobranoc – Welterusten dieren",
@@ -269,7 +269,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "De verhalen zijn nu ook in het Duits, Spaans, Frans, Italiaans, Portugees en Nederlands. Een mooier sterrenslaapliedje. De nachtlucht werkt nu ook met „Verminder beweging”."
+        "releaseNotes": "In het oudergedeelte: een tip om je kind rustig aan een andere taal te laten wennen."
       },
       "fr-CA": {
         "title": "Dobranoc – Bonne nuit animaux",
@@ -295,7 +295,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Les histoires existent maintenant aussi en allemand, espagnol, français, italien, portugais et néerlandais. Une plus jolie berceuse des étoiles. Le ciel du soir fonctionne aussi avec « Réduire les animations »."
+        "releaseNotes": "Dans l'espace parents : une astuce pour familiariser doucement votre enfant avec une autre langue."
       },
       "es-MX": {
         "title": "Dobranoc – Animales a dormir",
@@ -321,7 +321,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "Los cuentos ya están también en alemán, español, francés, italiano, portugués y neerlandés. Una nana de estrellas más bonita. El cielo de buenas noches funciona también con «Reducir movimiento»."
+        "releaseNotes": "En la zona de padres: un consejo para que tu hijo se acostumbre poco a poco a otro idioma."
       },
       "pt-PT": {
         "title": "Dobranoc – Boa noite animais",
@@ -346,7 +346,7 @@
         "supportUrl": "https://tobob.github.io/dobranoc-site/en/",
         "privacyPolicyUrl": "https://tobob.github.io/dobranoc-site/en/privacy/",
         "marketingUrl": "https://pastelki.club/en/apps/dobranoc?utm_source=dobranoc&utm_medium=appstore",
-        "releaseNotes": "As histórias agora também estão em alemão, espanhol, francês, italiano, português e holandês. Uma canção de ninar das estrelas mais bonita. O céu de boa noite agora funciona com «Reduzir movimento»."
+        "releaseNotes": "Na área dos pais: uma dica para a criança se habituar aos poucos a outro idioma."
       }
     }
   }
