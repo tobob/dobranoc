@@ -11,6 +11,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Far-away animals now sleep in their own home: koala and kangaroo among eucalyptus trees, panda in bamboo under misty mountains, monkey, sloth and parrot in the rainforest, flamingo by a lagoon and the dinosaur among tree ferns. The savanna stays for the elephant, giraffe, lion and zebra.
 - The Valley of Dreams is sharp again: no more frosted haze over the animal cards; the animals not met yet are just a little faded.
 - Screen readers (VoiceOver, TalkBack) now name the story cards, the animals on stage and in the Valley of Dreams, and read Mr Owl's words aloud as they appear. New labels in German, Spanish, French, Italian, Portuguese and Dutch are machine translation.
+- Removed the "Who makes this sound?" games: the app has no animal sounds, so they asked about a sound nobody could hear. The elephant, lion, parrot, seal and Bob stories keep their other steps.
 
 ## [1.0.4] - 2026-12-17
 
