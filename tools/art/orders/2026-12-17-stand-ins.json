@@ -19,8 +19,9 @@
       "name_en": "marmot",
       "category": "zwierzeta",
       "brief": "Cały świstak z boku (3/4), siedzi na tylnych łapkach, okrągły i pulchny jak poduszka. Futro brązowe #9A6B4A, jaśniejszy brzuszek i pyszczek, małe okrągłe uszka, krótki puszysty ogon, krótkie łapki. Oczy otwarte, łagodny uśmiech, różowe policzki, bez zębów. Do animacji (aplikacja Dobranoc sama zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r i pk-mouth w środku, pk-ear-l i pk-ear-r wewnątrz pk-head, pk-arm-l, pk-arm-r (przednie łapki), pk-leg-l, pk-leg-r, pk-tail. Duży okrągły tułów (kocyk, głaskanie). Bez tła.",
-      "status": "queued",
-      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)"
+      "status": "approved",
+      "note": "ordered via admin Generuj on 2026-12-17 (Bob asked for assets to approve)",
+      "approved": "2026-12-17 (v1, integrated in Dobranoc)"
     },
     {
       "animal": "polarbear",

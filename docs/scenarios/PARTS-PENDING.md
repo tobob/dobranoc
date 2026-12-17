@@ -221,6 +221,8 @@ release builds never play them. Briefs and order status: `tools/art/orders/2026-
   `pk-eye-l/r` and `pk-mouth` (`pk-beak` for the owl), `pk-ear-l/r` where there are ears, legs, wings as `pk-arm-l/r`,
   `pk-tail` where there is one, and a wide calm body for the blanket and stroking. No background.
 
+- 2026-12-17: `swistak` (marmot) v1 approved and integrated (anchors, names, `marmot.json`); it is no longer a stand-in.
+
 After Bob approves a drawing, in this app:
 1. `npm run sync-art -- --refresh` (or `studio sync-art dobranoc`); the first time the slug is new, so point the
    scenario at it and `npm run scenarios` copies it from the mirror into `tools/art/src` (as with `domek-dla-ptakow`).
