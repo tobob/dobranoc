@@ -6,6 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-17
+
 ### Changed
 - Refreshed pictures from Pastelki.
 
