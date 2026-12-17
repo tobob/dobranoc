@@ -328,19 +328,19 @@
         }
       ],
       "sleep": {
-        "pose": "jeden świetlik świeci jak nocna lampka",
+        "pose": "świeci cicho jak nocna lampka",
         "lines": [
           {
             "id": "firefly.daynight.gn",
             "who": "firefly",
-            "pl": "Dobranoc, księżycu.",
-            "en": "Goodnight, moon.",
-            "de": "Gute Nacht, Mond.",
-            "fr": "Bonne nuit, la lune.",
-            "it": "Buonanotte, luna.",
-            "es": "Buenas noches, luna.",
-            "pt": "Boa noite, lua.",
-            "nl": "Welterusten, maan."
+            "pl": "Dobranoc, gwiazdki.",
+            "en": "Goodnight, little stars.",
+            "de": "Gute Nacht, ihr Sternchen.",
+            "fr": "Bonne nuit, petites étoiles.",
+            "it": "Buonanotte, stelline.",
+            "es": "Buenas noches, estrellitas.",
+            "pt": "Boa noite, estrelinhas.",
+            "nl": "Welterusten, sterretjes."
           }
         ]
       },

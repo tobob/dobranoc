@@ -128,6 +128,8 @@ export const ANCHORS: Record<string, RigAnchors> = {
  */
 export const HOME_SCALE: Record<string, number> = {
   'zaspa-z-norka': 1.45,
+  // the squirrel's drey on its branch: big enough to read as the nest it says goodnight to
+  'gajno-wiewiorki': 1.35,
 };
 
 /** the home picture's box next to an animal at centre x with box `size`: left edge and size */

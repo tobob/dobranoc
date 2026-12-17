@@ -169,14 +169,14 @@
             {
               "id": "kangaroo.torba.5",
               "who": "kangaroo",
-              "pl": "Pogłaszczesz kangurka w torbie?",
-              "en": "Will you stroke the joey in the pouch?",
-              "de": "Streichelst du das Baby im Beutel?",
-              "fr": "Tu caresses le petit kangourou dans la poche ?",
-              "it": "Accarezzi il cangurino nel marsupio?",
-              "es": "¿Acaricias al cangurito en la bolsa?",
-              "pt": "Faz carinho no filhote dentro da bolsa?",
-              "nl": "Aai je het kangoeroetje in de buidel?"
+              "pl": "Pogłaszczesz mnie? Kangurek śpi w torbie.",
+              "en": "Will you stroke me? The joey is asleep in my pouch.",
+              "de": "Streichelst du mich? Das Kleine schläft in meinem Beutel.",
+              "fr": "Tu me caresses ? Mon petit dort dans ma poche.",
+              "it": "Mi accarezzi? Il piccolo dorme nel marsupio.",
+              "es": "¿Me acaricias? Mi cría duerme en la bolsa.",
+              "pt": "Faz carinho em mim? O filhote está dormindo na bolsa.",
+              "nl": "Aai je me? Mijn kleintje slaapt in mijn buidel."
             }
           ]
         }
@@ -220,14 +220,14 @@
             {
               "id": "kangaroo.skoki.1",
               "who": "kangaroo",
-              "pl": "Skaczę z mamą.",
-              "en": "I hop with Mum.",
-              "de": "Ich hüpfe mit Mama.",
-              "fr": "Je saute avec maman.",
-              "it": "Salto con la mamma.",
-              "es": "Salto con mamá.",
-              "pt": "Eu pulo com a mamãe.",
-              "nl": "Ik spring met mama."
+              "pl": "Lubię skakać. Skok, skok!",
+              "en": "I love hopping. Hop, hop!",
+              "de": "Ich hüpfe so gern. Hops, hops!",
+              "fr": "J’adore sauter. Hop, hop !",
+              "it": "Mi piace saltare. Hop, hop!",
+              "es": "Me encanta saltar. ¡Salto, salto!",
+              "pt": "Eu adoro pular. Pula, pula!",
+              "nl": "Ik spring zo graag. Hup, hup!"
             }
           ]
         },
@@ -307,14 +307,14 @@
             {
               "id": "kangaroo.skoki.5",
               "who": "kangaroo",
-              "pl": "Pogłaszczesz nas? Już nie skaczemy.",
-              "en": "Will you stroke us? No more hopping.",
-              "de": "Streichelst du uns? Wir hüpfen nicht mehr.",
-              "fr": "Tu nous caresses ? On ne saute plus.",
-              "it": "Ci accarezzi? Non saltiamo più.",
-              "es": "¿Nos acaricias? Ya no saltamos.",
-              "pt": "Faz carinho na gente? Já paramos de pular.",
-              "nl": "Aai je ons? We springen niet meer."
+              "pl": "Pogłaszczesz mnie? Odpoczywam.",
+              "en": "Will you stroke me? I'm resting.",
+              "de": "Streichelst du mich? Ich ruhe mich aus.",
+              "fr": "Tu me caresses ? Je me repose.",
+              "it": "Mi accarezzi? Mi riposo.",
+              "es": "¿Me acaricias? Estoy descansando.",
+              "pt": "Faz carinho em mim? Estou descansando.",
+              "nl": "Aai je me? Ik rust uit."
             }
           ]
         }

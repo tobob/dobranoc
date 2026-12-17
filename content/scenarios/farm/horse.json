@@ -355,7 +355,7 @@
         }
       ],
       "sleep": {
-        "pose": "stoi, źrebaczek przytulony",
+        "pose": "stoi, źrebaczek obok",
         "lines": [
           {
             "id": "horse.foal.gn",
@@ -371,7 +371,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "zrebaczek",
+        "from": 2
+      }
     }
   ],
   "assets": {

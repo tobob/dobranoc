@@ -203,7 +203,7 @@
         }
       ],
       "sleep": {
-        "pose": "ślimak w muszli, czułki schowane",
+        "pose": "pod listkiem, oczy zamknięte",
         "lines": [
           {
             "id": "snail.peek.gn",
@@ -397,19 +397,19 @@
         }
       ],
       "sleep": {
-        "pose": "ślimak schowany w muszli",
+        "pose": "pod listkiem, oczy zamknięte",
         "lines": [
           {
             "id": "snail.stroke.gn",
             "who": "snail",
-            "pl": "Dobranoc… w muszli.",
-            "en": "Goodnight… in my shell.",
-            "de": "Gute Nacht… im Häuschen.",
-            "fr": "Bonne nuit… dans ma coquille.",
-            "it": "Buonanotte… nel guscio.",
-            "es": "Buenas noches… en mi caparazón.",
-            "pt": "Boa noite… na concha.",
-            "nl": "Welterusten… in mijn huisje."
+            "pl": "Dobranoc… pod listkiem.",
+            "en": "Goodnight… under my leaf.",
+            "de": "Gute Nacht… unter meinem Blatt.",
+            "fr": "Bonne nuit… sous ma feuille.",
+            "it": "Buonanotte… sotto la mia foglia.",
+            "es": "Buenas noches… bajo mi hoja.",
+            "pt": "Boa noite… debaixo da minha folha.",
+            "nl": "Welterusten… onder mijn blaadje."
           }
         ]
       },

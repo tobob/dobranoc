@@ -329,6 +329,27 @@
           "lines": []
         },
         {
+          "mechanic": "tuck",
+          "params": {
+            "item": "lisc-jesienny",
+            "target": "hedgehog"
+          },
+          "lines": [
+            {
+              "id": "hedgehog.leaves.9",
+              "who": "hedgehog",
+              "pl": "Listek na noc? Dziękuję.",
+              "en": "A leaf for the night? Thank you.",
+              "de": "Ein Blatt für die Nacht? Danke.",
+              "fr": "Une feuille pour la nuit ? Merci.",
+              "it": "Una foglia per la notte? Grazie.",
+              "es": "¿Una hoja para la noche? Gracias.",
+              "pt": "Uma folha para a noite? Obrigado.",
+              "nl": "Een blaadje voor de nacht? Dank je."
+            }
+          ]
+        },
+        {
           "mechanic": "stroke",
           "params": {
             "strokes": 3
@@ -351,7 +372,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "zwinięty w kulkę pod liśćmi",
+        "pose": "zwinięty pod listkiem",
         "lines": [
           {
             "id": "hedgehog.leaves.gn",

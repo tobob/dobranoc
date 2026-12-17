@@ -168,7 +168,7 @@
         }
       ],
       "sleep": {
-        "pose": "siedzi przy norce w zaspie",
+        "pose": "siedzi na śniegu, oczy zamknięte",
         "lines": [
           {
             "id": "arcticfox.seasons.gn",
@@ -316,7 +316,7 @@
         }
       ],
       "sleep": {
-        "pose": "siedzi przy norce, ogon przy sobie",
+        "pose": "siedzi na śniegu, ogon przy sobie",
         "lines": [
           {
             "id": "arcticfox.tail.gn",
