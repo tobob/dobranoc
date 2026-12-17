@@ -207,3 +207,27 @@ Until Bob approves, these version numbers exist on pastelki.club/files/ as pendi
   shared ARCTIC_FOX anchors in src/art/anchors.ts), only with summer fur: a grey-brown #9A8676 back and head, a cream
   #EADFD2 muzzle, chest and front paws, a darker tail #8A7666.
 - Sent with `engine/revise.py drawing lis-polarny-latem` → "To review" (pending). The app already has v3.
+
+## ⚠️ Proper drawings for the 6 stand-in animals (ordered 2026-12-17, Bob approved the order)
+
+Ermine, marmot, polar bear (mum with cub), snowy owl, bat and badger are drawn with stand-in art (`art.stand_in`), so
+release builds never play them. Briefs and order status: `tools/art/orders/2026-12-17-stand-ins.json`.
+
+- Ordered through the Pastelki engine queue (`POST /api/engine/generate`, the curator's route): the worker draws each one
+  and it lands in Bob's "To review" queue (pastelki.club/admin/ocena). Nobody approves for him.
+- 2026-12-17: only `gronostaj` (asset 848) got in; the other 5 were refused by the server's daily cap (10 new per day)
+  and are `pending` in the JSON. Submit them on another day (command in the JSON) or paste the briefs into Generuj.
+- Every brief asks for: the whole animal, eyes open (the app closes them and yawns by itself), `pk-head` with
+  `pk-eye-l/r` and `pk-mouth` (`pk-beak` for the owl), `pk-ear-l/r` where there are ears, legs, wings as `pk-arm-l/r`,
+  `pk-tail` where there is one, and a wide calm body for the blanket and stroking. No background.
+
+After Bob approves a drawing, in this app:
+1. `npm run sync-art -- --refresh` (or `studio sync-art dobranoc`); the first time the slug is new, so point the
+   scenario at it and `npm run scenarios` copies it from the mirror into `tools/art/src` (as with `domek-dla-ptakow`).
+2. In the scenario file: `art.library` = the new slug, `art.version` = the approved version, remove `art.stand_in`;
+   replace the stand-in slug where a step uses it (`marmot/cuddle` tuck `target: "squirrel"`, `snowyowl/eyes` hide
+   answer `owl`), move the entry from `assets.missing` to `assets.have`.
+3. Anchors in `src/art/anchors.ts` (nose, body box for the blanket, lap, pivots of tail/arms, wave), measured with
+   `node tools/art/pose.mjs <slug>`.
+4. Screen-reader names in `content/picture-names.json`, then `npm run scenarios`, `npm run check`, jest.
+5. Choose 1-2 polished variants and add the animal to the next release set (`content/release-*.json`, Bob decides).
