@@ -10,6 +10,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 - Scarves and blankets fit better: the bullfinch's scarf sits under its head, and blankets cover the whole lower body.
 - Far-away animals now sleep in their own home: koala and kangaroo among eucalyptus trees, panda in bamboo under misty mountains, monkey, sloth and parrot in the rainforest, flamingo by a lagoon and the dinosaur among tree ferns. The savanna stays for the elephant, giraffe, lion and zebra.
 - The Valley of Dreams is sharp again: no more frosted haze over the animal cards; the animals not met yet are just a little faded.
+- Screen readers (VoiceOver, TalkBack) now name the story cards, the animals on stage and in the Valley of Dreams, and read Mr Owl's words aloud as they appear. New labels in German, Spanish, French, Italian, Portuguese and Dutch are machine translation.
 
 ## [1.0.4] - 2026-12-17
 
