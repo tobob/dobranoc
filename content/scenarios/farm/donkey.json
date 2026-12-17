@@ -26,17 +26,17 @@
   "facts": [
     {
       "id": "donkey.fact.ears",
-      "pl": "Osiołek ma długie uszy i słyszy nimi daleko.",
-      "en": "A donkey has long ears and hears from far away.",
+      "pl": "Duże uszy osiołka mogą łowić dalekie dźwięki.",
+      "en": "A donkey's big ears may catch faraway sounds.",
       "source": "https://en.wikipedia.org/wiki/Donkey",
-      "check": "pewne ('may pick up more distant sounds', ostrożnie: 'może')"
+      "check": "pewne (sprawdzone 2026-12-17: \"Donkeys have large ears, which may pick up more distant sounds\")"
     },
     {
       "id": "donkey.fact.friends",
-      "pl": "Osiołki lubią mieć przyjaciela obok.",
-      "en": "Donkeys like having a friend nearby.",
-      "source": "https://en.wikipedia.org/wiki/Donkey",
-      "check": "do sprawdzenia: tekst mówi o 'companionable partners'; potrzebne źródło o więzi osłów (np. The Donkey Sanctuary)"
+      "pl": "Osiołek często ma jednego najlepszego przyjaciela.",
+      "en": "A donkey often has one best friend.",
+      "source": "https://www.thedonkeysanctuary.ca/socialization-and-mental-stimulation/",
+      "check": "pewne (sprawdzone 2026-12-17: \"form deep, lasting bonds with a specific companion\")"
     }
   ],
   "variants": [

@@ -29,14 +29,7 @@
       "pl": "Pies śpi około dziesięciu godzin na dobę.",
       "en": "A dog sleeps about ten hours a day.",
       "source": "https://en.wikipedia.org/wiki/Dog_behavior",
-      "check": "pewne (średnio 10,1 h u psa w niewoli)"
-    },
-    {
-      "id": "dog.fact.dream",
-      "pl": "Psu we śnie czasem drgają łapki.",
-      "en": "A dog's paws sometimes twitch in its sleep.",
-      "source": "https://en.wikipedia.org/wiki/Dog",
-      "check": "do sprawdzenia: popularne, brak potwierdzenia w pobranym tekście; szukać źródła naukowego (REM u psów)"
+      "check": "pewne (sprawdzone 2026-12-17: \"The average sleep time of a dog in captivity in a 24-hour period is 10.1 hours\")"
     }
   ],
   "variants": [
@@ -95,8 +88,8 @@
     {
       "id": "bone",
       "title": {
-        "pl": "Co do miski?",
-        "en": "What goes in the bowl?"
+        "pl": "Kosteczka dla pieska",
+        "en": "A bone for the dog"
       },
       "age": "3+",
       "steps": [
@@ -105,8 +98,8 @@
           "params": {
             "options": [
               "bone",
-              "apple",
-              "carrot"
+              "hay",
+              "milk"
             ],
             "answer": "bone",
             "question": "dog.bone.1",
@@ -116,8 +109,8 @@
             {
               "id": "dog.bone.1",
               "who": "owl",
-              "pl": "Co lubi piesek?",
-              "en": "What does the dog like?"
+              "pl": "Co piesek lubi gryźć?",
+              "en": "What does the dog like to chew?"
             },
             {
               "id": "dog.bone.2",
@@ -181,7 +174,8 @@
           "params": {
             "item": "puppy",
             "n": 3,
-            "gender": "m"
+            "gender": "m",
+            "target": "doghouse"
           },
           "lines": [
             {
@@ -194,7 +188,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "dog.fact.dream",
+          "fact": "dog.fact.sleep",
           "lines": []
         }
       ],

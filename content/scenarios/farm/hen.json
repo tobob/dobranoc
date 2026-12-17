@@ -29,14 +29,14 @@
       "pl": "Kurczątko wykluwa się z jajka po trzech tygodniach.",
       "en": "A chick hatches from the egg after three weeks.",
       "source": "https://en.wikipedia.org/wiki/Chicken",
-      "check": "pewne (ok. 21 dni inkubacji)"
+      "check": "pewne (sprawdzone 2026-12-17: \"Fertile chicken eggs hatch at the end of the incubation period, about 21 days\")"
     },
     {
       "id": "hen.fact.roost",
-      "pl": "Kury śpią na patyku, który nazywa się grzęda.",
-      "en": "Hens sleep on a perch called a roost.",
-      "source": "https://en.wikipedia.org/wiki/Roosting",
-      "check": "do sprawdzenia: ogólne zachowanie kur, ale w pobranym tekście nie potwierdzone; poszukać źródła rolniczego (np. uniwersyteckie extension)"
+      "pl": "Wieczorem kury idą spać na grzędę.",
+      "en": "In the evening, hens go to sleep on a perch.",
+      "source": "https://poultry.extension.org/articles/poultry-behavior/normal-behaviors-of-chickens-in-small-and-backyard-poultry-flocks/",
+      "check": "pewne (sprawdzone 2026-12-17: \"Chickens go to perches about half an hour before twilight\")"
     }
   ],
   "variants": [
@@ -54,7 +54,7 @@
             {
               "id": "hen.hatch.1",
               "who": "hen",
-              "pl": "Kwok… Coś pika w jajku.",
+              "pl": "Kwok… Coś stuka w jajku.",
               "en": "Cluck… something is tapping in the egg."
             }
           ]
@@ -121,7 +121,8 @@
           "params": {
             "item": "chick",
             "n": 5,
-            "gender": "n"
+            "gender": "n",
+            "part": "wing"
           },
           "lines": [
             {

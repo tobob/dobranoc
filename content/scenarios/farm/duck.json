@@ -26,10 +26,10 @@
   "facts": [
     {
       "id": "duck.fact.eye",
-      "pl": "Kaczka na brzegu stada śpi z jednym okiem otwartym.",
+      "pl": "Kaczka na skraju stada śpi z jednym okiem otwartym.",
       "en": "A duck at the edge of the flock sleeps with one eye open.",
       "source": "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep",
-      "check": "pewne (Rattenborg i in., Nature 1999: połowa mózgu śpi, oko zwrócone na zewnątrz otwarte)"
+      "check": "pewne (sprawdzone 2026-12-17: \"The open eye of the bird is always directed towards the outside of the group\")"
     }
   ],
   "variants": [
@@ -57,7 +57,8 @@
           "params": {
             "item": "duckling",
             "n": 4,
-            "gender": "n"
+            "gender": "n",
+            "target": "pond"
           },
           "lines": [
             {
@@ -155,8 +156,8 @@
     {
       "id": "grow",
       "title": {
-        "pl": "Mały i duży",
-        "en": "Small to big"
+        "pl": "Jak rośnie kaczka?",
+        "en": "How a duck grows"
       },
       "age": "3+",
       "steps": [
@@ -164,7 +165,7 @@
           "mechanic": "sequence",
           "params": {
             "steps": [
-              "kurczatko-w-skorupce",
+              "egg",
               "duckling",
               "duck"
             ],
@@ -174,8 +175,8 @@
             {
               "id": "duck.grow.1",
               "who": "owl",
-              "pl": "Kto jest malutki, a kto duży?",
-              "en": "Who is tiny, and who is big?"
+              "pl": "Jak rośnie kaczka? Ułóżmy po kolei.",
+              "en": "How does a duck grow? Let's put them in order."
             }
           ]
         },
@@ -185,8 +186,8 @@
             {
               "id": "duck.grow.2",
               "who": "duck",
-              "pl": "Rośniemy powoli. Kwa.",
-              "en": "We grow slowly. Quack."
+              "pl": "Najpierw jajko, potem kaczątko. Kwa.",
+              "en": "First an egg, then a duckling. Quack."
             }
           ]
         }

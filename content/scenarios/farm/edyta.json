@@ -33,16 +33,16 @@
   "facts": [
     {
       "id": "edyta.fact.flock",
-      "pl": "Owce śpią blisko siebie. Tak jest cieplej.",
-      "en": "Sheep sleep close together. It's warmer that way.",
-      "de": "Schafe schlafen dicht beieinander. So ist es wärmer.",
-      "fr": "Les moutons dorment serrés. Comme ça, ils ont plus chaud.",
-      "it": "Le pecore dormono vicine. Così stanno più calde.",
-      "es": "Las ovejas duermen muy juntas. Así están más calentitas.",
-      "pt": "As ovelhas dormem juntinhas. Assim fica mais quentinho.",
-      "nl": "Schapen slapen dicht bij elkaar. Zo is het warmer.",
+      "pl": "Owce lubią trzymać się blisko siebie.",
+      "en": "Sheep like to stay close together.",
+      "de": "Schafe bleiben gern dicht beieinander.",
+      "fr": "Les moutons aiment rester tout près les uns des autres.",
+      "it": "Le pecore amano stare vicine vicine.",
+      "es": "A las ovejas les gusta estar muy juntas.",
+      "pt": "As ovelhas gostam de ficar juntinhas.",
+      "nl": "Schapen blijven graag dicht bij elkaar.",
       "source": "https://en.wikipedia.org/wiki/Sheep",
-      "check": "pewne (stado trzyma się razem; ciepło to wyjaśnienie z prototypu, do potwierdzenia przez Boba)"
+      "check": "pewne (sprawdzone 2026-12-17: \"All sheep have a tendency to congregate close to other members of a flock\")"
     },
     {
       "id": "edyta.fact.faces",
@@ -55,7 +55,7 @@
       "pt": "As ovelhas lembram o rosto dos amigos.",
       "nl": "Schapen onthouden de gezichten van hun vrienden.",
       "source": "https://en.wikipedia.org/wiki/Sheep",
-      "check": "pewne (badanie Nature 2001: pamiętają ok. 50 owiec przez ponad 2 lata)"
+      "check": "pewne (sprawdzone 2026-12-17: \"individual sheep can remember 50 other different sheep faces for over 2 years\")"
     }
   ],
   "variants": [
@@ -291,14 +291,14 @@
             {
               "id": "edyta.umbrella.2",
               "who": "owl",
-              "pl": "Co Edyta trzyma w kopytku?",
-              "en": "What is Edyta holding in her hoof?"
+              "pl": "Czego szuka Edyta? Pada deszczyk.",
+              "en": "What is Edyta looking for? It's raining."
             },
             {
               "id": "edyta.umbrella.3",
               "who": "owl",
-              "pl": "Coś na deszcz.",
-              "en": "Something for the rain."
+              "pl": "Rozkłada się nad głową.",
+              "en": "It opens up over your head."
             }
           ]
         },
@@ -341,8 +341,8 @@
     {
       "id": "fence",
       "title": {
-        "pl": "Owieczki przez płotek",
-        "en": "Sheep over the fence"
+        "pl": "Pięć owieczek",
+        "en": "Five little sheep"
       },
       "age": "2+",
       "steps": [
@@ -368,8 +368,8 @@
             {
               "id": "edyta.fence.2",
               "who": "owl",
-              "pl": "Niech skoczą przez płotek.",
-              "en": "Let them hop over the fence."
+              "pl": "Owieczki przytulą się do Edyty.",
+              "en": "The lambs snuggle up to Edyta."
             }
           ]
         },

@@ -41,7 +41,7 @@
       "pt": "Os gatos dormem de doze a dezesseis horas por dia.",
       "nl": "Katten slapen twaalf tot zestien uur per dag.",
       "source": "https://en.wikipedia.org/wiki/Cat",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"usually between 12 and 16 hours, with 13 to 14 being the average\")"
     },
     {
       "id": "cat.fact.dusk",
@@ -54,7 +54,7 @@
       "pt": "Os gatos ficam mais ativos ao amanhecer e ao entardecer.",
       "nl": "Katten zijn het drukst in de ochtend- en avondschemering.",
       "source": "https://en.wikipedia.org/wiki/Cat",
-      "check": "pewne (crepuscular)"
+      "check": "pewne (sprawdzone 2026-12-17: \"generally crepuscular, which means they tend to be more active near dawn and dusk\")"
     }
   ],
   "variants": [
@@ -72,8 +72,8 @@
             {
               "id": "cat.yarn.1",
               "who": "cat",
-              "pl": "Miau… Bawiłam się kłębkiem.",
-              "en": "Meow… I was playing with yarn."
+              "pl": "Miau… Kłębki się rozturlały.",
+              "en": "Meow… my balls of yarn rolled away."
             }
           ]
         },
@@ -82,7 +82,8 @@
           "params": {
             "item": "klebek-welny",
             "n": 3,
-            "gender": "m"
+            "gender": "m",
+            "target": "koszyk"
           },
           "lines": [
             {
@@ -110,9 +111,7 @@
           }
         ]
       },
-      "needs": [
-        "rodzaj 'kotek/kotka' do ustalenia (pytanie dla Boba)"
-      ]
+      "needs": []
     },
     {
       "id": "ears",

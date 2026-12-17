@@ -26,24 +26,24 @@
   "facts": [
     {
       "id": "pig.fact.huddle",
-      "pl": "Świnki lubią spać blisko siebie.",
-      "en": "Pigs like to sleep close together.",
+      "pl": "Świnki lubią leżeć blisko siebie.",
+      "en": "Pigs like to huddle close together.",
       "source": "https://en.wikipedia.org/wiki/Domestic_pig",
-      "check": "pewne (cytat: 'huddle to maintain physical contact')"
+      "check": "pewne (sprawdzone 2026-12-17: \"often huddle to maintain physical contact\")"
     },
     {
       "id": "pig.fact.mud",
-      "pl": "Świnki nie pocą się. Chłodzą się w błocku albo w wodzie.",
-      "en": "Pigs can't sweat. They cool down in mud or water.",
+      "pl": "Świnki chłodzą się w błocku albo w wodzie.",
+      "en": "Pigs cool down in mud or water.",
       "source": "https://en.wikipedia.org/wiki/Domestic_pig",
-      "check": "pewne (cytat o gruczołach potowych i wallowing)"
+      "check": "pewne (sprawdzone 2026-12-17: \"pigs lose heat by wallowing in mud or water via evaporative cooling\")"
     },
     {
       "id": "pig.fact.nest",
-      "pl": "Mama świnka robi gniazdko ze słomy dla maluchów.",
-      "en": "Mama pig makes a cosy nest for her babies.",
+      "pl": "Mama świnka robi gniazdko z gałązek i liści.",
+      "en": "A mama pig builds a nest of twigs and leaves.",
       "source": "https://en.wikipedia.org/wiki/Domestic_pig",
-      "check": "pewne (loch buduje gniazdo przed porodem; 'ze słomy' to uproszczenie: gałązki i liście, do poprawki)"
+      "check": "pewne (sprawdzone 2026-12-17: \"twigs and leaves\")"
     }
   ],
   "variants": [
@@ -104,7 +104,7 @@
     {
       "id": "cool",
       "title": {
-        "pl": "Gorąco świnkom",
+        "pl": "Gorąco śwince",
         "en": "Hot piggy"
       },
       "age": "3+",

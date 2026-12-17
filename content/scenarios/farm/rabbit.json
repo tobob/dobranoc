@@ -29,14 +29,14 @@
       "pl": "Dzikie króliki mieszkają w norach pod ziemią.",
       "en": "Wild rabbits live in burrows under the ground.",
       "source": "https://en.wikipedia.org/wiki/European_rabbit",
-      "check": "pewne (warrens)"
+      "check": "pewne (sprawdzone 2026-12-17: \"The European rabbit lives in burrows known as warrens\")"
     },
     {
-      "id": "rabbit.fact.dusk",
-      "pl": "Króliki są najbardziej aktywne o zmierzchu i o świcie.",
-      "en": "Rabbits are most active at dusk and dawn.",
+      "id": "rabbit.fact.grass",
+      "pl": "Króliki jedzą trawę i inne rośliny.",
+      "en": "Rabbits eat grass and other plants.",
       "source": "https://en.wikipedia.org/wiki/Rabbit",
-      "check": "do sprawdzenia: popularna prawda (crepuscular), nie potwierdzona w pobranym tekście"
+      "check": "pewne (sprawdzone 2026-12-17: \"They will typically graze grass upon waking up and emerging from a burrow\")"
     }
   ],
   "variants": [
@@ -136,7 +136,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "rabbit.fact.dusk",
+          "fact": "rabbit.fact.grass",
           "lines": []
         }
       ],
@@ -201,7 +201,7 @@
         },
         {
           "mechanic": "say",
-          "fact": "rabbit.fact.dusk",
+          "fact": "rabbit.fact.grass",
           "lines": []
         }
       ],

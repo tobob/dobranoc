@@ -29,14 +29,14 @@
       "pl": "Krowy śpią głęboko, kiedy leżą.",
       "en": "Cows sleep deeply when they lie down.",
       "source": "https://en.wikipedia.org/wiki/Cattle",
-      "check": "pewne (cytat: 'lie down to sleep deeply', średnio ok. 4 h snu na dobę)"
+      "check": "pewne (sprawdzone 2026-12-17: \"lie down to sleep deeply\")"
     },
     {
       "id": "cow.fact.cud",
-      "pl": "Krowy przeżuwają trawę po raz drugi.",
+      "pl": "Krowy żują jedzenie drugi raz.",
       "en": "Cows chew their food a second time.",
       "source": "https://en.wikipedia.org/wiki/Cattle",
-      "check": "pewne (przeżuwanie, 'chewing the cud')"
+      "check": "pewne (sprawdzone 2026-12-17: \"Cattle regurgitate and re-chew their food in the process of chewing the cud\")"
     }
   ],
   "variants": [
@@ -69,8 +69,8 @@
             {
               "id": "cow.hay.2",
               "who": "cow",
-              "pl": "Posłałoby się sianko…",
-              "en": "Some hay would be nice…"
+              "pl": "Poproszę sianko do spania.",
+              "en": "Some hay to sleep on, please."
             }
           ]
         },

@@ -41,7 +41,7 @@
       "pt": "Os cavalos conseguem cochilar em pé.",
       "nl": "Paarden kunnen staand een dutje doen.",
       "source": "https://en.wikipedia.org/wiki/Horse",
-      "check": "pewne (cytat: 'sleep both standing up and lying down')"
+      "check": "pewne (sprawdzone 2026-12-17: \"Horses are able to sleep both standing up and lying down\")"
     },
     {
       "id": "horse.fact.lie",
@@ -54,7 +54,7 @@
       "pt": "Para dormir bem fundo, o cavalo precisa se deitar.",
       "nl": "Voor een diepe slaap moet een paard gaan liggen.",
       "source": "https://en.wikipedia.org/wiki/Horse",
-      "check": "pewne (cytat: 'must lie down to reach REM sleep')"
+      "check": "pewne (sprawdzone 2026-12-17: \"Horses must lie down to reach REM sleep\")"
     }
   ],
   "variants": [
@@ -278,14 +278,14 @@
             {
               "id": "horse.foal.1",
               "who": "owl",
-              "pl": "Każdy konik ma swojego malucha.",
-              "en": "Every horse has a little one.",
-              "de": "Jedes Pferdchen hat ein Kleines.",
-              "fr": "Chaque cheval a son petit.",
-              "it": "Ogni cavallo ha il suo piccolo.",
-              "es": "Cada caballito tiene su pequeñín.",
-              "pt": "Todo cavalinho tem o seu filhote.",
-              "nl": "Elk paardje heeft een eigen kleintje."
+              "pl": "Każda mama ma swojego malucha.",
+              "en": "Every mum has her little one.",
+              "de": "Jede Mama hat ihr Kleines.",
+              "fr": "Chaque maman a son petit.",
+              "it": "Ogni mamma ha il suo piccolo.",
+              "es": "Cada mamá tiene su pequeñín.",
+              "pt": "Toda mamãe tem o seu filhote.",
+              "nl": "Elke mama heeft een eigen kleintje."
             }
           ]
         },

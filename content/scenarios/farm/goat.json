@@ -29,22 +29,22 @@
       "pl": "Kozy mają poziome, wąskie źrenice.",
       "en": "Goats have horizontal, slit-shaped pupils.",
       "source": "https://en.wikipedia.org/wiki/Goat",
-      "check": "pewne"
+      "check": "pewne (sprawdzone 2026-12-17: \"Goats have horizontal, slit-shaped pupils\")"
     },
     {
       "id": "goat.fact.cud",
       "pl": "Kozy, tak jak krowy, przeżuwają jedzenie drugi raz.",
       "en": "Goats, like cows, chew their food a second time.",
-      "source": "https://en.wikipedia.org/wiki/Goat",
-      "check": "pewne (przeżuwacze; sformułowanie 'drugi raz' do sprawdzenia w źródle rolniczym)"
+      "source": "https://en.wikipedia.org/wiki/Ruminant",
+      "check": "pewne (sprawdzone 2026-12-17: \"the fermented ingesta (known as cud) to be regurgitated and chewed again\")"
     }
   ],
   "variants": [
     {
       "id": "bells",
       "title": {
-        "pl": "Trzy dzwoneczki",
-        "en": "Three little bells"
+        "pl": "Trzy kępki trawy",
+        "en": "Three tufts of grass"
       },
       "age": "2+",
       "steps": [
@@ -54,24 +54,24 @@
             {
               "id": "goat.bells.1",
               "who": "goat",
-              "pl": "Mee… Dzwoneczki cichną.",
-              "en": "Meh… the little bells are quiet."
+              "pl": "Mee… Mam ochotę na trawkę.",
+              "en": "Meh… I fancy some grass."
             }
           ]
         },
         {
           "mechanic": "count",
           "params": {
-            "item": "dzwonek",
+            "item": "kepka-trawy",
             "n": 3,
-            "gender": "m"
+            "gender": "f"
           },
           "lines": [
             {
               "id": "goat.bells.2",
               "who": "owl",
-              "pl": "Zdejmijmy trzy dzwoneczki.",
-              "en": "Let's take off three little bells."
+              "pl": "Przynieśmy kózce trzy kępki trawy.",
+              "en": "Let's bring the goat three tufts of grass."
             }
           ]
         },
@@ -133,8 +133,8 @@
             {
               "id": "goat.food.1",
               "who": "owl",
-              "pl": "Co lubi koza, a co pies?",
-              "en": "What does the goat like, and the dog?"
+              "pl": "Co dla kozy, a co dla pieska?",
+              "en": "What's for the goat, and what's for the dog?"
             }
           ]
         },
@@ -183,7 +183,7 @@
             "options": [
               "kozlatko",
               "sheep",
-              "krowa",
+              "pig",
               "dog"
             ],
             "answer": "kozlatko",
