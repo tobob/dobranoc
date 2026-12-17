@@ -153,66 +153,6 @@
       "needs": []
     },
     {
-      "id": "quack",
-      "title": {
-        "pl": "Kto mówi kwa?",
-        "en": "Who says quack?"
-      },
-      "age": "2+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "duck",
-            "options": [
-              "duck",
-              "cat"
-            ],
-            "answer": "duck",
-            "question": "duck.quack.1"
-          },
-          "lines": [
-            {
-              "id": "duck.quack.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "duck.quack.2",
-              "who": "duck",
-              "pl": "Kwa! To ja.",
-              "en": "Quack! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "duck.fact.eye",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "z główką pod skrzydłem",
-        "lines": [
-          {
-            "id": "duck.quack.gn",
-            "who": "duck",
-            "pl": "Kwa… dobranoc.",
-            "en": "Quack… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk kaczki"
-      ]
-    },
-    {
       "id": "grow",
       "title": {
         "pl": "Mały i duży",

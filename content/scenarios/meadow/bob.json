@@ -274,35 +274,13 @@
           ]
         },
         {
-          "mechanic": "sound",
-          "params": {
-            "sound": "cow",
-            "options": [
-              "cow",
-              "duck"
-            ],
-            "answer": "cow",
-            "hint": "bob.moo.5"
-          },
+          "mechanic": "say",
           "lines": [
-            {
-              "id": "bob.moo.2",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            },
             {
               "id": "bob.moo.3",
               "who": "bob",
               "pl": "Muu? No tak, muu. Sprawdzałem, czy uważacie!",
-              "en": "Moo? Oh yes, moo. I was checking you were listening!",
-              "on": "cow"
-            },
-            {
-              "id": "bob.moo.5",
-              "who": "owl",
-              "pl": "To duże zwierzę, które daje mleko.",
-              "en": "A big animal that gives milk."
+              "en": "Moo? Oh yes, moo. I was checking you were listening!"
             }
           ]
         },

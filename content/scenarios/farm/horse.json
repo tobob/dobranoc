@@ -372,67 +372,6 @@
         ]
       },
       "needs": []
-    },
-    {
-      "id": "neigh",
-      "title": {
-        "pl": "Kto parska i rży?",
-        "en": "Who whinnies?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "horse",
-            "options": [
-              "horse",
-              "dog",
-              "cat"
-            ],
-            "answer": "horse",
-            "question": "horse.neigh.1"
-          },
-          "lines": [
-            {
-              "id": "horse.neigh.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "horse.neigh.2",
-              "who": "horse",
-              "pl": "Iii-ha! To ja.",
-              "en": "Neigh! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "horse.fact.lie",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "leży na boku w słomie",
-        "lines": [
-          {
-            "id": "horse.neigh.gn",
-            "who": "horse",
-            "pl": "Prr… dobranoc.",
-            "en": "Brrr… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk konia"
-      ]
     }
   ],
   "assets": {

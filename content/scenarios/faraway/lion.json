@@ -113,8 +113,8 @@
     {
       "id": "kto-mruczy",
       "title": {
-        "pl": "Kto tak mruczy?",
-        "en": "Who is purring?"
+        "pl": "Lwia rodzina",
+        "en": "The lion family"
       },
       "age": "3+",
       "steps": [
@@ -124,41 +124,8 @@
             {
               "id": "lion.kto-mruczy.1",
               "who": "owl",
-              "pl": "Słychać ciche mruczenie. Kto to?",
-              "en": "A soft purr. Who is it?"
-            }
-          ]
-        },
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "lion-purr",
-            "options": [
-              {
-                "art": "lew"
-              },
-              {
-                "art": "cat"
-              },
-              {
-                "art": "slon"
-              }
-            ],
-            "answer": "lew",
-            "hint": "lion.kto-mruczy.2"
-          },
-          "lines": [
-            {
-              "id": "lion.kto-mruczy.3",
-              "who": "owl",
-              "pl": "Posłuchaj uważnie.",
-              "en": "Listen carefully."
-            },
-            {
-              "id": "lion.kto-mruczy.2",
-              "who": "owl",
-              "pl": "To duży kot z grzywą.",
-              "en": "A big cat with a mane."
+              "pl": "Lwiątka cichutko mruczą przed snem.",
+              "en": "Lion cubs purr softly before bed."
             }
           ]
         },
@@ -206,9 +173,7 @@
           }
         ]
       },
-      "needs": [
-        "sound:lion-purr"
-      ]
+      "needs": []
     },
     {
       "id": "kolor",

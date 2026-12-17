@@ -48,68 +48,6 @@
   ],
   "variants": [
     {
-      "id": "knock",
-      "title": {
-        "pl": "Puk, puk",
-        "en": "Knock, knock"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "woodpecker-drum",
-            "options": [
-              {
-                "slug": "dzieciol-duzy"
-              },
-              {
-                "slug": "mouse"
-              },
-              {
-                "slug": "owl"
-              }
-            ],
-            "answer": "dzieciol-duzy"
-          },
-          "lines": [
-            {
-              "id": "woodpecker.knock.1",
-              "who": "woodpecker",
-              "pl": "Puk-puk-puk! Kto tak puka?",
-              "en": "Knock-knock-knock! Who's knocking?"
-            },
-            {
-              "id": "woodpecker.knock.2",
-              "who": "woodpecker",
-              "pl": "To ja, dzięcioł.",
-              "en": "It's me, the woodpecker.",
-              "on": "right"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "woodpecker.fact.drum",
-          "lines": []
-        }
-      ],
-      "needs": [
-        "sound:woodpecker-drum"
-      ],
-      "sleep": {
-        "pose": "w dziupli, głowa pod skrzydłem",
-        "lines": [
-          {
-            "id": "woodpecker.knock.gn",
-            "who": "woodpecker",
-            "pl": "Puk… już nie puka. Dobranoc.",
-            "en": "Knock… no more knocking. Goodnight."
-          }
-        ]
-      }
-    },
-    {
       "id": "count",
       "title": {
         "pl": "Policz puknięcia",

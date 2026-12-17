@@ -71,7 +71,7 @@ Every mechanic works by tapping **and** by dragging. Touch targets are at least 
 | `sort` | splits into 2 groups (big/small, color, day/night, warm/cold) | `groups[2]`, `items[]` | classification |
 | `sequence` | puts 3 pictures in order (egg→chick→hen, small→big) | `steps[3]` | order, growth |
 | `hide` | "Who is hiding?", i.e. guesses by the ears, tail or shadow | `peek` (part), `options[]`, `answer` | observation |
-| `sound` | "Who says that?", i.e. hears a sound and points at the animal | `sound` (id), `options[]`, `answer` | animal sounds |
+| `sound` | "Who says that?", i.e. hears a sound and points at the animal. **Not used (Bob, 2026-12-17):** the app has no animal sounds; the generator rejects a sound that is not in `src/audio/files.ts` | `sound` (id), `options[]`, `answer` | animal sounds |
 | `stroke` | strokes with a finger, the animal calms down | `strokes` (3–5) | tenderness |
 | `lights` | switches little lights off or on (windows, fireflies, stars) | `items`, `n` | counting, night |
 | `memory` | 2–3 pairs of cards (long only / 4+) | `pairs[]` | memory |
@@ -152,7 +152,7 @@ Content rules:
   `pewne` ("certain") or `do sprawdzenia` ("to be checked") with a short reason. Truth told plainly, with no fairy-tale
   distortions. If an animal sleeps otherwise than "in a bed", we say how it really sleeps (horses standing up,
   dolphins with half the brain, otters holding paws, giraffes briefly).
-- **Brain-teasing:** at least 1 variant per animal has `find`, `hide`, `sound`, `match`, `sort` or `sequence`.
+- **Brain-teasing:** at least 1 variant per animal has `find`, `hide`, `match`, `sort` or `sequence`.
   Level 2+ means 2 options, 3+ means 3, 4+ means 4 or `memory`.
 - **Line IDs** have the form `<animalId>.<variantId>.<n>` (`gn` for goodnight). IDs are unique across the whole app
   and are also the names of the recordings.

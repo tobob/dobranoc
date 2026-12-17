@@ -142,39 +142,6 @@
           ]
         },
         {
-          "mechanic": "sound",
-          "params": {
-            "sound": "parrot-chirp-soft",
-            "options": [
-              {
-                "art": "parrot"
-              },
-              {
-                "art": "slon"
-              },
-              {
-                "art": "lew"
-              }
-            ],
-            "answer": "parrot",
-            "hint": "parrot.echo.2"
-          },
-          "lines": [
-            {
-              "id": "parrot.echo.3",
-              "who": "owl",
-              "pl": "Kto tak świergocze?",
-              "en": "Who is chirping?"
-            },
-            {
-              "id": "parrot.echo.2",
-              "who": "owl",
-              "pl": "Ma kolorowe piórka.",
-              "en": "It has colourful feathers."
-            }
-          ]
-        },
-        {
           "mechanic": "say",
           "lines": [
             {
@@ -202,9 +169,7 @@
           }
         ]
       },
-      "needs": [
-        "sound:parrot-chirp-soft"
-      ]
+      "needs": []
     },
     {
       "id": "pamiec",

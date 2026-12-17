@@ -23,6 +23,14 @@ import { ENGINE_PROPS, groupWords, HABITATS, isLine, isObj, LANGS, librarySlugs,
 const args = new Set(process.argv.slice(2));
 const OUT_DIR = join(ROOT, 'src/story/generated');
 const library = librarySlugs();
+/** the sounds the app has (src/audio/files.ts SFX_FILES, written by tools/audio/render.mjs): a step may only use these,
+ * by full name or by family (`star` plays star-1…9) */
+const SOUNDS = (() => {
+  const src = readFileSync(join(ROOT, 'src/audio/files.ts'), 'utf8');
+  const block = src.slice(src.indexOf('SFX_FILES'));
+  const ids = [...block.matchAll(/^\s+'([a-z0-9-]+)': require/gm)].map((m) => m[1]);
+  return new Set([...ids, ...ids.map((id) => id.replace(/-\d+$/, ''))]);
+})();
 
 const files = scenarioFiles();
 const parsed = [];
@@ -80,10 +88,17 @@ for (const f of files) {
               warnings.push(`${where}: unknown mechanic "${st.mechanic}" — variant skipped by the engine (needs: ${JSON.stringify(v.needs ?? [])})`);
               ok = false;
             }
+            // a sound the app cannot play (Bob, 2026-12-17: no animal sounds; "who makes this sound?" steps were removed)
+            const heard = st.mechanic === 'sound' ? (st.params?.sound ?? '(none)') : st.params?.sound;
+            if (heard != null && !SOUNDS.has(String(heard))) errors.push(`${where}: sound "${heard}" is not one of the app's sounds (src/audio/files.ts)`);
             if (st.lines != null && (!Array.isArray(st.lines) || !st.lines.every(isLine))) errors.push(`${where}: lines must be [{id, who, pl, en}]`);
             if (st.fact != null && !factIds.has(st.fact)) warnings.push(`${where}: fact "${st.fact}" not in facts`);
             warnings.push(...paramWarnings(st).map((w) => `${where} (${st.mechanic}): ${w}`));
           });
+          for (const n of v.needs ?? []) {
+            const m = typeof n === 'string' && n.match(/^sound:(.+)$/);
+            if (m && !SOUNDS.has(m[1])) errors.push(`${v.id}: needs "${n}", not one of the app's sounds (src/audio/files.ts)`);
+          }
           if (v.sleep?.lines != null && (!Array.isArray(v.sleep.lines) || !v.sleep.lines.every(isLine))) errors.push(`${v.id}: sleep.lines malformed`);
           if (ok) playable++;
         }

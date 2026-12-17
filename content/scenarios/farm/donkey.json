@@ -154,66 +154,6 @@
       "needs": []
     },
     {
-      "id": "heehaw",
-      "title": {
-        "pl": "Kto woła i-a?",
-        "en": "Who says hee-haw?"
-      },
-      "age": "2+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "donkey",
-            "options": [
-              "osiolek",
-              "horse"
-            ],
-            "answer": "osiolek",
-            "question": "donkey.heehaw.1"
-          },
-          "lines": [
-            {
-              "id": "donkey.heehaw.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "donkey.heehaw.2",
-              "who": "donkey",
-              "pl": "I-a! To ja.",
-              "en": "Hee-haw! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "donkey.fact.ears",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "stoi obok konika",
-        "lines": [
-          {
-            "id": "donkey.heehaw.gn",
-            "who": "donkey",
-            "pl": "I-a… dobranoc.",
-            "en": "Hee-haw… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk osła"
-      ]
-    },
-    {
       "id": "blanket",
       "title": {
         "pl": "Kocyk dla osiołka",

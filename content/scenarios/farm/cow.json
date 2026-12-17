@@ -94,64 +94,6 @@
       "needs": []
     },
     {
-      "id": "moo",
-      "title": {
-        "pl": "Kto mówi muu?",
-        "en": "Who says moo?"
-      },
-      "age": "2+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "cow",
-            "options": [
-              "krowa",
-              "dog"
-            ],
-            "answer": "krowa",
-            "question": "cow.moo.1"
-          },
-          "lines": [
-            {
-              "id": "cow.moo.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "cow.moo.2",
-              "who": "cow",
-              "pl": "Muu! To ja.",
-              "en": "Moo! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "cow.fact.cud",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "leży i spokojnie przeżuwa",
-        "lines": [
-          {
-            "id": "cow.moo.gn",
-            "who": "cow",
-            "pl": "Muu… śpij dobrze.",
-            "en": "Moo… sleep well."
-          }
-        ]
-      },
-      "needs": []
-    },
-    {
       "id": "mamas",
       "title": {
         "pl": "Mama i maluch",

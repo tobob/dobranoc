@@ -95,68 +95,6 @@
       "needs": []
     },
     {
-      "id": "meh",
-      "title": {
-        "pl": "Kto beczy mee?",
-        "en": "Who says meh?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "goat",
-            "options": [
-              "kozlatko",
-              "dog",
-              "duck"
-            ],
-            "answer": "kozlatko",
-            "question": "goat.meh.1"
-          },
-          "lines": [
-            {
-              "id": "goat.meh.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "goat.meh.2",
-              "who": "goat",
-              "pl": "Mee! To ja.",
-              "en": "Meh! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "goat.fact.pupil",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "leży na sianie",
-        "lines": [
-          {
-            "id": "goat.meh.gn",
-            "who": "goat",
-            "pl": "Mee… dobranoc.",
-            "en": "Meh… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk kozy",
-        "rysunek dorosłej kozy"
-      ]
-    },
-    {
       "id": "food",
       "title": {
         "pl": "Co dla kogo?",

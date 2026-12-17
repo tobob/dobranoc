@@ -511,67 +511,6 @@
         ]
       },
       "needs": []
-    },
-    {
-      "id": "who-says",
-      "title": {
-        "pl": "Kto tak mówi?",
-        "en": "Who says that?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "sheep",
-            "options": [
-              "sheep",
-              "cow",
-              "dog"
-            ],
-            "answer": "sheep",
-            "question": "edyta.who-says.1"
-          },
-          "lines": [
-            {
-              "id": "edyta.who-says.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "edyta.who-says.2",
-              "who": "edyta",
-              "pl": "Beee! To ja!",
-              "en": "Baaa! That's me!"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "edyta.fact.faces",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "leży przy płotku",
-        "lines": [
-          {
-            "id": "edyta.who-says.gn",
-            "who": "edyta",
-            "pl": "Dobranoc, przyjacielu.",
-            "en": "Goodnight, friend."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk owcy"
-      ]
     }
   ],
   "assets": {

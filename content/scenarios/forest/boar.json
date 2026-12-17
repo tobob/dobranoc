@@ -151,68 +151,6 @@
       }
     },
     {
-      "id": "grunt",
-      "title": {
-        "pl": "Kto chrumka?",
-        "en": "Who grunts?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "boar-grunt",
-            "options": [
-              {
-                "slug": "dzik"
-              },
-              {
-                "slug": "owl"
-              },
-              {
-                "slug": "mouse"
-              }
-            ],
-            "answer": "dzik"
-          },
-          "lines": [
-            {
-              "id": "boar.grunt.1",
-              "who": "boar",
-              "pl": "Chrum-chrum! Kto to?",
-              "en": "Oink-oink! Who is it?"
-            },
-            {
-              "id": "boar.grunt.2",
-              "who": "boar",
-              "pl": "To ja, mały dzik.",
-              "en": "It's me, the little boar.",
-              "on": "right"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "boar.fact.stripes",
-          "lines": []
-        }
-      ],
-      "needs": [
-        "sound:boar-grunt"
-      ],
-      "sleep": {
-        "pose": "w gnieździe z trawy",
-        "lines": [
-          {
-            "id": "boar.grunt.gn",
-            "who": "boar",
-            "pl": "Chrum… śpię.",
-            "en": "Oink… sleeping."
-          }
-        ]
-      }
-    },
-    {
       "id": "stroke",
       "title": {
         "pl": "Pasiaste futerko",

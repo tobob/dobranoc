@@ -139,3 +139,19 @@ describe('far away: every animal in its own habitat (Google Play test feedback, 
     expect(read('tools/scenarios/lib.mjs')).toContain(`HABITATS = [${HABITATS.map((h) => `'${h}'`).join(', ')}]`);
   });
 });
+
+describe('no "who makes this sound?" steps without a sound (Bob, 2026-12-17)', () => {
+  it('no scenario step plays an animal sound the app does not have', () => {
+    const dirs = (fs.readdirSync(path.join(ROOT, 'content/scenarios'), { withFileTypes: true }) as { name: string; isDirectory(): boolean }[]).filter((e) => e.isDirectory());
+    const bad: string[] = [];
+    for (const d of dirs)
+      for (const f of (fs.readdirSync(path.join(ROOT, 'content/scenarios', d.name), { withFileTypes: true }) as { name: string }[]).map((e) => e.name).filter((n) => n.endsWith('.json'))) {
+        const sc = JSON.parse(read(`content/scenarios/${d.name}/${f}`)) as { variants: { id: string; steps: { mechanic: string }[]; needs?: string[] }[] };
+        for (const v of sc.variants) {
+          if (v.steps.some((s) => s.mechanic === 'sound') || (v.needs ?? []).some((n) => n.startsWith('sound:'))) bad.push(`${f}:${v.id}`);
+          if (v.steps.length < 2) bad.push(`${f}:${v.id} (fewer than 2 steps)`);
+        }
+      }
+    expect(bad).toEqual([]);
+  });
+});

@@ -110,68 +110,6 @@
       }
     },
     {
-      "id": "hoo",
-      "title": {
-        "pl": "Kto tak mówi?",
-        "en": "Who says that?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "owl-hoot",
-            "options": [
-              {
-                "slug": "owl"
-              },
-              {
-                "slug": "mouse"
-              },
-              {
-                "slug": "bird"
-              }
-            ],
-            "answer": "owl"
-          },
-          "lines": [
-            {
-              "id": "owl.hoo.1",
-              "who": "owl",
-              "pl": "Uuu-hu! Kto tak mówi?",
-              "en": "Hoo-hoo! Who says that?"
-            },
-            {
-              "id": "owl.hoo.2",
-              "who": "owl",
-              "pl": "Tak, to ja. Uuu-hu.",
-              "en": "Yes, it's me. Hoo-hoo.",
-              "on": "right"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "owl.fact.ears",
-          "lines": []
-        }
-      ],
-      "needs": [
-        "sound:owl-hoot"
-      ],
-      "sleep": {
-        "pose": "na gałęzi, jedno oko mruga",
-        "lines": [
-          {
-            "id": "owl.hoo.gn",
-            "who": "owl",
-            "pl": "Cichutko… dobranoc.",
-            "en": "Quietly… goodnight."
-          }
-        ]
-      }
-    },
-    {
       "id": "daynight",
       "title": {
         "pl": "Dzień i noc",

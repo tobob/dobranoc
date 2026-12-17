@@ -128,8 +128,8 @@
     {
       "id": "traba",
       "title": {
-        "pl": "Kto trąbi?",
-        "en": "Who is trumpeting?"
+        "pl": "Poduszka dla słonika",
+        "en": "The little elephant's pillow"
       },
       "age": "2+",
       "steps": [
@@ -141,36 +141,6 @@
               "who": "elephant",
               "pl": "Tuuu! Mam długą trąbę.",
               "en": "Toot! I have a long trunk."
-            }
-          ]
-        },
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "elephant-trumpet-soft",
-            "options": [
-              {
-                "art": "slon"
-              },
-              {
-                "art": "malpka"
-              }
-            ],
-            "answer": "slon",
-            "hint": "elephant.traba.2"
-          },
-          "lines": [
-            {
-              "id": "elephant.traba.3",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who makes that sound?"
-            },
-            {
-              "id": "elephant.traba.2",
-              "who": "owl",
-              "pl": "Posłuchaj jeszcze raz. Duże zwierzątko.",
-              "en": "Listen once more. A big animal."
             }
           ]
         },
@@ -206,9 +176,7 @@
           }
         ]
       },
-      "needs": [
-        "sound:elephant-trumpet-soft"
-      ]
+      "needs": []
     },
     {
       "id": "trawa",

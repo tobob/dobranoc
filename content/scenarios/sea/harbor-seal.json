@@ -178,8 +178,8 @@
     {
       "id": "bark",
       "title": {
-        "pl": "Kto tak szczeka?",
-        "en": "Who barks like this?"
+        "pl": "Kamyki na brzegu",
+        "en": "Stones on the shore"
       },
       "age": "3+",
       "steps": [
@@ -189,42 +189,8 @@
             {
               "id": "harbor-seal.bark.1",
               "who": "harbor-seal",
-              "pl": "Posłuchaj mnie.",
-              "en": "Listen to me."
-            }
-          ]
-        },
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "seal-bark",
-            "options": [
-              "foka",
-              "mewa",
-              "delfin"
-            ],
-            "answer": "foka",
-            "hint": "harbor-seal.bark.5"
-          },
-          "lines": [
-            {
-              "id": "harbor-seal.bark.2",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says this?"
-            },
-            {
-              "id": "harbor-seal.bark.3",
-              "who": "harbor-seal",
-              "pl": "Tak, to ja!",
-              "en": "Yes, it's me!",
-              "on": "right"
-            },
-            {
-              "id": "harbor-seal.bark.5",
-              "who": "owl",
-              "pl": "Ma wąsy i pływa w morzu.",
-              "en": "It has whiskers and swims in the sea."
+              "pl": "Arf! Odpoczywam na brzegu.",
+              "en": "Arf! I'm resting on the shore."
             }
           ]
         },

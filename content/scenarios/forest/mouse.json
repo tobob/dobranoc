@@ -142,68 +142,6 @@
       }
     },
     {
-      "id": "squeak",
-      "title": {
-        "pl": "Kto piszczy?",
-        "en": "Who squeaks?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "mouse-squeak",
-            "options": [
-              {
-                "slug": "mouse"
-              },
-              {
-                "slug": "owl"
-              },
-              {
-                "slug": "hedgehog"
-              }
-            ],
-            "answer": "mouse"
-          },
-          "lines": [
-            {
-              "id": "mouse.squeak.1",
-              "who": "mouse",
-              "pl": "Pi-pi! Kto tak mówi?",
-              "en": "Squeak-squeak! Who says that?"
-            },
-            {
-              "id": "mouse.squeak.2",
-              "who": "mouse",
-              "pl": "To ja, myszka.",
-              "en": "It's me, the mouse.",
-              "on": "right"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "mouse.fact.night",
-          "lines": []
-        }
-      ],
-      "needs": [
-        "sound:mouse-squeak"
-      ],
-      "sleep": {
-        "pose": "w gniazdku, nosek schowany",
-        "lines": [
-          {
-            "id": "mouse.squeak.gn",
-            "who": "mouse",
-            "pl": "Dobranoc, nocna myszko.",
-            "en": "Goodnight, night mouse."
-          }
-        ]
-      }
-    },
-    {
       "id": "leaf",
       "title": {
         "pl": "Listek jak kołderka",

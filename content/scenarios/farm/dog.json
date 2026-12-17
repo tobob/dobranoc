@@ -93,66 +93,6 @@
       "needs": []
     },
     {
-      "id": "woof",
-      "title": {
-        "pl": "Kto szczeka hau?",
-        "en": "Who says woof?"
-      },
-      "age": "2+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "dog",
-            "options": [
-              "dog",
-              "cat"
-            ],
-            "answer": "dog",
-            "question": "dog.woof.1"
-          },
-          "lines": [
-            {
-              "id": "dog.woof.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "dog.woof.2",
-              "who": "dog",
-              "pl": "Hau! To ja.",
-              "en": "Woof! That's me."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "dog.fact.dream",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "leży przy budzie",
-        "lines": [
-          {
-            "id": "dog.woof.gn",
-            "who": "dog",
-            "pl": "Hau… dobranoc.",
-            "en": "Woof… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk psa"
-      ]
-    },
-    {
       "id": "bone",
       "title": {
         "pl": "Co do miski?",

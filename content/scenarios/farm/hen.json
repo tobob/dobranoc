@@ -165,67 +165,6 @@
       ]
     },
     {
-      "id": "crow",
-      "title": {
-        "pl": "Kto pieje rano?",
-        "en": "Who crows in the morning?"
-      },
-      "age": "3+",
-      "steps": [
-        {
-          "mechanic": "sound",
-          "params": {
-            "sound": "kogut",
-            "options": [
-              "kogut",
-              "hen",
-              "duck"
-            ],
-            "answer": "kogut",
-            "question": "hen.crow.1"
-          },
-          "lines": [
-            {
-              "id": "hen.crow.1",
-              "who": "owl",
-              "pl": "Kto tak mówi?",
-              "en": "Who says that?"
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "lines": [
-            {
-              "id": "hen.crow.2",
-              "who": "hen",
-              "pl": "To kogut. Teraz już śpi.",
-              "en": "That's the rooster. He's asleep now."
-            }
-          ]
-        },
-        {
-          "mechanic": "say",
-          "fact": "hen.fact.egg",
-          "lines": []
-        }
-      ],
-      "sleep": {
-        "pose": "na grzędzie obok koguta",
-        "lines": [
-          {
-            "id": "hen.crow.gn",
-            "who": "hen",
-            "pl": "Kwok… dobranoc.",
-            "en": "Cluck… goodnight."
-          }
-        ]
-      },
-      "needs": [
-        "dźwięk koguta"
-      ]
-    },
-    {
       "id": "comb",
       "title": {
         "pl": "Czyj to grzebyk?",
