@@ -51,3 +51,4 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-17 10:57 — build ios (production) wysłany na EAS
 - 2026-12-17 11:08 — metadata:push 1.0.4 (bez apple.review)
 - 2026-12-17 — 1.0.4 (5) wysłane do App Review przez Chrome/iris (zrzuty APP_IPHONE_DUO 12 języków; What's New z metadata:push); automatyczne wydanie po akceptacji.
+- 2026-12-17 13:45 — 2026-12-17 - Google Play: tablet screenshots 7" and 10" (portrait, Android emulator, pl + en) pushed to all listings via the API (additive); audit, text/graphic proposals and production checklist in docs/PLAY_ASO.md (proposals not live, waiting for Bob).
