@@ -41,6 +41,7 @@ export const RIGS: Record<string, () => Rig> = {
   "dinozaurek-w-skorupce": () => require('./dinozaurek-w-skorupce').DINOZAUREKWSKORUPCE,
   "dog": () => require('./dog').DOG,
   "doghouse": () => require('./doghouse').DOGHOUSE,
+  "domek-dla-ptakow": () => require('./domek-dla-ptakow').DOMEKDLAPTAKOW,
   "duck": () => require('./duck').DUCK,
   "duckling": () => require('./duckling').DUCKLING,
   "dzik": () => require('./dzik').DZIK,

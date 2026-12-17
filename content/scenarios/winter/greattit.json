@@ -209,10 +209,10 @@
           "params": {
             "question": "greattit.hole.3",
             "options": [
-              "tree",
+              "domek-dla-ptakow",
               "bed"
             ],
-            "answer": "tree",
+            "answer": "domek-dla-ptakow",
             "hint": "greattit.hole.4"
           },
           "lines": [
@@ -270,7 +270,8 @@
       "pizza",
       "tree",
       "bed",
-      "sandwich"
+      "sandwich",
+      "domek-dla-ptakow"
     ],
     "missing": [
       {

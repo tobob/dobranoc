@@ -296,6 +296,14 @@
   "pt": "casota",
   "nl": "hondenhok"
  },
+ "domek-dla-ptakow": {
+  "de": "Vogelhaus",
+  "es": "casita para pájaros",
+  "fr": "nichoir",
+  "it": "casetta per uccelli",
+  "pt": "casinha de pássaros",
+  "nl": "vogelhuisje"
+ },
  "duck": {
   "de": "Ente",
   "es": "pato",
