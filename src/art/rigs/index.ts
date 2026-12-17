@@ -44,6 +44,7 @@ export const RIGS: Record<string, () => Rig> = {
   "domek-dla-ptakow": () => require('./domek-dla-ptakow').DOMEKDLAPTAKOW,
   "duck": () => require('./duck').DUCK,
   "duckling": () => require('./duckling').DUCKLING,
+  "dzieciol-duzy": () => require('./dzieciol-duzy').DZIECIOLDUZY,
   "dzik": () => require('./dzik').DZIK,
   "dzwonek": () => require('./dzwonek').DZWONEK,
   "egg": () => require('./egg').EGG,
@@ -229,5 +230,5 @@ export const RIGS: Record<string, () => Rig> = {
 
 /** pictures kept as SVG text (no moving parts) */
 export const SVGS: Record<string, () => string> = {
-  "dzieciol-duzy": () => require('../svgs/dzieciol-duzy').default,
+
 };

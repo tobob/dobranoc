@@ -192,10 +192,9 @@ function clipPaths(svg) {
     for (const e of m[2].matchAll(/<(\w+)([^>]*?)\/?>/g)) {
       if (e[1] === 'g') continue;
       const a = attrs(e[2]);
-      const t = a.transform;
-      delete a.transform;
-      let { s } = shape(e[1], a);
-      if (t) throw new Error('transformed clip shapes are not supported');
+      // a rotated ellipse or circle bakes its rotation into the arcs (shape → ellipse); anything else transformed is not supported
+      if (a.transform && e[1] !== 'ellipse' && e[1] !== 'circle') throw new Error('transformed clip shapes are not supported');
+      const { s } = shape(e[1], a);
       ds.push(s.d);
     }
     out[id] = ds.join(' ');

@@ -98,6 +98,9 @@ export const ANCHORS: Record<string, RigAnchors> = {
   osiolek: { body: { x: 54, y: 73, w: 66, h: 40 } },
   mors: { body: { x: 50, y: 85, w: 70, h: 22 } },
   whale: { nose: [31, 60], headK: 0.3, wave: { part: 'body', lift: 1 } },
+  // the great spotted woodpecker clings to its trunk (the trunk is part of the drawing): it says hello with a sway of
+  // the whole body, not by lifting its wing off the bark; the eye closes in sleep since the rig reads its clipped head
+  'dzieciol-duzy': { nose: [67, 29], wave: { part: 'body', lift: 1 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
   koala: { nose: [50, 51], pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
