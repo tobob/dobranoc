@@ -79,7 +79,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "w dziupli, ptaszek się chowa",
+        "pose": "przytulony do pnia, oko zamknięte",
         "lines": [
           {
             "id": "woodpecker.count.gn",
@@ -139,7 +139,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "w dziupli w pniu",
+        "pose": "przytulony do pnia, oko zamknięte",
         "lines": [
           {
             "id": "woodpecker.home.gn",

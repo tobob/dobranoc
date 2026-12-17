@@ -86,7 +86,7 @@
         }
       ],
       "sleep": {
-        "pose": "schowany pod kamieniem, szczypce złożone",
+        "pose": "przy kamieniu, szczypce złożone",
         "lines": [
           {
             "id": "crab.side.gn",
@@ -161,7 +161,7 @@
         }
       ],
       "sleep": {
-        "pose": "pod kamieniem",
+        "pose": "przy kamieniu, szczypce złożone",
         "lines": [
           {
             "id": "crab.home.gn",
@@ -236,7 +236,7 @@
         }
       ],
       "sleep": {
-        "pose": "schowany pod kamieniem",
+        "pose": "przy kamieniu, szczypce złożone",
         "lines": [
           {
             "id": "crab.claws.gn",

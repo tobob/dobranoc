@@ -320,7 +320,7 @@
         }
       ],
       "sleep": {
-        "pose": "kangur leży na boku w cieniu",
+        "pose": "siedzi spokojnie, nie skacze",
         "lines": [
           {
             "id": "kangaroo.skoki.gn",

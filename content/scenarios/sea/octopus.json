@@ -197,7 +197,7 @@
         }
       ],
       "sleep": {
-        "pose": "zwinięta w jamce, skóra zmienia kolor",
+        "pose": "pod chmurką w wybranym kolorze, przy muszelce",
         "lines": [
           {
             "id": "octopus.colors.gn",

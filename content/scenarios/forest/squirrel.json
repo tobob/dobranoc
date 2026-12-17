@@ -205,7 +205,7 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "zwinięta w gnieździe",
+        "pose": "pod drzewem, ogon jak kołdra",
         "lines": [
           {
             "id": "squirrel.count.gn",
@@ -331,21 +331,25 @@
       ],
       "needs": [],
       "sleep": {
-        "pose": "w gajnie na drzewie, ogon jak kołdra",
+        "pose": "obok gajna, ogon jak kołdra",
         "lines": [
           {
             "id": "squirrel.home.gn",
             "who": "squirrel",
-            "pl": "Już w gniazdku. Dobranoc.",
-            "en": "Home in my nest. Goodnight.",
-            "de": "Schon im Nest. Gute Nacht.",
-            "fr": "Me voilà dans mon nid. Bonne nuit.",
-            "it": "Eccomi nel nido. Buonanotte.",
-            "es": "Ya en mi nido. Buenas noches.",
-            "pt": "Já estou no ninho. Boa noite.",
-            "nl": "Lekker in mijn nestje. Welterusten."
+            "pl": "Moje gniazdko. Dobranoc.",
+            "en": "My nest. Goodnight.",
+            "de": "Mein Nest. Gute Nacht.",
+            "fr": "Mon nid. Bonne nuit.",
+            "it": "Il mio nido. Buonanotte.",
+            "es": "Mi nido. Buenas noches.",
+            "pt": "O meu ninho. Boa noite.",
+            "nl": "Mijn nestje. Welterusten."
           }
         ]
+      },
+      "scene": {
+        "home": "gajno-wiewiorki",
+        "from": 2
       }
     },
     {

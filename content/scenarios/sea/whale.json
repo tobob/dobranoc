@@ -82,14 +82,14 @@
             {
               "id": "whale.mama.1",
               "who": "whale",
-              "pl": "Gdzie jest moja mama?",
-              "en": "Where is my mama?",
-              "de": "Wo ist meine Mama?",
-              "fr": "Où est ma maman ?",
-              "it": "Dov'è la mia mamma?",
-              "es": "¿Dónde está mi mamá?",
-              "pt": "Onde está a minha mamãe?",
-              "nl": "Waar is mijn mama?"
+              "pl": "Gdzie jest mój maluch?",
+              "en": "Where is my little one?",
+              "de": "Wo ist mein Kleines?",
+              "fr": "Où est mon petit ?",
+              "it": "Dov'è il mio piccolo?",
+              "es": "¿Dónde está mi pequeño?",
+              "pt": "Onde está o meu filhote?",
+              "nl": "Waar is mijn kleintje?"
             }
           ]
         },
@@ -200,23 +200,27 @@
         }
       ],
       "sleep": {
-        "pose": "pionowo, obok mamy",
+        "pose": "pionowo, obok malucha",
         "lines": [
           {
             "id": "whale.mama.gn",
             "who": "whale",
-            "pl": "Dobranoc, mamo.",
-            "en": "Goodnight, Mama.",
-            "de": "Gute Nacht, Mama.",
-            "fr": "Bonne nuit, maman.",
-            "it": "Buonanotte, mamma.",
-            "es": "Buenas noches, mamá.",
-            "pt": "Boa noite, mamãe.",
-            "nl": "Welterusten, mama."
+            "pl": "Dobranoc, maluchu.",
+            "en": "Goodnight, little one.",
+            "de": "Gute Nacht, mein Kleines.",
+            "fr": "Bonne nuit, mon petit.",
+            "it": "Buonanotte, piccolo mio.",
+            "es": "Buenas noches, pequeño.",
+            "pt": "Boa noite, filhote.",
+            "nl": "Welterusten, kleintje."
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "maly-wieloryb",
+        "from": 3
+      }
     },
     {
       "id": "bubbles",
@@ -321,7 +325,7 @@
         }
       ],
       "sleep": {
-        "pose": "pionowo tuż pod powierzchnią",
+        "pose": "pionowo w wodzie, przy kamieniu",
         "lines": [
           {
             "id": "whale.bubbles.gn",

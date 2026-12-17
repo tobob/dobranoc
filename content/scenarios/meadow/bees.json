@@ -203,7 +203,7 @@
         }
       ],
       "sleep": {
-        "pose": "pszczółki przytulone w ulu",
+        "pose": "pszczółki przy ulu",
         "lines": [
           {
             "id": "bees.home.gn",
@@ -369,7 +369,7 @@
         }
       ],
       "sleep": {
-        "pose": "pszczółki odpoczywają na żółtym kwiatku",
+        "pose": "pszczółki przy ulu",
         "lines": [
           {
             "id": "bees.colors.gn",

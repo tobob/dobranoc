@@ -209,7 +209,7 @@
         }
       ],
       "sleep": {
-        "pose": "koala zwinięta w rozwidleniu eukaliptusa",
+        "pose": "koala na gałęzi eukaliptusa, obok maluszka",
         "lines": [
           {
             "id": "koala.liscie.gn",
@@ -225,7 +225,10 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "perch": "branch"
+      }
     },
     {
       "id": "mama",
@@ -459,7 +462,7 @@
         }
       ],
       "sleep": {
-        "pose": "koala śpi w rozwidleniu gałęzi",
+        "pose": "koala na gałęzi, obok maluszka",
         "lines": [
           {
             "id": "koala.drzewo.gn",
@@ -475,7 +478,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "perch": "branch",
+        "from": 3
+      }
     }
   ],
   "assets": {

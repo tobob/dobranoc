@@ -101,7 +101,7 @@
       "needs": []
     },
     {
-      "id": "szalik",
+      "id": "kocyk",
       "title": {
         "pl": "Kocyk dla żyrafy",
         "en": "A blanket for the giraffe"
@@ -112,7 +112,7 @@
           "mechanic": "say",
           "lines": [
             {
-              "id": "giraffe.szalik.1",
+              "id": "giraffe.kocyk.1",
               "who": "giraffe",
               "pl": "Jestem śpiąca. Położę się na chwilkę.",
               "en": "I'm sleepy. I'll lie down for a bit."
@@ -126,7 +126,7 @@
               {
                 "color": "yellow",
                 "line": {
-                  "id": "giraffe.szalik.2",
+                  "id": "giraffe.kocyk.2",
                   "who": "giraffe",
                   "pl": "Żółty! Jak moje futerko.",
                   "en": "Yellow! Like my coat."
@@ -135,7 +135,7 @@
               {
                 "color": "orange",
                 "line": {
-                  "id": "giraffe.szalik.3",
+                  "id": "giraffe.kocyk.3",
                   "who": "giraffe",
                   "pl": "Pomarańczowy! Jak zachód słońca.",
                   "en": "Orange! Like the sunset."
@@ -145,7 +145,7 @@
           },
           "lines": [
             {
-              "id": "giraffe.szalik.5",
+              "id": "giraffe.kocyk.5",
               "who": "owl",
               "pl": "Jaki kocyk wybierzemy?",
               "en": "Which blanket shall we pick?"
@@ -159,7 +159,7 @@
           },
           "lines": [
             {
-              "id": "giraffe.szalik.6",
+              "id": "giraffe.kocyk.6",
               "who": "owl",
               "pl": "Kocyk dla żyrafy.",
               "en": "A blanket for the giraffe."
@@ -176,7 +176,7 @@
         "pose": "żyrafa leży pod kocykiem, nogi pod sobą",
         "lines": [
           {
-            "id": "giraffe.szalik.gn",
+            "id": "giraffe.kocyk.gn",
             "who": "giraffe",
             "pl": "Ciepło… dobranoc.",
             "en": "Warm… goodnight."

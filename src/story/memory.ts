@@ -39,6 +39,14 @@ export interface Memory {
 
 const EMPTY: Memory = { met: {}, settings: { length: 'short' } };
 
+/**
+ * Variant ids that were renamed (animal → old id → new id): what was remembered under the old id counts as the new
+ * one, so a child who met it is not offered it as new again. giraffe `szalik` → `kocyk` (2026-12-17: the story is a
+ * blanket, not a scarf).
+ */
+export const VARIANT_RENAMES: Record<string, Record<string, string>> = { giraffe: { szalik: 'kocyk' } };
+const renamed = (animal: string, variant: string) => VARIANT_RENAMES[animal]?.[variant] ?? variant;
+
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 /** whatever was stored, as a valid Memory: a field of the wrong shape is dropped (E2E-MEM-07: `settings: null` crashed) */
 export function saneMemory(x: unknown): Memory {
@@ -46,7 +54,7 @@ export function saneMemory(x: unknown): Memory {
   const met: Memory['met'] = {};
   if (isObj(x.met))
     for (const [k, v] of Object.entries(x.met))
-      if (isObj(v) && Array.isArray(v.variants)) met[k] = { variants: v.variants.filter((s): s is string => typeof s === 'string'), last: typeof v.last === 'string' ? v.last : '' };
+      if (isObj(v) && Array.isArray(v.variants)) met[k] = { variants: [...new Set(v.variants.filter((s): s is string => typeof s === 'string').map((s) => renamed(k, s)))], last: typeof v.last === 'string' ? v.last : '' };
   const st = isObj(x.settings) ? x.settings : {};
   const settings: Memory['settings'] = { length: st.length === 'long' ? 'long' : 'short' };
   if (typeof st.tilt === 'boolean') settings.tilt = st.tilt;
@@ -57,7 +65,7 @@ export function saneMemory(x: unknown): Memory {
   if (x.lastEnding === 'sheep' || x.lastEnding === 'stars') out.lastEnding = x.lastEnding;
   const t = x.tonight;
   if (isObj(t) && typeof t.date === 'string' && Array.isArray(t.animals))
-    out.tonight = { date: t.date, animals: t.animals.filter((a): a is TonightAnimal => isObj(a) && typeof a.id === 'string').map((a) => ({ ...a, facts: Array.isArray(a.facts) ? a.facts : [], learning: Array.isArray(a.learning) ? a.learning : [] })) };
+    out.tonight = { date: t.date, animals: t.animals.filter((a): a is TonightAnimal => isObj(a) && typeof a.id === 'string').map((a) => ({ ...a, ...(typeof a.variant === 'string' ? { variant: renamed(a.id, a.variant) } : {}), facts: Array.isArray(a.facts) ? a.facts : [], learning: Array.isArray(a.learning) ? a.learning : [] })) };
   return out;
 }
 

@@ -205,7 +205,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "kepka-trawy",
+        "from": 3
+      }
     },
     {
       "id": "dad",
@@ -386,7 +390,7 @@
         }
       ],
       "sleep": {
-        "pose": "ogonek zwinięty wokół trawy",
+        "pose": "przy kamieniu, oczy zamknięte",
         "lines": [
           {
             "id": "seahorse.hide.gn",

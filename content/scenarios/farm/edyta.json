@@ -236,7 +236,7 @@
         }
       ],
       "sleep": {
-        "pose": "leży pod kocykiem, głowa na poduszce",
+        "pose": "leży pod kocykiem",
         "lines": [
           {
             "id": "edyta.blanket.gn",

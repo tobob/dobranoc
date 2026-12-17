@@ -105,7 +105,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none",
+        "perch": "branch"
+      }
     },
     {
       "id": "kto-zjada",
@@ -186,7 +190,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none",
+        "perch": "branch"
+      }
     },
     {
       "id": "przytulanki",
@@ -255,7 +263,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none",
+        "perch": "branch"
+      }
     }
   ],
   "assets": {

@@ -173,7 +173,7 @@
         }
       ],
       "sleep": {
-        "pose": "na gałązce, najedzona",
+        "pose": "przy karmniku, najedzona",
         "lines": [
           {
             "id": "greattit.menu.gn",
@@ -244,17 +244,21 @@
         }
       ],
       "sleep": {
-        "pose": "w budce na drzewie, sama",
+        "pose": "przy budce dla ptaków, oczy zamknięte",
         "lines": [
           {
             "id": "greattit.hole.gn",
             "who": "greattit",
-            "pl": "Dobranoc, drzewko.",
-            "en": "Goodnight, little tree."
+            "pl": "Dobranoc, domku.",
+            "en": "Goodnight, little house."
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "domek-dla-ptakow",
+        "from": 3
+      }
     }
   ],
   "assets": {

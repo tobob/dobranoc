@@ -234,7 +234,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob na gałęzi, ogon zwisa jak kołderka",
+        "pose": "Bob na gałęzi, pod kocykiem",
         "lines": [
           {
             "id": "bob.tail.gn",
@@ -252,7 +252,12 @@
       },
       "needs": [
         "bazant_ogon_do_hide"
-      ]
+      ],
+      "scene": {
+        "home": "none",
+        "perch": "branch",
+        "from": 4
+      }
     },
     {
       "id": "moo",
@@ -344,7 +349,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none",
+        "perch": "branch"
+      }
     },
     {
       "id": "feathers",
@@ -569,7 +578,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob w koronie drzewa, ogon pod kocykiem",
+        "pose": "Bob na gałęzi, pod kocykiem w kolorze piórka",
         "lines": [
           {
             "id": "bob.feathers.gn",
@@ -585,7 +594,11 @@
           }
         ]
       },
-      "needs": []
+      "needs": [],
+      "scene": {
+        "home": "none",
+        "perch": "branch"
+      }
     },
     {
       "id": "jar",
@@ -664,7 +677,7 @@
         }
       ],
       "sleep": {
-        "pose": "Bob pod drzewem, obok ula",
+        "pose": "na łące, obok kępki trawy",
         "lines": [
           {
             "id": "bob.jar.gn",

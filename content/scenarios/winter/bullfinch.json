@@ -91,14 +91,14 @@
             {
               "id": "bullfinch.red.1",
               "who": "bullfinch",
-              "pl": "Dobry wieczór! Siedzę na krzaku.",
-              "en": "Good evening! I'm sitting on the bush.",
-              "de": "Guten Abend! Ich sitze im Busch.",
-              "fr": "Bonsoir ! Je suis sur le buisson.",
-              "it": "Buonasera! Sono sul cespuglio.",
-              "es": "¡Buenas noches! Estoy en el arbusto.",
-              "pt": "Boa noite! Estou pousado no arbusto.",
-              "nl": "Goedenavond! Ik zit op de struik."
+              "pl": "Dobry wieczór! Jestem przy krzaku.",
+              "en": "Good evening! I'm by the bush.",
+              "de": "Guten Abend! Ich bin am Busch.",
+              "fr": "Bonsoir ! Je suis près du buisson.",
+              "it": "Buonasera! Sono vicino al cespuglio.",
+              "es": "¡Buenas noches! Estoy junto al arbusto.",
+              "pt": "Boa noite! Estou junto ao arbusto.",
+              "nl": "Goedenavond! Ik ben bij de struik."
             }
           ]
         },
@@ -203,7 +203,7 @@
         }
       ],
       "sleep": {
-        "pose": "siedzi na gałązce krzaka, nastroszony",
+        "pose": "przy krzaku, w szaliku, nastroszony",
         "lines": [
           {
             "id": "bullfinch.red.gn",
