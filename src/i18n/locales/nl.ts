@@ -90,6 +90,11 @@ const nl: Locale = {
     "site.leaveIos": "We openen {url} in de browser (Safari), buiten de app.",
     "site.leaveAndroid": "We openen {url} in de browser, buiten de app.",
     "site.open": "Openen",
+    "site.update": "Zoeken naar updates",
+    "site.version": "Versie {version}",
+    "site.storeTitle": "De winkelpagina wordt geopend",
+    "site.storeIos": "We openen {url} in de App Store, buiten de app.",
+    "site.storeAndroid": "We openen {url} in Google Play, buiten de app.",
   },
   numbers: ["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen"],
 };

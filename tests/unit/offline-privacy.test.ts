@@ -64,11 +64,13 @@ describe('no network in app code (E2E-OFF-02)', () => {
     const hits = SRC.filter((p) => p !== SITE_LINKS && re.test(code(p)));
     expect(hits).toEqual([]);
   });
-  it('the only links out are https://pastelki.club pages, opened after the notice', () => {
+  it("the only links out are https://pastelki.club pages and the app's own store page, opened after the notice", () => {
     const src = code(SITE_LINKS);
     const urls = src.match(/https?:\/\/[^'"`\s)]+/g) ?? [];
     expect(urls.length).toBeGreaterThan(0);
-    for (const u of urls) expect(u).toMatch(/^https:\/\/pastelki\.club(\/|$)/);
+    // "Check for updates" (Bob 2026-12-18): exactly these two store pages, no tracking parameters
+    const STORE = ['https://apps.apple.com/app/id6845745393', 'https://play.google.com/store/apps/details?id=com.tobob.dobranoc'];
+    for (const u of urls) if (!STORE.includes(u)) expect(u).toMatch(/^https:\/\/pastelki\.club(\/|$)/);
     expect(src).toMatch(/leave(Ios|Android|Title)/);
     expect(src).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon/);
   });
