@@ -237,3 +237,11 @@ After Bob approves a drawing, in this app:
    `node tools/art/pose.mjs <slug>`.
 4. Screen-reader names in `content/picture-names.json`, then `npm run scenarios`, `npm run check`, jest.
 5. Choose 1-2 polished variants and add the animal to the next release set (`content/release-*.json`, Bob decides).
+
+## Companions and homes for the new draft animals (ordered 2026-12-19, waiting for Bob)
+
+The draft animals swan, alpaca and beaver (2026-12-19) already play with their own published library drawings
+(`labedz` v1, `alpaka` v3, `bobr` v4). Ordered through the engine queue for later variants, each now in Bob's
+"To review" queue: `labedziatko` grey cygnet (asset 871), `alpaka-maluch` baby alpaca (asset 872), `zeremie` beaver
+lodge (asset 873). Briefs: `tools/art/orders/2026-12-19-new-animals.json`. That order used the last 3 of the day's
+10 queue slots. After approval, follow steps 1-5 above (a companion goes into a `match` pair or a `scene.home`).

@@ -1,0 +1,38 @@
+{
+  "$comment": "Pastelki library orders for the new draft animals of 2026-12-19 (swan, alpaca, beaver). The animals already play with their existing library drawings; these are the missing companions and homes named in each file's assets.missing. Submitted through the engine queue (POST /api/engine/generate, as the curator does); each lands in Bob's \"To review\" queue (pastelki.club/admin/ocena), nobody approves for him. Resubmit a pending one with: cd ~/.openclaw/workspace/pastelki/engine && ../backend/venv/bin/python -c \"import json,worker; s=[x for x in json.load(open('<this file>'))['subjects'] if x['status']=='pending']; print(worker.api('/api/engine/generate', {'worker':'dobranoc-order','subjects':[{k:x[k] for k in ('name','name_en','category','brief')} for x in s]}))\"",
+  "subjects": [
+    {
+      "animal": "swan",
+      "slug": "labedziatko",
+      "name": "łabędziątko",
+      "name_en": "cygnet",
+      "category": "maluchy",
+      "brief": "Całe małe łabędziątko (pisklę łabędzia niemego) z boku, płynie spokojnie po wodzie. Puszyste pióra SZARE #A3A7AE z jaśniejszym brzuszkiem (cecha rozpoznawcza: maluchy są szare, nie białe), krótka szyja, mały ciemnoszary dziobek, pod spodem jedna niebieska fala wody jak w rysunku labedz. Oczy otwarte, łagodny uśmiech, różowe policzki. Do animacji (aplikacja Dobranoc sama zamyka oczka i ziewa): pk-head z pk-eye-r i pk-beak-top/pk-beak-bottom w środku, pk-arm-r (skrzydełko). Ten sam styl i skala co labedz v1, żeby stały obok siebie jak mama i maluch. Bez tła.",
+      "status": "queued",
+      "asset_id": 871,
+      "submitted": "2026-12-19"
+    },
+    {
+      "animal": "alpaca",
+      "slug": "alpaka-maluch",
+      "name": "alpaka maluch",
+      "name_en": "baby alpaca",
+      "category": "maluchy",
+      "brief": "Cały mały alpaczek (cria) z boku, stoi spokojnie na czterech łapkach, mniejszy i bardziej puchaty niż alpaka v3. Wełna kremowa #FAF7F0 z jasnobeżowym cieniem, puchata grzywka na głowie, długie uszka, długa szyja, krótki ogonek. Oczy otwarte, łagodny uśmiech, różowe policzki, bez zębów. Do animacji (aplikacja Dobranoc sama zamyka oczka i ziewa): pk-head z pk-eye-l, pk-eye-r, pk-mouth, pk-ear-l, pk-ear-r w środku, pk-leg-l, pk-leg-r, pk-tail. Ten sam styl co alpaka v3 (para mama i maluch). Bez tła.",
+      "status": "queued",
+      "asset_id": 872,
+      "submitted": "2026-12-19"
+    },
+    {
+      "animal": "beaver",
+      "slug": "zeremie",
+      "name": "żeremie",
+      "name_en": "beaver lodge",
+      "category": "domki",
+      "brief": "Żeremie, czyli domek bobrów: kopiec z patyków i gałązek (brązowe #9A6B4A i #7A5236, kilka jaśniejszych końcówek patyków) uszczelniony błotem, stojący na spokojnej wodzie stawu (niebieskie fale u podstawy). Zaokrąglony, przytulny kształt, bez wejścia widocznego nad wodą (bobry wchodzą pod wodą). Bez zwierząt, bez tła, bez napisów. Ma stać obok rysunku bobr v4 jako jego dom w aplikacji Dobranoc.",
+      "status": "queued",
+      "asset_id": 873,
+      "submitted": "2026-12-19"
+    }
+  ]
+}
