@@ -149,6 +149,103 @@
           }
         ]
       }
+    },
+    {
+      "id": "dziupla",
+      "title": {
+        "pl": "Ciepła dziupla",
+        "en": "A warm tree hole"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "woodpecker.dziupla.1",
+              "who": "woodpecker",
+              "pl": "Puk, puk… koniec pracy na dziś.",
+              "en": "Knock, knock… no more work today."
+            }
+          ]
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "beak",
+            "hint": "woodpecker.dziupla.4"
+          },
+          "lines": [
+            {
+              "id": "woodpecker.dziupla.2",
+              "who": "woodpecker",
+              "pl": "Mam mocny dziób. Dotkniesz go?",
+              "en": "I have a strong beak. Will you touch it?"
+            },
+            {
+              "id": "woodpecker.dziupla.3",
+              "who": "woodpecker",
+              "pl": "Puk! Delikatnie, dziękuję.",
+              "en": "Tap! Gently, thank you.",
+              "on": "right"
+            },
+            {
+              "id": "woodpecker.dziupla.4",
+              "who": "owl",
+              "pl": "Dziób jest z przodu głowy.",
+              "en": "The beak is at the front of the head."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "woodpecker.fact.hole",
+          "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "woodpecker.dziupla.5",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad lasem.",
+              "en": "Let's light the stars over the forest."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "woodpecker.dziupla.6",
+              "who": "woodpecker",
+              "pl": "Pogłaszczesz mi piórka?",
+              "en": "Will you stroke my feathers?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "przytulony do pnia, oko zamknięte",
+        "lines": [
+          {
+            "id": "woodpecker.dziupla.gn",
+            "who": "woodpecker",
+            "pl": "Cichutko w dziupli. Dobranoc.",
+            "en": "Quiet in my tree hole. Goodnight."
+          }
+        ]
+      },
+      "needs": []
     }
   ],
   "assets": {

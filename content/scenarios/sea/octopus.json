@@ -357,6 +357,106 @@
         ]
       },
       "needs": []
+    },
+    {
+      "id": "schowek",
+      "title": {
+        "pl": "Gdzie jest ośmiornica?",
+        "en": "Where is the octopus?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "octopus.schowek.1",
+              "who": "octopus",
+              "pl": "Lubię się chować. Poszukasz mnie?",
+              "en": "I love to hide. Will you look for me?"
+            }
+          ]
+        },
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "shadow",
+            "options": [
+              "octopus",
+              "crab",
+              "seahorse"
+            ],
+            "answer": "octopus",
+            "question": "octopus.schowek.2"
+          },
+          "lines": [
+            {
+              "id": "octopus.schowek.2",
+              "who": "owl",
+              "pl": "Kto się schował? Widać tylko cień.",
+              "en": "Who's hiding? Only a shadow shows."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "octopus.schowek.3",
+              "who": "octopus",
+              "pl": "To ja! Jestem tutaj.",
+              "en": "It's me! I'm right here."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "octopus.fact.hearts",
+          "lines": []
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "muszelka",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "octopus.schowek.4",
+              "who": "owl",
+              "pl": "Zbierzmy muszelki na dobranoc.",
+              "en": "Let's gather shells for goodnight."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "octopus.schowek.5",
+              "who": "octopus",
+              "pl": "Pogłaszczesz mnie? Jestem miękka.",
+              "en": "Will you stroke me? I'm soft."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięta przy muszelce",
+        "lines": [
+          {
+            "id": "octopus.schowek.gn",
+            "who": "octopus",
+            "pl": "Zzz… blub. Dobranoc.",
+            "en": "Zzz… blub. Goodnight."
+          }
+        ]
+      },
+      "needs": []
     }
   ],
   "assets": {

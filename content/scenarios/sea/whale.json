@@ -342,6 +342,102 @@
         ]
       },
       "needs": []
+    },
+    {
+      "id": "fale",
+      "title": {
+        "pl": "Fale kołyszą",
+        "en": "The waves rock me"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "whale.fale.1",
+              "who": "whale",
+              "pl": "Fale kołyszą mnie do snu.",
+              "en": "The waves rock me to sleep."
+            }
+          ]
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "head",
+            "hint": "whale.fale.4"
+          },
+          "lines": [
+            {
+              "id": "whale.fale.2",
+              "who": "whale",
+              "pl": "Dotkniesz mojej głowy? Delikatnie.",
+              "en": "Will you touch my head? Gently."
+            },
+            {
+              "id": "whale.fale.3",
+              "who": "whale",
+              "pl": "Mmm… ciepło.",
+              "en": "Mmm… so warm.",
+              "on": "right"
+            },
+            {
+              "id": "whale.fale.4",
+              "who": "owl",
+              "pl": "Głowa jest z przodu.",
+              "en": "The head is at the front."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "fish",
+            "n": 3,
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "whale.fale.5",
+              "who": "owl",
+              "pl": "Policzmy rybki, które płyną obok.",
+              "en": "Let's count the fish swimming by."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "whale.fact.upright",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "whale.fale.6",
+              "who": "whale",
+              "pl": "Pogłaszczesz mnie na dobranoc?",
+              "en": "Will you stroke me goodnight?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "pionowo w wodzie, oczy zamknięte",
+        "lines": [
+          {
+            "id": "whale.fale.gn",
+            "who": "whale",
+            "pl": "Szuuu… fale… dobranoc.",
+            "en": "Shhh… waves… goodnight."
+          }
+        ]
+      },
+      "needs": []
     }
   ],
   "assets": {
