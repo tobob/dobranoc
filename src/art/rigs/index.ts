@@ -4,6 +4,7 @@ import type { Rig } from '@/engine/rig';
 
 export const RIGS: Record<string, () => Rig> = {
   "acorn": () => require('./acorn').ACORN,
+  "alpaka": () => require('./alpaka').ALPAKA,
   "apple": () => require('./apple').APPLE,
   "ball": () => require('./ball').BALL,
   "balwanek-z-miotla": () => require('./balwanek-z-miotla').BALWANEKZMIOTLA,
@@ -19,6 +20,7 @@ export const RIGS: Record<string, () => Rig> = {
   "bielinek": () => require('./bielinek').BIELINEK,
   "bird": () => require('./bird').BIRD,
   "blueberries": () => require('./blueberries').BLUEBERRIES,
+  "bobr": () => require('./bobr').BOBR,
   "bone": () => require('./bone').BONE,
   "borsuk": () => require('./borsuk').BORSUK,
   "bucket": () => require('./bucket').BUCKET,
@@ -109,6 +111,7 @@ export const RIGS: Record<string, () => Rig> = {
   "krzak-z-czerwonymi-owocami": () => require('./krzak-z-czerwonymi-owocami').KRZAKZCZERWONYMIOWOCAMI,
   "kubek-kakao": () => require('./kubek-kakao').KUBEKKAKAO,
   "kurczatko-w-skorupce": () => require('./kurczatko-w-skorupce').KURCZATKOWSKORUPCE,
+  "labedz": () => require('./labedz').LABEDZ,
   "ladybug": () => require('./ladybug').LADYBUG,
   "lamb": () => require('./lamb').LAMB,
   "lamp": () => require('./lamp').LAMP,

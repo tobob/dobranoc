@@ -8,6 +8,14 @@
   "pt": "bolota",
   "nl": "eikel"
  },
+ "alpaka": {
+  "de": "Alpaka",
+  "es": "alpaca",
+  "fr": "alpaga",
+  "it": "alpaca",
+  "pt": "alpaca",
+  "nl": "alpaca"
+ },
  "apple": {
   "de": "Apfel",
   "es": "manzana",
@@ -119,6 +127,14 @@
   "it": "mirtilli",
   "pt": "mirtilos",
   "nl": "bosbessen"
+ },
+ "bobr": {
+  "de": "Biber",
+  "es": "castor",
+  "fr": "castor",
+  "it": "castoro",
+  "pt": "castor",
+  "nl": "bever"
  },
  "bone": {
   "de": "Knochen",
@@ -839,6 +855,14 @@
   "it": "pulcino che nasce dall’uovo",
   "pt": "pintinho a sair do ovo",
   "nl": "kuikentje uit het ei"
+ },
+ "labedz": {
+  "de": "Schwan",
+  "es": "cisne",
+  "fr": "cygne",
+  "it": "cigno",
+  "pt": "cisne",
+  "nl": "zwaan"
  },
  "ladybug": {
   "de": "Marienkäfer",

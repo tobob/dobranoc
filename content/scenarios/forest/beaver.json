@@ -1,0 +1,358 @@
+{
+  "id": "beaver",
+  "region": "forest",
+  "name": {
+    "pl": "Bóbr",
+    "en": "Beaver"
+  },
+  "art": {
+    "library": "bobr",
+    "version": 4,
+    "home": "pond",
+    "channel": null
+  },
+  "voice": "pogodny, trochę zmęczony po nocnej pracy",
+  "age": "2+",
+  "learning": [
+    "night",
+    "animals",
+    "body",
+    "family"
+  ],
+  "friends": [
+    "badger",
+    "frog",
+    "sea-otter"
+  ],
+  "facts": [
+    {
+      "id": "beaver.fact.day",
+      "pl": "Bobry są aktywne nocą. W dzień odpoczywają w swoim domku.",
+      "en": "Beavers are busy at night. In the day they rest at home.",
+      "source": "https://en.wikipedia.org/wiki/Beaver",
+      "check": "pewne (sprawdzone 2026-12-19: \"Beavers are mainly nocturnal and crepuscular, and spend the daytime in their shelters\")"
+    },
+    {
+      "id": "beaver.fact.door",
+      "pl": "Do domku bobra wchodzi się pod wodą.",
+      "en": "The way into a beaver's home is under the water.",
+      "source": "https://en.wikipedia.org/wiki/Beaver",
+      "check": "pewne (sprawdzone 2026-12-19: \"Both types are accessed by underwater entrances\")"
+    },
+    {
+      "id": "beaver.fact.tail",
+      "pl": "Bóbr ma płaski ogon. Steruje nim, gdy pływa.",
+      "en": "A beaver has a flat tail. It steers with it when it swims.",
+      "source": "https://en.wikipedia.org/wiki/Beaver",
+      "check": "pewne (sprawdzone 2026-12-19: \"the remaining two-thirds of the appendage is flat and scaly … acts as a rudder when it is swimming\")"
+    },
+    {
+      "id": "beaver.fact.family",
+      "pl": "Młode bobry długo mieszkają z mamą i tatą.",
+      "en": "Young beavers live with mum and dad for a long time.",
+      "source": "https://en.wikipedia.org/wiki/Beaver",
+      "check": "pewne (sprawdzone 2026-12-19: \"They become independent at two years old, but remain with their parents for an extra year or more\")"
+    }
+  ],
+  "variants": [
+    {
+      "id": "ogon",
+      "title": {
+        "pl": "Płaski ogon",
+        "en": "A flat tail"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "beaver.ogon.1",
+              "who": "beaver",
+              "pl": "Plusk! Świta, wracam do domku.",
+              "en": "Splash! Dawn is coming, I'm going home."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "beaver.fact.day",
+          "lines": []
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "tail",
+            "hint": "beaver.ogon.4"
+          },
+          "lines": [
+            {
+              "id": "beaver.ogon.2",
+              "who": "beaver",
+              "pl": "Mam płaski ogon. Dotkniesz go?",
+              "en": "I have a flat tail. Will you touch it?"
+            },
+            {
+              "id": "beaver.ogon.3",
+              "who": "beaver",
+              "pl": "Plask! To mój ster.",
+              "en": "Splat! That's my rudder.",
+              "on": "right"
+            },
+            {
+              "id": "beaver.ogon.4",
+              "who": "owl",
+              "pl": "Ogon jest z tyłu.",
+              "en": "The tail is at the back."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "beaver.fact.tail",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "beaver.ogon.5",
+              "who": "beaver",
+              "pl": "Pogłaszczesz mnie? Ziew.",
+              "en": "Will you stroke me? Yawn."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "zwinięty w domku nad wodą",
+        "lines": [
+          {
+            "id": "beaver.ogon.gn",
+            "who": "beaver",
+            "pl": "Świta… dobranoc.",
+            "en": "Dawn… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "domek",
+      "title": {
+        "pl": "Gdzie śpi bóbr?",
+        "en": "Where does a beaver sleep?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "beaver.domek.1",
+              "who": "owl",
+              "pl": "Świta. Bóbr wraca do domku.",
+              "en": "Dawn is coming. The beaver is going home."
+            }
+          ]
+        },
+        {
+          "mechanic": "find",
+          "params": {
+            "question": "beaver.domek.2",
+            "options": [
+              {
+                "slug": "pond"
+              },
+              {
+                "slug": "tree"
+              },
+              {
+                "slug": "nest"
+              }
+            ],
+            "answer": "pond",
+            "hint": "beaver.domek.3"
+          },
+          "lines": [
+            {
+              "id": "beaver.domek.2",
+              "who": "beaver",
+              "pl": "Gdzie jest mój domek?",
+              "en": "Where is my home?"
+            },
+            {
+              "id": "beaver.domek.3",
+              "who": "owl",
+              "pl": "Bóbr mieszka przy wodzie.",
+              "en": "A beaver lives by the water."
+            },
+            {
+              "id": "beaver.domek.4",
+              "who": "beaver",
+              "pl": "Tak! W stawie.",
+              "en": "Yes! In the pond.",
+              "on": "right"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "beaver.fact.door",
+          "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "off",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "beaver.domek.5",
+              "who": "owl",
+              "pl": "Zgaśmy gwiazdki, już świta.",
+              "en": "Let's put out the stars, it's dawn."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "beaver.domek.6",
+              "who": "beaver",
+              "pl": "Pogłaszczesz mnie na dobranoc?",
+              "en": "Will you stroke me goodnight?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "w domku nad stawem",
+        "lines": [
+          {
+            "id": "beaver.domek.gn",
+            "who": "beaver",
+            "pl": "Plusk… do domku. Dobranoc.",
+            "en": "Splash… home I go. Goodnight."
+          }
+        ]
+      },
+      "needs": [],
+      "scene": {
+        "home": "pond",
+        "from": 3
+      }
+    },
+    {
+      "id": "rodzina",
+      "title": {
+        "pl": "Bobrza rodzina",
+        "en": "A beaver family"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "beaver.rodzina.1",
+              "who": "beaver",
+              "pl": "Świta. Moja rodzina już śpi.",
+              "en": "Dawn. My family is asleep."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "fox",
+                "b": "mlode-lisiatko"
+              },
+              {
+                "a": "hedgehog",
+                "b": "jezyk"
+              },
+              {
+                "a": "duck",
+                "b": "duckling"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "beaver.rodzina.2",
+              "who": "owl",
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose little one is whose?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "beaver.fact.family",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "beaver.rodzina.3",
+              "who": "beaver",
+              "pl": "Pogłaszczesz mnie? Ziew.",
+              "en": "Will you stroke me? Yawn."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "w domku, przy rodzinie",
+        "lines": [
+          {
+            "id": "beaver.rodzina.gn",
+            "who": "beaver",
+            "pl": "Dobranoc, rodzinko.",
+            "en": "Goodnight, family."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "bobr",
+      "pond",
+      "tree",
+      "nest",
+      "fox",
+      "mlode-lisiatko",
+      "hedgehog",
+      "jezyk",
+      "duck",
+      "duckling",
+      "star"
+    ],
+    "missing": [
+      {
+        "what": "żeremie (domek bobrów z patyków na wodzie)",
+        "why": "dom bobra zamiast stawu, scena 'domek'",
+        "where": "zamówione w Pastelkach 2026-12-19 (tools/art/orders/2026-12-19-new-animals.json)"
+      }
+    ]
+  }
+}

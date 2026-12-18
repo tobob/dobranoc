@@ -6,13 +6,13 @@ Format of each entry: `slug (Polish name / English name) v<version>`. The Polish
 
 ## Animals (Zwierzęta, 93)
 
-- alpaka (alpaka / alpaca) v2
+- alpaka (alpaka / alpaca) v3
 - bazancica-w-gniezdzie (bażancica w gnieździe / pheasant hen on her nest) v1
 - bazant (bażant / pheasant) v3
 - bear (miś brunatny / bear) v4
 - bee (pszczoła / bee) v4
 - bird (ptaszek / bird) v5
-- bobr (bóbr / beaver) v3
+- bobr (bóbr / beaver) v4
 - bocian (bocian / stork) v1
 - bocian-bialy (bocian biały / white stork) v1
 - borsuk (borsuk / badger) v1

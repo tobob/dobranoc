@@ -1,0 +1,362 @@
+{
+  "id": "swan",
+  "region": "meadow",
+  "name": {
+    "pl": "Łabędź",
+    "en": "Swan"
+  },
+  "art": {
+    "library": "labedz",
+    "version": 1,
+    "home": "pond",
+    "channel": null
+  },
+  "voice": "spokojny, łagodny, płynący",
+  "age": "2+",
+  "learning": [
+    "family",
+    "animals",
+    "body",
+    "colors"
+  ],
+  "friends": [
+    "frog",
+    "duck",
+    "turtle"
+  ],
+  "facts": [
+    {
+      "id": "swan.fact.neck",
+      "pl": "Łabędź sięga długą szyją po rośliny pod wodą.",
+      "en": "A swan reaches plants under the water with its long neck.",
+      "source": "https://en.wikipedia.org/wiki/Mute_swan",
+      "check": "pewne (sprawdzone 2026-12-19: \"by reaching submerged aquatic plants with their long necks\")"
+    },
+    {
+      "id": "swan.fact.back",
+      "pl": "Zmęczone małe łabędzie wchodzą rodzicom na plecy.",
+      "en": "Tired baby swans climb onto a parent's back.",
+      "source": "https://en.wikipedia.org/wiki/Mute_swan",
+      "check": "pewne (sprawdzone 2026-12-19: \"cygnets may climb onto the back of one of their parents if they become tired while on the water\")"
+    },
+    {
+      "id": "swan.fact.grey",
+      "pl": "Małe łabędzie są szare. Białe są dopiero dorosłe.",
+      "en": "Baby swans are grey. Only grown-up swans are white.",
+      "source": "https://en.wikipedia.org/wiki/Mute_swan",
+      "check": "pewne (sprawdzone 2026-12-19: \"Cygnets typically retain their grey feathers until they are at least one year old … All mute swans are white at maturity\")"
+    }
+  ],
+  "variants": [
+    {
+      "id": "szyja",
+      "title": {
+        "pl": "Kto ma długą szyję?",
+        "en": "Who has a long neck?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "szyja",
+            "options": [
+              "swan",
+              "duck",
+              "frog"
+            ],
+            "answer": "swan",
+            "question": "swan.szyja.1"
+          },
+          "lines": [
+            {
+              "id": "swan.szyja.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać długą szyję.",
+              "en": "Who's hiding? A long neck shows."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "swan.szyja.2",
+              "who": "swan",
+              "pl": "To ja, łabędź!",
+              "en": "It's me, the swan!"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "swan.fact.neck",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "swan.szyja.3",
+              "who": "swan",
+              "pl": "Pogłaszczesz mi piórka?",
+              "en": "Will you stroke my feathers?"
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "swan.szyja.4",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad stawem.",
+              "en": "Let's light the stars over the pond."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "na wodzie, szyja ułożona na plecach",
+        "lines": [
+          {
+            "id": "swan.szyja.gn",
+            "who": "swan",
+            "pl": "Dobranoc, stawie.",
+            "en": "Goodnight, pond."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "skrzydlo",
+      "title": {
+        "pl": "Ciepłe skrzydło",
+        "en": "A warm wing"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "swan.skrzydlo.1",
+              "who": "swan",
+              "pl": "Płynę powoli przez staw.",
+              "en": "I'm gliding slowly across the pond."
+            }
+          ]
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "wing",
+            "hint": "swan.skrzydlo.4"
+          },
+          "lines": [
+            {
+              "id": "swan.skrzydlo.2",
+              "who": "swan",
+              "pl": "Mam miękkie skrzydło. Dotkniesz?",
+              "en": "I have a soft wing. Will you touch it?"
+            },
+            {
+              "id": "swan.skrzydlo.3",
+              "who": "swan",
+              "pl": "Ciepło pod skrzydłem.",
+              "en": "It's warm under my wing.",
+              "on": "right"
+            },
+            {
+              "id": "swan.skrzydlo.4",
+              "who": "owl",
+              "pl": "Skrzydło jest na boku.",
+              "en": "The wing is on the side."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "swan.fact.back",
+          "lines": []
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "swietlik",
+            "n": 3,
+            "mode": "off",
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "swan.skrzydlo.5",
+              "who": "owl",
+              "pl": "Zgaśmy świetliki nad wodą.",
+              "en": "Let's dim the fireflies over the water."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "swan.skrzydlo.6",
+              "who": "swan",
+              "pl": "Pogłaszczesz mnie na dobranoc?",
+              "en": "Will you stroke me goodnight?"
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "na wodzie, oczy zamknięte",
+        "lines": [
+          {
+            "id": "swan.skrzydlo.gn",
+            "who": "swan",
+            "pl": "Ciii… dobranoc.",
+            "en": "Shh… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "maluchy",
+      "title": {
+        "pl": "Szare maluchy",
+        "en": "Grey little ones"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "swan.maluchy.1",
+              "who": "swan",
+              "pl": "Moje maluchy są szare, nie białe.",
+              "en": "My little ones are grey, not white."
+            }
+          ]
+        },
+        {
+          "mechanic": "match",
+          "params": {
+            "pairs": [
+              {
+                "a": "duck",
+                "b": "duckling"
+              },
+              {
+                "a": "hen",
+                "b": "chick"
+              },
+              {
+                "a": "horse",
+                "b": "zrebaczek"
+              }
+            ]
+          },
+          "lines": [
+            {
+              "id": "swan.maluchy.2",
+              "who": "owl",
+              "pl": "Kto jest czyim maluchem?",
+              "en": "Whose little one is whose?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "swan.fact.grey",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "swan.maluchy.3",
+              "who": "swan",
+              "pl": "Pogłaszczesz mnie? Ziew.",
+              "en": "Will you stroke me? Yawn."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "swan.maluchy.4",
+              "who": "owl",
+              "pl": "Gwiazdki nad stawem. Zapalmy.",
+              "en": "Stars over the pond. Let's light them."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "na wodzie przy brzegu",
+        "lines": [
+          {
+            "id": "swan.maluchy.gn",
+            "who": "swan",
+            "pl": "Dobranoc, maluchy.",
+            "en": "Goodnight, little ones."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "labedz",
+      "pond",
+      "duck",
+      "duckling",
+      "hen",
+      "chick",
+      "horse",
+      "zrebaczek",
+      "frog",
+      "star",
+      "swietlik"
+    ],
+    "missing": [
+      {
+        "what": "łabędziątko (szare pisklę łabędzia)",
+        "why": "para mama-maluch w 'maluchy', maluch na plecach w 'skrzydlo'",
+        "where": "zamówione w Pastelkach 2026-12-19 (tools/art/orders/2026-12-19-new-animals.json)"
+      },
+      {
+        "what": "labedz z pk-beak-top/bottom (v2)",
+        "why": "dotyk dzioba",
+        "where": "v2 czeka w kolejce 'Do oceny' (PARTS-PENDING.md)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "id": "alpaca",
+  "region": "farm",
+  "name": {
+    "pl": "Alpaka",
+    "en": "Alpaca"
+  },
+  "art": {
+    "library": "alpaka",
+    "version": 3,
+    "home": "hay",
+    "channel": null
+  },
+  "voice": "miękki, mruczący, ciepły",
+  "age": "2+",
+  "learning": [
+    "animals",
+    "family",
+    "counting",
+    "body"
+  ],
+  "friends": [
+    "edyta",
+    "horse",
+    "marmot"
+  ],
+  "facts": [
+    {
+      "id": "alpaca.fact.wool",
+      "pl": "Alpaka ma miękką wełnę.",
+      "en": "An alpaca has soft wool.",
+      "source": "https://en.wikipedia.org/wiki/Alpaca",
+      "check": "pewne (sprawdzone 2026-12-19: \"Alpaca fleece is soft\")"
+    },
+    {
+      "id": "alpaca.fact.hum",
+      "pl": "Gdy rodzi się maluch, mama alpaka i maluch nucą: mmm.",
+      "en": "When a baby alpaca is born, mum and baby hum: mmm.",
+      "source": "https://en.wikipedia.org/wiki/Alpaca",
+      "check": "pewne (sprawdzone 2026-12-19: \"When alpacas are born, the mother and baby hum constantly.\")"
+    },
+    {
+      "id": "alpaca.fact.herd",
+      "pl": "Alpaki mieszkają w stadzie, całą rodziną.",
+      "en": "Alpacas live in a herd, as a family.",
+      "source": "https://en.wikipedia.org/wiki/Alpaca",
+      "check": "pewne (sprawdzone 2026-12-19: \"Alpacas are social herd animals that live in family groups\")"
+    }
+  ],
+  "variants": [
+    {
+      "id": "welna",
+      "title": {
+        "pl": "Miękka wełna",
+        "en": "Soft wool"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "alpaca.welna.1",
+              "who": "alpaca",
+              "pl": "Mmm… mam puchatą wełnę.",
+              "en": "Mmm… my wool is fluffy."
+            }
+          ]
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 4
+          },
+          "lines": [
+            {
+              "id": "alpaca.welna.2",
+              "who": "alpaca",
+              "pl": "Pogłaszczesz moją wełnę?",
+              "en": "Will you stroke my wool?"
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "alpaca.fact.wool",
+          "lines": []
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "klebek-welny",
+            "n": 3,
+            "gender": "m"
+          },
+          "lines": [
+            {
+              "id": "alpaca.welna.3",
+              "who": "owl",
+              "pl": "Policzmy kłębki miękkiej wełny.",
+              "en": "Let's count the balls of soft wool."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "okno",
+            "n": 2,
+            "mode": "off",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "alpaca.welna.4",
+              "who": "owl",
+              "pl": "Zgaśmy światło w zagrodzie.",
+              "en": "Let's put out the lights on the farm."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży z podwiniętymi nogami",
+        "lines": [
+          {
+            "id": "alpaca.welna.gn",
+            "who": "alpaca",
+            "pl": "Mmm… dobranoc.",
+            "en": "Mmm… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "nucenie",
+      "title": {
+        "pl": "Cicha piosenka",
+        "en": "A quiet song"
+      },
+      "age": "2+",
+      "steps": [
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "alpaca.nucenie.1",
+              "who": "alpaca",
+              "pl": "Mmm… nucę cichutko.",
+              "en": "Mmm… I'm humming softly."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "alpaca.fact.hum",
+          "lines": []
+        },
+        {
+          "mechanic": "touch",
+          "params": {
+            "part": "ear",
+            "hint": "alpaca.nucenie.4"
+          },
+          "lines": [
+            {
+              "id": "alpaca.nucenie.2",
+              "who": "alpaca",
+              "pl": "Mam długie uszy. Dotkniesz ucha?",
+              "en": "I have long ears. Will you touch one?"
+            },
+            {
+              "id": "alpaca.nucenie.3",
+              "who": "alpaca",
+              "pl": "Hi, hi! Łaskocze.",
+              "en": "Hee hee! That tickles.",
+              "on": "right"
+            },
+            {
+              "id": "alpaca.nucenie.4",
+              "who": "owl",
+              "pl": "Uszy są na górze głowy.",
+              "en": "The ears are on top of the head."
+            }
+          ]
+        },
+        {
+          "mechanic": "count",
+          "params": {
+            "item": "hay",
+            "n": 3,
+            "gender": "n"
+          },
+          "lines": [
+            {
+              "id": "alpaca.nucenie.5",
+              "who": "owl",
+              "pl": "Przynieśmy alpace siana.",
+              "en": "Let's bring the alpaca some hay."
+            }
+          ]
+        },
+        {
+          "mechanic": "lights",
+          "params": {
+            "items": "star",
+            "n": 3,
+            "mode": "on",
+            "gender": "f"
+          },
+          "lines": [
+            {
+              "id": "alpaca.nucenie.6",
+              "who": "owl",
+              "pl": "Zapalmy gwiazdki nad zagrodą.",
+              "en": "Let's light the stars over the farm."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży w sianie, oczy zamknięte",
+        "lines": [
+          {
+            "id": "alpaca.nucenie.gn",
+            "who": "alpaca",
+            "pl": "Mmm… mmm… dobranoc.",
+            "en": "Mmm… mmm… goodnight."
+          }
+        ]
+      },
+      "needs": []
+    },
+    {
+      "id": "stado",
+      "title": {
+        "pl": "Kto się schował?",
+        "en": "Who is hiding?"
+      },
+      "age": "3+",
+      "steps": [
+        {
+          "mechanic": "hide",
+          "params": {
+            "peek": "uszy",
+            "options": [
+              "alpaca",
+              "pig",
+              "hen"
+            ],
+            "answer": "alpaca",
+            "question": "alpaca.stado.1"
+          },
+          "lines": [
+            {
+              "id": "alpaca.stado.1",
+              "who": "owl",
+              "pl": "Kto się schował? Widać dwa długie uszka.",
+              "en": "Who's hiding? Two long ears."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "lines": [
+            {
+              "id": "alpaca.stado.2",
+              "who": "alpaca",
+              "pl": "Mmm! To ja, alpaka.",
+              "en": "Mmm! It's me, the alpaca."
+            }
+          ]
+        },
+        {
+          "mechanic": "say",
+          "fact": "alpaca.fact.herd",
+          "lines": []
+        },
+        {
+          "mechanic": "stroke",
+          "params": {
+            "strokes": 3
+          },
+          "lines": [
+            {
+              "id": "alpaca.stado.3",
+              "who": "alpaca",
+              "pl": "Pogłaszczesz mnie? Ziew.",
+              "en": "Will you stroke me? Yawn."
+            }
+          ]
+        }
+      ],
+      "sleep": {
+        "pose": "leży z podwiniętymi nogami",
+        "lines": [
+          {
+            "id": "alpaca.stado.gn",
+            "who": "alpaca",
+            "pl": "Dobranoc, moje stado.",
+            "en": "Goodnight, my herd."
+          }
+        ]
+      },
+      "needs": []
+    }
+  ],
+  "assets": {
+    "have": [
+      "alpaka",
+      "hay",
+      "klebek-welny",
+      "pig",
+      "hen",
+      "star",
+      "okno"
+    ],
+    "missing": [
+      {
+        "what": "alpaka-maluch (cria)",
+        "why": "mama i maluch, nucenie",
+        "where": "zamówione w Pastelkach 2026-12-19 (tools/art/orders/2026-12-19-new-animals.json)"
+      }
+    ]
+  }
+}
