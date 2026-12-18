@@ -105,6 +105,20 @@ The rest (cow.lie, horse.stand, horse.lie, duck.eye, pig.huddle, pig.mud, hen.eg
 - `sound.options` and `sound` use drawing slugs (e.g. `krowa`) or an animal id (e.g. `hen`, `kogut`), depending on what the drawing is. To be unified in the engine.
 - I give `match`/`sort` in `params` as lists of `[a,b]` pairs. The WORLD.md does not specify the pair format.
 
+## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+
+Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+
+**New animal: `alpaca` (Alpaka / Alpaca)**, drawing `alpaka` v3 (published, has ears), home `hay`, friends edyta, horse, marmot (winter).
+
+| Variant | Age | Mechanics | What it teaches |
+|---|---|---|---|
+| `welna` Miękka wełna (Soft wool) | 2+ | stroke (4), say+fact, count (3 balls of yarn), lights (2 windows off) | tenderness, counting |
+| `nucenie` Cicha piosenka (A quiet song) | 2+ | say+fact, touch (ear), count (3 hay), lights (3 stars on) | body parts, counting |
+| `stado` Kto się schował? (Who is hiding?) | 3+ | hide (ears: alpaca / pig / hen), say+fact, stroke | observation, family |
+
+Facts (Wikipedia, Alpaca): `alpaca.fact.wool`, `alpaca.fact.hum`, `alpaca.fact.herd`. Ordered: `alpaka-maluch` (asset 872, `tools/art/orders/2026-12-19-new-animals.json`).
+
 ## Questions for Bob
 
 1. How many variants in the first version? (a) all 45, (b) 3 per animal (33), (c) only those that have drawings and sounds.

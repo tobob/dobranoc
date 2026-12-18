@@ -97,6 +97,20 @@ What it teaches (in detail): counting (bees to the hive, ladybugs, fish, jumps, 
 - `bob.fact.roost`: removed 2026-12-17 (Bob sleeps on the meadow, on the ground, by Bob's decision; the fact said "in trees").
 - Sources from the search engine were not opened as pages (only search results): review the links before recording.
 
+## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+
+Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+
+**New animal: `swan` (Łabędź / Swan)**, drawing `labedz` v1 (v2 with beak parts is still waiting in "To review"), home `pond`, friends frog, duck (farm), turtle.
+
+| Variant | Age | Mechanics | What it teaches |
+|---|---|---|---|
+| `szyja` Kto ma długą szyję? (Who has a long neck?) | 3+ | hide (neck: swan / duck / frog), say+fact, stroke, lights (3 stars on) | observation, body parts |
+| `skrzydlo` Ciepłe skrzydło (A warm wing) | 2+ | touch (wing), say+fact, lights (3 fireflies off), stroke | tenderness, family |
+| `maluchy` Szare maluchy (Grey little ones) | 3+ | match (duck, hen, horse with their babies), say+fact, stroke, lights (3 stars on) | mother and baby, colours |
+
+Facts (Wikipedia, Mute swan): `swan.fact.neck`, `swan.fact.back`, `swan.fact.grey`. Ordered: `labedziatko` grey cygnet (asset 871). Note: at the top of its lift the swan's wing rises behind the neck like a sail (`node tools/art/pose.mjs labedz`); a pivot in `src/art/anchors.ts` would fix it before a release.
+
 ## Questions for Bob
 
 1. Which ladybug species do we mean?

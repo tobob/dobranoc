@@ -120,6 +120,19 @@ The format is sufficient. A few things I had to fill in and the engine should co
 - Pan Sowa (Mr Owl, `owl`) appears in the lines as a guide. None of the sea animals has a persona in `personas.json` (voices to be determined).
 - `art.home` for the penguin and the walrus is `iceberg`; for the rest `sea`.
 
+## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+
+Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+
+**New variants for existing animals** (facts already checked, no new facts):
+
+| Animal | Variant | Age | Mechanics | What it teaches |
+|---|---|---|---|---|
+| Whale | `fale` Fale kołyszą (The waves rock me) | 2+ | touch (head), count (3 fish), say+fact `whale.fact.upright`, stroke | body parts, counting, how whales sleep |
+| Octopus | `schowek` Gdzie jest ośmiornica? (Where is the octopus?) | 3+ | hide (shadow: octopus / crab / seahorse), say+fact `octopus.fact.hearts`, count (3 shells), stroke | observation, counting |
+
+The whale gets its third variant; the octopus gets a second playable story next to `colors` (its `hat` is out of the release).
+
 ## 7. Questions for Bob
 
 1. **Seal and walrus: which land?** One ID is enough.

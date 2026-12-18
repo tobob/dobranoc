@@ -137,6 +137,22 @@ Deliberate simplifications: "Sowa popilnuje lasu" (the Owl will watch over the f
 - In `sort` the groups have a `slug` (the group icon) and an `id`; the items have a `group`.
 - Beyond the format I added only `params.mode` in `lights`. The `friends` field contains IDs from other lands, which must match the files of the other authors: `frog`, `ladybug`, `bee`, `firefly`, `arcticfox`, `snow-hare`, `reindeer`, `polarbear`, `pig`, `capybara`. If someone named them differently, this must be corrected when merging.
 
+## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+
+Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+
+**New animal: `beaver` (Bóbr / Beaver)**, drawing `bobr` v4 (published, has ears), home `pond`, friends badger, frog (meadow), sea-otter (sea). Beavers are active at night, so the beaver falls asleep at dawn, like the badger's `dark` variant.
+
+| Variant | Age | Mechanics | What it teaches |
+|---|---|---|---|
+| `ogon` Płaski ogon (A flat tail) | 2+ | say+fact, touch (tail), say+fact, stroke | night animals, body parts |
+| `domek` Gdzie śpi bóbr? (Where does a beaver sleep?) | 3+ | find (pond / tree / nest), say+fact, lights (3 stars off), stroke; home picture from step 3 | animal homes, logic |
+| `rodzina` Bobrza rodzina (A beaver family) | 3+ | match (fox, hedgehog, duck with their babies), say+fact, stroke | mother and baby, family |
+
+Facts (Wikipedia, Beaver): `beaver.fact.day`, `beaver.fact.door`, `beaver.fact.tail`, `beaver.fact.family`. Ordered: `zeremie` beaver lodge (asset 873).
+
+**New variant for an existing animal: woodpecker `dziupla` Ciepła dziupla (A warm tree hole)**, 2+: touch (beak), say+fact `woodpecker.fact.hole` (already checked), lights (3 stars on), stroke. Gives the woodpecker its third variant.
+
 ## 7. Questions for Bob
 
 1. **Mr Owl and the daytime frame.** The Owl has 5 variants, including "Dzień i noc" (Day and night). Should the Owl also have its own short "Dobranoc, Sowo" (Goodnight, Owl) variant, i.e. the last one of the evening (without falling asleep, with watchkeeping)?
