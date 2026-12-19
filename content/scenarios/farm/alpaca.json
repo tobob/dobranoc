@@ -197,7 +197,13 @@
       "id": "nucenie",
       "title": {
         "pl": "Cicha piosenka",
-        "en": "A quiet song"
+        "en": "A quiet song",
+        "de": "Ein leises Lied",
+        "fr": "Une petite chanson douce",
+        "it": "Una canzone sottovoce",
+        "es": "Una canción bajita",
+        "pt": "Uma cantiga baixinha",
+        "nl": "Een zacht liedje"
       },
       "age": "2+",
       "steps": [
@@ -208,7 +214,13 @@
               "id": "alpaca.nucenie.1",
               "who": "alpaca",
               "pl": "Mmm… nucę cichutko.",
-              "en": "Mmm… I'm humming softly."
+              "en": "Mmm… I'm humming softly.",
+              "de": "Mmm… ich summe ganz leise.",
+              "fr": "Mmm… je fredonne tout doucement.",
+              "it": "Mmm… canticchio piano piano.",
+              "es": "Mmm… tarareo bajito.",
+              "pt": "Mmm… estou cantarolando baixinho.",
+              "nl": "Mmm… ik neurie zachtjes."
             }
           ]
         },
@@ -228,20 +240,38 @@
               "id": "alpaca.nucenie.2",
               "who": "alpaca",
               "pl": "Mam długie uszy. Dotkniesz ucha?",
-              "en": "I have long ears. Will you touch one?"
+              "en": "I have long ears. Will you touch one?",
+              "de": "Ich habe lange Ohren. Tippst du eins an?",
+              "fr": "J’ai de longues oreilles. Tu en touches une ?",
+              "it": "Ho le orecchie lunghe. Ne tocchi una?",
+              "es": "Tengo las orejas largas. ¿Me tocas una?",
+              "pt": "Tenho orelhas compridas. Você toca numa?",
+              "nl": "Ik heb lange oren. Tik je op een oor?"
             },
             {
               "id": "alpaca.nucenie.3",
               "who": "alpaca",
               "pl": "Hi, hi! Łaskocze.",
               "en": "Hee hee! That tickles.",
+              "de": "Hi, hi! Das kitzelt.",
+              "fr": "Hi, hi ! Ça chatouille.",
+              "it": "Ih, ih! Mi fa il solletico.",
+              "es": "¡Ji, ji! Me hace cosquillas.",
+              "pt": "Hi, hi! Faz cócegas.",
+              "nl": "Hihi! Dat kietelt.",
               "on": "right"
             },
             {
               "id": "alpaca.nucenie.4",
               "who": "owl",
               "pl": "Uszy są na górze głowy.",
-              "en": "The ears are on top of the head."
+              "en": "The ears are on top of the head.",
+              "de": "Die Ohren sind oben am Kopf.",
+              "fr": "Les oreilles sont en haut de la tête.",
+              "it": "Le orecchie sono in cima alla testa.",
+              "es": "Las orejas están arriba, en la cabeza.",
+              "pt": "As orelhas ficam no alto da cabeça.",
+              "nl": "De oren zitten boven op het hoofd."
             }
           ]
         },
@@ -257,7 +287,13 @@
               "id": "alpaca.nucenie.5",
               "who": "owl",
               "pl": "Przynieśmy alpace siana.",
-              "en": "Let's bring the alpaca some hay."
+              "en": "Let's bring the alpaca some hay.",
+              "de": "Bringen wir dem Alpaka etwas Heu.",
+              "fr": "Apportons un peu de foin à l’alpaga.",
+              "it": "Portiamo un po' di fieno all'alpaca.",
+              "es": "Llevemos un poco de heno a la alpaca.",
+              "pt": "Vamos levar um pouco de feno para a alpaca.",
+              "nl": "Laten we de alpaca wat hooi brengen."
             }
           ]
         },
@@ -274,7 +310,13 @@
               "id": "alpaca.nucenie.6",
               "who": "owl",
               "pl": "Zapalmy gwiazdki nad zagrodą.",
-              "en": "Let's light the stars over the farm."
+              "en": "Let's light the stars over the farm.",
+              "de": "Machen wir die Sterne über dem Hof an.",
+              "fr": "Allumons les étoiles au-dessus de la ferme.",
+              "it": "Accendiamo le stelline sopra la fattoria.",
+              "es": "Encendamos las estrellas sobre la granja.",
+              "pt": "Vamos acender as estrelas sobre a fazendinha.",
+              "nl": "Laten we sterretjes aansteken boven de boerderij."
             }
           ]
         }
@@ -286,7 +328,13 @@
             "id": "alpaca.nucenie.gn",
             "who": "alpaca",
             "pl": "Mmm… mmm… dobranoc.",
-            "en": "Mmm… mmm… goodnight."
+            "en": "Mmm… mmm… goodnight.",
+            "de": "Mmm… mmm… gute Nacht.",
+            "fr": "Mmm… mmm… bonne nuit.",
+            "it": "Mmm… mmm… buonanotte.",
+            "es": "Mmm… mmm… buenas noches.",
+            "pt": "Mmm… mmm… boa noite.",
+            "nl": "Mmm… mmm… welterusten."
           }
         ]
       },

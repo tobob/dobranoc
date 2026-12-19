@@ -3,7 +3,13 @@
   "region": "meadow",
   "name": {
     "pl": "Łabędź",
-    "en": "Swan"
+    "en": "Swan",
+    "de": "Schwan",
+    "fr": "Cygne",
+    "it": "Cigno",
+    "es": "Cisne",
+    "pt": "Cisne",
+    "nl": "Zwaan"
   },
   "art": {
     "library": "labedz",
@@ -29,6 +35,12 @@
       "id": "swan.fact.neck",
       "pl": "Łabędź sięga długą szyją po rośliny pod wodą.",
       "en": "A swan reaches plants under the water with its long neck.",
+      "de": "Der Schwan holt sich mit seinem langen Hals Pflanzen unter Wasser.",
+      "fr": "Le cygne attrape les plantes sous l’eau avec son long cou.",
+      "it": "Il cigno raggiunge le piante sott'acqua con il suo collo lungo.",
+      "es": "El cisne alcanza las plantas bajo el agua con su cuello largo.",
+      "pt": "O cisne alcança as plantas debaixo d'água com seu pescoço comprido.",
+      "nl": "Een zwaan pakt met zijn lange hals planten onder water.",
       "source": "https://en.wikipedia.org/wiki/Mute_swan",
       "check": "pewne (sprawdzone 2026-12-19: \"by reaching submerged aquatic plants with their long necks\")"
     },
@@ -36,6 +48,12 @@
       "id": "swan.fact.back",
       "pl": "Zmęczone małe łabędzie wchodzą rodzicom na plecy.",
       "en": "Tired baby swans climb onto a parent's back.",
+      "de": "Müde Schwanenküken klettern ihren Eltern auf den Rücken.",
+      "fr": "Les bébés cygnes fatigués grimpent sur le dos de leurs parents.",
+      "it": "I piccoli di cigno stanchi salgono sulla schiena dei genitori.",
+      "es": "Los polluelos de cisne cansados se suben a la espalda de sus padres.",
+      "pt": "Os filhotes de cisne cansados sobem nas costas dos pais.",
+      "nl": "Moeie zwanenkuikens klimmen op de rug van hun ouders.",
       "source": "https://en.wikipedia.org/wiki/Mute_swan",
       "check": "pewne (sprawdzone 2026-12-19: \"cygnets may climb onto the back of one of their parents if they become tired while on the water\")"
     },
@@ -43,6 +61,12 @@
       "id": "swan.fact.grey",
       "pl": "Małe łabędzie są szare. Białe są dopiero dorosłe.",
       "en": "Baby swans are grey. Only grown-up swans are white.",
+      "de": "Schwanenküken sind grau. Erst große Schwäne sind weiß.",
+      "fr": "Les bébés cygnes sont gris. Seuls les cygnes adultes sont blancs.",
+      "it": "I piccoli di cigno sono grigi. Solo i cigni adulti sono bianchi.",
+      "es": "Los polluelos de cisne son grises. Solo los cisnes adultos son blancos.",
+      "pt": "Os filhotes de cisne são cinza. Só os cisnes adultos são brancos.",
+      "nl": "Zwanenkuikens zijn grijs. Pas grote zwanen zijn wit.",
       "source": "https://en.wikipedia.org/wiki/Mute_swan",
       "check": "pewne (sprawdzone 2026-12-19: \"Cygnets typically retain their grey feathers until they are at least one year old … All mute swans are white at maturity\")"
     }
@@ -52,7 +76,13 @@
       "id": "szyja",
       "title": {
         "pl": "Kto ma długą szyję?",
-        "en": "Who has a long neck?"
+        "en": "Who has a long neck?",
+        "de": "Wer hat einen langen Hals?",
+        "fr": "Qui a un long cou ?",
+        "it": "Chi ha il collo lungo?",
+        "es": "¿Quién tiene el cuello largo?",
+        "pt": "Quem tem o pescoço comprido?",
+        "nl": "Wie heeft een lange hals?"
       },
       "age": "3+",
       "steps": [
@@ -73,7 +103,13 @@
               "id": "swan.szyja.1",
               "who": "owl",
               "pl": "Kto się schował? Widać długą szyję.",
-              "en": "Who's hiding? A long neck shows."
+              "en": "Who's hiding? A long neck shows.",
+              "de": "Wer hat sich versteckt? Man sieht einen langen Hals.",
+              "fr": "Qui se cache ? On voit un long cou.",
+              "it": "Chi si è nascosto? Spunta un collo lungo.",
+              "es": "¿Quién se esconde? Se ve un cuello largo.",
+              "pt": "Quem se escondeu? Aparece um pescoço comprido.",
+              "nl": "Wie zit er verstopt? Kijk, een lange hals."
             }
           ]
         },
@@ -84,7 +120,13 @@
               "id": "swan.szyja.2",
               "who": "swan",
               "pl": "To ja, łabędź!",
-              "en": "It's me, the swan!"
+              "en": "It's me, the swan!",
+              "de": "Ich bin’s, der Schwan!",
+              "fr": "C’est moi, le cygne !",
+              "it": "Sono io, il cigno!",
+              "es": "¡Soy yo, el cisne!",
+              "pt": "Sou eu, o cisne!",
+              "nl": "Ik ben het, de zwaan!"
             }
           ]
         },
@@ -103,7 +145,13 @@
               "id": "swan.szyja.3",
               "who": "swan",
               "pl": "Pogłaszczesz mi piórka?",
-              "en": "Will you stroke my feathers?"
+              "en": "Will you stroke my feathers?",
+              "de": "Streichelst du meine Federn?",
+              "fr": "Tu caresses mes plumes ?",
+              "it": "Mi accarezzi le piume?",
+              "es": "¿Me acaricias las plumas?",
+              "pt": "Faz carinho nas minhas penas?",
+              "nl": "Aai je mijn veren?"
             }
           ]
         },
@@ -120,7 +168,13 @@
               "id": "swan.szyja.4",
               "who": "owl",
               "pl": "Zapalmy gwiazdki nad stawem.",
-              "en": "Let's light the stars over the pond."
+              "en": "Let's light the stars over the pond.",
+              "de": "Machen wir die Sterne über dem Teich an.",
+              "fr": "Allumons les étoiles au-dessus de l’étang.",
+              "it": "Accendiamo le stelline sopra lo stagno.",
+              "es": "Encendamos las estrellas sobre el estanque.",
+              "pt": "Vamos acender as estrelas sobre o lago.",
+              "nl": "Laten we sterretjes aansteken boven de vijver."
             }
           ]
         }
@@ -132,7 +186,13 @@
             "id": "swan.szyja.gn",
             "who": "swan",
             "pl": "Dobranoc, stawie.",
-            "en": "Goodnight, pond."
+            "en": "Goodnight, pond.",
+            "de": "Gute Nacht, Teich.",
+            "fr": "Bonne nuit, l’étang.",
+            "it": "Buonanotte, stagno.",
+            "es": "Buenas noches, estanque.",
+            "pt": "Boa noite, lago.",
+            "nl": "Welterusten, vijver."
           }
         ]
       },
@@ -142,7 +202,13 @@
       "id": "skrzydlo",
       "title": {
         "pl": "Ciepłe skrzydło",
-        "en": "A warm wing"
+        "en": "A warm wing",
+        "de": "Ein warmer Flügel",
+        "fr": "Une aile toute chaude",
+        "it": "Un'ala calda",
+        "es": "Un ala calentita",
+        "pt": "Uma asa quentinha",
+        "nl": "Een warme vleugel"
       },
       "age": "2+",
       "steps": [
@@ -153,7 +219,13 @@
               "id": "swan.skrzydlo.1",
               "who": "swan",
               "pl": "Płynę powoli przez staw.",
-              "en": "I'm gliding slowly across the pond."
+              "en": "I'm gliding slowly across the pond.",
+              "de": "Ich gleite langsam über den Teich.",
+              "fr": "Je glisse doucement sur l’étang.",
+              "it": "Scivolo piano sullo stagno.",
+              "es": "Me deslizo despacio por el estanque.",
+              "pt": "Deslizo devagar pelo lago.",
+              "nl": "Ik glijd langzaam over de vijver."
             }
           ]
         },
@@ -168,20 +240,38 @@
               "id": "swan.skrzydlo.2",
               "who": "swan",
               "pl": "Mam miękkie skrzydło. Dotkniesz?",
-              "en": "I have a soft wing. Will you touch it?"
+              "en": "I have a soft wing. Will you touch it?",
+              "de": "Ich habe einen weichen Flügel. Tippst du ihn an?",
+              "fr": "J’ai une aile toute douce. Tu la touches ?",
+              "it": "Ho un'ala morbida. La tocchi?",
+              "es": "Tengo un ala suave. ¿La tocas?",
+              "pt": "Tenho uma asa macia. Você toca nela?",
+              "nl": "Ik heb een zachte vleugel. Tik je erop?"
             },
             {
               "id": "swan.skrzydlo.3",
               "who": "swan",
               "pl": "Ciepło pod skrzydłem.",
               "en": "It's warm under my wing.",
+              "de": "Unter meinem Flügel ist es warm.",
+              "fr": "Il fait chaud sous mon aile.",
+              "it": "Sotto la mia ala fa caldo.",
+              "es": "Bajo mi ala se está calentito.",
+              "pt": "Debaixo da minha asa é quentinho.",
+              "nl": "Onder mijn vleugel is het warm.",
               "on": "right"
             },
             {
               "id": "swan.skrzydlo.4",
               "who": "owl",
               "pl": "Skrzydło jest na boku.",
-              "en": "The wing is on the side."
+              "en": "The wing is on the side.",
+              "de": "Der Flügel ist an der Seite.",
+              "fr": "L’aile est sur le côté.",
+              "it": "L'ala è sul fianco.",
+              "es": "El ala está en el costado.",
+              "pt": "A asa fica do lado.",
+              "nl": "De vleugel zit aan de zijkant."
             }
           ]
         },
@@ -203,7 +293,13 @@
               "id": "swan.skrzydlo.5",
               "who": "owl",
               "pl": "Zgaśmy świetliki nad wodą.",
-              "en": "Let's dim the fireflies over the water."
+              "en": "Let's dim the fireflies over the water.",
+              "de": "Machen wir die Glühwürmchen über dem Wasser aus.",
+              "fr": "Éteignons les lucioles au-dessus de l’eau.",
+              "it": "Spegniamo le lucciole sopra l'acqua.",
+              "es": "Apaguemos las luciérnagas sobre el agua.",
+              "pt": "Vamos apagar os vaga-lumes sobre a água.",
+              "nl": "Laten we de vuurvliegjes boven het water uitdoen."
             }
           ]
         },
@@ -217,7 +313,13 @@
               "id": "swan.skrzydlo.6",
               "who": "swan",
               "pl": "Pogłaszczesz mnie na dobranoc?",
-              "en": "Will you stroke me goodnight?"
+              "en": "Will you stroke me goodnight?",
+              "de": "Streichelst du mich zur guten Nacht?",
+              "fr": "Tu me fais une caresse pour la nuit ?",
+              "it": "Mi fai una carezza della buonanotte?",
+              "es": "¿Me acaricias para dar las buenas noches?",
+              "pt": "Me faz um carinho de boa noite?",
+              "nl": "Aai je me voor het slapengaan?"
             }
           ]
         }
@@ -229,7 +331,13 @@
             "id": "swan.skrzydlo.gn",
             "who": "swan",
             "pl": "Ciii… dobranoc.",
-            "en": "Shh… goodnight."
+            "en": "Shh… goodnight.",
+            "de": "Pssst… gute Nacht.",
+            "fr": "Chut… bonne nuit.",
+            "it": "Shh… buonanotte.",
+            "es": "Shh… buenas noches.",
+            "pt": "Shh… boa noite.",
+            "nl": "Sst… welterusten."
           }
         ]
       },
@@ -239,7 +347,13 @@
       "id": "maluchy",
       "title": {
         "pl": "Szare maluchy",
-        "en": "Grey little ones"
+        "en": "Grey little ones",
+        "de": "Graue Kleine",
+        "fr": "Les petits gris",
+        "it": "Piccoli grigi",
+        "es": "Pequeños grises",
+        "pt": "Filhotinhos cinza",
+        "nl": "Grijze kleintjes"
       },
       "age": "3+",
       "steps": [
@@ -250,7 +364,13 @@
               "id": "swan.maluchy.1",
               "who": "swan",
               "pl": "Moje maluchy są szare, nie białe.",
-              "en": "My little ones are grey, not white."
+              "en": "My little ones are grey, not white.",
+              "de": "Meine Kleinen sind grau, nicht weiß.",
+              "fr": "Mes petits sont gris, pas blancs.",
+              "it": "I miei piccoli sono grigi, non bianchi.",
+              "es": "Mis pequeños son grises, no blancos.",
+              "pt": "Meus filhotinhos são cinza, não brancos.",
+              "nl": "Mijn kleintjes zijn grijs, niet wit."
             }
           ]
         },
@@ -277,7 +397,13 @@
               "id": "swan.maluchy.2",
               "who": "owl",
               "pl": "Kto jest czyim maluchem?",
-              "en": "Whose little one is whose?"
+              "en": "Whose little one is whose?",
+              "de": "Wer ist wessen Kleines?",
+              "fr": "Qui est le petit de qui ?",
+              "it": "Di chi è questo piccolo?",
+              "es": "¿De quién es cada pequeño?",
+              "pt": "De quem é cada filhote?",
+              "nl": "Welk kleintje hoort bij wie?"
             }
           ]
         },
@@ -296,7 +422,13 @@
               "id": "swan.maluchy.3",
               "who": "swan",
               "pl": "Pogłaszczesz mnie? Ziew.",
-              "en": "Will you stroke me? Yawn."
+              "en": "Will you stroke me? Yawn.",
+              "de": "Streichelst du mich? Gähn.",
+              "fr": "Tu me caresses ? Ouaaah.",
+              "it": "Mi accarezzi? Uaah.",
+              "es": "¿Me acaricias? Uaaah.",
+              "pt": "Me faz um carinho? Uaaah.",
+              "nl": "Aai je me? Gaap."
             }
           ]
         },
@@ -313,7 +445,13 @@
               "id": "swan.maluchy.4",
               "who": "owl",
               "pl": "Gwiazdki nad stawem. Zapalmy.",
-              "en": "Stars over the pond. Let's light them."
+              "en": "Stars over the pond. Let's light them.",
+              "de": "Sterne über dem Teich. Machen wir sie an.",
+              "fr": "Des étoiles au-dessus de l’étang. Allumons-les.",
+              "it": "Stelline sopra lo stagno. Accendiamole.",
+              "es": "Estrellas sobre el estanque. Encendámoslas.",
+              "pt": "Estrelas sobre o lago. Vamos acendê-las.",
+              "nl": "Sterretjes boven de vijver. Laten we ze aansteken."
             }
           ]
         }
@@ -325,7 +463,13 @@
             "id": "swan.maluchy.gn",
             "who": "swan",
             "pl": "Dobranoc, maluchy.",
-            "en": "Goodnight, little ones."
+            "en": "Goodnight, little ones.",
+            "de": "Gute Nacht, ihr Kleinen.",
+            "fr": "Bonne nuit, mes petits.",
+            "it": "Buonanotte, piccoli.",
+            "es": "Buenas noches, pequeños.",
+            "pt": "Boa noite, filhotinhos.",
+            "nl": "Welterusten, kleintjes."
           }
         ]
       },
