@@ -19,9 +19,9 @@ describe('release 1.0 catalog (E2E-REL-01)', () => {
     (globalThis as { __DEV__?: boolean }).__DEV__ = true;
   });
 
-  it('has exactly the 19 animals and 39 variants of content/release-1.0.json (2026-12-19: + alpaca, beaver, whale fale, octopus schowek)', () => {
+  it('has exactly the 20 animals and 43 variants of content/release-1.0.json (2026-12-19: + alpaca, beaver, swan, whale fale, octopus schowek)', () => {
     expect(ANIMALS.map((a) => a.id).sort()).toEqual(Object.keys(rel).sort());
-    expect(ANIMALS.reduce((s, a) => s + a.variants.length, 0)).toBe(39);
+    expect(ANIMALS.reduce((s, a) => s + a.variants.length, 0)).toBe(43);
     for (const a of ANIMALS) expect(a.variants.map((v) => v.id).sort()).toEqual([...rel[a.id]!].sort());
   });
   it('never offers Mr Owl or a stand-in picture', () => {

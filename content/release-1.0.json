@@ -1,5 +1,5 @@
 {
-  "$comment": "Release 1.0 (Bob, 2026-12-09): the animals and the 1-2 polished variants each that release builds play. DEV builds show everything. Why each one: docs/RELEASE-1.0.md. Stand-in art is never released, whatever this list says. 2026-12-19 (Bob): + whale fale, octopus schowek, alpaca welna/stado, beaver ogon/domek.",
+  "$comment": "Release 1.0 (Bob, 2026-12-09): the animals and the 1-2 polished variants each that release builds play. DEV builds show everything. Why each one: docs/RELEASE-1.0.md. Stand-in art is never released, whatever this list says. 2026-12-19 (Bob): + whale fale, octopus schowek, alpaca welna/stado, beaver ogon/domek; then + alpaca nucenie and the swan (szyja, skrzydlo, maluchy).",
   "version": "1.0",
   "animals": {
     "edyta": ["blanket", "wool"],
@@ -19,7 +19,8 @@
     "seahorse": ["tail", "hide"],
     "koala": ["drzewo", "liscie"],
     "kangaroo": ["torba", "skoki"],
-    "alpaca": ["welna", "stado"],
-    "beaver": ["ogon", "domek"]
+    "alpaca": ["welna", "stado", "nucenie"],
+    "beaver": ["ogon", "domek"],
+    "swan": ["szyja", "skrzydlo", "maluchy"]
   }
 }

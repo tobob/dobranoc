@@ -7,10 +7,12 @@
 > that every animal on the list exists, every variant is playable, with no stand-in drawing (`stand_in`) and with no
 > missing images (soft placeholder clouds).
 
-## 1. The 1.0 set: 19 animals, 39 variants
+## 1. The 1.0 set: 20 animals, 43 variants
 
 > 2026-12-19 (Bob, form): + the alpaca (`welna`, `stado`) and the beaver (`ogon`, `domek`; it falls asleep at dawn,
 > because beavers are active at night), and a new variant each for the whale (`fale`) and the octopus (`schowek`).
+> Then (Bob, same day): + the alpaca's `nucenie` and the swan (`szyja`, `skrzydlo`, `maluchy`), with the wing turning at
+> its shoulder (`labedz` in `src/art/anchors.ts`).
 > Texts and facts approved by Bob 2026-12-19; de fr it es pt nl machine-translated like the rest of the set.
 > Until 2026-12-19 the set was 17 animals and 33 variants; the measurements below are from that set.
 
@@ -27,12 +29,13 @@ unknown mechanics (penguin `huddle`, otter `hold`) and all animals with a stand-
 | Farmyard | **Edyta** (sheep) | `blanket` (choosing a color + tucking in), `wool` (stroking) | a character from the channel, the app prototype; a blanket in the chosen color is the best scene |
 | Farmyard | Kitten | `ears` (who is hiding: the ears), `nap` (tucking in with a blanket) | familiar to every child; a fact about 12–16 hours of sleep |
 | Farmyard | Pony | `foal` (mother and little one), `doze` (stroking) | the best sleep fact: it dozes standing up |
-| Farmyard | Alpaca (2026-12-19) | `welna` (stroking + counting balls of wool), `stado` (who is hiding: the ears) | soft and calm; mother and baby hum; lives in a herd |
+| Farmyard | Alpaca (2026-12-19) | `welna` (stroking + counting balls of wool), `stado` (who is hiding: the ears), `nucenie` (touch an ear, hay, stars) | soft and calm; mother and baby hum; lives in a herd |
 | Forest | Hedgehog | `leaves` (counting leaves), `stroke` (stroking) | winter sleep, a nest of leaves, very sensitive |
 | Forest | Squirrel | `home` (where I sleep: the drey), `count` (nuts to the pantry) | the new word “gajno” (drey), counting to five |
 | Forest | Beaver (2026-12-19) | `ogon` (touch the flat tail), `domek` (where is my home: the pond) | some animals sleep by day; a home entered under water |
 | Meadow | **Bob’s bees** | `colors` (which flower they see), `home` (counting to the hive) | characters from the channel; a color fact from an episode |
 | Meadow | **Bob the pheasant** | `tail` (who is hiding: the tail), `feathers` (feather color + blanket) | a character from the channel, humor |
+| Meadow | Swan (2026-12-19) | `szyja` (who is hiding: the neck), `skrzydlo` (touch the wing + fireflies), `maluchy` (mothers and babies) | calm on the pond; tired cygnets ride on a parent's back; grey babies |
 | Meadow | Snail | `peek` (whose antennae), `stroke` (stroking the shell) | the slowest and calmest |
 | Meadow | Firefly | `daynight` (day and night), `light` (lighting the little lights) | a natural hero of the night |
 | Winter hill | Bullfinch | `red` (which one has the red chest), `scarf` (scarf + stroking) | a simple, true fact; the most beautiful colors of winter |
