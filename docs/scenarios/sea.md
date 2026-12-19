@@ -120,9 +120,9 @@ The format is sufficient. A few things I had to fill in and the engine should co
 - Pan Sowa (Mr Owl, `owl`) appears in the lines as a guide. None of the sea animals has a persona in `personas.json` (voices to be determined).
 - `art.home` for the penguin and the walrus is `iceberg`; for the rest `sea`.
 
-## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+## New content 2026-12-19 (Bob approved 2026-12-19)
 
-Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+Approved by Bob 2026-12-19 (form) and added to the release set (`content/release-1.0.json`), translated into de fr it es pt nl (machine translation, like the rest of the set): whale `fale` and octopus `schowek`. No new facts.
 
 **New variants for existing animals** (facts already checked, no new facts):
 

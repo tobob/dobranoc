@@ -137,21 +137,21 @@ Deliberate simplifications: "Sowa popilnuje lasu" (the Owl will watch over the f
 - In `sort` the groups have a `slug` (the group icon) and an `id`; the items have a `group`.
 - Beyond the format I added only `params.mode` in `lights`. The `friends` field contains IDs from other lands, which must match the files of the other authors: `frog`, `ladybug`, `bee`, `firefly`, `arcticfox`, `snow-hare`, `reindeer`, `polarbear`, `pig`, `capybara`. If someone named them differently, this must be corrected when merging.
 
-## DRAFT 2026-12-19 (Claude, waiting for Bob's approval; not in the release set)
+## New content 2026-12-19 (partly approved by Bob 2026-12-19)
 
-Every line, title and fact below is a draft. DEV builds play them; release builds do not, because they are not in `content/release-1.0.json`. Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+Approved by Bob 2026-12-19 (form): the beaver's name, the texts of `ogon` and `domek`, the "falls asleep at dawn" framing and its 4 facts; `ogon` and `domek` are in the release set (`content/release-1.0.json`), translated into de fr it es pt nl (machine translation, like the rest of the set). **Still DRAFTS for Bob (Bob 2026-12-19: they stay drafts):** beaver `rodzina` and woodpecker `dziupla` (DEV builds only). Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
 
 **New animal: `beaver` (Bóbr / Beaver)**, drawing `bobr` v4 (published, has ears), home `pond`, friends badger, frog (meadow), sea-otter (sea). Beavers are active at night, so the beaver falls asleep at dawn, like the badger's `dark` variant.
 
 | Variant | Age | Mechanics | What it teaches |
 |---|---|---|---|
-| `ogon` Płaski ogon (A flat tail) | 2+ | say+fact, touch (tail), say+fact, stroke | night animals, body parts |
-| `domek` Gdzie śpi bóbr? (Where does a beaver sleep?) | 3+ | find (pond / tree / nest), say+fact, lights (3 stars off), stroke; home picture from step 3 | animal homes, logic |
-| `rodzina` Bobrza rodzina (A beaver family) | 3+ | match (fox, hedgehog, duck with their babies), say+fact, stroke | mother and baby, family |
+| `ogon` Płaski ogon (A flat tail), release | 2+ | say+fact, touch (tail), say+fact, stroke | night animals, body parts |
+| `domek` Gdzie śpi bóbr? (Where does a beaver sleep?), release | 3+ | find (pond / tree / nest), say+fact, lights (3 stars off), stroke; home picture from step 3 | animal homes, logic |
+| `rodzina` Bobrza rodzina (A beaver family), DRAFT | 3+ | match (fox, hedgehog, duck with their babies), say+fact, stroke | mother and baby, family |
 
 Facts (Wikipedia, Beaver): `beaver.fact.day`, `beaver.fact.door`, `beaver.fact.tail`, `beaver.fact.family`. Ordered: `zeremie` beaver lodge (asset 873).
 
-**New variant for an existing animal: woodpecker `dziupla` Ciepła dziupla (A warm tree hole)**, 2+: touch (beak), say+fact `woodpecker.fact.hole` (already checked), lights (3 stars on), stroke. Gives the woodpecker its third variant.
+**New variant for an existing animal (DRAFT): woodpecker `dziupla` Ciepła dziupla (A warm tree hole)**, 2+: touch (beak), say+fact `woodpecker.fact.hole` (already checked), lights (3 stars on), stroke. Gives the woodpecker its third variant.
 
 ## 7. Questions for Bob
 
