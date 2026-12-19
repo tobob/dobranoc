@@ -6,6 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-19
+
 ### Added
 - Three new animals to tuck in: a soft alpaca on the farm, a beaver in the forest, who falls asleep at dawn because beavers are busy at night, and a swan gliding on the pond. The whale and the octopus have new games too: a gentle touch, counting fish and finding the octopus by its shadow. Their German, Spanish, French, Italian, Portuguese and Dutch texts are machine translation.
 

@@ -1,19 +1,6 @@
 {
   "_doc": "Store \"What's New\" per store locale (keys = apple.info locales in store.config.json). Edit 'unreleased'; studio build/release moves it to versions[x.y.z] and into store.config.json releaseNotes. Short, friendly, for parents; max 500 characters (Google Play), 4000 (Apple).",
-  "unreleased": {
-    "pl": "Nowe zwierzątka do utulenia: miękka alpaka, bóbr, który zasypia o świcie, i łabędź na stawie. Wieloryb i ośmiornica mają nowe zabawy: delikatny dotyk, liczenie rybek i szukanie ośmiornicy po cieniu. Płynniejsze animacje.",
-    "en-US": "New animals to tuck in: a soft alpaca, a beaver who falls asleep at dawn and a swan on the pond. The whale and the octopus have new games too: a gentle touch, counting fish and finding the octopus by its shadow. Smoother animations.",
-    "en-GB": "New animals to tuck in: a soft alpaca, a beaver who falls asleep at dawn and a swan on the pond. The whale and the octopus have new games too: a gentle touch, counting fish and finding the octopus by its shadow. Smoother animations.",
-    "de-DE": "Neue Tiere zum Zudecken: ein weiches Alpaka, ein Biber, der im Morgengrauen einschläft, und ein Schwan auf dem Teich. Wal und Krake haben neue Spiele: sanft antippen, Fische zählen und die Krake an ihrem Schatten finden. Flüssigere Animationen.",
-    "fr-FR": "De nouveaux animaux à border : un alpaga tout doux, un castor qui s’endort à l’aube et un cygne sur l’étang. La baleine et la pieuvre ont de nouveaux jeux : un toucher doux, des poissons à compter et la pieuvre à retrouver par son ombre. Des animations plus fluides.",
-    "es-ES": "Nuevos animales para arropar: una alpaca suavecita, un castor que se duerme al amanecer y un cisne en el estanque. La ballena y el pulpo tienen juegos nuevos: un toque suave, peces para contar y el pulpo que se encuentra por su sombra. Animaciones más fluidas.",
-    "it": "Nuovi animali da mettere a letto: un alpaca morbido, un castoro che si addormenta all'alba e un cigno sullo stagno. Balena e polpo hanno nuovi giochi: un tocco leggero, pesciolini da contare e il polpo da ritrovare dalla sua ombra. Animazioni più fluide.",
-    "pt-BR": "Novos bichinhos para pôr na cama: uma alpaca fofinha, um castor que dorme ao amanhecer e um cisne no lago. A baleia e o polvo ganharam brincadeiras novas: um toque suave, peixinhos para contar e o polvo para achar pela sombra. Animações mais suaves.",
-    "nl-NL": "Nieuwe dieren om in te stoppen: een zachte alpaca, een bever die bij zonsopgang in slaap valt en een zwaan op de vijver. Walvis en octopus hebben nieuwe spelletjes: zacht aantikken, visjes tellen en de octopus vinden aan zijn schaduw. Vloeiendere animaties.",
-    "fr-CA": "De nouveaux animaux à border : un alpaga tout doux, un castor qui s’endort à l’aube et un cygne sur l’étang. La baleine et la pieuvre ont de nouveaux jeux : un toucher doux, des poissons à compter et la pieuvre à retrouver par son ombre. Des animations plus fluides.",
-    "es-MX": "Nuevos animales para arropar: una alpaca suavecita, un castor que se duerme al amanecer y un cisne en el estanque. La ballena y el pulpo tienen juegos nuevos: un toque suave, peces para contar y el pulpo que se encuentra por su sombra. Animaciones más fluidas.",
-    "pt-PT": "Novos animais para deitar: uma alpaca fofinha, um castor que adormece ao amanhecer e um cisne no lago. A baleia e o polvo têm brincadeiras novas: um toque suave, peixinhos para contar e o polvo para encontrar pela sombra. Animações mais suaves."
-  },
+  "unreleased": {},
   "versions": {
     "1.0.0": {
       "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",
@@ -57,6 +44,20 @@
       "fr-CA": "Des images rafraîchies et de petites améliorations.",
       "es-MX": "Imágenes renovadas y pequeñas mejoras.",
       "pt-PT": "Imagens renovadas e pequenas melhorias."
+    },
+    "1.0.6": {
+      "pl": "Nowe zwierzątka do utulenia: miękka alpaka, bóbr, który zasypia o świcie, i łabędź na stawie. Wieloryb i ośmiornica mają nowe zabawy: delikatny dotyk, liczenie rybek i szukanie ośmiornicy po cieniu. Płynniejsze animacje.",
+      "en-US": "New animals to tuck in: a soft alpaca, a beaver who falls asleep at dawn and a swan on the pond. The whale and the octopus have new games too: a gentle touch, counting fish and finding the octopus by its shadow. Smoother animations.",
+      "en-GB": "New animals to tuck in: a soft alpaca, a beaver who falls asleep at dawn and a swan on the pond. The whale and the octopus have new games too: a gentle touch, counting fish and finding the octopus by its shadow. Smoother animations.",
+      "de-DE": "Neue Tiere zum Zudecken: ein weiches Alpaka, ein Biber, der im Morgengrauen einschläft, und ein Schwan auf dem Teich. Wal und Krake haben neue Spiele: sanft antippen, Fische zählen und die Krake an ihrem Schatten finden. Flüssigere Animationen.",
+      "fr-FR": "De nouveaux animaux à border : un alpaga tout doux, un castor qui s’endort à l’aube et un cygne sur l’étang. La baleine et la pieuvre ont de nouveaux jeux : un toucher doux, des poissons à compter et la pieuvre à retrouver par son ombre. Des animations plus fluides.",
+      "es-ES": "Nuevos animales para arropar: una alpaca suavecita, un castor que se duerme al amanecer y un cisne en el estanque. La ballena y el pulpo tienen juegos nuevos: un toque suave, peces para contar y el pulpo que se encuentra por su sombra. Animaciones más fluidas.",
+      "it": "Nuovi animali da mettere a letto: un alpaca morbido, un castoro che si addormenta all'alba e un cigno sullo stagno. Balena e polpo hanno nuovi giochi: un tocco leggero, pesciolini da contare e il polpo da ritrovare dalla sua ombra. Animazioni più fluide.",
+      "pt-BR": "Novos bichinhos para pôr na cama: uma alpaca fofinha, um castor que dorme ao amanhecer e um cisne no lago. A baleia e o polvo ganharam brincadeiras novas: um toque suave, peixinhos para contar e o polvo para achar pela sombra. Animações mais suaves.",
+      "nl-NL": "Nieuwe dieren om in te stoppen: een zachte alpaca, een bever die bij zonsopgang in slaap valt en een zwaan op de vijver. Walvis en octopus hebben nieuwe spelletjes: zacht aantikken, visjes tellen en de octopus vinden aan zijn schaduw. Vloeiendere animaties.",
+      "fr-CA": "De nouveaux animaux à border : un alpaga tout doux, un castor qui s’endort à l’aube et un cygne sur l’étang. La baleine et la pieuvre ont de nouveaux jeux : un toucher doux, des poissons à compter et la pieuvre à retrouver par son ombre. Des animations plus fluides.",
+      "es-MX": "Nuevos animales para arropar: una alpaca suavecita, un castor que se duerme al amanecer y un cisne en el estanque. La ballena y el pulpo tienen juegos nuevos: un toque suave, peces para contar y el pulpo que se encuentra por su sombra. Animaciones más fluidas.",
+      "pt-PT": "Novos animais para deitar: uma alpaca fofinha, um castor que adormece ao amanhecer e um cisne no lago. A baleia e o polvo têm brincadeiras novas: um toque suave, peixinhos para contar e o polvo para encontrar pela sombra. Animações mais suaves."
     }
   }
 }
