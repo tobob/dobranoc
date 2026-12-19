@@ -347,7 +347,13 @@
       "id": "fale",
       "title": {
         "pl": "Fale kołyszą",
-        "en": "The waves rock me"
+        "en": "The waves rock me",
+        "de": "Die Wellen wiegen mich",
+        "fr": "Les vagues me bercent",
+        "it": "Le onde mi cullano",
+        "es": "Las olas me mecen",
+        "pt": "As ondas me embalam",
+        "nl": "De golven wiegen me"
       },
       "age": "2+",
       "steps": [
@@ -358,7 +364,13 @@
               "id": "whale.fale.1",
               "who": "whale",
               "pl": "Fale kołyszą mnie do snu.",
-              "en": "The waves rock me to sleep."
+              "en": "The waves rock me to sleep.",
+              "de": "Die Wellen wiegen mich in den Schlaf.",
+              "fr": "Les vagues me bercent pour dormir.",
+              "it": "Le onde mi cullano nel sonno.",
+              "es": "Las olas me mecen para dormir.",
+              "pt": "As ondas me embalam para dormir.",
+              "nl": "De golven wiegen me in slaap."
             }
           ]
         },
@@ -373,20 +385,38 @@
               "id": "whale.fale.2",
               "who": "whale",
               "pl": "Dotkniesz mojej głowy? Delikatnie.",
-              "en": "Will you touch my head? Gently."
+              "en": "Will you touch my head? Gently.",
+              "de": "Tippst du meinen Kopf an? Ganz sanft.",
+              "fr": "Tu touches ma tête ? Tout doucement.",
+              "it": "Mi tocchi la testa? Piano piano.",
+              "es": "¿Me tocas la cabeza? Despacito.",
+              "pt": "Você toca na minha cabeça? Bem de leve.",
+              "nl": "Tik je op mijn kop? Heel zachtjes."
             },
             {
               "id": "whale.fale.3",
               "who": "whale",
               "pl": "Mmm… ciepło.",
               "en": "Mmm… so warm.",
+              "de": "Mmm… schön warm.",
+              "fr": "Mmm… tout chaud.",
+              "it": "Mmm… che calduccio.",
+              "es": "Mmm… qué calentito.",
+              "pt": "Mmm… quentinho.",
+              "nl": "Mmm… lekker warm.",
               "on": "right"
             },
             {
               "id": "whale.fale.4",
               "who": "owl",
               "pl": "Głowa jest z przodu.",
-              "en": "The head is at the front."
+              "en": "The head is at the front.",
+              "de": "Der Kopf ist vorne.",
+              "fr": "La tête est à l’avant.",
+              "it": "La testa è davanti.",
+              "es": "La cabeza está delante.",
+              "pt": "A cabeça fica na frente.",
+              "nl": "De kop zit vooraan."
             }
           ]
         },
@@ -402,7 +432,13 @@
               "id": "whale.fale.5",
               "who": "owl",
               "pl": "Policzmy rybki, które płyną obok.",
-              "en": "Let's count the fish swimming by."
+              "en": "Let's count the fish swimming by.",
+              "de": "Zählen wir die Fische, die vorbeischwimmen.",
+              "fr": "Comptons les poissons qui passent.",
+              "it": "Contiamo i pesciolini che passano.",
+              "es": "Contemos los pececitos que pasan.",
+              "pt": "Vamos contar os peixinhos que passam.",
+              "nl": "Laten we de visjes tellen die voorbij zwemmen."
             }
           ]
         },
@@ -421,7 +457,13 @@
               "id": "whale.fale.6",
               "who": "whale",
               "pl": "Pogłaszczesz mnie na dobranoc?",
-              "en": "Will you stroke me goodnight?"
+              "en": "Will you stroke me goodnight?",
+              "de": "Streichelst du mich zur guten Nacht?",
+              "fr": "Tu me fais une caresse pour la nuit ?",
+              "it": "Mi fai una carezza della buonanotte?",
+              "es": "¿Me acaricias para dar las buenas noches?",
+              "pt": "Me faz um carinho de boa noite?",
+              "nl": "Aai je me voor het slapengaan?"
             }
           ]
         }
@@ -433,7 +475,13 @@
             "id": "whale.fale.gn",
             "who": "whale",
             "pl": "Szuuu… fale… dobranoc.",
-            "en": "Shhh… waves… goodnight."
+            "en": "Shhh… waves… goodnight.",
+            "de": "Schhh… Wellen… gute Nacht.",
+            "fr": "Chhh… les vagues… bonne nuit.",
+            "it": "Shhh… onde… buonanotte.",
+            "es": "Shhh… olas… buenas noches.",
+            "pt": "Shhh… ondas… boa noite.",
+            "nl": "Sssst… golven… welterusten."
           }
         ]
       },

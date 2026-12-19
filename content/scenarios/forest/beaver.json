@@ -3,7 +3,13 @@
   "region": "forest",
   "name": {
     "pl": "Bóbr",
-    "en": "Beaver"
+    "en": "Beaver",
+    "de": "Biber",
+    "fr": "Castor",
+    "it": "Castoro",
+    "es": "Castor",
+    "pt": "Castor",
+    "nl": "Bever"
   },
   "art": {
     "library": "bobr",
@@ -16,7 +22,7 @@
   "learning": [
     "night",
     "animals",
-    "body",
+    "homes",
     "family"
   ],
   "friends": [
@@ -29,6 +35,12 @@
       "id": "beaver.fact.day",
       "pl": "Bobry są aktywne nocą. W dzień odpoczywają w swoim domku.",
       "en": "Beavers are busy at night. In the day they rest at home.",
+      "de": "Biber sind nachts unterwegs. Am Tag ruhen sie sich zu Hause aus.",
+      "fr": "Les castors sont actifs la nuit. Le jour, ils se reposent chez eux.",
+      "it": "I castori sono attivi di notte. Di giorno riposano nella loro casetta.",
+      "es": "Los castores están activos de noche. De día descansan en su casita.",
+      "pt": "Os castores ficam ativos à noite. De dia, descansam na sua casinha.",
+      "nl": "Bevers zijn 's nachts actief. Overdag rusten ze uit in hun huisje.",
       "source": "https://en.wikipedia.org/wiki/Beaver",
       "check": "pewne (sprawdzone 2026-12-19: \"Beavers are mainly nocturnal and crepuscular, and spend the daytime in their shelters\")"
     },
@@ -36,6 +48,12 @@
       "id": "beaver.fact.door",
       "pl": "Do domku bobra wchodzi się pod wodą.",
       "en": "The way into a beaver's home is under the water.",
+      "de": "Der Eingang zum Biberhaus liegt unter Wasser.",
+      "fr": "On entre dans la maison du castor sous l’eau.",
+      "it": "Nella casetta del castoro si entra sott'acqua.",
+      "es": "A la casita del castor se entra por debajo del agua.",
+      "pt": "Na casinha do castor se entra por baixo da água.",
+      "nl": "Het huisje van de bever heeft zijn ingang onder water.",
       "source": "https://en.wikipedia.org/wiki/Beaver",
       "check": "pewne (sprawdzone 2026-12-19: \"Both types are accessed by underwater entrances\")"
     },
@@ -43,6 +61,12 @@
       "id": "beaver.fact.tail",
       "pl": "Bóbr ma płaski ogon. Steruje nim, gdy pływa.",
       "en": "A beaver has a flat tail. It steers with it when it swims.",
+      "de": "Der Biber hat einen flachen Schwanz. Damit lenkt er beim Schwimmen.",
+      "fr": "Le castor a une queue plate. Il s’en sert pour se diriger quand il nage.",
+      "it": "Il castoro ha la coda piatta. La usa per sterzare quando nuota.",
+      "es": "El castor tiene la cola plana. La usa como timón cuando nada.",
+      "pt": "O castor tem a cauda achatada. Ele a usa como leme quando nada.",
+      "nl": "Een bever heeft een platte staart. Daarmee stuurt hij als hij zwemt.",
       "source": "https://en.wikipedia.org/wiki/Beaver",
       "check": "pewne (sprawdzone 2026-12-19: \"the remaining two-thirds of the appendage is flat and scaly … acts as a rudder when it is swimming\")"
     },
@@ -50,6 +74,12 @@
       "id": "beaver.fact.family",
       "pl": "Młode bobry długo mieszkają z mamą i tatą.",
       "en": "Young beavers live with mum and dad for a long time.",
+      "de": "Junge Biber wohnen lange bei Mama und Papa.",
+      "fr": "Les jeunes castors vivent longtemps avec maman et papa.",
+      "it": "I castorini vivono a lungo con mamma e papà.",
+      "es": "Los castorcitos viven mucho tiempo con mamá y papá.",
+      "pt": "Os castorzinhos moram muito tempo com a mamãe e o papai.",
+      "nl": "Jonge bevers wonen lang bij papa en mama.",
       "source": "https://en.wikipedia.org/wiki/Beaver",
       "check": "pewne (sprawdzone 2026-12-19: \"They become independent at two years old, but remain with their parents for an extra year or more\")"
     }
@@ -59,7 +89,13 @@
       "id": "ogon",
       "title": {
         "pl": "Płaski ogon",
-        "en": "A flat tail"
+        "en": "A flat tail",
+        "de": "Ein flacher Schwanz",
+        "fr": "Une queue plate",
+        "it": "Una coda piatta",
+        "es": "Una cola plana",
+        "pt": "Uma cauda achatada",
+        "nl": "Een platte staart"
       },
       "age": "2+",
       "steps": [
@@ -70,7 +106,13 @@
               "id": "beaver.ogon.1",
               "who": "beaver",
               "pl": "Plusk! Świta, wracam do domku.",
-              "en": "Splash! Dawn is coming, I'm going home."
+              "en": "Splash! Dawn is coming, I'm going home.",
+              "de": "Platsch! Es dämmert, ich gehe nach Hause.",
+              "fr": "Plouf ! Le jour se lève, je rentre chez moi.",
+              "it": "Splash! Sta albeggiando, torno a casa.",
+              "es": "¡Chof! Ya amanece, vuelvo a casa.",
+              "pt": "Tchibum! Está amanhecendo, vou para casa.",
+              "nl": "Plons! Het wordt licht, ik ga naar huis."
             }
           ]
         },
@@ -90,20 +132,38 @@
               "id": "beaver.ogon.2",
               "who": "beaver",
               "pl": "Mam płaski ogon. Dotkniesz go?",
-              "en": "I have a flat tail. Will you touch it?"
+              "en": "I have a flat tail. Will you touch it?",
+              "de": "Ich habe einen flachen Schwanz. Tippst du ihn an?",
+              "fr": "J’ai une queue plate. Tu la touches ?",
+              "it": "Ho la coda piatta. La tocchi?",
+              "es": "Tengo la cola plana. ¿La tocas?",
+              "pt": "Tenho a cauda achatada. Você toca nela?",
+              "nl": "Ik heb een platte staart. Tik je erop?"
             },
             {
               "id": "beaver.ogon.3",
               "who": "beaver",
               "pl": "Plask! To mój ster.",
               "en": "Splat! That's my rudder.",
+              "de": "Klatsch! Das ist mein Ruder.",
+              "fr": "Flac ! C’est mon gouvernail.",
+              "it": "Splat! È il mio timone.",
+              "es": "¡Plaf! Es mi timón.",
+              "pt": "Ploft! É o meu leme.",
+              "nl": "Pets! Dat is mijn roer.",
               "on": "right"
             },
             {
               "id": "beaver.ogon.4",
               "who": "owl",
               "pl": "Ogon jest z tyłu.",
-              "en": "The tail is at the back."
+              "en": "The tail is at the back.",
+              "de": "Der Schwanz ist hinten.",
+              "fr": "La queue est à l’arrière.",
+              "it": "La coda è dietro.",
+              "es": "La cola está detrás.",
+              "pt": "A cauda fica atrás.",
+              "nl": "De staart zit achteraan."
             }
           ]
         },
@@ -122,7 +182,13 @@
               "id": "beaver.ogon.5",
               "who": "beaver",
               "pl": "Pogłaszczesz mnie? Ziew.",
-              "en": "Will you stroke me? Yawn."
+              "en": "Will you stroke me? Yawn.",
+              "de": "Streichelst du mich? Gähn.",
+              "fr": "Tu me caresses ? Ouaaah.",
+              "it": "Mi accarezzi? Uaah.",
+              "es": "¿Me acaricias? Uaaah.",
+              "pt": "Me faz um carinho? Uaaah.",
+              "nl": "Aai je me? Gaap."
             }
           ]
         }
@@ -134,7 +200,13 @@
             "id": "beaver.ogon.gn",
             "who": "beaver",
             "pl": "Świta… dobranoc.",
-            "en": "Dawn… goodnight."
+            "en": "Dawn… goodnight.",
+            "de": "Es dämmert… gute Nacht.",
+            "fr": "L’aube… bonne nuit.",
+            "it": "L'alba… buonanotte.",
+            "es": "Amanece… buenas noches.",
+            "pt": "Amanhece… boa noite.",
+            "nl": "Het wordt licht… welterusten."
           }
         ]
       },
@@ -144,7 +216,13 @@
       "id": "domek",
       "title": {
         "pl": "Gdzie śpi bóbr?",
-        "en": "Where does a beaver sleep?"
+        "en": "Where does a beaver sleep?",
+        "de": "Wo schläft der Biber?",
+        "fr": "Où dort le castor ?",
+        "it": "Dove dorme il castoro?",
+        "es": "¿Dónde duerme el castor?",
+        "pt": "Onde o castor dorme?",
+        "nl": "Waar slaapt een bever?"
       },
       "age": "3+",
       "steps": [
@@ -155,7 +233,13 @@
               "id": "beaver.domek.1",
               "who": "owl",
               "pl": "Świta. Bóbr wraca do domku.",
-              "en": "Dawn is coming. The beaver is going home."
+              "en": "Dawn is coming. The beaver is going home.",
+              "de": "Es dämmert. Der Biber geht nach Hause.",
+              "fr": "Le jour se lève. Le castor rentre chez lui.",
+              "it": "Sta albeggiando. Il castoro torna a casa.",
+              "es": "Ya amanece. El castor vuelve a casa.",
+              "pt": "Está amanhecendo. O castor volta para casa.",
+              "nl": "Het wordt licht. De bever gaat naar huis."
             }
           ]
         },
@@ -182,19 +266,37 @@
               "id": "beaver.domek.2",
               "who": "beaver",
               "pl": "Gdzie jest mój domek?",
-              "en": "Where is my home?"
+              "en": "Where is my home?",
+              "de": "Wo ist mein Zuhause?",
+              "fr": "Où est ma maison ?",
+              "it": "Dov'è la mia casetta?",
+              "es": "¿Dónde está mi casita?",
+              "pt": "Onde fica a minha casinha?",
+              "nl": "Waar is mijn huisje?"
             },
             {
               "id": "beaver.domek.3",
               "who": "owl",
               "pl": "Bóbr mieszka przy wodzie.",
-              "en": "A beaver lives by the water."
+              "en": "A beaver lives by the water.",
+              "de": "Der Biber wohnt am Wasser.",
+              "fr": "Le castor vit près de l’eau.",
+              "it": "Il castoro vive vicino all'acqua.",
+              "es": "El castor vive junto al agua.",
+              "pt": "O castor mora perto da água.",
+              "nl": "Een bever woont bij het water."
             },
             {
               "id": "beaver.domek.4",
               "who": "beaver",
               "pl": "Tak! W stawie.",
               "en": "Yes! In the pond.",
+              "de": "Ja! Im Teich.",
+              "fr": "Oui ! Dans l’étang.",
+              "it": "Sì! Nello stagno.",
+              "es": "¡Sí! En el estanque.",
+              "pt": "Sim! No lago.",
+              "nl": "Ja! In de vijver.",
               "on": "right"
             }
           ]
@@ -217,7 +319,13 @@
               "id": "beaver.domek.5",
               "who": "owl",
               "pl": "Zgaśmy gwiazdki, już świta.",
-              "en": "Let's put out the stars, it's dawn."
+              "en": "Let's put out the stars, it's dawn.",
+              "de": "Machen wir die Sterne aus, es dämmert.",
+              "fr": "Éteignons les étoiles, le jour se lève.",
+              "it": "Spegniamo le stelline, sta albeggiando.",
+              "es": "Apaguemos las estrellas, ya amanece.",
+              "pt": "Vamos apagar as estrelas, está amanhecendo.",
+              "nl": "Laten we de sterretjes uitdoen, het wordt licht."
             }
           ]
         },
@@ -231,7 +339,13 @@
               "id": "beaver.domek.6",
               "who": "beaver",
               "pl": "Pogłaszczesz mnie na dobranoc?",
-              "en": "Will you stroke me goodnight?"
+              "en": "Will you stroke me goodnight?",
+              "de": "Streichelst du mich zur guten Nacht?",
+              "fr": "Tu me fais une caresse pour la nuit ?",
+              "it": "Mi fai una carezza della buonanotte?",
+              "es": "¿Me acaricias para dar las buenas noches?",
+              "pt": "Me faz um carinho de boa noite?",
+              "nl": "Aai je me voor het slapengaan?"
             }
           ]
         }
@@ -243,7 +357,13 @@
             "id": "beaver.domek.gn",
             "who": "beaver",
             "pl": "Plusk… do domku. Dobranoc.",
-            "en": "Splash… home I go. Goodnight."
+            "en": "Splash… home I go. Goodnight.",
+            "de": "Platsch… ab nach Hause. Gute Nacht.",
+            "fr": "Plouf… je rentre. Bonne nuit.",
+            "it": "Splash… a casa. Buonanotte.",
+            "es": "Chof… a casa. Buenas noches.",
+            "pt": "Tchibum… para casa. Boa noite.",
+            "nl": "Plons… naar huis. Welterusten."
           }
         ]
       },

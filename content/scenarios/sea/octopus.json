@@ -362,7 +362,13 @@
       "id": "schowek",
       "title": {
         "pl": "Gdzie jest ośmiornica?",
-        "en": "Where is the octopus?"
+        "en": "Where is the octopus?",
+        "de": "Wo ist die Krake?",
+        "fr": "Où est la pieuvre ?",
+        "it": "Dov'è il polpo?",
+        "es": "¿Dónde está el pulpo?",
+        "pt": "Onde está o polvo?",
+        "nl": "Waar is de octopus?"
       },
       "age": "3+",
       "steps": [
@@ -373,7 +379,13 @@
               "id": "octopus.schowek.1",
               "who": "octopus",
               "pl": "Lubię się chować. Poszukasz mnie?",
-              "en": "I love to hide. Will you look for me?"
+              "en": "I love to hide. Will you look for me?",
+              "de": "Ich verstecke mich gern. Suchst du mich?",
+              "fr": "J’adore me cacher. Tu me cherches ?",
+              "it": "Mi piace nascondermi. Mi cerchi?",
+              "es": "Me encanta esconderme. ¿Me buscas?",
+              "pt": "Adoro me esconder. Você me procura?",
+              "nl": "Ik verstop me graag. Zoek je me?"
             }
           ]
         },
@@ -394,7 +406,13 @@
               "id": "octopus.schowek.2",
               "who": "owl",
               "pl": "Kto się schował? Widać tylko cień.",
-              "en": "Who's hiding? Only a shadow shows."
+              "en": "Who's hiding? Only a shadow shows.",
+              "de": "Wer hat sich versteckt? Man sieht nur einen Schatten.",
+              "fr": "Qui se cache ? On ne voit qu’une ombre.",
+              "it": "Chi si è nascosto? Si vede solo un'ombra.",
+              "es": "¿Quién se esconde? Solo se ve una sombra.",
+              "pt": "Quem se escondeu? Só aparece uma sombra.",
+              "nl": "Wie zit er verstopt? Je ziet alleen een schaduw."
             }
           ]
         },
@@ -405,7 +423,13 @@
               "id": "octopus.schowek.3",
               "who": "octopus",
               "pl": "To ja! Jestem tutaj.",
-              "en": "It's me! I'm right here."
+              "en": "It's me! I'm right here.",
+              "de": "Ich bin’s! Hier bin ich.",
+              "fr": "C’est moi ! Je suis là.",
+              "it": "Sono io! Eccomi qui.",
+              "es": "¡Soy yo! Aquí estoy.",
+              "pt": "Sou eu! Estou aqui.",
+              "nl": "Ik ben het! Hier ben ik."
             }
           ]
         },
@@ -426,7 +450,13 @@
               "id": "octopus.schowek.4",
               "who": "owl",
               "pl": "Zbierzmy muszelki na dobranoc.",
-              "en": "Let's gather shells for goodnight."
+              "en": "Let's gather shells for goodnight.",
+              "de": "Sammeln wir Muscheln zur guten Nacht.",
+              "fr": "Ramassons des coquillages pour la nuit.",
+              "it": "Raccogliamo le conchiglie per la buonanotte.",
+              "es": "Recojamos caracolas para las buenas noches.",
+              "pt": "Vamos juntar conchinhas para a boa noite.",
+              "nl": "Laten we schelpen verzamelen voor het slapengaan."
             }
           ]
         },
@@ -440,7 +470,13 @@
               "id": "octopus.schowek.5",
               "who": "octopus",
               "pl": "Pogłaszczesz mnie? Jestem miękka.",
-              "en": "Will you stroke me? I'm soft."
+              "en": "Will you stroke me? I'm soft.",
+              "de": "Streichelst du mich? Ich bin ganz weich.",
+              "fr": "Tu me caresses ? Je suis toute douce.",
+              "it": "Mi accarezzi? Sono morbido.",
+              "es": "¿Me acaricias? Soy suavecito.",
+              "pt": "Me faz um carinho? Sou macio.",
+              "nl": "Aai je me? Ik ben zacht."
             }
           ]
         }
@@ -452,7 +488,13 @@
             "id": "octopus.schowek.gn",
             "who": "octopus",
             "pl": "Zzz… blub. Dobranoc.",
-            "en": "Zzz… blub. Goodnight."
+            "en": "Zzz… blub. Goodnight.",
+            "de": "Zzz… blubb. Gute Nacht.",
+            "fr": "Zzz… glou. Bonne nuit.",
+            "it": "Zzz… blub. Buonanotte.",
+            "es": "Zzz… glu. Buenas noches.",
+            "pt": "Zzz… glub. Boa noite.",
+            "nl": "Zzz… blub. Welterusten."
           }
         ]
       },

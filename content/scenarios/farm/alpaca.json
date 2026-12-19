@@ -3,7 +3,13 @@
   "region": "farm",
   "name": {
     "pl": "Alpaka",
-    "en": "Alpaca"
+    "en": "Alpaca",
+    "de": "Alpaka",
+    "fr": "Alpaga",
+    "it": "Alpaca",
+    "es": "Alpaca",
+    "pt": "Alpaca",
+    "nl": "Alpaca"
   },
   "art": {
     "library": "alpaka",
@@ -17,7 +23,7 @@
     "animals",
     "family",
     "counting",
-    "body"
+    "observing"
   ],
   "friends": [
     "edyta",
@@ -29,6 +35,12 @@
       "id": "alpaca.fact.wool",
       "pl": "Alpaka ma miękką wełnę.",
       "en": "An alpaca has soft wool.",
+      "de": "Ein Alpaka hat weiche Wolle.",
+      "fr": "L’alpaga a une laine toute douce.",
+      "it": "L'alpaca ha la lana morbida.",
+      "es": "La alpaca tiene la lana suave.",
+      "pt": "A alpaca tem a lã macia.",
+      "nl": "Een alpaca heeft zachte wol.",
       "source": "https://en.wikipedia.org/wiki/Alpaca",
       "check": "pewne (sprawdzone 2026-12-19: \"Alpaca fleece is soft\")"
     },
@@ -36,6 +48,12 @@
       "id": "alpaca.fact.hum",
       "pl": "Gdy rodzi się maluch, mama alpaka i maluch nucą: mmm.",
       "en": "When a baby alpaca is born, mum and baby hum: mmm.",
+      "de": "Wenn ein Alpaka-Baby geboren wird, summen Mama und Baby: mmm.",
+      "fr": "Quand un bébé alpaga naît, la maman et le bébé fredonnent : mmm.",
+      "it": "Quando nasce un cucciolo di alpaca, mamma e piccolo canticchiano: mmm.",
+      "es": "Cuando nace una cría de alpaca, la mamá y la cría tararean: mmm.",
+      "pt": "Quando nasce um filhote de alpaca, a mamãe e o filhote cantarolam: mmm.",
+      "nl": "Als er een alpacababy geboren wordt, neuriën mama en baby: mmm.",
       "source": "https://en.wikipedia.org/wiki/Alpaca",
       "check": "pewne (sprawdzone 2026-12-19: \"When alpacas are born, the mother and baby hum constantly.\")"
     },
@@ -43,6 +61,12 @@
       "id": "alpaca.fact.herd",
       "pl": "Alpaki mieszkają w stadzie, całą rodziną.",
       "en": "Alpacas live in a herd, as a family.",
+      "de": "Alpakas leben in einer Herde, als Familie.",
+      "fr": "Les alpagas vivent en troupeau, en famille.",
+      "it": "Gli alpaca vivono in mandria, tutti in famiglia.",
+      "es": "Las alpacas viven en manada, en familia.",
+      "pt": "As alpacas vivem em rebanho, em família.",
+      "nl": "Alpaca's leven in een kudde, als een familie.",
       "source": "https://en.wikipedia.org/wiki/Alpaca",
       "check": "pewne (sprawdzone 2026-12-19: \"Alpacas are social herd animals that live in family groups\")"
     }
@@ -52,7 +76,13 @@
       "id": "welna",
       "title": {
         "pl": "Miękka wełna",
-        "en": "Soft wool"
+        "en": "Soft wool",
+        "de": "Weiche Wolle",
+        "fr": "Une laine toute douce",
+        "it": "Lana morbida",
+        "es": "Lana suave",
+        "pt": "Lã macia",
+        "nl": "Zachte wol"
       },
       "age": "2+",
       "steps": [
@@ -63,7 +93,13 @@
               "id": "alpaca.welna.1",
               "who": "alpaca",
               "pl": "Mmm… mam puchatą wełnę.",
-              "en": "Mmm… my wool is fluffy."
+              "en": "Mmm… my wool is fluffy.",
+              "de": "Mmm… meine Wolle ist flauschig.",
+              "fr": "Mmm… ma laine est toute duveteuse.",
+              "it": "Mmm… la mia lana è soffice.",
+              "es": "Mmm… mi lana es esponjosa.",
+              "pt": "Mmm… minha lã é fofinha.",
+              "nl": "Mmm… mijn wol is pluizig."
             }
           ]
         },
@@ -77,7 +113,13 @@
               "id": "alpaca.welna.2",
               "who": "alpaca",
               "pl": "Pogłaszczesz moją wełnę?",
-              "en": "Will you stroke my wool?"
+              "en": "Will you stroke my wool?",
+              "de": "Streichelst du meine Wolle?",
+              "fr": "Tu caresses ma laine ?",
+              "it": "Accarezzi la mia lana?",
+              "es": "¿Acaricias mi lana?",
+              "pt": "Faz carinho na minha lã?",
+              "nl": "Aai je mijn wol?"
             }
           ]
         },
@@ -98,7 +140,13 @@
               "id": "alpaca.welna.3",
               "who": "owl",
               "pl": "Policzmy kłębki miękkiej wełny.",
-              "en": "Let's count the balls of soft wool."
+              "en": "Let's count the balls of soft wool.",
+              "de": "Zählen wir die Knäuel weicher Wolle.",
+              "fr": "Comptons les pelotes de laine douce.",
+              "it": "Contiamo i gomitoli di lana morbida.",
+              "es": "Contemos los ovillos de lana suave.",
+              "pt": "Vamos contar os novelos de lã macia.",
+              "nl": "Laten we de bolletjes zachte wol tellen."
             }
           ]
         },
@@ -115,7 +163,13 @@
               "id": "alpaca.welna.4",
               "who": "owl",
               "pl": "Zgaśmy światło w zagrodzie.",
-              "en": "Let's put out the lights on the farm."
+              "en": "Let's put out the lights on the farm.",
+              "de": "Machen wir das Licht auf dem Hof aus.",
+              "fr": "Éteignons les lumières de la ferme.",
+              "it": "Spegniamo le luci nella fattoria.",
+              "es": "Apaguemos la luz en la granja.",
+              "pt": "Vamos apagar as luzes da fazendinha.",
+              "nl": "Laten we het licht op de boerderij uitdoen."
             }
           ]
         }
@@ -127,7 +181,13 @@
             "id": "alpaca.welna.gn",
             "who": "alpaca",
             "pl": "Mmm… dobranoc.",
-            "en": "Mmm… goodnight."
+            "en": "Mmm… goodnight.",
+            "de": "Mmm… gute Nacht.",
+            "fr": "Mmm… bonne nuit.",
+            "it": "Mmm… buonanotte.",
+            "es": "Mmm… buenas noches.",
+            "pt": "Mmm… boa noite.",
+            "nl": "Mmm… welterusten."
           }
         ]
       },
@@ -236,7 +296,13 @@
       "id": "stado",
       "title": {
         "pl": "Kto się schował?",
-        "en": "Who is hiding?"
+        "en": "Who is hiding?",
+        "de": "Wer hat sich versteckt?",
+        "fr": "Qui se cache ?",
+        "it": "Chi si è nascosto?",
+        "es": "¿Quién se esconde?",
+        "pt": "Quem se escondeu?",
+        "nl": "Wie zit er verstopt?"
       },
       "age": "3+",
       "steps": [
@@ -257,7 +323,13 @@
               "id": "alpaca.stado.1",
               "who": "owl",
               "pl": "Kto się schował? Widać dwa długie uszka.",
-              "en": "Who's hiding? Two long ears."
+              "en": "Who's hiding? Two long ears.",
+              "de": "Wer hat sich versteckt? Zwei lange Ohren.",
+              "fr": "Qui se cache ? On voit deux longues oreilles.",
+              "it": "Chi si è nascosto? Spuntano due orecchie lunghe.",
+              "es": "¿Quién se esconde? Se ven dos orejitas largas.",
+              "pt": "Quem se escondeu? Aparecem duas orelhinhas compridas.",
+              "nl": "Wie zit er verstopt? Kijk, twee lange oortjes."
             }
           ]
         },
@@ -268,7 +340,13 @@
               "id": "alpaca.stado.2",
               "who": "alpaca",
               "pl": "Mmm! To ja, alpaka.",
-              "en": "Mmm! It's me, the alpaca."
+              "en": "Mmm! It's me, the alpaca.",
+              "de": "Mmm! Ich bin’s, das Alpaka.",
+              "fr": "Mmm ! C’est moi, l’alpaga.",
+              "it": "Mmm! Sono io, l'alpaca.",
+              "es": "¡Mmm! Soy yo, la alpaca.",
+              "pt": "Mmm! Sou eu, a alpaca.",
+              "nl": "Mmm! Ik ben het, de alpaca."
             }
           ]
         },
@@ -287,7 +365,13 @@
               "id": "alpaca.stado.3",
               "who": "alpaca",
               "pl": "Pogłaszczesz mnie? Ziew.",
-              "en": "Will you stroke me? Yawn."
+              "en": "Will you stroke me? Yawn.",
+              "de": "Streichelst du mich? Gähn.",
+              "fr": "Tu me caresses ? Ouaaah.",
+              "it": "Mi accarezzi? Uaah.",
+              "es": "¿Me acaricias? Uaaah.",
+              "pt": "Me faz um carinho? Uaaah.",
+              "nl": "Aai je me? Gaap."
             }
           ]
         }
@@ -299,7 +383,13 @@
             "id": "alpaca.stado.gn",
             "who": "alpaca",
             "pl": "Dobranoc, moje stado.",
-            "en": "Goodnight, my herd."
+            "en": "Goodnight, my herd.",
+            "de": "Gute Nacht, meine Herde.",
+            "fr": "Bonne nuit, mon troupeau.",
+            "it": "Buonanotte, mia mandria.",
+            "es": "Buenas noches, mi manada.",
+            "pt": "Boa noite, meu rebanho.",
+            "nl": "Welterusten, mijn kudde."
           }
         ]
       },
