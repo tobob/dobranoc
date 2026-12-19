@@ -16,6 +16,7 @@ import { ACCENTS, CREAM } from '@/constants/ui';
 import { rand, smooth, worldBreath } from '@/engine';
 
 import { rgba } from './color';
+import { slotOf, type Slots } from './slots';
 
 const TAU = Math.PI * 2;
 
@@ -215,19 +216,19 @@ function Sparkle({ i, W, H, t, vis, seed, short }: { i: number; W: number; H: nu
 }
 
 /** a few tiny sparkles drifting slowly upwards, each fading in and out on its own long breath */
-export function Sparkles({ W, H, t, vis, n = 7, seed = 41 }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; n?: number; seed?: number }) {
+export function Sparkles({ W, H, t, vis, n = 7, seed = 41, slots }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; n?: number; seed?: number; slots?: Slots }) {
   const short = Math.min(W, H);
   return (
     <Group>
       {Array.from({ length: n }, (_, i) => (
-        <Sparkle key={i} i={i} W={W} H={H} t={t} vis={vis} seed={seed} short={short} />
+        <Sparkle key={i} i={i} W={W} H={H} t={slotOf(slots, t, i)} vis={vis} seed={seed} short={short} />
       ))}
     </Group>
   );
 }
 
 /** big, very soft pastel glows (rose, lavender, sky) that breathe in turn: the "inside a cloud" light */
-export function SkyGlow({ W, H, t, vis, breathId }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; breathId: string }) {
+export function SkyGlow({ W, H, t, vis, breathId, slots }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; breathId: string; slots?: Slots }) {
   const short = Math.min(W, H);
   const glows = [
     { c: vec(W * 0.15, H * 0.34), r: short * 0.85, color: ACCENTS.rose.tint, ph: 0 },
@@ -237,7 +238,7 @@ export function SkyGlow({ W, H, t, vis, breathId }: { W: number; H: number; t: S
   return (
     <Group>
       {glows.map((g, i) => (
-        <Glow key={i} {...g} t={t} vis={vis} breathId={breathId} />
+        <Glow key={i} {...g} t={slotOf(slots, t, i)} vis={vis} breathId={breathId} />
       ))}
     </Group>
   );
@@ -256,12 +257,12 @@ function Glow({ c, r, color, ph, t, vis, breathId }: { c: ReturnType<typeof vec>
  * Magic dust that answers the phone's movement (Bob, 2026-12-09): tiny star glints spread over the sky that sit almost
  * unseen while the phone is still and flare up and slide (the deepest parallax) when it is tilted or rocked.
  */
-export function TiltGlints({ W, H, t, tilt, vis, n = 16, seed = 71, px = 30 }: { W: number; H: number; t: SharedValue<number>; tilt: SharedValue<{ x: number; y: number; m?: number }>; vis: SharedValue<number>; n?: number; seed?: number; px?: number }) {
+export function TiltGlints({ W, H, t, tilt, vis, n = 16, seed = 71, px = 30, slots }: { W: number; H: number; t: SharedValue<number>; tilt: SharedValue<{ x: number; y: number; m?: number }>; vis: SharedValue<number>; n?: number; seed?: number; px?: number; slots?: Slots }) {
   const short = Math.min(W, H);
   return (
     <Group>
       {Array.from({ length: n }, (_, i) => (
-        <Glint key={i} i={i} W={W} H={H} t={t} tilt={tilt} vis={vis} seed={seed} short={short} px={px} />
+        <Glint key={i} i={i} W={W} H={H} t={slotOf(slots, t, i)} tilt={tilt} vis={vis} seed={seed} short={short} px={px} />
       ))}
     </Group>
   );
@@ -295,7 +296,8 @@ function Glint({ i, W, H, t, tilt, vis, seed, short, px }: { i: number; W: numbe
  * on its own long breath (5–9 s) — never a blink. A light is one unit circle with a radial gradient, moved and scaled
  * by a transform, so a frame costs one transform and one opacity per light.
  */
-export function Floaters({ W, t, vis, n, seed, band, size, colors, positions, wander, pulse = [5, 9], blend }: {
+export function Floaters({ W, t, vis, n, seed, band, size, colors, positions, wander, pulse = [5, 9], blend, slots }: {
+  slots?: Slots;
   W: number; t: SharedValue<number>; vis: SharedValue<number>; n: number; seed: number;
   /** the band of the lights' centres (y, px) */
   band: [number, number];
@@ -310,7 +312,7 @@ export function Floaters({ W, t, vis, n, seed, band, size, colors, positions, wa
   return (
     <Group blendMode={blend}>
       {Array.from({ length: n }, (_, i) => (
-        <Floater key={i} i={i} W={W} t={t} vis={vis} seed={seed} band={band} size={size} colors={colors} positions={positions} wander={wander} pulse={pulse} />
+        <Floater key={i} i={i} W={W} t={slotOf(slots, t, i)} vis={vis} seed={seed} band={band} size={size} colors={colors} positions={positions} wander={wander} pulse={pulse} />
       ))}
     </Group>
   );
@@ -358,12 +360,12 @@ const FIRST_STARS = [
   { x: 0.43, y: 0.25, s: 0.7 },
   { x: 0.88, y: 0.1, s: 0.75 },
 ];
-export function FirstStars({ W, H, t, vis, n = FIRST_STARS.length }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; n?: number }) {
+export function FirstStars({ W, H, t, vis, n = FIRST_STARS.length, slots }: { W: number; H: number; t: SharedValue<number>; vis: SharedValue<number>; n?: number; slots?: Slots }) {
   const short = Math.min(W, H);
   return (
     <Group>
       {FIRST_STARS.slice(0, n).map((s, i) => (
-        <FirstStar key={i} i={i} x={s.x * W} y={s.y * H} r={short * 0.02 * s.s} t={t} vis={vis} />
+        <FirstStar key={i} i={i} x={s.x * W} y={s.y * H} r={short * 0.02 * s.s} t={slotOf(slots, t, i)} vis={vis} />
       ))}
     </Group>
   );

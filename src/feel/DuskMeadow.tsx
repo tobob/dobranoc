@@ -16,7 +16,7 @@
  */
 import { BlurMask, Circle, Group, LinearGradient, Path, RadialGradient, Rect, Skia, vec } from 'react-native-skia';
 import { useMemo } from 'react';
-import { interpolateColor, useDerivedValue, type SharedValue } from 'react-native-reanimated';
+import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { ACCENTS, CREAM, INK, MEADOW } from '@/constants/ui';
 import { flutterAt, GUST, gustAt, smooth, worldBreath } from '@/engine';
@@ -24,8 +24,11 @@ import { flutterAt, GUST, gustAt, smooth, worldBreath } from '@/engine';
 import { CloudBank, CloudLayer } from './Clouds';
 import { GoodnightSky } from './GoodnightSky';
 import { AuroraCurtain, Clusters, ColorCycle, FarStars, Galaxies, GodRays, MilkyWay, NEBULA_LAYERS, NebulaLayer, revealAt, SpikeStars } from './Cosmos';
-import { mix, rgba } from './color';
+import { BakedImage, grow, useBaked } from './bake';
+import { lerpSk, mix, rgba, sk } from './color';
 import { SleepyMoon } from './Moon';
+import { useSettledNight } from './settled';
+import { slotOf, useSlots } from './slots';
 import { FirstStars, Floaters, Ray, ShootingStar, SkyGlow, Sparkles, TiltGlints, TwinkleStars } from './NightSky';
 import type { SkyPlan } from './skyMood';
 import { eveningOf, GRASS, isFaraway, LandAir, LandFar, LandFlowers, LandGround, LandMid, nightOf, sceneOf, type Land, type Scene } from './Scenery';
@@ -58,6 +61,12 @@ export const DEFAULT_PALETTE: MeadowPalette = {
 
 type P = { layout: MeadowLayout; t: SharedValue<number>; night: SharedValue<number>; breathId: string };
 
+/** colour stops at night 0, ½, 1 (the land's colours) and the sky's 0, 0.6, 1 / two-stop blends: positions for `lerpSk` */
+const POS3 = [0, 0.5, 1];
+const POS_SKY = [0, 0.6, 1];
+const POS_MID = [0, 0.55, 1];
+const POS2 = [0, 1];
+
 function Tuft({ x, y, h, t, i, night, grass }: { x: number; y: number; h: number; t: SharedValue<number>; i: number; night: SharedValue<number>; grass: string }) {
   const d = useMemo(() => `M${-h * 0.35} 0 Q${-h * 0.3} ${-h * 0.6} ${-h * 0.5} ${-h} M0 0 Q0 ${-h * 0.7} ${h * 0.05} ${-h * 1.15} M${h * 0.35} 0 Q${h * 0.3} ${-h * 0.6} ${h * 0.55} ${-h * 0.9}`, [h]);
   const transform = useDerivedValue(() => {
@@ -65,8 +74,8 @@ function Tuft({ x, y, h, t, i, night, grass }: { x: number; y: number; h: number
     const deg = 5 * g + 1.2 * flutterAt(t.get() + i * 0.37, GUST) * g;
     return [{ translateX: x }, { translateY: y }, { rotate: (deg * Math.PI) / 180 }];
   });
-  const [day, eve, nite] = useMemo(() => [rgba(grass, 0.55), rgba(eveningOf(grass), 0.55), rgba(nightOf(grass, 0.25), 0.55)], [grass]);
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [day, eve, nite]));
+  const stops = useMemo(() => [sk(rgba(grass, 0.55)), sk(rgba(eveningOf(grass), 0.55)), sk(rgba(nightOf(grass, 0.25), 0.55))], [grass]);
+  const color = useDerivedValue(() => lerpSk(night.get(), POS3, stops));
   return (
     <Group transform={transform}>
       <Path path={d} color={color} style="stroke" strokeWidth={Math.max(2, h * 0.12)} strokeCap="round" />
@@ -119,6 +128,15 @@ const FIREFLY_POS = [0, 0.18, 1];
 const BOKEH = [rgba(ACCENTS.rose.tint, 0.32), rgba(mix(ACCENTS.rose.tint, ACCENTS.sun.tint, 0.5), 0.22), rgba(ACCENTS.sun.tint, 0)];
 const BOKEH_POS = [0, 0.72, 1];
 const BANK = [rgba(mix(ACCENTS.plum.soft, ACCENTS.rose.soft, 0.35), 0.95), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.35), 0.97)];
+// the same colours as Skia numbers, for the shared-value props (no CSS parsing every frame; see color.ts)
+const skList = (l: readonly string[]) => l.map(sk);
+const HGLOW_SK = { dusk: skList(HGLOW.dusk), mid: skList(HGLOW.mid), night: skList(HGLOW.night) };
+const WASH_SK = { dusk: skList(WASH.dusk), mid: skList(WASH.mid), night: skList(WASH.night) };
+const CLOUD_GLOW_SK = skList(CLOUD_GLOW);
+const CLOUD_SK = { dusk: skList(CLOUD.dusk), night: skList(CLOUD.night), dream: skList(CLOUD.dream) };
+const BANK_SK = skList(BANK);
+const MIST_SK = { clear: [sk(rgba(MIST_DUSK, 0)), sk(rgba(MIST_NIGHT, 0))], mid: [sk(rgba(MIST_DUSK, 0.55)), sk(rgba(MIST_NIGHT, 0.4))] };
+const VIG_SK = { a: [sk(rgba(VIG_DUSK, 0.08)), sk(rgba(INK.deep, 0.08))], b: [sk(rgba(VIG_DUSK, 0.5)), sk(rgba(INK.deep, 0.5))], clear: sk(rgba(INK.deep, 0)) };
 
 /** a layer's offset: the camera lift (fraction of H) and the tilt parallax (tilt.tsx `TILT`) */
 function useShift(W: number, H: number, lift: SharedValue<number> | undefined, range: number, tilt: SharedValue<Tilt>, d: TiltDepth) {
@@ -208,26 +226,48 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   const nearBand = useMemo<[number, number]>(() => (dream ? [-H * LIFT.nearClouds, horizon * 0.5] : [horizon * 0.22, horizon * 0.55]), [dream, H, horizon]);
 
   const p = useDerivedValue(() => (lift ? lift.get() : 0));
+  // ambient motion on slot clocks (slots.ts) and, once `night` rests, only the layers it can show (settled.ts)
+  const slots = useSlots(t);
+  const nv = useSettledNight(night);
   const tall = dream ? LIFT.stars : 0;
 
   // ── the sky: a three-stop gradient, dusk → night → deep night (→ the dream sky), drifting slowly ─────────────
   const breath = useDerivedValue(() => worldBreath(breathId, t.get()));
   const mood = dream && sky ? sky : null;
+  const rest = dream ? null : nv;
+  const sunOn = rest === null || rest < 0.75; // sunVis = 1 − smooth(0.25, 0.75, night)
+  const moonOn = rest === null || rest > 0.45; // moonVis = smooth(0.45, 0.95, night)
+  const twinkleOn = rest === null || rest > 0.3; // starsOpacity = smooth(0.3, 0.8, night) …
+  const farStarsOn = rest === null || rest > 0.35; // … farStarsVis = smooth(0.35, 0.8, night) …
+  const spikeOn = rest === null || rest > 0.62; // … spikeVis = 0.7 · smooth(0.62, 1, night)
   const dreamSky = mood ? mood.palette.sky : DREAM;
   const [duskTop, duskHorizon] = useMemo(() => [DUSK_TOP(pal.sky[0]), DUSK_HORIZON(pal.sky[2])], [pal]);
+  // the sky's colour stops as Skia numbers, converted once (no CSS strings parsed per frame)
+  const skyStops = useMemo(
+    () => ({
+      top: [duskTop, NIGHT[0], DEEP[0]].map(sk),
+      mid: [pal.sky[1], NIGHT[1], DEEP[1]].map(sk),
+      low: [pal.sky[2], NIGHT[2], DEEP[2]].map(sk),
+      glow: [duskHorizon, AFTERGLOW, DEEP_GLOW].map(sk),
+      lean: [ACCENTS.rose.tint, ACCENTS.plum.soft, mix(ACCENTS.plum.DEFAULT, ACCENTS.rose.deep, 0.3)].map(sk),
+      dream: dreamSky.map(sk),
+    }),
+    [pal, duskTop, duskHorizon, dreamSky],
+  );
   const skyColors = useDerivedValue(() => {
     const n = night.get();
     const b = breath.get();
     const q = p.get();
-    const top = interpolateColor(n, [0, 0.6, 1], [duskTop, NIGHT[0], DEEP[0]]);
-    const mid = interpolateColor(n, [0, 0.6, 1], [pal.sky[1], NIGHT[1], DEEP[1]]);
-    const low = interpolateColor(n, [0, 0.6, 1], [pal.sky[2], NIGHT[2], DEEP[2]]);
-    const glow = interpolateColor(n, [0, 0.6, 1], [duskHorizon, AFTERGLOW, DEEP_GLOW]);
+    const S = skyStops;
+    const top = lerpSk(n, POS_SKY, S.top);
+    const mid = lerpSk(n, POS_SKY, S.mid);
+    const low = lerpSk(n, POS_SKY, S.low);
+    const glow = lerpSk(n, POS_SKY, S.glow);
     // the hue drifts a little with the breath: the middle leans towards rose and back
-    const midB = interpolateColor(0.5 + 0.5 * b, [0, 1], [mid, interpolateColor(n, [0, 0.6, 1], [ACCENTS.rose.tint, ACCENTS.plum.soft, mix(ACCENTS.plum.DEFAULT, ACCENTS.rose.deep, 0.3)])]);
+    const midB = lerpSk(0.5 + 0.5 * b, POS2, [mid, lerpSk(n, POS_SKY, S.lean)]);
     if (q <= 0) return [top, midB, low, glow];
-    const to = dreamSky;
-    return [interpolateColor(q, [0, 1], [top, to[0]]), interpolateColor(q, [0, 1], [midB, to[1]]), interpolateColor(q, [0, 1], [low, to[2]]), interpolateColor(q, [0, 1], [glow, to[2]])];
+    const to = S.dream;
+    return [lerpSk(q, POS2, [top, to[0]!]), lerpSk(q, POS2, [midB, to[1]!]), lerpSk(q, POS2, [low, to[2]!]), lerpSk(q, POS2, [glow, to[2]!])];
   });
   // the four stops sit at SKY_POS in the stories and become the old even three-stop sky as the camera rises (dream)
   const skyPos = useDerivedValue(() => {
@@ -282,26 +322,26 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
   // the horizon glow, the light on the meadow, the first stars, fireflies and bokeh (stories only, never the dream)
   const hGlowColors = useDerivedValue(() => {
     const n = night.get();
-    return [0, 1, 2].map((k) => interpolateColor(n, [0, 0.55, 1], [HGLOW.dusk[k]!, HGLOW.mid[k]!, HGLOW.night[k]!]));
+    return [0, 1, 2].map((k) => lerpSk(n, POS_MID, [HGLOW_SK.dusk[k]!, HGLOW_SK.mid[k]!, HGLOW_SK.night[k]!]));
   });
   const hGlowVis = useDerivedValue(() => (0.85 + 0.15 * breath.get()) * (1 - p.get()));
   const hGlowC = useDerivedValue(() => vec(sun.x - W * 0.25 * smooth(0.2, 1, night.get()), horizon));
   const washColors = useDerivedValue(() => {
     const n = night.get();
-    return [0, 1, 2].map((k) => interpolateColor(n, [0, 0.55, 1], [WASH.dusk[k]!, WASH.mid[k]!, WASH.night[k]!]));
+    return [0, 1, 2].map((k) => lerpSk(n, POS_MID, [WASH_SK.dusk[k]!, WASH_SK.mid[k]!, WASH_SK.night[k]!]));
   });
   // the light comes from the sun (right) and swings to the moon (left) as the night deepens
   const washC = useDerivedValue(() => vec(sun.x + (moon.x - sun.x) * smooth(0.3, 0.9, night.get()), horizon - H * 0.04));
-  const cloudGlow = useDerivedValue(() => interpolateColor(night.get(), [0, 0.55, 1], [...CLOUD_GLOW]));
+  const cloudGlow = useDerivedValue(() => lerpSk(night.get(), POS_MID, CLOUD_GLOW_SK));
   const firstStarsVis = useDerivedValue(() => 0.75 + 0.25 * smooth(0.3, 1, night.get()));
   const fireflyVis = useDerivedValue(() => 0.35 + 0.65 * smooth(0.15, 0.6, night.get()));
   const bokehVis = useDerivedValue(() => 1 - 0.7 * smooth(0.3, 1, night.get()));
   const cloudColors = useDerivedValue(() => {
     const n = night.get();
     const q = p.get();
-    return [0, 1].map((k) => interpolateColor(q, [0, 1], [interpolateColor(n, [0, 1], [CLOUD.dusk[k]!, CLOUD.night[k]!]), CLOUD.dream[k]!]));
+    return [0, 1].map((k) => lerpSk(q, POS2, [lerpSk(n, POS2, [CLOUD_SK.dusk[k]!, CLOUD_SK.night[k]!]), CLOUD_SK.dream[k]!]));
   });
-  const bankColors = useDerivedValue(() => BANK);
+  const bankColors = useDerivedValue(() => BANK_SK);
 
   // hills: the land's own colours, cooler in the evening, plum-tinted at night; the far hill fades into the sky
   const hillCols = useMemo(() => {
@@ -317,23 +357,57 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
       nightAir: mix(nightOf(pal.hillBack, 0.5), DEEP[2], 0.45),
     };
   }, [pal, scene]);
+  const hillSk = useMemo(() => {
+    const tri3 = (c: readonly string[]) => c.map(sk);
+    return {
+      far: [[hillCols.far[0]![0], hillCols.far[0]![1], hillCols.nightAir].map(sk), tri3(hillCols.far[1]!)],
+      back: [tri3(hillCols.back[0]!), tri3(hillCols.back[1]!)],
+      front: [tri3(hillCols.front[0]!), tri3(hillCols.front[1]!), tri3(hillCols.front[2]!)],
+    };
+  }, [hillCols]);
   const farColors = useDerivedValue(() => {
     const n = night.get();
-    return [interpolateColor(n, [0, 0.5, 1], [hillCols.far[0]![0], hillCols.far[0]![1], hillCols.nightAir]), interpolateColor(n, [0, 0.5, 1], [...hillCols.far[1]!])];
+    return [lerpSk(n, POS3, hillSk.far[0]!), lerpSk(n, POS3, hillSk.far[1]!)];
   });
   const backColors = useDerivedValue(() => {
     const n = night.get();
-    return [interpolateColor(n, [0, 0.5, 1], [...hillCols.back[0]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.back[1]!])];
+    return [lerpSk(n, POS3, hillSk.back[0]!), lerpSk(n, POS3, hillSk.back[1]!)];
   });
   const frontColors = useDerivedValue(() => {
     const n = night.get();
-    return [interpolateColor(n, [0, 0.5, 1], [...hillCols.front[0]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.front[1]!]), interpolateColor(n, [0, 0.5, 1], [...hillCols.front[2]!])];
+    return [lerpSk(n, POS3, hillSk.front[0]!), lerpSk(n, POS3, hillSk.front[1]!), lerpSk(n, POS3, hillSk.front[2]!)];
   });
   const mistColors = useDerivedValue(() => {
     const n = night.get();
-    const clear = interpolateColor(n, [0, 1], [rgba(MIST_DUSK, 0), rgba(MIST_NIGHT, 0)]);
-    return [clear, interpolateColor(n, [0, 1], [rgba(MIST_DUSK, 0.55), rgba(MIST_NIGHT, 0.4)]), clear];
+    const clear = lerpSk(n, POS2, MIST_SK.clear);
+    return [clear, lerpSk(n, POS2, MIST_SK.mid), clear];
   });
+
+  // the three hills' blurred fills, drawn once per night step into images (bake.tsx); live while `night` moves or in the dream
+  const hillKey = [dream ? 'x' : nv, W, H, horizon, ground, scene, pal.hillBack, pal.hillFront, pal.sky[2]].join();
+  const hillBake = useMemo(() => {
+    if (dream || nv === null) return null;
+    const mk = (path: ReturnType<typeof Skia.Path.Make>, y0: number, y1: number, cols: number[], blur: number) => ({
+      rect: grow(path.getBounds(), 16),
+      element: (
+        <Path path={path}>
+          <LinearGradient start={vec(0, y0)} end={vec(0, y1)} colors={cols} />
+          <BlurMask blur={blur} style="normal" />
+        </Path>
+      ),
+    });
+    const at = (c: readonly number[]) => lerpSk(nv, POS3, c);
+    return {
+      far: mk(hills.far, horizon - H * 0.08, horizon + H * 0.1, [at(hillSk.far[0]!), at(hillSk.far[1]!)], 4),
+      back: mk(hills.back, horizon - H * 0.05, H, [at(hillSk.back[0]!), at(hillSk.back[1]!)], 2.5),
+      front: mk(hills.front, ground - H * 0.03, H, [at(hillSk.front[0]!), at(hillSk.front[1]!), at(hillSk.front[2]!)], 2),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `hillKey` stands for the inputs
+  }, [hillKey]);
+  const none = { x: 0, y: 0, width: 1, height: 1 };
+  const farImg = useBaked(hillBake?.far.element ?? null, hillBake?.far.rect ?? none, hillKey);
+  const backImg = useBaked(hillBake?.back.element ?? null, hillBake?.back.rect ?? none, hillKey);
+  const frontImg = useBaked(hillBake?.front.element ?? null, hillBake?.front.rect ?? none, hillKey);
 
   // ── depth: the camera lift and the tilt parallax per layer ──────────────────────────────────────────────
   const nebT = NEB_LIFT.map((r, i) =>
@@ -380,7 +454,7 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
       ) : (
         <>
         <Group transform={glowT}>
-          <SkyGlow W={W} H={H} t={t} vis={dream ? glowVis : duskGlowVis} breathId={breathId} />
+          <SkyGlow W={W} H={H} t={t} vis={dream ? glowVis : duskGlowVis} breathId={breathId} slots={slots} />
         </Group>
 
         {/* the deep sky (nebulae, colour cycling, the Milky Way) is the goodnight's reward only (Bob, 2026-12-09):
@@ -406,20 +480,22 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         {/* stars in depth: a far field, clusters with bloom, galaxies, spiked and hero stars, single twinkles */}
         <Group transform={starsT}>
           <Group transform={wide}>
-            <FarStars W={SW} H={H} tall={tall} vis={farStarsVis} n={Math.round(((dream ? 140 : 90) * SW) / W)} />
-            <TwinkleStars W={SW} band={starBand} n={Math.round(((dream ? 36 : 18) * SW) / W)} seed={3} t={t} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} />
+            {farStarsOn ? <FarStars W={SW} H={H} tall={tall} vis={farStarsVis} n={Math.round(((dream ? 140 : 90) * SW) / W)} /> : null}
+            {twinkleOn ? <TwinkleStars W={SW} band={starBand} n={Math.round(((dream ? 36 : 18) * SW) / W)} seed={3} t={dream ? t : slots[0]!} vis={starsOpacity} short={short} slot={dream ? 2.2 : 2.8} onTwinkle={onTwinkle} /> : null}
           </Group>
           {D ? <Clusters W={W} H={H} tall={tall} t={t} vis={clusterVis} /> : null}
           {D ? <Galaxies W={W} H={H} tall={tall} t={t} vis={galaxyVis} /> : null}
-          <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} n={D ? 5 : 3} />
+          {spikeOn ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={spikeVis} n={D ? 5 : 3} /> : null}
           {dream ? <SpikeStars W={W} H={H} tall={tall} t={t} vis={heroVis} n={2} heroes={2} seed={83} /> : null}
-          {D ? null : <FirstStars W={W} H={H} t={t} vis={firstStarsVis} n={lite ? 3 : 5} />}
+          {D ? null : <FirstStars W={W} H={H} t={t} vis={firstStarsVis} n={lite ? 3 : 5} slots={slots} />}
         </Group>
 
         {/* the sun: a warm radial glow and a soft disc, sinking behind the hill */}
-        <Circle c={sunC} r={short * 0.62} opacity={sunGlow}>
-          <RadialGradient c={sunC} r={short * 0.62} colors={[rgba(ACCENTS.sun.tint, 0.95), rgba(ACCENTS.peach.soft, 0.45), rgba(ACCENTS.rose.soft, 0)]} />
-        </Circle>
+        {sunOn ? (
+          <Circle c={sunC} r={short * 0.62} opacity={sunGlow}>
+            <RadialGradient c={sunC} r={short * 0.62} colors={[rgba(ACCENTS.sun.tint, 0.95), rgba(ACCENTS.peach.soft, 0.45), rgba(ACCENTS.rose.soft, 0)]} />
+          </Circle>
+        ) : null}
         {D ? null : (
           <Group opacity={hGlowVis}>
             <Group transform={[{ translateY: horizon }, { scaleY: 0.34 }, { translateY: -horizon }]}>
@@ -429,30 +505,36 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
             </Group>
           </Group>
         )}
-        <Circle c={sunC} r={short * 0.085} color={ACCENTS.sun.soft} opacity={sunVis}>
-          <BlurMask blur={short * 0.012} style="normal" />
-        </Circle>
-        <Circle c={sunC} r={short * 0.06} color={ACCENTS.sun.tint} opacity={sunVis}>
-          <BlurMask blur={short * 0.02} style="normal" />
-        </Circle>
-        <Circle c={sunC} r={short * 0.2} opacity={sunGlow} blendMode="plus">
-          <RadialGradient c={sunC} r={short * 0.2} colors={[rgba(ACCENTS.sun.tint, 0.55), rgba(ACCENTS.sun.soft, 0.22), rgba(ACCENTS.peach.soft, 0)]} />
-        </Circle>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Ray key={i} i={i} n={5} from={sun} len={Math.hypot(W, H) * 0.95} spread={1.3} color={CREAM[50]} vis={sunVis} t={t} breathId={breathId} />
-        ))}
+        {sunOn ? (
+          <>
+            <Circle c={sunC} r={short * 0.085} color={ACCENTS.sun.soft} opacity={sunVis}>
+              <BlurMask blur={short * 0.012} style="normal" />
+            </Circle>
+            <Circle c={sunC} r={short * 0.06} color={ACCENTS.sun.tint} opacity={sunVis}>
+              <BlurMask blur={short * 0.02} style="normal" />
+            </Circle>
+            <Circle c={sunC} r={short * 0.2} opacity={sunGlow} blendMode="plus">
+              <RadialGradient c={sunC} r={short * 0.2} colors={[rgba(ACCENTS.sun.tint, 0.55), rgba(ACCENTS.sun.soft, 0.22), rgba(ACCENTS.peach.soft, 0)]} />
+            </Circle>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Ray key={i} i={i} n={5} from={sun} len={Math.hypot(W, H) * 0.95} spread={1.3} color={CREAM[50]} vis={sunVis} t={slotOf(slots, t, i)} breathId={breathId} />
+            ))}
+          </>
+        ) : null}
 
         {/* the moon: god-rays through the mist, a bloom, moonbeams, the channel's sleepy crescent that peeks */}
+        {moonOn ? (
         <Group transform={moonT}>
           {D ? <GodRays cx={moon.x} cy={moonY} size={Math.max(W, H) * 1.1} t={t} vis={raysVis} /> : null}
           <Circle c={moonGlowC} r={moonSize * 1.8} opacity={moonGlow} blendMode="plus">
             <RadialGradient c={moonGlowC} r={moonSize * 1.8} colors={[rgba(ACCENTS.sun.tint, 0.45), rgba(ACCENTS.rose.soft, 0.14), rgba(ACCENTS.plum.soft, 0)]} />
           </Circle>
           {[0, 1, 2].map((i) => (
-            <Ray key={i} i={i} n={3} from={moon} len={Math.hypot(W, H) * 0.8} spread={0.5} color={ACCENTS.plum.tint} vis={beams} t={t} breathId={breathId} flip />
+            <Ray key={i} i={i} n={3} from={moon} len={Math.hypot(W, H) * 0.8} spread={0.5} color={ACCENTS.plum.tint} vis={beams} t={dream ? t : slotOf(slots, t, i)} breathId={breathId} flip />
           ))}
           <SleepyMoon x={moon.x} y={moonY} size={moonSize} t={t} vis={moonVis} />
         </Group>
+        ) : null}
 
         {/* an aurora curtain over the far horizon (behind the hills in the evening, above the cloud bank at the end) */}
         {D ? (
@@ -463,17 +545,17 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
 
         {/* clouds: two depths drifting at their own pace */}
         <Group transform={farT}>
-          <CloudLayer W={W} H={H} t={t} seed={7} n={dream ? 6 : 3} band={farBand} size={[0.32, 0.48]} speed={0.006} colors={cloudColors} breathId={breathId} glow={D ? undefined : cloudGlow} />
+          <CloudLayer W={W} H={H} t={t} seed={7} n={dream ? 6 : 3} band={farBand} size={[0.32, 0.48]} speed={0.006} colors={cloudColors} breathId={breathId} glow={D ? undefined : cloudGlow} slots={dream ? undefined : slots} />
         </Group>
-        <Sparkles W={W} H={H} t={t} vis={dream ? dustVis : duskDustVis} n={dream ? 10 : 9} />
+        <Sparkles W={W} H={H} t={t} vis={dream ? dustVis : duskDustVis} n={dream ? 10 : 9} slots={dream ? undefined : slots} />
         {D ? null : (
           <Group transform={glowT}>
-            <Floaters W={W} t={t} vis={bokehVis} n={lite ? 3 : 6} seed={57} band={[H * 0.08, horizon * 0.95]} size={[short * 0.045, short * 0.09]} colors={BOKEH} positions={BOKEH_POS} wander={short * 0.05} pulse={[7, 11]} blend="screen" />
+            <Floaters W={W} t={t} vis={bokehVis} n={lite ? 3 : 6} seed={57} band={[H * 0.08, horizon * 0.95]} size={[short * 0.045, short * 0.09]} colors={BOKEH} positions={BOKEH_POS} wander={short * 0.05} pulse={[7, 11]} blend="screen" slots={slots} />
           </Group>
         )}
-        {lite ? null : <TiltGlints W={W} H={H} t={t} tilt={tilt} vis={dream ? dustVis : duskDustVis} n={dream ? 14 : 18} px={TILT_DUST} />}
+        {lite ? null : <TiltGlints W={W} H={H} t={t} slots={dream ? undefined : slots} tilt={tilt} vis={dream ? dustVis : duskDustVis} n={dream ? 14 : 18} px={TILT_DUST} />}
         <Group transform={nearT} opacity={0.85}>
-          <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} glow={D || lite ? undefined : cloudGlow} />
+          <CloudLayer W={W} H={H} t={t} seed={13} n={dream ? 4 : 2} band={nearBand} size={[0.55, 0.8]} speed={0.011} colors={cloudColors} breathId={breathId} glow={D || lite ? undefined : cloudGlow} slots={dream ? undefined : slots} />
         </Group>
         {dream ? <ShootingStar W={W} H={H} t={skyT ?? t} active={fallOn} onFall={onFall} /> : null}
         </>
@@ -481,17 +563,25 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
 
       {/* hills in atmospheric perspective: far (into the sky), back, mist, front; each land's signature between */}
       <Group transform={farHillT}>
-        <Path path={hills.far}>
-          <LinearGradient start={vec(0, horizon - H * 0.08)} end={vec(0, horizon + H * 0.1)} colors={farColors} />
-          <BlurMask blur={4} style="normal" />
-        </Path>
+        {farImg && hillBake ? (
+          <BakedImage image={farImg} rect={hillBake.far.rect} />
+        ) : (
+          <Path path={hills.far}>
+            <LinearGradient start={vec(0, horizon - H * 0.08)} end={vec(0, horizon + H * 0.1)} colors={farColors} />
+            <BlurMask blur={4} style="normal" />
+          </Path>
+        )}
         <LandFar land={scene} layout={layout} t={t} night={night} />
       </Group>
       <Group transform={backT}>
-        <Path path={hills.back}>
-          <LinearGradient start={vec(0, horizon - H * 0.05)} end={vec(0, H)} colors={backColors} />
-          <BlurMask blur={2.5} style="normal" />
-        </Path>
+        {backImg && hillBake ? (
+          <BakedImage image={backImg} rect={hillBake.back.rect} />
+        ) : (
+          <Path path={hills.back}>
+            <LinearGradient start={vec(0, horizon - H * 0.05)} end={vec(0, H)} colors={backColors} />
+            <BlurMask blur={2.5} style="normal" />
+          </Path>
+        )}
         <LandMid land={scene} layout={layout} t={t} night={night} />
       </Group>
       <Group transform={mistT}>
@@ -500,10 +590,14 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
         </Rect>
       </Group>
       <Group transform={groundT}>
-        <Path path={hills.front}>
-          <LinearGradient start={vec(0, ground - H * 0.03)} end={vec(0, H)} colors={frontColors} />
-          <BlurMask blur={2} style="normal" />
-        </Path>
+        {frontImg && hillBake ? (
+          <BakedImage image={frontImg} rect={hillBake.front.rect} />
+        ) : (
+          <Path path={hills.front}>
+            <LinearGradient start={vec(0, ground - H * 0.03)} end={vec(0, H)} colors={frontColors} />
+            <BlurMask blur={2} style="normal" />
+          </Path>
+        )}
         <LandGround land={scene} layout={layout} t={t} night={night} />
         {D ? null : (
           <Group clip={hills.back}>
@@ -513,12 +607,12 @@ export function DuskMeadow({ layout, t, night, breathId, palette = DEFAULT_PALET
           </Group>
         )}
         {(grassy ? [...tufts, ...lowTufts] : tufts).map((tf, i) => (
-          <Tuft key={i} i={i} t={t} night={night} grass={GRASS[scene]} {...tf} />
+          <Tuft key={i} i={i} t={slotOf(slots, t, i)} night={night} grass={GRASS[scene]} {...tf} />
         ))}
-        <LandFlowers land={scene} layout={layout} t={t} night={night} />
-        <LandAir land={scene} layout={layout} t={t} night={night} />
+        <LandFlowers land={scene} layout={layout} t={t} night={night} slots={slots} />
+        <LandAir land={scene} layout={layout} t={t} night={night} slots={slots} rest={rest} />
         {D ? null : (
-          <Floaters W={W} t={t} vis={fireflyVis} n={lite ? 5 : 10} seed={31} band={[horizon - H * 0.03, H * 0.9]} size={[short * 0.022, short * 0.036]} colors={FIREFLY} positions={FIREFLY_POS} wander={short * 0.06} />
+          <Floaters W={W} t={t} vis={fireflyVis} n={lite ? 5 : 10} seed={31} band={[horizon - H * 0.03, H * 0.9]} size={[short * 0.022, short * 0.036]} colors={FIREFLY} positions={FIREFLY_POS} wander={short * 0.06} slots={slots} />
         )}
       </Group>
       {mood ? <GoodnightSky part="front" W={W} H={H} plan={mood} t={t} tau={skyT ?? t} lift={lift ?? p} tilt={tilt} lite={!!lite} rise={rise ?? { at: 2.6, dur: 11 }} onTwinkle={onTwinkle} onFall={onFall} /> : dream ? <CloudBank W={W} H={H} t={t} opacity={dreamVis} colors={bankColors} /> : null}
@@ -533,7 +627,7 @@ export function Vignette({ layout, night }: { layout: MeadowLayout; night: Share
   // a plum-tinted edge in the evening (an ink one made the dusk look muddy), the original ink at full night
   const colors = useDerivedValue(() => {
     const n = night.value;
-    return [rgba(INK.deep, 0), interpolateColor(n, [0, 1], [rgba(VIG_DUSK, 0.08), rgba(INK.deep, 0.08)]), interpolateColor(n, [0, 1], [rgba(VIG_DUSK, 0.5), rgba(INK.deep, 0.5)])];
+    return [VIG_SK.clear, lerpSk(n, POS2, VIG_SK.a), lerpSk(n, POS2, VIG_SK.b)];
   });
   return (
     <Group>

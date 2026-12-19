@@ -15,12 +15,14 @@
  */
 import { BlurMask, Circle, Group, LinearGradient, Oval, Path, Rect, RoundedRect, Skia, vec } from 'react-native-skia';
 import { useMemo } from 'react';
-import { interpolateColor, useDerivedValue, type SharedValue } from 'react-native-reanimated';
+import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { ACCENTS, CREAM, INK } from '@/constants/ui';
 import { flutterAt, GUST, gustAt, rand, smooth } from '@/engine';
 
 import { mix, rgba } from './color';
+import { NIGHT2, NIGHT3, useNightColor, useNightColors } from './nightColor';
+import { slotOf, type Slots } from './slots';
 import type { MeadowLayout } from './DuskMeadow';
 
 const TAU = Math.PI * 2;
@@ -52,7 +54,7 @@ export function eveningOf(c: string): string {
   return mix(c, ACCENTS.plum.DEFAULT, 0.16);
 }
 
-type S = { layout: MeadowLayout; t: SharedValue<number>; night: SharedValue<number> };
+type S = { layout: MeadowLayout; t: SharedValue<number>; night: SharedValue<number>; slots?: Slots };
 
 /** grass colour per scene (day), drawn at 55 % */
 export const GRASS: Record<Scene, string> = {
@@ -88,7 +90,7 @@ function TreeLine({ layout, night, snowy }: Omit<S, 't'> & { snowy?: boolean }) 
     return p.build();
   }, [W, H, horizon, short]);
   const day = snowy ? mix(ACCENTS.sky.soft, ACCENTS.plum.soft, 0.3) : mix(ACCENTS.leaf.deep, ACCENTS.leaf.DEFAULT, 0.4);
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(day, 0.75), rgba(eveningOf(day), 0.75), rgba(nightOf(day, 0.4), 0.8)]));
+  const color = useNightColor(night, NIGHT3, [rgba(day, 0.75), rgba(eveningOf(day), 0.75), rgba(nightOf(day, 0.4), 0.8)]);
   return (
     <Path path={path} color={color}>
       <BlurMask blur={1.5} style="normal" />
@@ -120,7 +122,7 @@ function Acacias({ layout, night }: Omit<S, 't'>) {
     return p.build();
   }, [W, H, horizon, short]);
   const day = mix(ACCENTS.peach.deep, ACCENTS.rose.deep, 0.35);
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(day, 0.55), rgba(eveningOf(day), 0.6), rgba(nightOf(day, 0.35), 0.75)]));
+  const color = useNightColor(night, NIGHT3, [rgba(day, 0.55), rgba(eveningOf(day), 0.6), rgba(nightOf(day, 0.35), 0.75)]);
   return (
     <Path path={path} color={color}>
       <BlurMask blur={1.2} style="normal" />
@@ -169,7 +171,7 @@ function leafTo(p: B, x: number, y: number, a: number, len: number, wide = 0.22)
 
 /** a far path in one day colour, through the evening to plum (one derived colour) */
 function FarPath({ path, day, a, night, blur = 1.2 }: { path: ReturnType<typeof Skia.Path.Make>; day: string; a: number; night: SharedValue<number>; blur?: number }) {
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(day, a), rgba(eveningOf(day), a), rgba(nightOf(day, 0.35), Math.min(1, a + 0.1))]));
+  const color = useNightColor(night, NIGHT3, [rgba(day, a), rgba(eveningOf(day), a), rgba(nightOf(day, 0.35), Math.min(1, a + 0.1))]);
   return (
     <Path path={path} color={color}>
       <BlurMask blur={blur} style="normal" />
@@ -368,9 +370,9 @@ function Lagoon({ layout, t, night }: S) {
   const { width: W, height: H, horizon } = layout;
   const short = Math.min(W, H);
   const x = -W * 0.08, y = horizon + H * 0.012, w = W * 1.16, h = H * 0.07;
-  const colors = useDerivedValue(() => [
-    interpolateColor(night.get(), [0, 1], [rgba(mix(ACCENTS.sky.tint, ACCENTS.rose.tint, 0.5), 0.9), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.3), 0.85)]),
-    interpolateColor(night.get(), [0, 1], [rgba(mix(ACCENTS.sky.soft, ACCENTS.rose.soft, 0.25), 0.9), rgba(mix(ACCENTS.sky.DEFAULT, INK.DEFAULT, 0.45), 0.85)]),
+  const colors = useNightColors(night, NIGHT2, [
+    [rgba(mix(ACCENTS.sky.tint, ACCENTS.rose.tint, 0.5), 0.9), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.3), 0.85)],
+    [rgba(mix(ACCENTS.sky.soft, ACCENTS.rose.soft, 0.25), 0.9), rgba(mix(ACCENTS.sky.DEFAULT, INK.DEFAULT, 0.45), 0.85)],
   ]);
   const reeds = useMemo(() => {
     const p = Skia.PathBuilder.Make();
@@ -419,7 +421,7 @@ function Fence({ layout, night }: Omit<S, 't'>) {
     return p.build();
   }, [W, H, horizon, short]);
   const day = mix(ACCENTS.peach.deep, CREAM[300], 0.45);
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(day, 0.6), rgba(eveningOf(day), 0.6), rgba(nightOf(day, 0.4), 0.7)]));
+  const color = useNightColor(night, NIGHT3, [rgba(day, 0.6), rgba(eveningOf(day), 0.6), rgba(nightOf(day, 0.4), 0.7)]);
   return <Path path={path} color={color} />;
 }
 
@@ -427,9 +429,9 @@ function Fence({ layout, night }: Omit<S, 't'>) {
 function Pond({ layout, t, night }: S) {
   const { width: W, height: H, horizon } = layout;
   const x = W * 0.06, y = horizon + H * 0.035, w = W * 0.42, h = H * 0.03;
-  const colors = useDerivedValue(() => [
-    interpolateColor(night.get(), [0, 1], [rgba(ACCENTS.sky.tint, 0.85), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.3), 0.85)]),
-    interpolateColor(night.get(), [0, 1], [rgba(ACCENTS.sky.soft, 0.85), rgba(mix(ACCENTS.sky.DEFAULT, INK.DEFAULT, 0.45), 0.85)]),
+  const colors = useNightColors(night, NIGHT2, [
+    [rgba(ACCENTS.sky.tint, 0.85), rgba(mix(ACCENTS.plum.DEFAULT, INK.DEFAULT, 0.3), 0.85)],
+    [rgba(ACCENTS.sky.soft, 0.85), rgba(mix(ACCENTS.sky.DEFAULT, INK.DEFAULT, 0.45), 0.85)],
   ]);
   return (
     <Group>
@@ -462,13 +464,10 @@ function Sea({ layout, t, night }: S) {
   const { width: W, height: H, horizon, ground } = layout;
   const top = horizon - H * 0.004;
   const bottom = ground + H * 0.04;
-  const colors = useDerivedValue(() => {
-    const n = night.get();
-    return [
-      interpolateColor(n, [0, 0.5, 1], [mix(ACCENTS.sky.soft, ACCENTS.rose.tint, 0.3), eveningOf(ACCENTS.sky.soft), nightOf(ACCENTS.sky.DEFAULT, 0.45)]),
-      interpolateColor(n, [0, 0.5, 1], [ACCENTS.sky.DEFAULT, eveningOf(ACCENTS.sky.DEFAULT), nightOf(TEAL_DEEP, 0.5)]),
-    ];
-  });
+  const colors = useNightColors(night, NIGHT3, [
+    [mix(ACCENTS.sky.soft, ACCENTS.rose.tint, 0.3), eveningOf(ACCENTS.sky.soft), nightOf(ACCENTS.sky.DEFAULT, 0.45)],
+    [ACCENTS.sky.DEFAULT, eveningOf(ACCENTS.sky.DEFAULT), nightOf(TEAL_DEEP, 0.5)],
+  ]);
   const waves = useMemo(
     () =>
       Array.from({ length: 6 }, (_, k) => {
@@ -512,7 +511,7 @@ const TEAL_DEEP = mix(ACCENTS.sky.deep, ACCENTS.leaf.deep, 0.4);
 
 function Wave({ k, path, w, W, t, night }: { k: number; path: ReturnType<typeof Skia.Path.Make>; w: number; W: number; t: SharedValue<number>; night: SharedValue<number> }) {
   const transform = useDerivedValue(() => [{ translateX: W * 0.06 * Math.sin((TAU * t.get()) / (11 + 3 * k) + k) }, { translateY: Math.sin((TAU * t.get()) / (5 + k)) * w }]);
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 1], [rgba(CREAM[50], 0.5), rgba(ACCENTS.sky.tint, 0.3)]));
+  const color = useNightColor(night, NIGHT2, [rgba(CREAM[50], 0.5), rgba(ACCENTS.sky.tint, 0.3)]);
   return (
     <Group transform={transform}>
       <Path path={path} color={color} style="stroke" strokeWidth={w} strokeCap="round">
@@ -552,6 +551,7 @@ export function LandMid({ land, layout, t, night }: S & { land: Scene }) {
 
 // ── on the front hill and in the air ─────────────────────────────────────────────────────────────────────
 
+const STEM_STOPS = [rgba(ACCENTS.leaf.DEFAULT, 0.6), rgba(eveningOf(ACCENTS.leaf.DEFAULT), 0.6), rgba(nightOf(ACCENTS.leaf.DEFAULT, 0.3), 0.6)];
 /** a little flower on a stem, swaying with the grass */
 function Flower({ x, y, h, color, i, t, night }: { x: number; y: number; h: number; color: string; i: number; t: SharedValue<number>; night: SharedValue<number> }) {
   const stem = useMemo(() => `M0 0 Q${h * 0.08} ${-h * 0.5} 0 ${-h}`, [h]);
@@ -560,8 +560,8 @@ function Flower({ x, y, h, color, i, t, night }: { x: number; y: number; h: numb
     const deg = 6 * g + 1.5 * flutterAt(t.get() + i * 0.41, GUST) * g;
     return [{ translateX: x }, { translateY: y }, { rotate: (deg * Math.PI) / 180 }];
   });
-  const stemColor = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [rgba(ACCENTS.leaf.DEFAULT, 0.6), rgba(eveningOf(ACCENTS.leaf.DEFAULT), 0.6), rgba(nightOf(ACCENTS.leaf.DEFAULT, 0.3), 0.6)]));
-  const head = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [color, eveningOf(color), nightOf(color, 0.25)]));
+  const stemColor = useNightColor(night, NIGHT3, STEM_STOPS);
+  const head = useNightColor(night, NIGHT3, [color, eveningOf(color), nightOf(color, 0.25)]);
   const r = h * 0.16;
   return (
     <Group transform={transform}>
@@ -585,7 +585,7 @@ const FLOWER_COLORS: Partial<Record<Scene, string[]>> = {
   lagoon: [ACCENTS.rose.soft, CREAM[50]],
 };
 
-export function LandFlowers({ land, layout, t, night }: S & { land: Scene }) {
+export function LandFlowers({ land, layout, t, night, slots }: S & { land: Scene }) {
   const { width: W, height: H, ground } = layout;
   const short = Math.min(W, H);
   const colors = FLOWER_COLORS[land];
@@ -603,7 +603,7 @@ export function LandFlowers({ land, layout, t, night }: S & { land: Scene }) {
   return (
     <Group>
       {list.map((f, i) => (
-        <Flower key={i} i={i} t={t} night={night} {...f} />
+        <Flower key={i} i={i} t={slotOf(slots, t, i)} night={night} {...f} />
       ))}
     </Group>
   );
@@ -659,7 +659,7 @@ function Drifter({ kind, i, W, H, y0, y1, t, vis }: { kind: 'snow' | 'leaf' | 'f
 }
 
 /** the land's air: snowfall (winter), falling leaves (forest), fireflies at night (meadow, farm, forest, sea, rainforest) */
-export function LandAir({ land, layout, t, night }: S & { land: Scene }) {
+export function LandAir({ land, layout, t, night, slots, rest }: S & { land: Scene; /** `night` at rest (settled.ts), null while it moves */ rest?: number | null }) {
   const { width: W, height: H, horizon } = layout;
   const snowVis = useDerivedValue(() => 0.85);
   const leafVis = useDerivedValue(() => 0.9 - 0.3 * night.get());
@@ -667,13 +667,13 @@ export function LandAir({ land, layout, t, night }: S & { land: Scene }) {
   return (
     <Group>
       {land === 'winter'
-        ? Array.from({ length: 28 }, (_, i) => <Drifter key={`s${i}`} kind="snow" i={i} W={W} H={H} y0={-H * 0.05} y1={H * 1.02} t={t} vis={snowVis} />)
+        ? Array.from({ length: 28 }, (_, i) => <Drifter key={`s${i}`} kind="snow" i={i} W={W} H={H} y0={-H * 0.05} y1={H * 1.02} t={slotOf(slots, t, i)} vis={snowVis} />)
         : null}
       {land === 'forest'
-        ? Array.from({ length: 8 }, (_, i) => <Drifter key={`l${i}`} kind="leaf" i={i} W={W} H={H} y0={-H * 0.05} y1={H * 1.02} t={t} vis={leafVis} />)
+        ? Array.from({ length: 8 }, (_, i) => <Drifter key={`l${i}`} kind="leaf" i={i} W={W} H={H} y0={-H * 0.05} y1={H * 1.02} t={slotOf(slots, t, i)} vis={leafVis} />)
         : null}
-      {land === 'meadow' || land === 'farm' || land === 'forest' || land === 'sea' || land === 'rainforest'
-        ? Array.from({ length: 7 }, (_, i) => <Drifter key={`f${i}`} kind="firefly" i={i} W={W} H={H} y0={horizon - H * 0.08} y1={H * 0.95} t={t} vis={ffVis} />)
+      {(rest == null || rest > 0.35) && (land === 'meadow' || land === 'farm' || land === 'forest' || land === 'sea' || land === 'rainforest') // ffVis = smooth(0.35, 0.8, night)
+        ? Array.from({ length: 7 }, (_, i) => <Drifter key={`f${i}`} kind="firefly" i={i} W={W} H={H} y0={horizon - H * 0.08} y1={H * 0.95} t={slotOf(slots, t, i)} vis={ffVis} />)
         : null}
     </Group>
   );
@@ -686,7 +686,7 @@ const tri = (c: string, a: number, k = 0.3): Tri => [rgba(c, a), rgba(eveningOf(
 
 /** a static path coloured through the evening (one derived colour) */
 function Tinted({ path, colors, night, blur, stroke }: { path: ReturnType<typeof Skia.Path.Make>; colors: Tri; night: SharedValue<number>; blur?: number; stroke?: number }) {
-  const color = useDerivedValue(() => interpolateColor(night.get(), [0, 0.5, 1], [colors[0], colors[1], colors[2]]));
+  const color = useNightColor(night, NIGHT3, colors);
   return (
     <Path path={path} color={color} style={stroke ? 'stroke' : 'fill'} strokeWidth={stroke} strokeCap="round">
       {blur ? <BlurMask blur={blur} style="normal" /> : null}

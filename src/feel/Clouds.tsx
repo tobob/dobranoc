@@ -14,6 +14,7 @@ import { ACCENTS } from '@/constants/ui';
 import { rand, worldBreath } from '@/engine';
 
 import { mix, rgba } from './color';
+import { slotOf, type Slots } from './slots';
 
 /** a puffy cloud in a w × h box: 4–6 puffs along a rounded base and 2–3 on top (seeded) */
 export function puffPath(seed: number, i: number, w: number, h: number) {
@@ -47,13 +48,16 @@ export interface CloudLayerProps {
   /** drift speed, short sides per second */
   speed: number;
   /** [lit top, underside] colours (rgba), shared by the layer */
-  colors: SharedValue<string[]>;
+  colors: SharedValue<string[]> | SharedValue<number[]>;
   breathId: string;
   /** an optional luminous halo behind each cloud (rgba, added): the low sun / moon lighting its edges */
-  glow?: SharedValue<string>;
+  glow?: SharedValue<string> | SharedValue<number>;
+  /** slot clocks (slots.ts): cloud i drifts on slot i, a third of the clouds recompute per frame */
+  slots?: Slots;
 }
 
-function Cloud({ W, H, t, seed, i, n, band, size, speed, colors, breathId, glow }: CloudLayerProps & { i: number }) {
+function Cloud({ W, H, t: clock, seed, i, n, band, size, speed, colors, breathId, glow, slots }: CloudLayerProps & { i: number }) {
+  const t = slotOf(slots, clock, i);
   const short = Math.min(W, H);
   const cw = short * (size[0] + (size[1] - size[0]) * rand(seed, i, 1));
   const ch = cw * (0.42 + 0.1 * rand(seed, i, 2));
@@ -102,7 +106,7 @@ export function CloudLayer(p: CloudLayerProps) {
  * a bright rim, then the body slightly lower (so the rim shows along every puff) and a few lit puffs for volume.
  * Paths are built once; the bank drifts very slowly sideways.
  */
-export function CloudBank({ W, H, t, opacity, colors }: { W: number; H: number; t: SharedValue<number>; opacity: SharedValue<number>; colors: SharedValue<string[]> }) {
+export function CloudBank({ W, H, t, opacity, colors }: { W: number; H: number; t: SharedValue<number>; opacity: SharedValue<number>; colors: SharedValue<string[]> | SharedValue<number[]> }) {
   const short = Math.min(W, H);
   const { body, lit } = useMemo(() => {
     const p = Skia.PathBuilder.Make();
