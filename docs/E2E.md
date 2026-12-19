@@ -1,7 +1,7 @@
 # Dobranoc — end-to-end test plan
 
 Everything a child or a grown-up can reach in the app, as a numbered checklist. Every item says how it is checked.
-Release scope: the 1.0 set (`content/release-1.0.json`, 17 animals, 33 variants; `-dobranocRelease 1` in DEV).
+Release scope: the 1.0 set (`content/release-1.0.json`, 19 animals, 39 variants since 2026-12-19; `-dobranocRelease 1` in DEV).
 
 **How an item is automated** (column "Auto"):
 
@@ -42,7 +42,7 @@ Status column: ✅ implemented and passing, ⬜ to implement (the workstreams at
 npm test                                   # unit (jest-expo), ~5 s
 npm run e2e:list                           # the headless suites
 npm run e2e                                # all headless suites on the "Dobranoc E2E" simulator (starts Metro :8097)
-npm run e2e:one -- var-edyta.blanket       # one suite (prefix or regex: `npm run e2e:one -- var-` = all 33 variants)
+npm run e2e:one -- var-edyta.blanket       # one suite (prefix or regex: `npm run e2e:one -- var-` = all 39 variants)
 npm run e2e:maestro                        # all Maestro flows (needs working simulator taps, see below)
 ~/.maestro/bin/maestro test .maestro/flows/02-grownups-gate.yaml   # one flow
 ```
@@ -324,7 +324,7 @@ appears after a quiet while (`hand≥1`) and goes when the child acts, targets �
 | E2E-PERF-01 | sim, autoplay evening | measure JS/UI frame drops (`useFrameCallback` dt > 50 ms counter in the probe) | ≤ 1 % long frames, no stall > 500 ms (the pick → tap freeze regression) | H (probe `stalls`) | ✅ H `perf-evening` (0–0.05 % long frames, worst UI frame 42–390 ms) and every suite fails on `stall=` (UI frame > 500 ms or JS blocked > 1.5 s; JS 0.5–1.5 s logged as `jsSlow`: scene mounts in a DEV build take 0.5–0.9 s). A stall while other simulators run or the host load is > 1.5/core is retried once (another agent's `simctl io` froze our frames for 15–30 s) |
 | E2E-PERF-02 | older iPhone / Android mid-range | full evening | smooth enough, low power helps | D | ⬜ |
 | E2E-PERF-03 | cold start | release build | first frame < 2 s, splash fades | D | ⬜ |
-| E2E-REL-01 | release catalog (`__DEV__` false) | — | exactly 17 animals, 33 variants, no Pan Sowa, no stand-ins, all playable | U `release.test` | ✅ |
+| E2E-REL-01 | release catalog (`__DEV__` false) | — | exactly 19 animals, 39 variants, no Pan Sowa, no stand-ins, all playable | U `release.test` | ✅ |
 | E2E-REL-02 | release build | DEV launch args passed | ignored (no autoplay, no probe, real date) | S (Release-configuration simulator build launched with `-dobranocE2E 1 -dobranocAuto evening -dobranocAnimal edyta -dobranocScreen grown-ups …`: owl stays asleep, no probe, no e2e log in the store; `.out/shots/rel-02`) + U `offline-privacy.test` (every Settings.get behind `__DEV__`) | ✅ S + U |
 | E2E-REL-03 | `npm run check` | — | scenario validation (quizIssues) passes for the release | CI (`npm run check`) | ✅ |
 | E2E-QUIZ-01…05 | release riddles | — | sort baskets ≠ items, pairs not identical, one right answer among 2–4 not the home on stage, choose 2–4, counts 1–10 | U `quiz.test` | ✅ |

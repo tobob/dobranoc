@@ -7,7 +7,12 @@
 > that every animal on the list exists, every variant is playable, with no stand-in drawing (`stand_in`) and with no
 > missing images (soft placeholder clouds).
 
-## 1. The 1.0 set: 17 animals, 33 variants
+## 1. The 1.0 set: 19 animals, 39 variants
+
+> 2026-12-19 (Bob, form): + the alpaca (`welna`, `stado`) and the beaver (`ogon`, `domek`; it falls asleep at dawn,
+> because beavers are active at night), and a new variant each for the whale (`fale`) and the octopus (`schowek`).
+> Texts and facts approved by Bob 2026-12-19; de fr it es pt nl machine-translated like the rest of the set.
+> Until 2026-12-19 the set was 17 animals and 33 variants; the measurements below are from that set.
 
 Selection rules: characters from the channel (Edyta, Bob the pheasant, the bees; Mr Owl (Pan Sowa) leads the evening but is not a card to choose), only real drawings from the library,
 facts marked `pewne` (certain) (exceptions described), different mechanics. 1–2 variants per animal: usually one with
@@ -22,8 +27,10 @@ unknown mechanics (penguin `huddle`, otter `hold`) and all animals with a stand-
 | Farmyard | **Edyta** (sheep) | `blanket` (choosing a color + tucking in), `wool` (stroking) | a character from the channel, the app prototype; a blanket in the chosen color is the best scene |
 | Farmyard | Kitten | `ears` (who is hiding: the ears), `nap` (tucking in with a blanket) | familiar to every child; a fact about 12–16 hours of sleep |
 | Farmyard | Pony | `foal` (mother and little one), `doze` (stroking) | the best sleep fact: it dozes standing up |
+| Farmyard | Alpaca (2026-12-19) | `welna` (stroking + counting balls of wool), `stado` (who is hiding: the ears) | soft and calm; mother and baby hum; lives in a herd |
 | Forest | Hedgehog | `leaves` (counting leaves), `stroke` (stroking) | winter sleep, a nest of leaves, very sensitive |
 | Forest | Squirrel | `home` (where I sleep: the drey), `count` (nuts to the pantry) | the new word “gajno” (drey), counting to five |
+| Forest | Beaver (2026-12-19) | `ogon` (touch the flat tail), `domek` (where is my home: the pond) | some animals sleep by day; a home entered under water |
 | Meadow | **Bob’s bees** | `colors` (which flower they see), `home` (counting to the hive) | characters from the channel; a color fact from an episode |
 | Meadow | **Bob the pheasant** | `tail` (who is hiding: the tail), `feathers` (feather color + blanket) | a character from the channel, humor |
 | Meadow | Snail | `peek` (whose antennae), `stroke` (stroking the shell) | the slowest and calmest |
@@ -31,8 +38,8 @@ unknown mechanics (penguin `huddle`, otter `hold`) and all animals with a stand-
 | Winter hill | Bullfinch | `red` (which one has the red chest), `scarf` (scarf + stroking) | a simple, true fact; the most beautiful colors of winter |
 | Winter hill | Snowman | `warm-cold` (warm and cold), `stars` (lighting the stars) | a favorite; a fact about the shortest day of the year |
 | Winter hill | Arctic fox | `seasons` (winter and summer), `tail` (stroking the tail) | the fur changes color; sleeps covered by its tail |
-| Sea | Whale | `mama` (mothers and little ones + stroking), `bubbles` (counting bubbles) | big and gentle; mother and little one |
-| Sea | Octopus | `colors` (a color for the night) | a fact about changing colors in sleep; one variant, because the `hat` story does not hold together (§2) |
+| Sea | Whale | `mama` (mothers and little ones + stroking), `bubbles` (counting bubbles), `fale` (touch the head, counting fish, 2026-12-19) | big and gentle; mother and little one |
+| Sea | Octopus | `colors` (a color for the night), `schowek` (who is hiding: the shadow, 2026-12-19) | a fact about changing colors in sleep; `hat` stays out, because its story does not hold together (§2) |
 | Sea | Seahorse | `tail` (what it will grab), `hide` (who peeked out + stroking) | holds on to the grass so the current does not carry it away |
 | Far away | Koala | `drzewo` (where it sleeps + stroking), `liscie` (eucalyptus leaves) | the sleep record holder, 18 hours |
 | Far away | Kangaroo | `torba` (who is in the pouch), `skoki` (counting hops) | a baby the size of a bean in its mother’s pouch |
