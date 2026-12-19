@@ -123,6 +123,10 @@ export const ANCHORS: Record<string, RigAnchors> = {
   nietoperz: { nose: [50, 48], pivots: { armL: [42, 58], armR: [58, 58] }, wave: { part: 'armR', lift: 25 }, body: { x: 50, y: 72, w: 32, h: 20 } },
   borsuk: { nose: [33, 60], pivots: { tail: [81, 54] }, body: { x: 58, y: 62, w: 56, h: 20 } },
   'dzieciol-duzy': { nose: [67, 29], wave: { part: 'body', lift: 1 } },
+  // the swan (labedz v1, 2026-12-19): its folded wing lies on its back and joins the body at the shoulder, by the base
+  // of the neck. The default pivot (the wing's top middle) and the default 90° lift swung the whole wing up behind the
+  // neck like a sail; turning at the shoulder, only the back of the wing rises a little, as a swan lifts its wing
+  labedz: { nose: [93, 26], pivots: { armR: [62, 57] }, wave: { part: 'armR', lift: 16 } },
   octopus: { nose: [50, 54], wave: { part: 'body', lift: 1 }, lap: { x: 50, y: 80, size: 62 } },
   'konik-morski': { nose: [23, 33], pivots: { tail: [53, 70], armR: [64, 55] }, wave: { part: 'armR', lift: 30 } },
   koala: { nose: [50, 51], pivots: { armL: [25, 64], armR: [75, 64] }, wave: { part: 'armR', lift: 100 } },
