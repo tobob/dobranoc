@@ -107,14 +107,14 @@ The rest (cow.lie, horse.stand, horse.lie, duck.eye, pig.huddle, pig.mud, hen.eg
 
 ## New content 2026-12-19 (Bob approved 2026-12-19)
 
-Approved by Bob 2026-12-19 (form): the alpaca's name, the texts of `welna` and `stado` and its 3 facts; `welna` and `stado` are in the release set (`content/release-1.0.json`), translated into de fr it es pt nl (machine translation, like the rest of the set). **Still a DRAFT for Bob:** `nucenie` (DEV builds only; Bob did not decide on it). Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+Approved by Bob 2026-12-19 (form): the alpaca's name, the texts of all 3 variants and its 3 facts; `welna` and `stado`, then `nucenie` (second form, same day) are in the release set (`content/release-1.0.json`), translated into de fr it es pt nl (machine translation, like the rest of the set). Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
 
 **New animal: `alpaca` (Alpaka / Alpaca)**, drawing `alpaka` v3 (published, has ears), home `hay`, friends edyta, horse, marmot (winter).
 
 | Variant | Age | Mechanics | What it teaches |
 |---|---|---|---|
 | `welna` Miękka wełna (Soft wool), release | 2+ | stroke (4), say+fact, count (3 balls of yarn), lights (2 windows off) | tenderness, counting |
-| `nucenie` Cicha piosenka (A quiet song), DRAFT | 2+ | say+fact, touch (ear), count (3 hay), lights (3 stars on) | body parts, counting |
+| `nucenie` Cicha piosenka (A quiet song), release | 2+ | say+fact, touch (ear), count (3 hay), lights (3 stars on) | body parts, counting |
 | `stado` Kto się schował? (Who is hiding?), release | 3+ | hide (ears: alpaca / pig / hen), say+fact, stroke | observation, family |
 
 Facts (Wikipedia, Alpaca): `alpaca.fact.wool`, `alpaca.fact.hum`, `alpaca.fact.herd`. Ordered: `alpaka-maluch` (asset 872, `tools/art/orders/2026-12-19-new-animals.json`).

@@ -97,9 +97,9 @@ What it teaches (in detail): counting (bees to the hive, ladybugs, fish, jumps, 
 - `bob.fact.roost`: removed 2026-12-17 (Bob sleeps on the meadow, on the ground, by Bob's decision; the fact said "in trees").
 - Sources from the search engine were not opened as pages (only search results): review the links before recording.
 
-## New content 2026-12-19 (swan: facts approved, texts and release WAITING for Bob)
+## New content 2026-12-19 (Bob approved 2026-12-19)
 
-Approved by Bob 2026-12-19 (form): the swan's 3 facts. **Still a DRAFT for Bob:** the swan's variants (DEV builds only). The swan stays out of the release set until Bob has seen the wing renders (before/after the pivot fix of 2026-12-19). Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
+Approved by Bob 2026-12-19 (forms): the swan's name, the texts of its 3 variants and its 3 facts, and all 3 variants in the release set (`content/release-1.0.json`) with the wing pivot fix, translated into de fr it es pt nl (machine translation, like the rest of the set). Facts were checked against the opened source on 2026-12-19 (quote in each fact's `check`).
 
 **New animal: `swan` (Łabędź / Swan)**, drawing `labedz` v1 (v2 with beak parts is still waiting in "To review"), home `pond`, friends frog, duck (farm), turtle. Learning: family, animals, observing, colours.
 
@@ -109,7 +109,7 @@ Approved by Bob 2026-12-19 (form): the swan's 3 facts. **Still a DRAFT for Bob:*
 | `skrzydlo` Ciepłe skrzydło (A warm wing) | 2+ | touch (wing), say+fact, lights (3 fireflies off), stroke | tenderness, family |
 | `maluchy` Szare maluchy (Grey little ones) | 3+ | match (duck, hen, horse with their babies), say+fact, stroke, lights (3 stars on) | mother and baby, colours |
 
-Facts (Wikipedia, Mute swan): `swan.fact.neck`, `swan.fact.back`, `swan.fact.grey`. Ordered: `labedziatko` grey cygnet (asset 871). Wing fixed 2026-12-19: the wing now turns at the shoulder (`labedz` in `src/art/anchors.ts`, pivot 62/57, lift 16°) instead of swinging up behind the neck like a sail; before/after renders were handed to Bob.
+Facts (Wikipedia, Mute swan): `swan.fact.neck`, `swan.fact.back`, `swan.fact.grey`. Ordered: `labedziatko` grey cygnet (asset 871). Wing fixed 2026-12-19: the wing now turns at the shoulder (`labedz` in `src/art/anchors.ts`, pivot 62/57, lift 16°) instead of swinging up behind the neck like a sail; before/after renders were handed to Bob, who then put the swan in the release.
 
 ## Questions for Bob
 
