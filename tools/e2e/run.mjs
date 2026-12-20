@@ -196,7 +196,12 @@ async function main() {
   const dev = pickDevice();
   if (!dev) throw new Error('no simulator: create one named "Dobranoc E2E" or pass --udid');
   udid = dev.udid;
-  if (dev.state !== 'Booted') sh('xcrun', ['simctl', 'boot', udid]);
+  // a simulator this run booted is shut down when it ends (Bob 2026-12-20: left-over booted test sims made
+  // `expo run:ios` install into a hidden one); E2E_KEEP_SIM=1 keeps it up for debugging
+  if (dev.state !== 'Booted') {
+    sh('xcrun', ['simctl', 'boot', udid]);
+    if (!process.env.E2E_KEEP_SIM) process.on('exit', () => { try { sh('xcrun', ['simctl', 'shutdown', udid]); } catch {} });
+  }
   await ensureMetro();
   console.log(`device ${dev.name} (${udid}), Metro :${port}, ${suites.length} suite(s)`);
   const results = [];
