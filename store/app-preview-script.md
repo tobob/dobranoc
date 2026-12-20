@@ -54,7 +54,7 @@ We do not speed up the picture (no `-dobranocFast` or `setpts`): long moments ar
 
 In the simulator on this Mac taps do not work, so every scene is played by the DEV build's autoplay with launch
 arguments (`src/app/index.tsx`, `src/story/e2e.ts`). One simulator, iPhone 17 Pro Max (screen 1320 × 2868, the same
-aspect ratio as 886 × 1920). The DEV build in the simulator plays silently (`-dobranocSound 1` turns the sound on for listening, but
+aspect ratio as 886 × 1920). Simulators play silently (`EXPO_PUBLIC_SIM_SOUND=1` turns the sound on for listening, but
 `simctl recordVideo` does not record sound anyway), so the music is added at the edit from the app's files.
 
 Do **not** add `-dobranocE2E 1` (it shows small test-probe texts in the bottom-left corner). Without it DEV may

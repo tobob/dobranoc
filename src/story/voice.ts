@@ -8,7 +8,7 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { music } from '@/audio';
+import { music, out } from '@/audio';
 import type { Lang } from '@/i18n';
 
 import { VOICES } from './content';
@@ -101,6 +101,7 @@ export function useSpeech(lang: Lang, onTalk?: (who: string, seconds: number) =>
             // keep the audio session up between lines, like the sfx and music players (no deactivate/activate stalls)
             if (!player.current) player.current = createAudioPlayer(src, { keepAudioSessionActive: true });
             else player.current.replace(src);
+            player.current.volume = out(1);
             player.current.play();
             if (!ducked.current) music.duck((ducked.current = true));
             // wait for the real length once it is known

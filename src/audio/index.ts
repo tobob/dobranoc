@@ -12,6 +12,7 @@
  * under a voice line; everything follows the silent switch (ambient session, no background audio, no microphone);
  * the grown-ups can switch music and sounds off (./settings).
  */
+import * as Device from 'expo-device';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { AppState, Platform, Settings } from 'react-native';
 
@@ -21,12 +22,12 @@ import { MUSIC_FILES, MUSIC_SCENES, SFX_FILES } from './files';
 import { getAudioSettings, onAudioSettings, setAudioSettings } from './settings';
 
 /**
- * DEV builds (the agents' test runs on simulators, Debug + Metro) play silently: Bob heard the simulators he can't see
- * through the Mac's speakers (2026-12-10). Everything still runs (players, levels, the probe's music scene) — only the
- * output volume is 0. `-dobranocSound 1` turns the sound back on for a listening check. Release builds are untouched.
+ * Simulators and emulators play silently (studio rule, Bob 2026-12-20): the agents' test runs would come out of his Mac's
+ * speakers. Everything still runs (players, levels, the probe's music scene) - only the output volume is 0. Real devices
+ * and store builds are untouched. `EXPO_PUBLIC_SIM_SOUND=1` turns the sound back on for a listening check.
  */
-const DEV_SILENT = __DEV__ && Platform.OS === 'ios' && String(Settings.get('dobranocSound') ?? '') !== '1';
-const out = (v: number) => (DEV_SILENT ? 0 : v);
+export const SILENT = !Device.isDevice && process.env.EXPO_PUBLIC_SIM_SOUND !== '1';
+export const out = (v: number) => (SILENT ? 0 : v);
 
 export { setAudioSettings, useAudioSettings, type AudioSettings } from './settings';
 
