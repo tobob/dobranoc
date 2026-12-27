@@ -45,6 +45,8 @@ const pl: Locale = {
     'a11y.owl': 'Pan Sowa',
     'a11y.valley': 'Dolina Snów',
     'valley.title': 'Dolina Snów',
+    'valley.hint': 'Stuknij zwierzątko, żeby spotkać je dziś wieczorem.',
+    'back.again': 'Cofnij jeszcze raz, żeby wyjść.',
     'a11y.grownups': 'Dla dorosłych',
     'a11y.stroke': 'Pogłaszcz delikatnie',
     'a11y.lamb': 'Owieczka przeskakuje płotek',

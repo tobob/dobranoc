@@ -26,6 +26,7 @@ import { picName } from '../names';
 import { tx } from '../text';
 import type { Pic } from '../types';
 import type { Rect } from './layout';
+import { tapHaptic } from './api';
 import type { Look } from './StoryAnimal';
 
 /** springs: heavily damped (≈ 1 % overshoot at most), slow and soft */
@@ -247,10 +248,17 @@ export function Card(p: CardProps) {
   });
   const tapped = () => {
     sfx('tap');
-    latest.current.onTap?.();
+    const cur = latest.current;
+    // a card that does nothing now (not chosen, or only there to be dragged or dropped onto) still answers with a
+    // small shake, so a tap never seems ignored (closed test, 2026-12)
+    if (cur.dim || !cur.onTap) {
+      tapHaptic();
+      tilt.set(withSequence(withTiming(-5, { duration: 90 }), withTiming(5, { duration: 160 }), withTiming(-3, { duration: 130 }), withTiming(0, { duration: 110 })));
+    }
+    cur.onTap?.();
   };
   const tappedId = useJsCall(tapped);
-  const tap = useTapGesture({ enabled: !!p.onTap && !p.to, hitSlop: slop, onActivate: () => scheduleOnRN(callJs, tappedId) });
+  const tap = useTapGesture({ enabled: !p.to, hitSlop: slop, onActivate: () => scheduleOnRN(callJs, tappedId) });
   const gesture = useExclusiveGestures(pan, tap);
 
   const style = useAnimatedStyle(() => {

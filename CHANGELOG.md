@@ -6,6 +6,16 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+### Changed
+- The little hand that shows a drag now leaves a dotted path and no longer looks like a tap.
+- The octopus takes the colour you choose right away.
+- A card that cannot be used now answers a tap with a small shake.
+- The Valley of Dreams says that any animal can be tapped to meet it tonight.
+
+### Fixed
+- An animal counts as met as soon as it falls asleep, even if the app is closed during the lullaby.
+- Android: one back swipe no longer leaves the evening; a second one does.
+
 ## [1.0.6] - 2026-12-19
 
 ### Added

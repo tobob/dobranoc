@@ -120,6 +120,7 @@ export function ValleyScreen() {
   return (
     <View style={styles.root}>
       <ScrollView contentContainerStyle={[styles.body, { paddingTop: insets.top + 64, paddingBottom: insets.bottom + 40 }]}>
+        <Text style={styles.hint}>{t('valley.hint')}</Text>
         {lands.map((r) => (
           <Land key={r} region={r} width={w} clock={clock} met={mem.met} />
         ))}
@@ -148,4 +149,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: FONT, fontSize: 24, fontWeight: '800', color: CREAM[50] },
   land: { position: 'absolute', left: 26, top: 16, fontFamily: FONT, fontSize: 19, fontWeight: '800', color: rgba(CREAM[50], 0.92) },
   hit: { position: 'absolute' },
+  hint: { fontFamily: FONT, fontSize: 16, lineHeight: 22, fontWeight: '700', color: rgba(CREAM[50], 0.85), textAlign: 'center', paddingHorizontal: 24, marginBottom: 14 },
 });

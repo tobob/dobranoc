@@ -44,6 +44,8 @@ const nl: Locale = {
     "a11y.owl": "Meneer Uil",
     "a11y.valley": "De Dromenvallei",
     "valley.title": "De Dromenvallei",
+    "valley.hint": "Tik op een dier om het vanavond te ontmoeten.",
+    "back.again": "Ga nog een keer terug om te sluiten.",
     "a11y.grownups": "Voor volwassenen",
     "a11y.stroke": "Zachtjes aaien",
     "a11y.lamb": "Een lammetje springt over het hek",

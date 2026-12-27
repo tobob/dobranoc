@@ -10,6 +10,7 @@ import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useFrameCallback, useSharedValue } from 'react-native-reanimated';
+import { useDoubleBack } from '@/components/double-back';
 import { useAppInsets } from '@/components/insets';
 import { withTiming } from '@/engine/anim';
 
@@ -68,6 +69,7 @@ export interface DevStart {
 export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) {
   const t = useT();
   const insets = useAppInsets();
+  useDoubleBack(t('back.again'));
   const [ev, setEv] = useState<Evening>(() => {
     let e = startEvening(eveningDate(), getMemory());
     if (dev?.animals) e = { ...e, total: dev.animals };
@@ -186,15 +188,17 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     }
   }, [wish, ev.phase.k, send]);
 
-  const finished = useCallback(
+  // remembered the moment the animal falls asleep, not after the long lullaby that follows: a phone put away (or an
+  // app closed) during it used to leave the animal "not met yet" in the valley (closed test, 2026-12)
+  const asleep = useCallback(
     (played: PlayedStory) => {
       const ph = ev.phase;
       if (ph.k !== 'story') return;
       rememberAnimal({ id: ph.animal, variant: ph.variant, facts: played.facts, learning: played.learning }, animal(ph.animal)?.region ?? '');
-      send({ e: 'storyDone' });
     },
-    [ev.phase, send],
+    [ev.phase],
   );
+  const finished = useCallback(() => send({ e: 'storyDone' }), [send]);
   const endingDone = useCallback(() => {
     if (ev.phase.k === 'ending') {
       const which = ev.phase.which;
@@ -314,6 +318,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
           nightTo={nightOf({ ...ev, done: [...ev.done, { animal: sc.id, variant: v.id }] })}
           auto={autoStory}
           awake={sc.id === 'owl'}
+          onAsleep={asleep}
           onFinished={finished}
         >
           {overlay}
@@ -347,7 +352,7 @@ export function EveningScreen({ dev, wish }: { dev?: DevStart; wish?: string }) 
     );
     // the overlay is rebuilt with the phase anyway
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ev, clock, ambient, night, finished, endingDone, send, autoStory, dev?.auto, dimmed]);
+  }, [ev, clock, ambient, night, asleep, finished, endingDone, send, autoStory, dev?.auto, dimmed]);
 
   const sceneKey = ph.k === 'story' ? `story-${ph.animal}` : ph.k === 'ending' ? `ending-${ph.which}` : ph.k === 'goodnight' ? 'goodnight' : 'sowa';
   if (!gpu) return <GpuFallback>{overlay}</GpuFallback>;

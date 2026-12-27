@@ -44,6 +44,8 @@ const fr: Locale = {
     "a11y.owl": "Monsieur Hibou",
     "a11y.valley": "La vallée des rêves",
     "valley.title": "La vallée des rêves",
+    "valley.hint": "Touche un animal pour le retrouver ce soir.",
+    "back.again": "Encore un retour pour quitter.",
     "a11y.grownups": "Pour les adultes",
     "a11y.stroke": "Caresser doucement",
     "a11y.lamb": "Un agneau saute par-dessus la barrière",

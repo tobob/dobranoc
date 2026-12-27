@@ -44,6 +44,8 @@ const de: Locale = {
     "a11y.owl": "Herr Eule",
     "a11y.valley": "Tal der Träume",
     "valley.title": "Tal der Träume",
+    "valley.hint": "Tippe auf ein Tier, um es heute Abend zu treffen.",
+    "back.again": "Noch einmal zurück, um zu beenden.",
     "a11y.grownups": "Für Erwachsene",
     "a11y.stroke": "Sanft streicheln",
     "a11y.lamb": "Ein Lämmchen hüpft über den Zaun",

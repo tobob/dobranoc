@@ -44,6 +44,8 @@ const it: Locale = {
     "a11y.owl": "Il signor Gufo",
     "a11y.valley": "La Valle dei Sogni",
     "valley.title": "La Valle dei Sogni",
+    "valley.hint": "Tocca un animale per incontrarlo stasera.",
+    "back.again": "Torna indietro ancora per uscire.",
     "a11y.grownups": "Per i grandi",
     "a11y.stroke": "Accarezza piano",
     "a11y.lamb": "Un agnellino salta lo steccato",

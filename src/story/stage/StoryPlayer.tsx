@@ -25,6 +25,7 @@ import { Underwater } from '@/feel/Underwater';
 import { translate, useLang } from '@/i18n';
 
 import { Branch } from '../art/Branch';
+import { Dye } from '../art/Dye';
 import { Picture, rigOf } from '../art/Picture';
 import { calmTarget, particleScale } from '../calm';
 import { MECHANIC_VIEWS } from '../mechanics';
@@ -62,6 +63,8 @@ interface Props {
   opening?: CanonLine[];
   /** after the goodnight line, a long quiet falling-asleep moment with the lullaby (animal stories, not endings) */
   sleepBeat?: boolean;
+  /** the animal has just closed its eyes (the story counts as heard from here on) */
+  onAsleep?: (played: PlayedStory) => void;
   onFinished: (played: PlayedStory) => void;
   children?: ReactNode;
 }
@@ -73,7 +76,7 @@ interface Props {
  */
 export const SLEEP_BEAT = { base: 25, late: 10, twinkle: 7 } as const;
 
-export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, sleepBeat, onFinished, children }: Props) {
+export function StoryPlayer({ who, variant, palette, clock, ambient, night, nightTo, auto, awake, opening, sleepBeat, onAsleep, onFinished, children }: Props) {
   const lang = useLang();
   const { width, height } = useWindowDimensions();
   const insets = useAppInsets();
@@ -86,6 +89,9 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
   const verbs = useMemo(() => animalVerbs(ctl, clock), [ctl, clock]);
   const glow = useTouchGlow(clock);
   const [cover, setCover] = useState<{ pic: Pic; chosen?: string } | null>(null);
+  // the octopus changes colour, as octopuses do: it takes the colour the child picked, right away (closed test,
+  // 2026-12: until the cloud at the very end nothing showed that a colour had been chosen)
+  const [dyed, setDyed] = useState<string | null>(null);
   const [current, setCurrent] = useState<{ step: CanonStep; n: number; done: () => void } | null>(null);
   const [emitters, setEmitters] = useState<Emitter[]>([]);
   // the variant's own scene (its home picture, a branch to sit on) shows from its step on (`scene.from`, 1-based;
@@ -185,6 +191,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       chosen: () => chosen.current,
       choose: (p: Pic) => {
         chosen.current = p;
+        if (who.id === 'octopus' && p.color) setDyed(p.color);
       },
       setCover,
     }),
@@ -248,6 +255,7 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
       const v = apiRef.current.verbs;
       v.lookAway();
       if (!awake) v.sleep();
+      onAsleep?.({ facts, learning: variant.learning });
       night.set(withTiming(nightTo, { duration: 7000 }));
       const ffAt = clock.get() + 2.5;
       setEmitters((e) => [
@@ -336,7 +344,9 @@ export function StoryPlayer({ who, variant, palette, clock, ambient, night, nigh
         {homeSlug && !behind && (!hiding || behindStep) ? (
           <Picture pic={homeSlug} x={home.x} y={L.animal.feet - home.size * 0.96} size={home.size} clock={clock} life={0.3} />
         ) : null}
-        <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
+        <Dye color={dyed}>
+          <StoryAnimal id={who.id} pic={who.pic} x={L.animal.x} feet={L.animal.feet} size={L.animal.size} clock={clock} ctl={ctl} cover={cover} />
+        </Dye>
         {homeSlug && behind ? (
           <Group transform={coverT}>
             <Picture pic={homeSlug} x={coverBox.x} y={coverBox.y} size={coverBox.size} clock={clock} life={0.3} />

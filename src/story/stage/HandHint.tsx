@@ -2,6 +2,7 @@
  * A little pointing hand that shows grown-ups what to do (Bob, 2026-12-09: "parents don't know they have to swipe"):
  *   - `to` given: the finger presses at `from`, slides to `to` (a swipe or a drag), lifts and fades — then again;
  *   - no `to`: it taps at `from` (a soft press and a ring).
+ * A drag has no ring (testers read it as "tap here", 2026-12) but a dotted path from `from` to `to`.
  * Drawn like a library picture: one cream silhouette, the ink outline, flat; always on top of the stage (zIndex 1000). It appears after `delay` ms, loops while `show`
  * is true and fades out the moment the child does it. Not touchable (pointerEvents none).
  */
@@ -28,6 +29,9 @@ const HAND = {
 };
 const SKIN = '#FFF1E2';
 const TIP = { x: 0.46, y: 0.07 };
+/** where the dots of a drag's path sit (0 = from, 1 = to) */
+const TRAIL = [0, 0.2, 0.4, 0.6, 0.8, 1];
+const DOT = 12;
 /** one loop (ms): appear, press, travel, lift, rest */
 const LOOP = 2600;
 
@@ -82,10 +86,25 @@ export function HandHint({ show, from, to, size = 76, delay = 1500 }: { show: bo
     return { opacity: vis.get() * (r > 0 ? 0.7 * (1 - r) : 0), transform: [{ scale: 0.5 + r * 0.9 }] };
   });
 
+  // the path of a drag: a few dots that stay while the hand travels along them
+  const trailStyle = useAnimatedStyle(() => {
+    const p = ph.get();
+    const inOut = p < 0.15 ? p / 0.15 : p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) / 0.15);
+    return { opacity: vis.get() * inOut };
+  });
+
   const ring = size * 0.7;
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.top]}>
-      <Animated.View style={[styles.ring, { left: from.x - ring / 2, top: from.y - ring / 2, width: ring, height: ring, borderRadius: ring / 2 }, ringStyle]} />
+      {move ? (
+        <Animated.View style={[StyleSheet.absoluteFill, trailStyle]}>
+          {TRAIL.map((k) => (
+            <View key={k} style={[styles.dot, { left: from.x + dx * k - DOT / 2, top: from.y + dy * k - DOT / 2 }]} />
+          ))}
+        </Animated.View>
+      ) : (
+        <Animated.View style={[styles.ring, { left: from.x - ring / 2, top: from.y - ring / 2, width: ring, height: ring, borderRadius: ring / 2 }, ringStyle]} />
+      )}
       <Animated.View style={[styles.abs, { left: from.x - TIP.x * size, top: from.y - TIP.y * size, width: size, height: size }, handStyle]}>
         <Canvas style={{ width: size, height: size }}>
           <Group transform={[{ scale: size / 100 }]}>
@@ -107,6 +126,7 @@ const styles = StyleSheet.create({
   abs: { position: 'absolute' },
   // above every card (zIndex 1, 10 while lifted or flying) and the bubble — Bob 2026-12-09: the hand slid under a picture
   top: { zIndex: 1000, elevation: 1000 },
+  dot: { position: 'absolute', width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: CREAM[50], borderWidth: 2, borderColor: INK.DEFAULT },
   ring: { position: 'absolute', borderWidth: 3, borderColor: CREAM[50], backgroundColor: 'rgba(255, 252, 246, 0.15)' },
 });
 

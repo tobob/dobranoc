@@ -44,6 +44,8 @@ const pt: Locale = {
     "a11y.owl": "Senhor Mocho",
     "a11y.valley": "O Vale dos Sonhos",
     "valley.title": "O Vale dos Sonhos",
+    "valley.hint": "Toque em um animal para encontrá-lo esta noite.",
+    "back.again": "Volte mais uma vez para sair.",
     "a11y.grownups": "Para adultos",
     "a11y.stroke": "Faça um carinho de leve",
     "a11y.lamb": "Uma ovelhinha salta a cerca",

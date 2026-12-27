@@ -43,6 +43,8 @@ const en = {
     'a11y.owl': 'Mr Owl',
     'a11y.valley': 'The Valley of Dreams',
     'valley.title': 'The Valley of Dreams',
+    'valley.hint': 'Tap any animal to meet it tonight.',
+    'back.again': 'Go back once more to leave.',
     'a11y.grownups': 'For grown-ups',
     'a11y.stroke': 'Stroke gently',
     'a11y.lamb': 'A lamb hops over the fence',

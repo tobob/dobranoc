@@ -44,6 +44,8 @@ const es: Locale = {
     "a11y.owl": "Señor Búho",
     "a11y.valley": "El Valle de los Sueños",
     "valley.title": "El Valle de los Sueños",
+    "valley.hint": "Toca un animal para verlo esta noche.",
+    "back.again": "Vuelve atrás otra vez para salir.",
     "a11y.grownups": "Para adultos",
     "a11y.stroke": "Acaricia con cuidado",
     "a11y.lamb": "Un corderito salta la valla",
