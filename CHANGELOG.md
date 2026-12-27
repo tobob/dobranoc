@@ -6,6 +6,8 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-27
+
 ### Changed
 - The little hand that shows a drag now leaves a dotted path and no longer looks like a tap.
 - The octopus takes the colour you choose right away.

@@ -1,19 +1,6 @@
 {
   "_doc": "Store \"What's New\" per store locale (keys = apple.info locales in store.config.json). Edit 'unreleased'; studio build/release moves it to versions[x.y.z] and into store.config.json releaseNotes. Short, friendly, for parents; max 500 characters (Google Play), 4000 (Apple).",
-  "unreleased": {
-    "pl": "Łatwiej się połapać: rączka pokazuje, dokąd przeciągnąć, ośmiornica przyjmuje wybrany kolor, karty reagują na każde stuknięcie, a Dolina Snów pamięta zwierzątko, gdy tylko zaśnie.",
-    "en-US": "Easier to follow: the hand now shows where to drag, the octopus takes the colour you pick, cards answer every tap, and an animal is remembered in the Valley of Dreams as soon as it falls asleep.",
-    "en-GB": "Easier to follow: the hand now shows where to drag, the octopus takes the colour you pick, cards answer every tap, and an animal is remembered in the Valley of Dreams as soon as it falls asleep.",
-    "de-DE": "Leichter zu verstehen: Die Hand zeigt, wohin gezogen wird, die Krake nimmt die gewählte Farbe an, Karten reagieren auf jedes Antippen, und das Tal der Träume merkt sich ein Tier, sobald es einschläft.",
-    "fr-FR": "Plus facile à suivre : la main montre où glisser, la pieuvre prend la couleur choisie, les cartes répondent à chaque toucher et la Vallée des rêves se souvient d’un animal dès qu’il s’endort.",
-    "es-ES": "Más fácil de seguir: la mano enseña hacia dónde arrastrar, el pulpo toma el color elegido, las tarjetas responden a cada toque y el Valle de los Sueños recuerda a cada animal en cuanto se duerme.",
-    "it": "Più facile da seguire: la manina mostra dove trascinare, il polpo prende il colore scelto, le carte rispondono a ogni tocco e la Valle dei Sogni ricorda un animale appena si addormenta.",
-    "pt-BR": "Mais fácil de acompanhar: a mãozinha mostra para onde arrastar, o polvo fica na cor escolhida, os cartões respondem a cada toque e o Vale dos Sonhos lembra do bichinho assim que ele dorme.",
-    "nl-NL": "Makkelijker te volgen: het handje laat zien waarheen je sleept, de octopus krijgt de gekozen kleur, kaarten reageren op elke tik en de Dromenvallei onthoudt een dier zodra het slaapt.",
-    "fr-CA": "Plus facile à suivre : la main montre où glisser, la pieuvre prend la couleur choisie, les cartes répondent à chaque toucher et la Vallée des rêves se souvient d’un animal dès qu’il s’endort.",
-    "es-MX": "Más fácil de seguir: la mano enseña hacia dónde arrastrar, el pulpo toma el color elegido, las tarjetas responden a cada toque y el Valle de los Sueños recuerda a cada animal en cuanto se duerme.",
-    "pt-PT": "Mais fácil de seguir: a mãozinha mostra para onde arrastar, o polvo fica com a cor escolhida, os cartões respondem a cada toque e o Vale dos Sonhos lembra o animal assim que adormece."
-  },
+  "unreleased": {},
   "versions": {
     "1.0.0": {
       "pl": "Pierwsza wersja: Pan Sowa i 17 śpiących przyjaciół z sześciu krain. Spokojny wieczór na 6 albo 10 minut, liczenie owieczek z Edytą i nocne niebo na dobranoc. Za darmo, bez reklam i bez internetu.",
@@ -71,6 +58,20 @@
       "fr-CA": "De nouveaux animaux à border : un alpaga tout doux, un castor qui s’endort à l’aube et un cygne sur l’étang. La baleine et la pieuvre ont de nouveaux jeux : un toucher doux, des poissons à compter et la pieuvre à retrouver par son ombre. Des animations plus fluides.",
       "es-MX": "Nuevos animales para arropar: una alpaca suavecita, un castor que se duerme al amanecer y un cisne en el estanque. La ballena y el pulpo tienen juegos nuevos: un toque suave, peces para contar y el pulpo que se encuentra por su sombra. Animaciones más fluidas.",
       "pt-PT": "Novos animais para deitar: uma alpaca fofinha, um castor que adormece ao amanhecer e um cisne no lago. A baleia e o polvo têm brincadeiras novas: um toque suave, peixinhos para contar e o polvo para encontrar pela sombra. Animações mais suaves."
+    },
+    "1.0.7": {
+      "pl": "Łatwiej się połapać: rączka pokazuje, dokąd przeciągnąć, ośmiornica przyjmuje wybrany kolor, karty reagują na każde stuknięcie, a Dolina Snów pamięta zwierzątko, gdy tylko zaśnie.",
+      "en-US": "Easier to follow: the hand now shows where to drag, the octopus takes the colour you pick, cards answer every tap, and an animal is remembered in the Valley of Dreams as soon as it falls asleep.",
+      "en-GB": "Easier to follow: the hand now shows where to drag, the octopus takes the colour you pick, cards answer every tap, and an animal is remembered in the Valley of Dreams as soon as it falls asleep.",
+      "de-DE": "Leichter zu verstehen: Die Hand zeigt, wohin gezogen wird, die Krake nimmt die gewählte Farbe an, Karten reagieren auf jedes Antippen, und das Tal der Träume merkt sich ein Tier, sobald es einschläft.",
+      "fr-FR": "Plus facile à suivre : la main montre où glisser, la pieuvre prend la couleur choisie, les cartes répondent à chaque toucher et la Vallée des rêves se souvient d’un animal dès qu’il s’endort.",
+      "es-ES": "Más fácil de seguir: la mano enseña hacia dónde arrastrar, el pulpo toma el color elegido, las tarjetas responden a cada toque y el Valle de los Sueños recuerda a cada animal en cuanto se duerme.",
+      "it": "Più facile da seguire: la manina mostra dove trascinare, il polpo prende il colore scelto, le carte rispondono a ogni tocco e la Valle dei Sogni ricorda un animale appena si addormenta.",
+      "pt-BR": "Mais fácil de acompanhar: a mãozinha mostra para onde arrastar, o polvo fica na cor escolhida, os cartões respondem a cada toque e o Vale dos Sonhos lembra do bichinho assim que ele dorme.",
+      "nl-NL": "Makkelijker te volgen: het handje laat zien waarheen je sleept, de octopus krijgt de gekozen kleur, kaarten reageren op elke tik en de Dromenvallei onthoudt een dier zodra het slaapt.",
+      "fr-CA": "Plus facile à suivre : la main montre où glisser, la pieuvre prend la couleur choisie, les cartes répondent à chaque toucher et la Vallée des rêves se souvient d’un animal dès qu’il s’endort.",
+      "es-MX": "Más fácil de seguir: la mano enseña hacia dónde arrastrar, el pulpo toma el color elegido, las tarjetas responden a cada toque y el Valle de los Sueños recuerda a cada animal en cuanto se duerme.",
+      "pt-PT": "Mais fácil de seguir: a mãozinha mostra para onde arrastar, o polvo fica com a cor escolhida, os cartões respondem a cada toque e o Vale dos Sonhos lembra o animal assim que adormece."
     }
   }
 }
