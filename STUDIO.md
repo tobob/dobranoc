@@ -71,3 +71,5 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-19 13:37 — build all (production) wysłany na EAS
 - 2026-12-19 13:51 — metadata:push 1.0.6 (bez apple.review)
 - 2026-12-27 18:54 — wersja 1.0.6 → 1.0.7 (każdy upload do sklepu = nowa wersja): Easier to follow: the hand now shows where to drag, the octopus takes the colour you pick, cards answer every tap, and an animal is remembered in the Valley of Dreams as soon as it falls asleep.
+- 2026-12-27 19:04 — metadata:push 1.0.7 (bez apple.review)
+- 2026-12-27 19:04 — 1.0.7: poprawki po uwagach testerów zmergowane do master i wypchnięte; metadata:push z What's New zrobione. iOS build 8 zarchiwizowany (ios/build/release/Dobranoc-1.0.7-8.xcarchive), NIE wysłany i NIE zgłoszony do review: Xcode 'Failed to Use Accounts' (Bob loguje się w Xcode > Settings > Accounts), limit darmowych buildów EAS do 2027-01-01. Google Play: nic nie wysłane.
