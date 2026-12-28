@@ -1,6 +1,6 @@
 # PIPELINE: Dobranoc, zwierzątka (dobranoc)
 
-**Etap teraz:** 9 Po starcie (iOS live od 2026-12-15, Android nie wydany)  |  **Wersja:** 1.0.6  |  **Ostatnia zmiana:** 2026-12-21
+**Etap teraz:** 9 Po starcie (iOS live od 2026-12-15, Android nie wydany)  |  **Wersja:** 1.0.7 (iOS, App Store od 2026-12-28; Play: 1.0.6 na teście zamkniętym)  |  **Ostatnia zmiana:** 2026-12-28
 **Metro:** port 8092 (`studio dev dobranoc`)  |  **Urządzenia testowe:** iPhone Boba, Galaxy Tab S6 Lite
 
 (Utworzone wstecznie 2026-12-21 z STUDIO.md i apps.json; aplikacja powstała przed pipeline, więc dowody etapów 0-2 to STUDIO.md.)
