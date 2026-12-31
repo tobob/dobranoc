@@ -1,6 +1,6 @@
 # PIPELINE: Dobranoc, zwierzątka (dobranoc)
 
-**Etap teraz:** 9 Po starcie (iOS live od 2026-12-15, Android nie wydany)  |  **Wersja:** 1.0.7 (iOS, App Store od 2026-12-28; Play: 1.0.6 na teście zamkniętym)  |  **Ostatnia zmiana:** 2026-12-28
+**Etap teraz:** 9 Po starcie (iOS i Google Play live)  |  **Wersja:** 1.0.7 (iOS, App Store od 2026-12-28; Play: 1.0.6 publiczna, 1.0.7 w review od 2026-12-31)  |  **Ostatnia zmiana:** 2026-12-31
 **Metro:** port 8092 (`studio dev dobranoc`)  |  **Urządzenia testowe:** iPhone Boba, Galaxy Tab S6 Lite
 
 (Utworzone wstecznie 2026-12-21 z STUDIO.md i apps.json; aplikacja powstała przed pipeline, więc dowody etapów 0-2 to STUDIO.md.)
@@ -23,7 +23,7 @@
 - [ ] szkice: bóbr/rodzina i dzięcioł/dziupla czekają na zatwierdzenie Boba
 
 ## Następny krok
-Piątkowa porcja nowych zwierzątek (szkice dla Boba); Android: zgłoszenie do Play (alpha).
+Piątkowa porcja nowych zwierzątek (szkice dla Boba); Android: sprawdzić publikację 1.0.7 po review Google.
 
 ## Blokery / pułapki
-- Android nie wydany.
+- Brak.

@@ -29,7 +29,7 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 ## Stores
 
 - **iOS:** not released; App Store Connect: https://appstoreconnect.apple.com/apps/6845745393 (ascAppId 6845745393, EAS `@tobobu/dobranoc`). **First release: `studio release dobranoc ios --version 1.0.0`** (Bob 2026-12-10: the first version is 1.0.0; without the flag studio would bump it to 1.0.1). 1.0 with speech bubbles (no voices), Kids "5 and under" ("5 i mniej"), "Dobranoc" under the icon (`plugins/with-icon-name.js`), the full name in the store.
-- **Android:** not released
+- **Android:** Google Play production: 1.0.6 public (2026-12-31); 1.0.7 (code 7) in review since 2026-12-31, full rollout. Play Console account: bob@marchew.work.
 
 ## History
 
@@ -80,6 +80,8 @@ A calm bedtime ritual (5–10 min) for children aged 2–6: Pan Sowa (Mr Owl) as
 - 2026-12-28 17:17 — ASO 2026-12-28: nowe słowa kluczowe/podtytuły na następną wersję w repo, czekają na OK Boba; studio metadata nie uruchamiane (studio/docs/ASO-2026-12-28.md)
 - 2026-12-28 ok. 18:20 - Google Play: dostęp do produkcji przyznany (mail 28.12). Wydanie produkcyjne 1.0.6 (kod 6), 100%, 177 krajów + reszta świata, notatki w 12 językach: ZAPISANE w Publishing overview, NIEWYSŁANE do review (klik „Submit 3 changes for review” zablokował auto mode; czeka na Boba). AAB 1.0.7 (kod 7) zbudowany lokalnie: android/build/release/Dobranoc-1.0.7.aab, niewgrany (zastąpiłby 1.0.6). Uwaga: `bin/play status` pokazuje production 6 mimo braku wysłania do review.
 - 2026-12-28 wieczór - Google Play: Bob wysłał 1.0.6 (kod 6) do review (In review). 1.0.7 (kod 7) wgrana do biblioteki przez API (tylko bundle, changesInReviewBehavior=ERROR_IF_IN_REVIEW) i zapisana w produkcji jako SZKIC z notatkami w 12 językach, niewysłana. Po publikacji 1.0.6: Production > Edit release 7 (1.0.7) > Next > Save > Publishing overview > Submit.
+
+- 2026-12-31 - Google Play: 1.0.6 publiczna; szkic 1.0.7 (kod 7, poprawki z testów zamkniętych) wysłany do review (pełny rollout, Changes in review; automatyczna publikacja po akceptacji).
 
 ## Sklepy
 
