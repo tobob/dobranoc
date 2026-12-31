@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/apple-store/id6845745393?pt=124114369&amp;ct=github-readme&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a><br/>
+  <a href="https://apps.apple.com/app/apple-store/id6845745393?pt=124114369&amp;ct=github-readme&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="48" alt="Download on the App Store" /></a>
+  <a href="https://play.google.com/store/apps/details?id=com.tobob.dobranoc&amp;referrer=utm_source%3Dgithub-readme"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="71" alt="Get it on Google Play" /></a><br/>
   <a href="https://pastelki.club/en/apps/dobranoc?utm_source=github&utm_medium=readme&utm_campaign=dobranoc">pastelki.club/en/apps/dobranoc</a>
 </p>
 
@@ -138,3 +139,5 @@ docs/CONCEPT.md       the concept, script, voice lines and open questions
 ## License
 
 [MIT](LICENSE). The pictures come from the [Pastelki](https://pastelki.club/?utm_source=github&utm_medium=readme&utm_campaign=dobranoc) library and are MIT too.
+
+Google Play and the Google Play logo are trademarks of Google LLC.
